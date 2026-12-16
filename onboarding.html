@@ -593,7 +593,10 @@ const finish2=claim=>{const{bad,prefs}=checkPrefs();
   $('e-rk').textContent='';
   saved.photo=photo;saved.prefs=prefs;if(saved.profile)saved.profile.photo=photo;
   if(claim){saved.claim=claim;st.claim=claim}else{delete saved.claim;delete st.claim}
-  store.set(PKEY,saved);st.rankDone=true;save();go(3);return true};
+  store.set(PKEY,saved);st.rankDone=true;save();
+  /* editing from the dashboard: once the profile is 100% complete, go back to the dashboard home */
+  if(qs.has('step')&&profilePct(isDemo?String(demoRank):'me')===100){location.href=dashFor(isDemo?String(demoRank):'me');return true}
+  go(3);return true};
 $('rkOk').addEventListener('click',()=>{$('e-rk').textContent='';finish2(null)});
 $('rkNo').addEventListener('click',()=>{$('claim').hidden=false;$('rkActs').hidden=true;$('clRank').focus()});
 $('clCancel').addEventListener('click',()=>{$('claim').hidden=true;$('rkActs').hidden=false});
@@ -671,6 +674,16 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 $('mid').textContent=MID;
 $('midCopy').addEventListener('click',e=>copy(MID,e.currentTarget));
 if(isDemo)$('hello').textContent='Hi '+DEMO_NAMES[demoRank]+', let’s set up your membership';
+/* profile completion: the same 11 checks as the dashboard */
+const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
+  if(!pf||!pf.profile)return 0;const P=pf.profile,pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{};
+  const c=[!!pf.photo,!!P.headline,!!P.about,!!(P.experience||[]).length,!!(P.education||[]).length,(P.skills||[]).length>=3,!!loc.postalCode,!!(pre.role&&pre.locations),!!(pre.email&&pre.whatsapp),!!pre.resume,!!P.linkedinUrl];
+  return Math.round(c.filter(Boolean).length/c.length*100)};
+const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
+const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
+const ACCT0=isDemo?String(demoRank):'me';
+/* a fully set-up member with a 100% profile goes straight to the dashboard, unless they opened a step to edit it */
+if(!qs.has('step')&&setupDone(ACCT0)&&profilePct(ACCT0)===100){location.replace(dashFor(ACCT0))}
 {const want=+qs.get('step');view=qs.has('step')&&can(want)?want:first();if(qs.has('step'))$('hello').textContent='Your details'}
 if(st.approved)saved=store.get(PKEY);
 draw();

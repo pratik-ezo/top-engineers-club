@@ -82,12 +82,21 @@ const memberId=acct=>{const k='tec-id-'+acct;let id=null;try{id=localStorage.get
   if(!id||!/^[A-Z0-9]{9}$/.test(id)){id=newId();try{localStorage.setItem(k,id)}catch(e){}}return id};
 const f=document.getElementById('lf'),m=document.getElementById('msg');
 /* first log in gives the account its member ID */
-document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',()=>memberId(new URL(x.href).searchParams.get('rank'))));
+/* profile completion: the same 11 checks as the dashboard */
+const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
+  if(!pf||!pf.profile)return 0;const P=pf.profile,pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{};
+  const c=[!!pf.photo,!!P.headline,!!P.about,!!(P.experience||[]).length,!!(P.education||[]).length,(P.skills||[]).length>=3,!!loc.postalCode,!!(pre.role&&pre.locations),!!(pre.email&&pre.whatsapp),!!pre.resume,!!P.linkedinUrl];
+  return Math.round(c.filter(Boolean).length/c.length*100)};
+const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
+const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
+document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',e=>{const k=new URL(x.href).searchParams.get('rank');memberId(k);
+  if(setupDone(k)&&profilePct(k)===100){e.preventDefault();location.href=dashFor(k)}}));
 f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('id').value.trim();
   if(!v){m.style.display='block';m.textContent='Enter your WhatsApp number or email.';return}
   try{localStorage.setItem('tec-login-id',JSON.stringify(v))}catch(e){}
   memberId('me');
-  m.style.display='block';m.textContent='This sample website doesn’t send codes yet. Opening setup as a new member…';setTimeout(()=>{location.href='onboarding.html'},1200)});
+  const ready=setupDone('me')&&profilePct('me')===100;
+  m.style.display='block';m.textContent=ready?'This sample website doesn’t send codes yet. Welcome back! Opening your dashboard…':'This sample website doesn’t send codes yet. Opening setup as a new member…';setTimeout(()=>{location.href=setupDone('me')&&profilePct('me')===100?dashFor('me'):'onboarding.html'},1200)});
 }
 </script>
 
