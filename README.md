@@ -23,4 +23,9 @@ small proxy, not Apify directly:
 1. Deploy `api/linkedin-proxy.worker.js` as a Cloudflare Worker (steps are at the top of the file).
 2. Put the worker's URL in `PROFILE_API` near the top of the script in `onboarding.html`.
 
-Until then, onboarding shows sample profile data.
+Until then, onboarding shows sample profile data. In the sample, a link ending in `/in/error` shows what
+happens when a profile can't be read: the member is asked to fill in the form by hand.
+
+The profile form covers the actor's fields: basics, about, location, open to work, hiring, LinkedIn stats,
+experience, education, skills, certifications, languages, projects, honors and awards, courses,
+publications, volunteering and patents. `moreProfiles` (other people) is not kept.

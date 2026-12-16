@@ -46,11 +46,8 @@ export default {
     const p = Array.isArray(items) ? items[0] : items;
     if (!p || !p.firstName) return Response.json({ error: 'Profile not found or not public' }, { status: 404, headers: cors });
 
-    // Send back only the fields the onboarding page uses.
-    const keep = ({ publicIdentifier, linkedinUrl, firstName, lastName, headline, location, photo,
-      experience, education, skills, certifications }) =>
-      ({ publicIdentifier, linkedinUrl, firstName, lastName, headline, location, photo,
-        experience, education, skills, certifications });
-    return Response.json(keep(p), { headers: cors });
+    // Send back the profile without "moreProfiles" (other people's data the club doesn't need).
+    const { moreProfiles, ...profile } = p;
+    return Response.json(profile, { headers: cors });
   },
 };
