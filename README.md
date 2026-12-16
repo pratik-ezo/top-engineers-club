@@ -8,7 +8,7 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 |---|---|
 | `index.html` | Public website: ranks, 5-second quiz, benefits, members, events, FAQ, apply form |
 | `login.html` | Member log in (sample). Pick a sample member to preview |
-| `onboarding.html` | After log in: Step 0 payment, Step 1 complete profile from LinkedIn, Step 2 start |
+| `onboarding.html` | After log in: Step 0 payment, Step 1 complete profile from LinkedIn (with pincode), Step 2 photo and rank (approve or raise a claim), Step 3 start |
 | `dashboard.html` | Member dashboard: rank progress, learn from seniors, help juniors and earn, events, jobs |
 
 This is a sample version. Forms, payment and log in don't send or store anything on a server.
