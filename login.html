@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in · Top Engineers Club</title>
-<meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; real login by WhatsApp or email code comes later. Bright yellow, blue and coral sticker style matching the main site.">
+<meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; each account gets a 9-character member ID at first login; real login by WhatsApp or email code comes later. Bright yellow, blue and coral sticker style matching the main site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -70,10 +70,20 @@ input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-ra
 </main>
 <script>
 {
+/* member ID: 9 letters and numbers, made once at first log in.
+   Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
+   server should make the ID and check it isn't already used. */
+const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newId=()=>{let id;do{const r=crypto.getRandomValues(new Uint32Array(9));id=[...r].map(x=>ID_CHARS[x%32]).join('')}while(!/[A-Z]/.test(id)||!/[0-9]/.test(id));return id};
+const memberId=acct=>{const k='tec-id-'+acct;let id=null;try{id=localStorage.getItem(k)}catch(e){}
+  if(!id||!/^[A-Z0-9]{9}$/.test(id)){id=newId();try{localStorage.setItem(k,id)}catch(e){}}return id};
 const f=document.getElementById('lf'),m=document.getElementById('msg');
+/* first log in gives the account its member ID */
+document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',()=>memberId(new URL(x.href).searchParams.get('rank'))));
 f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('id').value.trim();
   if(!v){m.style.display='block';m.textContent='Enter your WhatsApp number or email.';return}
   try{localStorage.setItem('tec-login-id',JSON.stringify(v))}catch(e){}
+  memberId('me');
   m.style.display='block';m.textContent='This sample website doesn’t send codes yet. Opening setup as a new member…';setTimeout(()=>{location.href='onboarding.html'},1200)});
 }
 </script>

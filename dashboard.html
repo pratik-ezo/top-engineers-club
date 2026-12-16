@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My dashboard · Top Engineers Club</title>
-<meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. It greets the member, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals, and a mini rank ladder. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
+<meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. It greets the member, shows their 9-character member ID, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals, and a mini rank ladder. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -53,6 +53,8 @@ main{padding:28px 0 60px}
 .welcome h1{font-size:clamp(30px,4vw,44px);margin:10px 0 6px}
 .rankbig{display:inline-flex;align-items:center;gap:8px;font:700 18px 'Space Grotesk',sans-serif;border:2.5px solid #16181F;border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 #16181F;transform:rotate(-2deg)}
 .claimnote{margin-top:12px;font-size:14px;font-weight:600;background:#FFF1D1;border:2px dashed #16181F;border-radius:12px;padding:8px 12px}
+.mid{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#fff;margin-top:8px}
+.mid b{font:700 15px 'Space Grotesk',monospace;letter-spacing:.12em}
 .prog{margin-top:18px}.prog .bar{height:16px;border:2.5px solid #16181F;border-radius:999px;background:#F3EDE0;overflow:hidden;margin:8px 0 6px}
 .prog .bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--blue) 0 10px,#3D6CE6 10px 20px);border-right:2.5px solid #16181F;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .prog p{font-size:14px}
@@ -126,6 +128,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <p class="mute" id="today"></p>
 <h1 id="hi"></h1>
 <p class="mute" id="who"></p>
+<p class="mid">🪪 Member ID <b id="mid"></b></p>
 <p style="margin-top:14px"><span class="rankbig" id="rankBig"></span></p>
 <div class="prog"><p><b id="progT"></b></p><div class="bar" role="img" id="progBar"><i id="progFill"></i></div><p class="mute" id="progS"></p></div>
 </div>
@@ -212,6 +215,14 @@ if(!(r>=1&&r<=4)){try{r=+localStorage.getItem('tec-rank')}catch(e){}}
 if(!(r>=1&&r<=4))r=3;
 try{localStorage.setItem('tec-rank',r)}catch(e){}
 const me=ME[r],up=r-1,down=r+1;
+/* member ID: 9 letters and numbers, made once at first log in.
+   Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
+   server should make the ID and check it isn't already used. */
+const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newId=()=>{let id;do{const r=crypto.getRandomValues(new Uint32Array(9));id=[...r].map(x=>ID_CHARS[x%32]).join('')}while(!/[A-Z]/.test(id)||!/[0-9]/.test(id));return id};
+const memberId=acct=>{const k='tec-id-'+acct;let id=null;try{id=localStorage.getItem(k)}catch(e){}
+  if(!id||!/^[A-Z0-9]{9}$/.test(id)){id=newId();try{localStorage.setItem(k,id)}catch(e){}}return id};
+const MID=memberId(new URLSearchParams(location.search).get('me')?'me':r);
 /* details approved in onboarding (onboarding.html) replace the sample name and role */
 try{const pf=JSON.parse(localStorage.getItem('tec-profile-'+(new URLSearchParams(location.search).get('me')?'me':r)));
   if(pf&&pf.name){me.name=pf.name;me.ini=(pf.name[0]+((pf.last||'')[0]||'')).toUpperCase();if(pf.role)me.role=pf.role+(pf.years?' · '+pf.years+' years':'')}
@@ -227,7 +238,7 @@ $('hAv').textContent=me.ini;$('avBtn').style.background=COL[r];
 if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent='';$('hAv').appendChild(im)}
 {const isMe=new URLSearchParams(location.search).get('me');const base='onboarding.html?'+(isMe?'':'rank='+r+'&');
  $('mEdit').href=base+'step=1';$('mPrefs').href=base+'step=2';
- $('avWho').innerHTML='<b>'+esc(me.name)+'</b>Rank '+r+' · edit your details any time';
+ $('avWho').innerHTML='<b>'+esc(me.name)+'</b>ID '+MID+' · Rank '+r+'<br>Edit your details any time';
  const menu=$('avMenu'),mb=$('avBtn');const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
  mb.addEventListener('click',e=>{e.stopPropagation();setMenu(menu.hidden)});
  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#avMenu'))setMenu(false)});
@@ -235,7 +246,7 @@ if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent
 const h=new Date().getHours();
 $('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
 $('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+me.name+' 👋';
-$('who').textContent=me.role;
+$('who').textContent=me.role;$('mid').textContent=MID;
 $('rankBig').innerHTML='Rank '+r+' · '+WHO[r];$('rankBig').style.background=COL[r];
 if(me.claim){const c=document.createElement('p');c.className='claimnote';c.textContent='⏳ Your claim for Rank '+me.claim.rank+' is under review. We’ll message you within 2 working days.';$('rankBig').parentNode.after(c)}
 $('progT').textContent=me.progT;$('progS').textContent=me.progS;

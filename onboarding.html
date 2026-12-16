@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up your membership · Top Engineers Club</title>
-<meta name="claude:search" content="Onboarding page shown after a member logs in to Top Engineers Club. A stepper shows Step 1 payment (done for sample members, Pay button otherwise), Step 2 complete profile, Step 3 add a photo, career preferences and approve the rank (or raise a claim), and Step 4 add Top Engineers Club as LinkedIn volunteer experience with copy-ready text, then open the dashboard. In Step 2 the member pastes a LinkedIn profile link; the page fetches the profile through a LinkedIn profile API and fills an editable form covering basics, about, location with pincode, open to work and hiring, LinkedIn stats, work experience, education, skills, certifications, projects, volunteering, courses, publications, honors and awards, languages and patents. If the lookup fails, it asks the member to fill the form by hand. Rank is worked out live from years of full-time work, and the member approves to finish. Bright sticker style.">
+<meta name="claude:search" content="Onboarding page shown after a member logs in to Top Engineers Club. It shows the member’s 9-character member ID. A stepper shows Step 1 payment (done for sample members, Pay button otherwise), Step 2 complete profile, Step 3 add a photo, career preferences and approve the rank (or raise a claim), and Step 4 add Top Engineers Club as LinkedIn volunteer experience with copy-ready text, then open the dashboard. In Step 2 the member pastes a LinkedIn profile link; the page fetches the profile through a LinkedIn profile API and fills an editable form covering basics, about, location with pincode, open to work and hiring, LinkedIn stats, work experience, education, skills, certifications, projects, volunteering, courses, publications, honors and awards, languages and patents. If the lookup fails, it asks the member to fill the form by hand. Rank is worked out live from years of full-time work, and the member approves to finish. Bright sticker style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -40,6 +40,9 @@ main{padding:28px 0 60px}
 .tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;color:#16181F}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .intro h1{font-size:clamp(30px,5vw,46px);margin:12px 0 6px}
+.mid{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:4px 6px 4px 14px;background:#fff;margin-bottom:10px}
+.mid b{font:700 16px 'Space Grotesk',monospace;letter-spacing:.12em}
+.mid button{min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #16181F;background:var(--sun);font:700 12.5px Inter,sans-serif;cursor:pointer;color:#16181F}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
 .steps{list-style:none;padding:0}
 .st{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:2.5px solid #16181F;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:#fff;opacity:.55;min-height:64px;transition:transform .15s}
@@ -182,6 +185,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="intro">
 <span class="tag" style="background:var(--coral)">Welcome to the club</span>
 <h1 id="hello">Let’s set up your membership</h1>
+<p class="mid">🪪 Your member ID <b id="mid"></b><button type="button" id="midCopy" aria-label="Copy member ID">Copy</button></p>
 <p class="mute">Three quick steps. Then your dashboard opens. You can tap a finished step to go back and change it.</p>
 </div>
 
@@ -443,6 +447,14 @@ const KEY=isDemo?'tec-onboard-'+demoRank:'tec-onboard',PKEY='tec-profile-'+(isDe
 const st=store.get(KEY)||{};
 if(isDemo){st.paid=true;if(!st.rank)st.rank=demoRank}
 const save=()=>store.set(KEY,st);
+/* member ID: 9 letters and numbers, made once at first log in.
+   Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
+   server should make the ID and check it isn't already used. */
+const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newId=()=>{let id;do{const r=crypto.getRandomValues(new Uint32Array(9));id=[...r].map(x=>ID_CHARS[x%32]).join('')}while(!/[A-Z]/.test(id)||!/[0-9]/.test(id));return id};
+const memberId=acct=>{const k='tec-id-'+acct;let id=null;try{id=localStorage.getItem(k)}catch(e){}
+  if(!id||!/^[A-Z0-9]{9}$/.test(id)){id=newId();try{localStorage.setItem(k,id)}catch(e){}}return id};
+const MID=memberId(isDemo?demoRank:'me');
 let view=0,filled=false;
 let raw={},rows={},skills=[],rank=4,years=0;
 
@@ -646,7 +658,7 @@ if(/iPhone|Android/i.test(navigator.userAgent)===false){document.querySelector('
 const drawMe=()=>{const sv=saved||store.get(PKEY)||{};const pic=photo||sv.photo;const nm=sv.name||(isDemo?DEMO_NAMES[demoRank]:'');
   $('avImg').innerHTML=pic?'<img alt="" src="'+esc(pic)+'">':esc(nm?(nm[0]+((sv.last||'')[0]||'')).toUpperCase():'🙂');
   $('avBtn').style.background=COL[st.rank||4];
-  $('avWho').innerHTML='<b>'+esc(nm?nm+' '+(sv.last||''):'My account')+'</b>'+(st.rank&&st.approved?'Rank '+st.rank+' · ':'')+'Edit your details any time';
+  $('avWho').innerHTML='<b>'+esc(nm?nm+' '+(sv.last||''):'My account')+'</b>'+'ID '+MID+(st.rank&&st.approved?' · Rank '+st.rank:'')+'<br>Edit your details any time';
   $('avMenu').querySelectorAll('[data-go]').forEach(b=>b.disabled=!can(+b.dataset.go));
   const d=$('mDash');d.hidden=!st.rankDone;d.href='dashboard.html?rank='+st.rank+(isDemo?'':'&me=1')};
 const menu=$('avMenu'),mb=$('avBtn');
@@ -656,6 +668,8 @@ document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#avMen
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.disabled){setMenu(false);go(+g.dataset.go)}});
 
+$('mid').textContent=MID;
+$('midCopy').addEventListener('click',e=>copy(MID,e.currentTarget));
 if(isDemo)$('hello').textContent='Hi '+DEMO_NAMES[demoRank]+', let’s set up your membership';
 {const want=+qs.get('step');view=qs.has('step')&&can(want)?want:first();if(qs.has('step'))$('hello').textContent='Your details'}
 if(st.approved)saved=store.get(PKEY);
@@ -738,7 +752,7 @@ R.addEventListener('submit',e=>{e.preventDefault();
     education:rows.education.map(x=>({schoolName:x.schoolName,degree:x.degree,fieldOfStudy:x.fieldOfStudy||null,startDate:fromMonth(x.startDate),endDate:fromMonth(x.endDate)})),
     skills:skills.map(s=>s.endorsements?{name:s.name,endorsements:s.endorsements}:{name:s.name}),
     certifications:rows.certifications,languages:rows.languages,projects:rows.projects,honorsAndAwards:rows.honorsAndAwards,courses:rows.courses,publications:rows.publications,volunteering:rows.volunteering,patents:rows.patents,
-    club:{rank,yearsFullTime:+years.toFixed(1),approvedAt:new Date().toISOString(),source:raw.firstName?'linkedin':'manual'}};
+    club:{memberId:MID,rank,yearsFullTime:+years.toFixed(1),approvedAt:new Date().toISOString(),source:raw.firstName?'linkedin':'manual'}};
   const cur=rows.experience.find(x=>x.current)||rows.experience[0]||{};
   const old=saved||store.get(PKEY)||{};
   saved={...old,name:profile.firstName,last:profile.lastName,role:[cur.position,cur.companyName].filter(Boolean).join(' · '),years:+years.toFixed(1),rank,profile};

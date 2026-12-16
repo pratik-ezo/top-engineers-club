@@ -11,6 +11,9 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 | `onboarding.html` | After log in, 4 steps: 1 payment; 2 complete profile from LinkedIn (with pincode); 3 photo, career preferences (location, role, CTC, years, email, WhatsApp with country code, optional resume) and rank (approve or raise a claim); 4 add Top Engineers Club to LinkedIn as volunteer experience (copy-ready text and how-to), then open the dashboard. Finished steps can be reopened, and the profile icon lets members edit details any time |
 | `dashboard.html` | Member dashboard: rank progress, learn from seniors, help juniors and earn, events, jobs |
 
+Each member gets a 9-character member ID (capital letters and numbers, no 0/O or 1/I) the first time they log in.
+In this sample it's made in the browser; the real site should make it on the server and check it's not already used.
+
 This is a sample version. Forms, payment and log in don't send or store anything on a server.
 Sample members and their data are made up.
 
