@@ -8,7 +8,7 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 |---|---|
 | `index.html` | Public website: ranks, 5-second quiz, benefits, members, events, FAQ, apply form |
 | `login.html` | Member log in (sample). Pick a sample member to preview |
-| `onboarding.html` | After log in: Step 0 payment, Step 1 complete profile from LinkedIn (with pincode), Step 2 photo, career preferences (location, role, CTC, years, email, WhatsApp, resume) and rank (approve or raise a claim), Step 3 start. Finished steps can be reopened, and the profile icon lets members edit details any time |
+| `onboarding.html` | After log in, 4 steps: 1 payment; 2 complete profile from LinkedIn (with pincode); 3 photo, career preferences (location, role, CTC, years, email, WhatsApp with country code, optional resume) and rank (approve or raise a claim); 4 add Top Engineers Club to LinkedIn as volunteer experience (copy-ready text and how-to), then open the dashboard. Finished steps can be reopened, and the profile icon lets members edit details any time |
 | `dashboard.html` | Member dashboard: rank progress, learn from seniors, help juniors and earn, events, jobs |
 
 This is a sample version. Forms, payment and log in don't send or store anything on a server.
