@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in · Top Engineers Club</title>
+<meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview the member dashboard; real login by WhatsApp or email code comes later. Bright yellow, blue and coral sticker style matching the main site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,Arial,sans-serif;display:flex;flex-direction:column}
+h1,h2{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:2.5px solid var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+.back{color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+main{flex:1;display:grid;place-items:center;padding:28px 20px 40px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;z-index:-1}
+.card{width:min(560px,100%);background:#fff;border:2.5px solid #16181F;border-radius:26px;box-shadow:8px 8px 0 #16181F;padding:clamp(22px,4vw,34px)}
+.tag{display:inline-block;font:700 13px Inter,sans-serif;background:var(--coral);border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(32px,5vw,44px);margin:14px 0 8px}
+.mute{color:var(--mute)}
+label{font-size:14px;font-weight:700;display:block;margin:20px 0 6px}
+.row{display:flex;gap:10px}
+input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:var(--sun);box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
+.msg{display:none;background:#FFF1D1;border:2px dashed #16181F;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
+.or{display:flex;align-items:center;gap:12px;margin:24px 0 14px;font-size:13px;font-weight:700;color:var(--mute)}
+.or::before,.or::after{content:"";flex:1;height:2px;background:#E3DCCD}
+.demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demo a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:2.5px solid #16181F;border-radius:16px;box-shadow:3px 3px 0 #16181F;color:#16181F;text-decoration:none;transition:transform .15s}
+.demo a:hover{transform:translate(-2px,-2px)}
+.demo b{font:700 17px 'Space Grotesk',sans-serif}.demo span{font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(max-width:460px){.row{flex-direction:column}.demo{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
+<a class="back" href="index.html">← Back to website</a>
+</div>
+<main>
+<div class="blob" style="width:360px;height:360px;background:var(--sun);opacity:.35;left:-120px;top:-60px"></div>
+<div class="blob" style="width:300px;height:300px;background:var(--lilac);opacity:.35;right:-90px;bottom:-80px"></div>
+<div class="card">
+<span class="tag">Members only</span>
+<h1>Welcome back 👋</h1>
+<p class="mute">Log in with the WhatsApp number or email you used to apply. We’ll send you a one-time code.</p>
+<form id="lf" novalidate>
+<label for="id">WhatsApp number or email</label>
+<div class="row"><input id="id" autocomplete="username" placeholder="+91 or name@email.com"><button class="btn" type="submit">Send code →</button></div>
+<p class="msg" id="msg" role="status"></p>
+</form>
+<p class="or">OR PREVIEW AS A SAMPLE MEMBER</p>
+<div class="demo">
+<a href="dashboard.html?rank=4" style="background:var(--mint)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
+<a href="dashboard.html?rank=3" style="background:var(--lilac)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
+<a href="dashboard.html?rank=2" style="background:var(--sun)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
+<a href="dashboard.html?rank=1" style="background:var(--coral)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
+</div>
+<p class="note">This is a sample website. Real login will open once applications start. The sample members and their data are made up, to show how the dashboard works.</p>
+</div>
+</main>
+<script>
+{
+const f=document.getElementById('lf'),m=document.getElementById('msg');
+f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('id').value.trim();m.style.display='block';
+  m.textContent=v?'This sample website doesn’t send codes yet. Pick a sample member below to see the dashboard.':'Enter your WhatsApp number or email.'});
+}
+</script>
+</body>
+</html>

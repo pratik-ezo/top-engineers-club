@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My dashboard · Top Engineers Club</title>
+<meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. It greets the member, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals, and a mini rank ladder. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF8EC;--card:#fff;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--navy:#16181F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #16181F}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}
+.btn.y{background:var(--sun)}.btn.b{background:var(--blue);color:#fff}.btn.g{background:var(--mint)}.btn.c{background:var(--coral)}
+.btn.done{background:#E9E4D8;box-shadow:none;cursor:default}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.box{background:var(--card);border:2.5px solid #16181F;border-radius:22px;box-shadow:5px 5px 0 #16181F}
+.tag{display:inline-block;font:700 12.5px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:2px 10px;color:#16181F}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px;flex:none}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+nav{display:flex;gap:4px;flex:1;justify-content:center}
+nav a{color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a.on{background:var(--sun)}
+.me{display:flex;align-items:center;gap:10px;margin-left:auto}
+.av{width:44px;height:44px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font:700 17px 'Space Grotesk',sans-serif;flex:none;color:#16181F}
+.me .out{font-weight:700;font-size:14px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+@media(max-width:980px){nav{display:none}}
+@media(max-width:460px){.logo span{display:none}}
+/* page */
+main{padding:28px 0 60px}
+.grid{display:grid;gap:22px}
+.hello{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.hello{grid-template-columns:minmax(0,1fr)}}
+.welcome{padding:26px;position:relative;overflow:hidden}
+.welcome h1{font-size:clamp(30px,4vw,44px);margin:10px 0 6px}
+.rankbig{display:inline-flex;align-items:center;gap:8px;font:700 18px 'Space Grotesk',sans-serif;border:2.5px solid #16181F;border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 #16181F;transform:rotate(-2deg)}
+.prog{margin-top:18px}.prog .bar{height:16px;border:2.5px solid #16181F;border-radius:999px;background:#F3EDE0;overflow:hidden;margin:8px 0 6px}
+.prog .bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--blue) 0 10px,#3D6CE6 10px 20px);border-right:2.5px solid #16181F;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.prog p{font-size:14px}
+.side{padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--blue);color:#fff}
+.side .mute{color:#DCE4FA}
+.side h2{font-size:22px}
+.status{display:flex;align-items:center;gap:10px;font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--mint);border:2px solid #16181F;box-shadow:0 0 0 0 rgba(53,199,142,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(53,199,142,0)}100%{box-shadow:0 0 0 0 rgba(53,199,142,0)}}
+.side .btn{align-self:flex-start}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.stat b{font:700 34px/1.1 'Space Grotesk',sans-serif}.stat span{font-size:14px;font-weight:600}
+.stat small{font-size:12.5px;color:#2F323C}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:22px;display:flex;flex-direction:column;gap:14px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ph h2{font-size:22px}.ph p{font-size:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:12px;border:2px solid #16181F;border-radius:16px;padding:10px 12px;background:#FFFDF8}
+.item .av{width:44px;height:44px;border-radius:12px;font-size:15px}
+.item .tx{flex:1;display:flex;flex-direction:column}
+.item .tx b{font:700 16px 'Space Grotesk',sans-serif}.item .tx span{font-size:13.5px;color:var(--mute)}
+.item .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){.item{flex-wrap:wrap}.item .acts{width:100%;justify-content:flex-start}}
+.lock{border:2.5px dashed #16181F;border-radius:18px;padding:18px;background:#F4FBF7;display:flex;flex-direction:column;gap:8px}
+.lock b{font:700 18px 'Space Grotesk',sans-serif}
+.empty{font-size:14px;color:var(--mute);padding:6px 2px}
+.dt{width:56px;flex:none;text-align:center;background:var(--sun);border:2px solid #16181F;border-radius:12px;padding:4px 0;line-height:1.1}
+.dt b{display:block;font:700 22px 'Space Grotesk',sans-serif}.dt span{font-size:12px;font-weight:700}
+.ladder{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rung{width:var(--w);display:flex;align-items:center;justify-content:space-between;gap:10px;border:2.5px solid #16181F;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;color:#16181F;opacity:.4}
+.rung.me{opacity:1;box-shadow:3px 3px 0 #16181F;transform:scale(1.04)}
+.rung .pin{font-size:12px;background:#16181F;color:#fff;border-radius:999px;padding:2px 8px;display:none}.rung.me .pin{display:inline-block}
+.three{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,.8fr);gap:22px}
+@media(max-width:1100px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three>:last-child{grid-column:1/-1}}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
+.sample{font-size:13px;color:var(--mute);text-align:center;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#16181F;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:15px;z-index:40;transition:transform .3s;max-width:90vw}
+.toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(460px,92vw);background:#fff;color:#16181F;box-shadow:8px 8px 0 #16181F}
+dialog::backdrop{background:rgba(22,24,31,.55)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
+.dlg label{font-size:14px;font-weight:700}
+.dlg input,.dlg select{font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
+.err{color:#C0261B;font-size:13px;font-weight:600;min-height:1em}
+.rv{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
+<nav aria-label="Dashboard"><a href="#top" class="on">Home</a><a href="#learn">Learn</a><a href="#earn">Earn</a><a href="#events">Events</a><a href="#jobs">Jobs</a></nav>
+<div class="me"><span class="av" id="hAv"></span><a class="out" href="login.html">Log out</a></div>
+</div></header>
+
+<main id="top"><div class="wrap grid">
+
+<section class="hello">
+<div class="box welcome rv">
+<p class="mute" id="today"></p>
+<h1 id="hi"></h1>
+<p class="mute" id="who"></p>
+<p style="margin-top:14px"><span class="rankbig" id="rankBig"></span></p>
+<div class="prog"><p><b id="progT"></b></p><div class="bar" role="img" id="progBar"><i id="progFill"></i></div><p class="mute" id="progS"></p></div>
+</div>
+<div class="box side rv">
+<p class="status"><span class="dot"></span>Membership active</p>
+<p class="mute" id="renew"></p>
+<h2 id="grpT"></h2>
+<p class="mute" id="grpS">Jobs, tips and events from members at your rank.</p>
+<button type="button" class="btn y" id="grpBtn">💬 Open WhatsApp group</button>
+</div>
+</section>
+
+<section class="stats" id="stats"></section>
+
+<section class="two">
+<div class="box panel" id="learn">
+<div class="ph"><div><h2 id="lT"></h2><p class="mute" id="lS"></p></div></div>
+<ul class="list" id="lList"></ul>
+</div>
+<div class="box panel" id="earn">
+<div class="ph"><div><h2 id="eT"></h2><p class="mute" id="eS"></p></div><button type="button" class="btn g sm" id="offerBtn">+ Offer a class</button></div>
+<div id="eBody"></div>
+</div>
+</section>
+
+<section class="three">
+<div class="box panel" id="events"><div class="ph"><div><h2>Upcoming events</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
+<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div></div><ul class="list" id="jobList"></ul></div>
+<div class="box panel"><div class="ph"><div><h2>Your rank</h2><p class="mute">You move up as you gain experience.</p></div></div>
+<div class="ladder" id="ladder"></div></div>
+</section>
+
+<p class="sample">Sample dashboard. The member, people, events, jobs and earnings shown are made up, to show how it will work. Buttons don’t send anything yet.</p>
+</div></main>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="dlg">
+<button type="button" class="x" id="dX" aria-label="Close">×</button>
+<h3 id="dT">Offer a class</h3>
+<p style="font-size:14px;color:#4B4F5C" id="dS"></p>
+<form id="of" novalidate style="display:flex;flex-direction:column;gap:10px">
+<div><label for="cT">What will you teach?</label><input id="cT" placeholder="For example: SQL for beginners"><span class="err" id="e-cT"></span></div>
+<div><label for="cD">When?</label><input id="cD" type="date"><span class="err" id="e-cD"></span></div>
+<div><label for="cF">Fee per student (₹)</label><input id="cF" type="number" inputmode="numeric" min="0" step="50" placeholder="499"><span class="err" id="e-cF"></span></div>
+<button class="btn y" type="submit">Add my class</button>
+</form>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
+const WHO={1:'Industry experts, consultants',2:'5+ years of experience',3:'1 to 4 years of experience',4:'Students, freshers, interns'};
+
+/* sample members */
+const ME={
+ 1:{name:'Rajesh',ini:'RK',role:'Plant operations head · Manufacturing · 22 years',progT:'You’re at the top rank 🏆',pct:100,progS:'Rank 1 is for industry experts and consultants. Thank you for lifting everyone below.',stats:[['5','Rank 2 seniors guided','this month'],['2','Paid talks given','this year'],['₹18,000','Earned','this month'],['3','People hired','through the club']]},
+ 2:{name:'Anita',ini:'AP',role:'Project manager, PMP · IT services · 9 years',progT:'Rank 1 is for experts and consultants',pct:72,progS:'Keep guiding Rank 3. Experts and consultants can apply for Rank 1.',stats:[['2','Experts connected','so far'],['6','Sessions taught','this month'],['₹9,600','Earned','this month'],['4','Referrals given','this year']]},
+ 3:{name:'Priya',ini:'PS',role:'Data analyst · E-commerce · 3 years',progT:'3 of 5 years to Rank 2',pct:60,progS:'You’ll move to Rank 2 in about 2 years.',stats:[['3','Seniors connected','so far'],['4','Sessions taught','this month'],['₹2,400','Earned','this month'],['1','Referral asked','this month']]},
+ 4:{name:'Rohan',ini:'RM',role:'Final-year mechanical engineering student',progT:'Your first job moves you up',pct:25,progS:'After 1 year of full-time work you move to Rank 3 and can start earning.',stats:[['2','Seniors connected','so far'],['1','Mock interview','this month'],['—','Earning','starts at Rank 3'],['3','Jobs saved','this week']]}
+};
+const SENIORS={
+ 1:[['SM','SAP consultant','Independent · 18 years','Consulting · Talks'],['VK','Plant director','Chemicals · 25 years','Hiring · Talks']],
+ 2:[['RK','Plant operations head','Manufacturing · 22 years','Leadership tips · Hiring'],['SM','SAP consultant','Independent · 18 years','Paid talks · Consulting']],
+ 3:[['AP','Project manager, PMP','IT services · 9 years','Guidance · Job referrals'],['NJ','Senior data engineer','Fintech · 7 years','Interview practice · Referrals'],['VD','ERP lead','Manufacturing · 11 years','Certification help']],
+ 4:[['PS','Data analyst','E-commerce · 3 years','SQL classes · Guidance'],['KT','Site engineer','Construction · 2 years','Career advice · Quick chat'],['HM','QA engineer','Software · 4 years','Interview practice · CV check']]
+};
+const REQUESTS={
+ 1:[['AP','Anita, Rank 2','Wants guidance on moving into a delivery head role'],['NJ','Neha, Rank 2','Asks for a talk on hiring data teams']],
+ 2:[['PS','Priya, Rank 3','Wants help preparing for PMP'],['KT','Kunal, Rank 3','Asks for a referral at an IT services company']],
+ 3:[['RM','Rohan, Rank 4','Wants a mock interview for a data analyst internship'],['SN','Sneha, Rank 4','Asks for help with SQL basics']]
+};
+const CLASSES={1:[['Masterclass: leading a plant team','10 Jan · Online','12 seats booked']],2:[['PMP prep: weekend batch','11 Jan · Mulund West','8 seats booked']],3:[['SQL for beginners','18 Jan · Online','5 seats booked']]};
+const EVENTS=[['17','Jan','Rank 3 and 4 meetup','Mulund West · 6 pm'],['24','Jan','Ask an expert: becoming a manager','Online · 7 pm'],['31','Jan','Interview practice evening','Thane West · 5 pm']];
+const JOBS={1:[['Plant head','Chemicals · Pune · shared by a Rank 1 expert','Ranks 1 and 2']],
+ 2:[['Delivery manager','IT services · Mumbai · referred by a Rank 1 expert','Rank 2'],['SAP project lead','Consulting · Navi Mumbai','Rank 2']],
+ 3:[['Senior data analyst','Fintech · Mumbai · referred by a Rank 2 member','Rank 3'],['SAP MM associate','Consulting · Mumbai','Rank 3']],
+ 4:[['Data analyst intern','IT company · Pune · referred by a Rank 2 member','Rank 4'],['Graduate engineer trainee','Manufacturing · Thane','Rank 4']]};
+
+let r=+new URLSearchParams(location.search).get('rank');
+if(!(r>=1&&r<=4)){try{r=+localStorage.getItem('tec-rank')}catch(e){}}
+if(!(r>=1&&r<=4))r=3;
+try{localStorage.setItem('tec-rank',r)}catch(e){}
+const me=ME[r],up=r-1,down=r+1;
+
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
+const avatar=(ini,col)=>'<span class="av" style="background:'+col+'">'+esc(ini)+'</span>';
+
+/* header + welcome */
+$('hAv').textContent=me.ini;$('hAv').style.background=COL[r];
+const h=new Date().getHours();
+$('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+me.name+' 👋';
+$('who').textContent=me.role;
+$('rankBig').innerHTML='Rank '+r+' · '+WHO[r];$('rankBig').style.background=COL[r];
+$('progT').textContent=me.progT;$('progS').textContent=me.progS;
+$('progBar').setAttribute('aria-label',me.pct+'% of the way to the next rank');
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$('progFill').style.width=me.pct+'%'}));
+const nx=new Date();nx.setFullYear(nx.getFullYear()+1);
+$('renew').textContent='Renews on '+nx.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'. We’ll remind you on WhatsApp.';
+$('grpT').textContent='Your Rank '+r+' WhatsApp group';
+$('grpBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
+
+/* stats */
+const sc=['#FFC233','#B9A8FF','#35C78E','#FF6B4A'];
+$('stats').innerHTML=me.stats.map((s,i)=>'<div class="box stat rv" style="background:'+sc[i]+';animation-delay:'+(i*.06)+'s"><b>'+s[0]+'</b><span>'+s[1]+'</span><small>'+s[2]+'</small></div>').join('');
+
+/* learn */
+if(up){$('lT').textContent='Learn from Rank '+up;$('lS').textContent='Seniors one rank above you who are open to help.'}
+else{$('lT').textContent='Your expert network';$('lS').textContent='Other Rank 1 experts and consultants.'}
+$('lList').innerHTML=SENIORS[r].map(m=>'<li class="item">'+avatar(m[0],COL[Math.max(1,up||1)])+'<div class="tx"><b>'+esc(m[1])+'</b><span>'+esc(m[2])+' · '+esc(m[3])+'</span></div><div class="acts"><button type="button" class="btn y sm" data-ask="'+esc(m[1])+'">Ask to connect</button></div></li>').join('');
+$('lList').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b||b.classList.contains('done'))return;b.classList.add('done');b.textContent='Requested ✓';toast('Request sent to the '+b.dataset.ask+'. We’ll tell you when they reply.')});
+
+/* earn */
+let classes=(CLASSES[r]||[]).slice();
+const drawEarn=()=>{
+  if(r===4){$('eT').textContent='Earn by helping juniors';$('eS').textContent='Unlocks at Rank 3.';$('offerBtn').hidden=true;
+    $('eBody').innerHTML='<div class="lock"><b>🔒 Earning starts at Rank 3</b><p>After 1 year of full-time work, you can teach paid classes and give paid one-on-one guidance to students.</p><p class="mute" style="font-size:14px">For now: connect with Rank 3 seniors, practise interviews and apply for jobs below.</p></div>';return}
+  $('eT').textContent=r===1?'Help Rank 2 and earn':'Help Rank '+down+' and earn';
+  $('eS').textContent='Requests from juniors one rank below you.';
+  const req=REQUESTS[r].filter(q=>!q.done);
+  $('eBody').innerHTML='<ul class="list" id="rq">'+(req.length?req.map((q,i)=>'<li class="item">'+avatar(q[0],COL[r===1?2:down])+'<div class="tx"><b>'+esc(q[1])+'</b><span>'+esc(q[2])+'</span></div><div class="acts"><button type="button" class="btn g sm" data-acc="'+REQUESTS[r].indexOf(q)+'">Accept</button><button type="button" class="btn sm" data-dec="'+REQUESTS[r].indexOf(q)+'">Not now</button></div></li>').join(''):'<li class="empty">No new requests. Nice work! 🎉</li>')+'</ul>'
+   +'<h3 style="font-size:17px;margin-top:6px">Your classes</h3><ul class="list">'+(classes.length?classes.map(c=>'<li class="item"><span class="dt" style="background:#35C78E"><b>₹</b><span>paid</span></span><div class="tx"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+' · '+esc(c[2])+'</span></div></li>').join(''):'<li class="empty">No classes yet. Tap “Offer a class” to add one.</li>')+'</ul>'};
+drawEarn();
+$('eBody').addEventListener('click',e=>{const a=e.target.closest('[data-acc]'),d=e.target.closest('[data-dec]');
+  if(a){const q=REQUESTS[r][+a.dataset.acc];q.done=1;drawEarn();toast('Accepted. We’ll connect you with '+q[1].split(',')[0]+' on WhatsApp.')}
+  if(d){const q=REQUESTS[r][+d.dataset.dec];q.done=1;drawEarn();toast('Okay. We’ll let '+q[1].split(',')[0]+' know you’re busy right now.')}});
+
+/* offer a class */
+const dlg=$('dlg');
+$('offerBtn').addEventListener('click',()=>{$('dS').textContent='Teach members at Rank '+(r===1?2:down)+'. They book and pay through the club.';$('of').reset();['cT','cD','cF'].forEach(i=>$('e-'+i).textContent='');try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
+$('dX').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('of').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=(i,m)=>{$('e-'+i).textContent=m;ok=false};
+  const t=$('cT').value.trim(),dv=$('cD').value,f=$('cF').value;
+  if(t.length<3)bad('cT','Add a short title');
+  if(!dv)bad('cD','Pick a date');else if(new Date(dv+'T23:59')<new Date())bad('cD','Pick a date in the future');
+  if(f===''||+f<0)bad('cF','Enter a fee (0 if free)');
+  if(!ok)return;
+  const dd=new Date(dv+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  classes.unshift([t,dd+' · ₹'+(+f).toLocaleString('en-IN')+' per student','0 seats booked']);dlg.close();drawEarn();toast('Class added. In the real club, Rank '+(r===1?2:down)+' members could book it.')});
+
+/* events */
+$('evList').innerHTML=EVENTS.map((v,i)=>'<li class="item"><span class="dt"><b>'+v[0]+'</b><span>'+v[1]+'</span></span><div class="tx"><b>'+esc(v[2])+'</b><span>'+esc(v[3])+'</span></div><div class="acts"><button type="button" class="btn sm" data-ev="'+i+'" aria-pressed="false">I’m going</button></div></li>').join('');
+$('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);b.textContent=on?'Going ✓':'I’m going';b.style.background=on?'#35C78E':'#fff';toast(on?'Seat saved for '+EVENTS[+b.dataset.ev][2]+'.':'Seat cancelled.')});
+
+/* jobs */
+$('jobList').innerHTML=JOBS[r].map(j=>'<li class="item"><div class="tx"><b>'+esc(j[0])+'</b><span>'+esc(j[1])+'</span><span style="margin-top:4px"><span class="tag" style="background:#FFC233">For '+esc(j[2])+'</span></span></div><div class="acts"><button type="button" class="btn y sm" data-job="'+esc(j[0])+'">Ask for referral</button></div></li>').join('');
+$('jobList').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(!b||b.classList.contains('done'))return;b.classList.add('done');b.textContent='Asked ✓';toast('Referral request sent for '+b.dataset.job+'.')});
+
+/* ladder */
+$('ladder').innerHTML=[1,2,3,4].map(k=>'<div class="rung'+(k===r?' me':'')+'" style="--w:'+(62+k*9)+'%;background:'+COL[k]+'">Rank '+k+'<span class="pin">You’re here</span></div>').join('');
+
+/* nav highlight */
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+['top','learn','earn','events','jobs'].forEach(id=>io.observe($(id)));
+}
+</script>
+</body>
+</html>
