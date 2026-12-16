@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobs for you · Top Engineers Club</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%23FFC233' stroke='%2316181F' stroke-width='5'/%3E%3Crect x='24' y='14' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='18' y='24' width='28' height='7' rx='3' fill='%232457D6'/%3E%3Crect x='13' y='34' width='38' height='7' rx='3' fill='%2316181F'/%3E%3Crect x='13' y='44' width='38' height='7' rx='3' fill='%2316181F'/%3E%3C/svg%3E">
+<meta name="description" content="Jobs shared by Top Engineers Club members.">
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Jobs for you page for Top Engineers Club members. Openings shared by club members, filtered by the member's rank by default, with search, job type, location and referral filters, and Apply or Ask for referral buttons that remember applied jobs. Members share a job with title, company, location, ranks, type, salary, an apply link or an image or document, and whether they can refer. Floating WhatsApp help button. Bright sticker style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
@@ -85,6 +88,7 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 .wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
 .wa .tip.on{opacity:1;transform:none;pointer-events:auto}
 .wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
+@media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
 @keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -139,6 +143,7 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 <div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
 <a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 
+<script src="assets/jobs-data.js"></script>
 <script>
 {
 /* support WhatsApp number (country code + number, digits only) */
@@ -165,21 +170,7 @@ $('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I n
  if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
  $('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
 
-/* sample jobs (made up) */
-const ago=d=>{const t=new Date();t.setDate(t.getDate()-d);return t.toISOString()};
-const SAMPLE=[
- {id:'s1',title:'Graduate Engineer Trainee',company:'Sample Auto Parts',loc:'Thane',ranks:[4],type:'Full-time',sal:'3 to 4',ref:true,by:'Mahesh Iyer',byRank:1,at:ago(1),link:'https://example.com/careers/get',desc:'B.E. Mechanical, 2026 or 2027 pass-outs. Shop-floor rotation for 12 months.'},
- {id:'s2',title:'Data Analyst Intern',company:'Sample IT Services',loc:'Pune',ranks:[4],type:'Internship',sal:'0.3 a month',ref:true,by:'Anita Patil',byRank:2,at:ago(2),link:'https://example.com/careers/da-intern',desc:'6-month internship. Excel and basic SQL. Can convert to full-time.'},
- {id:'s3',title:'Junior Site Engineer',company:'Sample Builders',loc:'Mumbai',ranks:[4,3],type:'Full-time',sal:'3.5 to 5',ref:false,by:'Kunal Thakur',byRank:3,at:ago(4),file:{name:'site-engineer-jd.pdf',type:'application/pdf',size:182000},desc:'Civil engineers for a residential project in Mulund. Walk-in on Saturdays.'},
- {id:'s4',title:'Senior Data Analyst',company:'Sample Fintech',loc:'Mumbai',ranks:[3],type:'Full-time',sal:'9 to 13',ref:true,by:'Nikhil Jain',byRank:2,at:ago(1),link:'https://example.com/careers/sda',desc:'2 to 4 years with SQL and Power BI. Hybrid, 3 days in office.'},
- {id:'s5',title:'SAP MM Associate',company:'Sample Consulting',loc:'Navi Mumbai',ranks:[3],type:'Full-time',sal:'7 to 10',ref:true,by:'Sunita Menon',byRank:1,at:ago(6),link:'https://example.com/careers/sapmm',desc:'Procurement background preferred. SAP certification is a plus.'},
- {id:'s6',title:'QA Automation Engineer',company:'Sample Software',loc:'Remote',ranks:[3],type:'Contract',sal:'8 to 11',ref:false,by:'Heena Mistry',byRank:3,at:ago(9),link:'https://example.com/careers/qa',desc:'12-month contract. Selenium or Playwright.'},
- {id:'s7',title:'Delivery Manager',company:'Sample IT Services',loc:'Mumbai',ranks:[2],type:'Full-time',sal:'28 to 36',ref:true,by:'Mahesh Iyer',byRank:1,at:ago(3),link:'https://example.com/careers/dm',desc:'8+ years, PMP preferred. Banking clients.'},
- {id:'s8',title:'Plant Production Manager',company:'Sample Chemicals Ltd',loc:'Thane',ranks:[2],type:'Full-time',sal:'22 to 30',ref:true,by:'Mahesh Iyer',byRank:1,at:ago(5),desc:'Chemical engineers with 8 to 12 years in continuous process plants.'},
- {id:'s9',title:'ERP Programme Lead',company:'Sample Engineering Works',loc:'Pune',ranks:[2,1],type:'Full-time',sal:'35 to 45',ref:false,by:'Vikram Desai',byRank:2,at:ago(12),link:'https://example.com/careers/erp',desc:'Lead a 3-plant SAP S/4HANA rollout.'},
- {id:'s10',title:'Independent Lean Consultant',company:'Sample Manufacturing Group',loc:'Mumbai',ranks:[1],type:'Contract',sal:'',ref:false,by:'Sunita Menon',byRank:1,at:ago(7),link:'https://example.com/careers/lean',desc:'6-month engagement to set up lean practices in 2 plants.'},
- {id:'s11',title:'Power BI Developer',company:'Sample Retail Analytics',loc:'Remote',ranks:[3,2],type:'Full-time',sal:'10 to 16',ref:true,by:'Pooja Shetty',byRank:3,at:ago(2),link:'https://example.com/careers/pbi',desc:'DAX and data modelling. 3+ years.'},
- {id:'s12',title:'Design Engineer (CAD)',company:'Sample Auto Parts',loc:'Thane',ranks:[4,3],type:'Full-time',sal:'4 to 6',ref:true,by:'Yash Pawar',byRank:4,at:ago(3),link:'https://example.com/careers/cad',desc:'AutoCAD and SolidWorks. Freshers with good projects welcome.'}];
+const SAMPLE=TEC_SAMPLE_JOBS;
 const shared=()=>get('tec-jobs')||[];
 const all=()=>shared().concat(SAMPLE);
 const AKEY='tec-applied-'+ACCT;let applied=get(AKEY)||[];
@@ -198,7 +189,7 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('fType').value,l=$
   $('list').innerHTML=L.map(j=>{const mine=j.acct===ACCT&&!j.id.startsWith('s'),ap=applied.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5;
     const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
     const att=j.file?'<div class="att">'+(j.file.thumb?'<img src="'+esc(j.file.thumb)+'" alt="Job post image" data-img="'+j.id+'">':'<span style="font-size:26px">'+(/pdf/i.test(j.file.name)?'📄':'📝')+'</span>')+'<div><b>'+esc(j.file.name)+'</b><br>'+(j.file.thumb?'<button type="button" data-img="'+j.id+'">View image</button>':'<span style="color:var(--mute)">Document attached'+(j.id.startsWith('s')?' (sample)':'')+'</span>')+'</div></div>':'';
-    const act=mine?'<span class="by">Members can apply or ask you for a referral.</span>':ap?'<button type="button" class="btn done" disabled>Applied ✓</button>':j.link?'<button type="button" class="btn b" data-apply="'+j.id+'">Apply ↗</button>'+(j.ref?'<button type="button" class="btn" data-refer="'+j.id+'">Ask for referral</button>':''):'<button type="button" class="btn y" data-refer="'+j.id+'">'+(j.ref?'Ask for referral':'Apply via member')+'</button>';
+    const act=mine?'<span class="by">Members can apply or ask you for a referral.</span>':ap?'<button type="button" class="btn done" disabled>Applied ✓</button>':(j.link?'<button type="button" class="btn b" data-apply="'+j.id+'">Apply ↗</button>':'<button type="button" class="btn b" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>')+(j.ref&&j.link?'<button type="button" class="btn" data-refer="'+j.id+'">Ask for referral</button>':'');
     return '<article class="box job"><div class="top"><span class="logo2" style="background:'+COL[j.ranks[0]]+'">'+esc(ini)+'</span><div style="flex:1"><h3>'+esc(j.title)+'</h3><p class="co">'+esc(j.company)+' · '+esc(j.loc)+'</p></div>'+(fresh?'<span class="chip new">New</span>':'')+'</div>'
      +'<div class="cl">'+j.ranks.map(k=>'<span class="chip" style="background:'+COL[k]+'">Rank '+k+'</span>').join('')+'<span class="chip">'+esc(j.type)+'</span>'+(j.sal?'<span class="chip">₹'+esc(j.sal)+' LPA</span>':'')+(j.ref?'<span class="chip" style="background:#E5F8EF">🤝 Referral</span>':'')+'</div>'
      +(j.desc?'<p class="desc">'+esc(j.desc)+'</p>':'')+att
@@ -211,7 +202,7 @@ const mark=id=>{if(!applied.includes(id)){applied.push(id);put(AKEY,applied)}};
 $('list').addEventListener('click',e=>{const a=e.target.closest('[data-apply]'),rf=e.target.closest('[data-refer]'),im=e.target.closest('[data-img]'),dl=e.target.closest('[data-del]');
   const job=id=>all().find(j=>j.id===id);
   if(a){const j=job(a.dataset.apply);window.open(j.link,'_blank','noopener');mark(j.id);draw();toast('Opened the job page. We’ve marked it as applied.')}
-  if(rf){const j=job(rf.dataset.refer);mark(j.id);draw();toast('Referral request sent to '+j.by+' (sample: nothing is sent).')}
+  if(rf){const j=job(rf.dataset.refer);mark(j.id);draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+' (sample: nothing is sent).')}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;try{$('imgD').showModal()}catch(x){$('imgD').setAttribute('open','')}}
   if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));fillLocs();draw();toast('Job removed.')}});
 $('iX').addEventListener('click',()=>$('imgD').close());$('imgD').addEventListener('click',e=>{if(e.target===$('imgD'))$('imgD').close()});

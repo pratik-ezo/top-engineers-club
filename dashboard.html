@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My dashboard · Top Engineers Club</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%23FFC233' stroke='%2316181F' stroke-width='5'/%3E%3Crect x='24' y='14' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='18' y='24' width='28' height='7' rx='3' fill='%232457D6'/%3E%3Crect x='13' y='34' width='38' height='7' rx='3' fill='%2316181F'/%3E%3Crect x='13' y='44' width='38' height='7' rx='3' fill='%2316181F'/%3E%3C/svg%3E">
+<meta name="description" content="Your Top Engineers Club member dashboard.">
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. Earn is at the bottom with a Mentor badge: 10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert, after which MENTOR shows on the profile photo ribbon. It greets the member, shows their 9-character member ID, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
@@ -42,7 +45,7 @@ nav a:hover,nav a.on{background:var(--sun)}
 .menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:13px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
 .menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px Inter,sans-serif;color:#16181F;text-decoration:none}
 .menu a:hover{background:#FFF1D1}
-@media(max-width:980px){nav{display:none}}
+@media(max-width:980px){nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:space-around;gap:2px;background:var(--card);border-top:2.5px solid #16181F;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}nav a{flex:1;justify-content:center;font-size:14px;padding:8px 2px}body{padding-bottom:76px}}
 @media(max-width:460px){.logo span{display:none}}
 /* page */
 main{padding:28px 0 60px}
@@ -212,7 +215,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section class="two">
 <div class="box panel" id="events"><div class="ph"><div><h2>Upcoming events</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
-<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div><a class="btn sm y" id="jobsAll" href="jobs.html">See all jobs →</a></div><ul class="list" id="jobList"></ul></div>
+<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div><a class="btn sm y" id="jobsAll" href="jobs.html">See all jobs →</a></div><ul class="list" id="jobList"></ul><p class="mute" id="jobsCount" style="font-size:13px;margin-top:10px"></p></div>
 </section>
 
 <section id="earn" class="learn" aria-labelledby="earnH">
@@ -271,6 +274,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="assets/jobs-data.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -297,11 +301,7 @@ const REQUESTS={
  3:[['RM','Rohan, Rank 4','Wants a mock interview for a data analyst internship'],['SN','Sneha, Rank 4','Asks for help with SQL basics']]
 };
 const CLASSES={1:[['Masterclass: leading a plant team','10 Jan · Online','12 seats booked']],2:[['PMP prep: weekend batch','11 Jan · Mulund West','8 seats booked']],3:[['SQL for beginners','18 Jan · Online','5 seats booked']]};
-const EVENTS=[['17','Jan','Rank 3 and 4 meetup','Mulund West · 6 pm'],['24','Jan','Ask an expert: becoming a manager','Online · 7 pm'],['31','Jan','Interview practice evening','Thane West · 5 pm']];
-const JOBS={1:[['Plant head','Chemicals · Pune · shared by a Rank 1 expert','Ranks 1 and 2']],
- 2:[['Delivery manager','IT services · Mumbai · referred by a Rank 1 expert','Rank 2'],['SAP project lead','Consulting · Navi Mumbai','Rank 2']],
- 3:[['Senior data analyst','Fintech · Mumbai · referred by a Rank 2 member','Rank 3'],['SAP MM associate','Consulting · Mumbai','Rank 3']],
- 4:[['Data analyst intern','IT company · Pune · referred by a Rank 2 member','Rank 4'],['Graduate engineer trainee','Manufacturing · Thane','Rank 4']]};
+/* events and jobs come from the meetup dates below and assets/jobs-data.js */
 
 let r=+new URLSearchParams(location.search).get('rank');
 if(!(r>=1&&r<=4)){try{r=+localStorage.getItem('tec-rank')}catch(e){}}
@@ -312,9 +312,17 @@ const me=ME[r],up=r-1,down=r+1;
    Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
    server should make the ID and check it isn't already used. */
 const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+/* Demo: the member ID is worked out from the login (WhatsApp number or email), so the same person
+   gets the same ID on every phone and laptop. On the real site the server makes and stores it. */
+const idFrom=seed=>{let h1=0x811c9dc5,h2=0x1b873593,out='';for(let i=0;i<seed.length;i++){const c=seed.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
+  for(let i=0;i<9;i++){h1=Math.imul(h1^(h2>>>13),16777619)>>>0;h2=Math.imul(h2^(h1>>>11),2246822519)>>>0;out+=ID_CHARS[((h1^h2)>>>0)%32]}
+  if(!/[A-Z]/.test(out))out='K'+out.slice(1);if(!/[0-9]/.test(out))out=out.slice(0,8)+'7';return out};
+const loginSeed=()=>{let v='';try{v=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}v=String(v).trim().toLowerCase();
+  if(!v)return'';if(v.includes('@'))return'mail:'+v;const dg=v.replace(/\D/g,'');return dg?'wa:'+dg.slice(-10):''};
 const newId=()=>{let id;do{const r=crypto.getRandomValues(new Uint32Array(9));id=[...r].map(x=>ID_CHARS[x%32]).join('')}while(!/[A-Z]/.test(id)||!/[0-9]/.test(id));return id};
-const memberId=acct=>{const k='tec-id-'+acct;let id=null;try{id=localStorage.getItem(k)}catch(e){}
-  if(!id||!/^[A-Z0-9]{9}$/.test(id)){id=newId();try{localStorage.setItem(k,id)}catch(e){}}return id};
+const memberId=acct=>{const k='tec-id-'+acct;const seed=acct==='me'?loginSeed():'sample-member-rank-'+acct;let id=null;
+  if(seed)id=idFrom(seed);else{try{id=localStorage.getItem(k)}catch(e){}if(!id||!/^[A-Z0-9]{9}$/.test(id))id=newId()}
+  try{localStorage.setItem(k,id)}catch(e){}return id};
 const MID=memberId(new URLSearchParams(location.search).get('me')?'me':r);
 /* details approved in onboarding (onboarding.html) replace the sample name and role */
 try{const pf=JSON.parse(localStorage.getItem('tec-profile-'+(new URLSearchParams(location.search).get('me')?'me':r)));
@@ -393,9 +401,6 @@ $('of').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=(
   classes.unshift([t,dd+' · ₹'+(+f).toLocaleString('en-IN')+' per student','0 seats booked']);dlg.close();drawEarn();toast('Class added. In the real club, Rank '+(r===1?2:down)+' members could book it.')});
 
 /* events */
-$('evList').innerHTML=EVENTS.map((v,i)=>'<li class="item"><span class="dt"><b>'+v[0]+'</b><span>'+v[1]+'</span></span><div class="tx"><b>'+esc(v[2])+'</b><span>'+esc(v[3])+'</span></div><div class="acts"><button type="button" class="btn sm" data-ev="'+i+'" aria-pressed="false">I’m going</button></div></li>').join('');
-$('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
-  b.setAttribute('aria-pressed',on);b.textContent=on?'Going ✓':'I’m going';b.style.background=on?'#35C78E':'#fff';toast(on?'Seat saved for '+EVENTS[+b.dataset.ev][2]+'.':'Seat cancelled.')});
 
 /* jobs board links, shared jobs */
 {const p=isMe?'me=1':'rank='+r;['jobsShort','jobsAll'].forEach(id=>$(id).href='jobs.html?'+p);$('coursesShort').href='courses.html?'+p;$('shareLink').href='jobs.html?'+p+'&share=1';
@@ -403,11 +408,20 @@ $('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');i
  const mine=sj.filter(j=>j.acct===ACCT);
  $('myJobs').innerHTML=mine.length?mine.map(j=>'<li class="item"><div class="tx"><b>'+esc(j.title)+'</b><span>'+esc(j.company)+' · '+esc(j.loc)+' · for Rank '+j.ranks.join(', ')+(j.ref?' · you can refer':'')+'</span></div><div class="acts"><a class="btn sm" href="jobs.html?'+p+'">View</a></div></li>').join('')
    :'<li class="empty">You haven’t shared a job yet. Members at every rank can share openings.</li>';
- const n=sj.filter(j=>j.ranks.includes(r)&&j.acct!==ACCT).length+({1:2,2:4,3:6,4:4}[r]);$('jobsN').textContent=n}
+ $('jobsN').textContent=tecJobsFor(r,ACCT).length}
 /* jobs */
 if(me.prefs&&me.prefs.role)document.querySelector('#jobs .ph p').textContent='Shared by seniors. You’re looking for '+me.prefs.role+' roles in '+me.prefs.locations+'.';
-$('jobList').innerHTML=JOBS[r].map(j=>'<li class="item"><div class="tx"><b>'+esc(j[0])+'</b><span>'+esc(j[1])+'</span><span style="margin-top:4px"><span class="tag" style="background:#FFC233">For '+esc(j[2])+'</span></span></div><div class="acts"><button type="button" class="btn y sm" data-job="'+esc(j[0])+'">Ask for referral</button></div></li>').join('');
-$('jobList').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(!b||b.classList.contains('done'))return;b.classList.add('done');b.textContent='Asked ✓';toast('Referral request sent for '+b.dataset.job+'.')});
+{const AKEY='tec-applied-'+ACCT;let ap=[];try{ap=JSON.parse(localStorage.getItem(AKEY))||[]}catch(e){}
+ const JL=tecJobsFor(r,ACCT),top=JL.slice(0,3);
+ const drawJ=()=>{$('jobList').innerHTML=top.map(j=>'<li class="item"><div class="tx"><b>'+esc(j.title)+'</b><span>'+esc(j.company)+' · '+esc(j.loc)+' · shared by '+esc(j.by)+' (Rank '+j.byRank+')</span><span style="margin-top:4px">'+j.ranks.map(k=>'<span class="tag" style="background:'+['','#FF6B4A','#FFC233','#B9A8FF','#35C78E'][k]+';margin-right:4px">Rank '+k+'</span>').join('')+(j.ref?'<span class="tag" style="background:#E5F8EF">🤝 Referral</span>':'')+'</span></div><div class="acts">'
+   +(ap.includes(j.id)?'<button type="button" class="btn sm done" disabled>Applied ✓</button>':(j.link?'<button type="button" class="btn b sm" data-apply="'+esc(j.id)+'">Apply ↗</button>':'<button type="button" class="btn b sm" data-refer="'+esc(j.id)+'">Apply via '+esc(j.by.split(' ')[0])+'</button>')+(j.ref&&j.link?'<button type="button" class="btn sm" data-refer="'+esc(j.id)+'">Ask for referral</button>':''))+'</div></li>').join('')||'<li class="empty">No jobs for your rank yet. Check back soon.</li>';
+  $('jobsCount').textContent=JL.length>top.length?'Showing '+top.length+' of '+JL.length+' jobs for your rank.':JL.length+' job'+(JL.length===1?'':'s')+' for your rank.'};
+ drawJ();
+ $('jobList').addEventListener('click',e=>{const a=e.target.closest('[data-apply]'),f=e.target.closest('[data-refer]');if(!a&&!f)return;
+  const j=JL.find(x=>x.id===(a||f).dataset[a?'apply':'refer']);if(!j)return;
+  if(a)window.open(j.link,'_blank','noopener');
+  if(!ap.includes(j.id)){ap.push(j.id);try{localStorage.setItem(AKEY,JSON.stringify(ap))}catch(e){}}
+  drawJ();toast(a?'Opened the job page. We’ve marked it as applied.':(j.link?'Referral request':'Your application')+' sent to '+j.by+'.')})}
 
 
 /* ---------- home: photo with rank ribbon ---------- */
@@ -530,7 +544,25 @@ const drawOffers=()=>{
    +'<ul class="done-list">'+comp.map(c=>'<li><span class="ic">✅</span><span>'+c[1]+(L.claimed.includes(c[0])?' · certificate claimed':' · <b>certificate ready to claim</b>')+'</span></li>').join('')+'</ul>'
    +'<a class="btn sm b more" href="'+cLink+'">Go to my courses →</a></article>';
   const rs=$('rsvp');if(rs)rs.addEventListener('click',()=>{L.rsvp=!L.rsvp;saveL();drawOffers();toast(L.rsvp?'Seat saved for the next meetup.':'Seat cancelled.')});
-  const bb=$('bookBtn');if(bb)bb.addEventListener('click',openBook)};
+  const bb=$('bookBtn');if(bb)bb.addEventListener('click',openBook);
+  drawEvents()};
+/* upcoming events: your own rank meetup (same date as Offering 1) plus events open to your rank */
+const EV_ALL=[{d:new Date(2027,0,23),t:'Expert panel: hiring engineers in 2027',p:'Online · 7 pm',ranks:[1]},
+ {d:new Date(2027,0,24),t:'Ask an expert: becoming a manager',p:'Online · 7 pm',ranks:[2,3]},
+ {d:new Date(2027,0,30),t:'Interview practice evening',p:'Thane West · 5 pm',ranks:[2,3,4]},
+ {d:new Date(2027,1,6),t:'PMP study group kickoff',p:'Online · 8 pm',ranks:[2,3]},
+ {d:new Date(2027,1,6),t:'Mentor badge review circle',p:'Online · 6 pm',ranks:[1]},
+ {d:new Date(2027,1,7),t:'Campus to first job: Q&A',p:'Mulund West · 11 am',ranks:[4]}];
+const EVGO='tec-events-'+ACCT;let evGo=[];try{evGo=JSON.parse(localStorage.getItem(EVGO))||[]}catch(e){}
+const drawEvents=()=>{const up=MEET.find(m=>m.d>=today);
+  const list=(up?[{id:'meet',d:up.d,t:'Rank '+r+' meetup (Meetup '+(MEET.indexOf(up)+1)+' of 4)',p:up.place+' · 6 pm'}]:[])
+   .concat(EV_ALL.map((v,i)=>Object.assign({id:'e'+i},v)).filter(v=>v.ranks.includes(r)&&v.d>=today)).sort((a,b)=>a.d-b.d).slice(0,3);
+  $('evList').innerHTML=list.map(v=>{const on=v.id==='meet'?!!L.rsvp:evGo.includes(v.id);
+   return '<li class="item"><span class="dt"><b>'+v.d.getDate()+'</b><span>'+v.d.toLocaleDateString('en-IN',{month:'short'})+'</span></span><div class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.p)+'</span></div><div class="acts"><button type="button" class="btn sm'+(on?' g':'')+'" data-ev="'+v.id+'" data-t="'+esc(v.t)+'" aria-pressed="'+on+'">'+(on?'Going ✓':'I’m going')+'</button></div></li>'}).join('')||'<li class="empty">No events for your rank right now.</li>'};
+$('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev;let on;
+  if(id==='meet'){L.rsvp=!L.rsvp;on=L.rsvp;saveL();drawOffers()}
+  else{on=!evGo.includes(id);evGo=on?evGo.concat(id):evGo.filter(x=>x!==id);try{localStorage.setItem(EVGO,JSON.stringify(evGo))}catch(e){};drawEvents()}
+  toast(on?'Seat saved for '+b.dataset.t+'.':'Seat cancelled.')});
 const bk=$('book');
 const openBook=()=>{$('bWho').innerHTML=(SENIORS[r]||[]).map(m=>'<option>'+esc(m[1])+' · '+esc(m[2])+'</option>').join('');
   $('bf').reset();['bDate','bTopic'].forEach(i=>$('e-'+i).textContent='');const t=new Date();t.setDate(t.getDate()+1);$('bDate').min=t.toISOString().slice(0,10);
@@ -574,6 +606,7 @@ setOn(links[0]);
 .wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
 @keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
 @media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
+@media(max-width:980px){.wa{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
 </style>
 <div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
 <a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
