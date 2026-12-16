@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My dashboard · Top Engineers Club</title>
-<meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. It greets the member, shows their 9-character member ID, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals, and a mini rank ladder. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
+<meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. Earn is at the bottom with a Mentor badge: 10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert, after which MENTOR shows on the profile photo ribbon. It greets the member, shows their 9-character member ID, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -101,6 +101,23 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .done-list li{font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
 .done-list .ic{flex:none}
 .offer .more{margin-top:auto}
+.mb-prog{display:flex;align-items:center;gap:14px;border:2px solid #16181F;border-radius:14px;padding:12px;background:#FFFDF8}
+.mb-ring{width:84px;height:84px;flex:none}
+.mb-prog b{font:700 24px 'Space Grotesk',sans-serif}
+.mb-steps{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.mb-steps li{display:flex;gap:8px;align-items:flex-start}
+.mb-steps .n{width:24px;height:24px;border-radius:50%;border:2px solid #16181F;display:grid;place-items:center;font:700 12px Inter,sans-serif;flex:none;background:#fff}
+.mb-steps .n.ok{background:var(--mint)}
+.sess{display:flex;flex-direction:column;gap:8px}
+.sess li{display:flex;align-items:center;gap:10px;border:2px solid #16181F;border-radius:12px;padding:8px 10px;background:#fff;font-size:13.5px;flex-wrap:wrap}
+.sess li .h{font:700 15px 'Space Grotesk',sans-serif;min-width:44px}
+.sess li .t{flex:1;min-width:150px}
+.sess a{font-weight:700;color:#16181F}
+.badge-on{display:flex;gap:14px;align-items:center;border:2.5px solid #16181F;border-radius:16px;padding:14px;background:linear-gradient(135deg,#FFE7A3,#FFC233)}
+.medal{width:62px;height:62px;border-radius:50%;background:#16181F;color:#FFC233;display:grid;place-items:center;font-size:30px;border:3px solid #fff;box-shadow:0 0 0 2.5px #16181F;flex:none}
+.rev{border:2px solid #16181F;border-radius:16px;padding:12px;background:#FFFDF8;display:flex;flex-direction:column;gap:8px}
+.rev .acts{display:flex;gap:8px;flex-wrap:wrap}
+.status-chip{font:700 12px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .panel{padding:22px;display:flex;flex-direction:column;gap:14px}
@@ -118,7 +135,8 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .empty{font-size:14px;color:var(--mute);padding:6px 2px}
 .dt{width:56px;flex:none;text-align:center;background:var(--sun);border:2px solid #16181F;border-radius:12px;padding:4px 0;line-height:1.1}
 .dt b{display:block;font:700 22px 'Space Grotesk',sans-serif}.dt span{font-size:12px;font-weight:700}
-.ladder{display:flex;flex-direction:column;gap:8px;align-items:center}
+.list.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+@media(max-width:420px){.list.cols{grid-template-columns:minmax(0,1fr)}}
 .rung{width:var(--w);display:flex;align-items:center;justify-content:space-between;gap:10px;border:2.5px solid #16181F;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;color:#16181F;opacity:.4}
 .rung.me{opacity:1;box-shadow:3px 3px 0 #16181F;transform:scale(1.04)}
 .rung .pin{font-size:12px;background:#16181F;color:#fff;border-radius:999px;padding:2px 8px;display:none}.rung.me .pin{display:inline-block}
@@ -142,7 +160,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <body>
 <header><div class="wrap">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#earn">Earn</a><a href="#events">Events</a><a href="#jobs">Jobs</a></nav>
+<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#events">Events</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a></nav>
 <div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="hAv"></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"></p>
@@ -185,22 +203,25 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="offers" id="offers"></div>
 </section>
 
-<section class="two">
-<div class="box panel" id="seniors">
+<section class="box panel" id="seniors">
 <div class="ph"><div><h2 id="lT"></h2><p class="mute" id="lS"></p></div></div>
-<ul class="list" id="lList"></ul>
-</div>
-<div class="box panel" id="earn">
+<ul class="list cols" id="lList"></ul>
+</section>
+
+<section class="two">
+<div class="box panel" id="events"><div class="ph"><div><h2>Upcoming events</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
+<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div></div><ul class="list" id="jobList"></ul></div>
+</section>
+
+<section id="earn" class="learn" aria-labelledby="earnH">
+<div class="ph"><div><h2 id="earnH" style="font-size:26px">💰 Earn: help juniors and grow</h2><p class="mute" id="earnS">Teach, mentor and earn the Mentor badge.</p></div></div>
+<div class="two">
+<div class="box panel">
 <div class="ph"><div><h2 id="eT"></h2><p class="mute" id="eS"></p></div><button type="button" class="btn g sm" id="offerBtn">+ Offer a class</button></div>
 <div id="eBody"></div>
 </div>
-</section>
-
-<section class="three">
-<div class="box panel" id="events"><div class="ph"><div><h2>Upcoming events</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
-<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div></div><ul class="list" id="jobList"></ul></div>
-<div class="box panel"><div class="ph"><div><h2>Your rank</h2><p class="mute">You move up as you gain experience.</p></div></div>
-<div class="ladder" id="ladder"></div></div>
+<div class="box panel" id="mentor"></div>
+</div>
 </section>
 
 <p class="sample">Sample dashboard. The member, people, events, jobs and earnings shown are made up, to show how it will work. Buttons don’t send anything yet.</p>
@@ -228,6 +249,18 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div><label for="bTime">Time</label><select id="bTime"><option>10:00 am</option><option>12:00 pm</option><option>4:00 pm</option><option>6:00 pm</option><option>8:00 pm</option></select></div>
 <div><label for="bTopic">What do you want to talk about?</label><input id="bTopic" placeholder="For example: moving into data engineering"><span class="err" id="e-bTopic"></span></div>
 <button class="btn y" type="submit">Request this session</button>
+</form>
+</div></dialog>
+<dialog id="logD" aria-labelledby="lgT"><div class="dlg">
+<button type="button" class="x" id="lgX" aria-label="Close">×</button>
+<h3 id="lgT">Log a 1-to-1 mentoring session</h3>
+<p style="font-size:14px;color:#4B4F5C">Record the session (with the junior’s OK) and share the link. A Rank 1 expert reviews your recordings for the Mentor badge.</p>
+<form id="lgF" novalidate style="display:flex;flex-direction:column;gap:10px">
+<div><label for="lgWho">Junior you mentored</label><input id="lgWho" placeholder="Name, for example Rohan More"><span class="err" id="e-lgWho"></span></div>
+<div><label for="lgDate">Date</label><input id="lgDate" type="date"><span class="err" id="e-lgDate"></span></div>
+<div><label for="lgHrs">Length</label><select id="lgHrs"><option value="0.5">30 minutes</option><option value="1" selected>1 hour</option><option value="1.5">1.5 hours</option><option value="2">2 hours</option></select></div>
+<div><label for="lgRec">Recording link</label><input id="lgRec" type="url" placeholder="Google Drive or unlisted YouTube link"><span class="err" id="e-lgRec"></span></div>
+<button class="btn y" type="submit">Add session</button>
 </form>
 </div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -363,21 +396,76 @@ if(me.prefs&&me.prefs.role)document.querySelector('#jobs .ph p').textContent='Sh
 $('jobList').innerHTML=JOBS[r].map(j=>'<li class="item"><div class="tx"><b>'+esc(j[0])+'</b><span>'+esc(j[1])+'</span><span style="margin-top:4px"><span class="tag" style="background:#FFC233">For '+esc(j[2])+'</span></span></div><div class="acts"><button type="button" class="btn y sm" data-job="'+esc(j[0])+'">Ask for referral</button></div></li>').join('');
 $('jobList').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(!b||b.classList.contains('done'))return;b.classList.add('done');b.textContent='Asked ✓';toast('Referral request sent for '+b.dataset.job+'.')});
 
-/* ladder */
-$('ladder').innerHTML=[1,2,3,4].map(k=>'<div class="rung'+(k===r?' me':'')+'" style="--w:'+(62+k*9)+'%;background:'+COL[k]+'">Rank '+k+'<span class="pin">You’re here</span></div>').join('');
 
 /* ---------- home: photo with rank ribbon ---------- */
 const RIB={1:'#FF6B4A',2:'#E0A100',3:'#7B61FF',4:'#1E9E6A'};
+const MKEY=k=>'tec-mentor-'+k;
+const getM=k=>{try{return JSON.parse(localStorage.getItem(MKEY(k)))}catch(e){return null}};
+const putM=(k,v)=>{try{localStorage.setItem(MKEY(k),JSON.stringify(v))}catch(e){}};
 const frame=()=>{const pic=me.photo;
-  $('frame').setAttribute('aria-label',me.name+', Rank '+r+' member');
+  const isMentor=(getM(ACCT)||{}).status==='approved';
+  $('frame').setAttribute('aria-label',me.name+', Rank '+r+' member'+(isMentor?', certified Mentor':''));
   $('frame').innerHTML='<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="pc"><circle cx="70" cy="70" r="51"/></clipPath>'
    +'<path id="rib" d="M 9 70 A 61 61 0 0 0 131 70"/></defs>'
    +'<circle cx="70" cy="70" r="69" fill="#fff" stroke="#16181F" stroke-width="2"/>'
    +(pic?'<image href="'+esc(pic)+'" x="19" y="19" width="102" height="102" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>'
         :'<circle cx="70" cy="70" r="51" fill="'+COL[r]+'"/><text x="70" y="70" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#16181F">'+esc(me.ini)+'</text>')
    +'<path d="M 9 70 A 61 61 0 0 0 131 70" fill="none" stroke="'+RIB[r]+'" stroke-width="18"/>'
-   +'<text font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1"><textPath href="#rib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+r+' · TOP ENGINEERS</textPath></text></svg>'};
+   +'<text font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1"><textPath href="#rib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+r+' · '+(isMentor?'MENTOR':'TOP ENGINEERS')+'</textPath></text>'+(isMentor?'<circle cx="117" cy="23" r="19" fill="#FFC233" stroke="#16181F" stroke-width="2.5"/><text x="117" y="24" text-anchor="middle" dominant-baseline="central" font-size="19">🏅</text>':'')+'</svg>'};
 frame();
+
+/* ---------- earn: Mentor badge (10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert) ---------- */
+const NEED=10;
+const SEEDM={
+ 2:{sessions:[{who:'Priya Shah (Rank 3)',date:'2026-05-14',hrs:2,rec:'https://example.com/rec/1'},{who:'Kunal Thakur (Rank 3)',date:'2026-06-22',hrs:1.5,rec:'https://example.com/rec/2'},{who:'Heena Mistry (Rank 3)',date:'2026-07-30',hrs:2,rec:'https://example.com/rec/3'},{who:'Priya Shah (Rank 3)',date:'2026-09-03',hrs:2,rec:'https://example.com/rec/4'},{who:'Kunal Thakur (Rank 3)',date:'2026-10-18',hrs:1.5,rec:'https://example.com/rec/5'},{who:'Heena Mistry (Rank 3)',date:'2026-11-20',hrs:1.5,rec:'https://example.com/rec/6'}],status:'review',submittedAt:'2026-12-02'},
+ 3:{sessions:[{who:'Rohan More (Rank 4)',date:'2026-06-11',hrs:2,rec:'https://example.com/rec/7'},{who:'Sneha Nair (Rank 4)',date:'2026-08-02',hrs:1.5,rec:'https://example.com/rec/8'},{who:'Aditya Rao (Rank 4)',date:'2026-09-27',hrs:1,rec:'https://example.com/rec/9'},{who:'Rohan More (Rank 4)',date:'2026-11-15',hrs:2,rec:'https://example.com/rec/10'}],status:'none'}};
+let M=getM(ACCT);if(!M){M=!isMe&&SEEDM[r]?JSON.parse(JSON.stringify(SEEDM[r])):{sessions:[],status:'none'};putM(ACCT,M)}
+const hrs=x=>x.sessions.reduce((a,b)=>a+(+b.hrs||0),0);
+const fd=d=>new Date(d+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const ring=(v,max)=>{const p=Math.min(1,v/max),C=2*Math.PI*34;return '<svg class="mb-ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#EEE9DD" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="#35C78E" stroke-width="10" stroke-dasharray="'+(C*p)+' '+C+'" transform="rotate(-90 42 42)" stroke-linecap="round"/><text x="42" y="42" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17">'+Math.round(p*100)+'%</text></svg>'};
+/* Rank 1 experts review other members' recordings */
+const SAMPLE_REVIEWS=[{acct:'s1',name:'Vikram Desai',rank:2,sessions:[{who:'Kunal Thakur (Rank 3)',date:'2026-04-10',hrs:2,rec:'https://example.com/rec/11'},{who:'Pooja Shetty (Rank 3)',date:'2026-06-05',hrs:2,rec:'https://example.com/rec/12'},{who:'Kunal Thakur (Rank 3)',date:'2026-08-14',hrs:2,rec:'https://example.com/rec/13'},{who:'Pooja Shetty (Rank 3)',date:'2026-10-01',hrs:2.5,rec:'https://example.com/rec/14'},{who:'Heena Mistry (Rank 3)',date:'2026-11-12',hrs:1.5,rec:'https://example.com/rec/15'}],submittedAt:'2026-11-28',sample:true}];
+const NAMES={2:'Anita Patil',3:'Priya Shah',4:'Rohan More',me:'New member'};
+const reviews=()=>{const out=[];['2','3','4','me'].forEach(a=>{let m=getM(a);if(!m&&SEEDM[a]){m=JSON.parse(JSON.stringify(SEEDM[a]));putM(a,m)}if(m&&m.status==='review'){let nm=NAMES[a];try{const p=JSON.parse(localStorage.getItem('tec-profile-'+a));if(p&&p.name)nm=[p.name,p.last].filter(Boolean).join(' ')}catch(e){}out.push({acct:a,name:nm,rank:a==='me'?'—':+a,sessions:m.sessions,submittedAt:m.submittedAt})}});
+  let done=[];try{done=JSON.parse(localStorage.getItem('tec-reviewed-samples'))||[]}catch(e){}
+  return out.concat(SAMPLE_REVIEWS.filter(x=>!done.includes(x.acct)))};
+const drawMentor=()=>{const box=$('mentor');
+  if(r===4){box.innerHTML='<div class="ph"><div><h2>🏅 Mentor badge</h2><p class="mute">Unlocks at Rank 3.</p></div></div><div class="lock"><b>🔒 Mentor after your first year of work</b><p>From Rank 3, give 10 hours of recorded 1-to-1 mentoring to juniors. A Rank 1 expert reviews them, and you get the Mentor badge on your profile photo.</p></div>';return}
+  if(r===1){const R=reviews();
+    box.innerHTML='<div class="ph"><div><h2>🏅 Review Mentor badges</h2><p class="mute">As a Rank 1 expert, you check members’ 10 hours of recorded mentoring.</p></div></div>'
+     +(R.length?R.map(x=>'<div class="rev"><p><b>'+esc(x.name)+'</b> · Rank '+x.rank+' · '+hrs(x).toFixed(1)+' hours in '+x.sessions.length+' sessions'+(x.sample?' · <span class="status-chip" style="background:#EEE9DD">sample</span>':'')+'</p>'
+        +'<ul class="sess">'+x.sessions.map(z=>'<li><span class="h">'+z.hrs+'h</span><span class="t">'+fd(z.date)+' · '+esc(z.who)+'</span><a href="'+esc(z.rec)+'" target="_blank" rel="noopener">▶ Recording</a></li>').join('')+'</ul>'
+        +'<div class="acts"><button type="button" class="btn g sm" data-appr="'+x.acct+'">✓ Give Mentor badge</button><button type="button" class="btn sm" data-chg="'+x.acct+'">Ask for changes</button></div></div>').join('')
+      :'<p class="empty">No Mentor badge reviews waiting. 🎉</p>');
+    return}
+  const h=hrs(M),left=Math.max(0,NEED-h);
+  const st=M.status==='approved'?'<div class="badge-on"><span class="medal">🏅</span><div><p style="font:700 20px Space Grotesk,sans-serif">You’re a certified Mentor</p><p style="font-size:14px">A Rank 1 expert approved your '+h.toFixed(1)+' hours. The Mentor badge now shows on your profile photo.</p></div></div>'
+    :M.status==='review'?'<div class="next"><p class="k">⏳ Under review</p><p>A Rank 1 expert is watching your recordings. Sent on '+fd(M.submittedAt)+'.</p></div>'
+    :M.status==='changes'?'<div class="next" style="background:#FFE3DD"><p class="k">✏️ Changes asked</p><p>'+esc(M.note||'Please add clearer recordings and send again.')+'</p></div>'
+    :h>=NEED?'<div class="next"><p class="k">✅ 10 hours done</p><p>Send your recordings to a Rank 1 expert for review.</p><button type="button" class="btn sm y" id="mSend">Send for review</button></div>'
+    :'<div class="next"><p class="k">⏰ '+left.toFixed(1)+' hours to go</p><p>Keep mentoring Rank '+down+' members. Log each session with its recording.</p></div>';
+  $('mentor').innerHTML='<div class="ph"><div><h2>🏅 Mentor badge</h2><p class="mute">Give 10 hours of 1-to-1 mentoring. A Rank 1 expert reviews the recordings, then the badge shows on your profile photo.</p></div>'+(M.status==='approved'||M.status==='review'?'':'<button type="button" class="btn g sm" id="mLog">+ Log a session</button>')+'</div>'
+   +'<div class="mb-prog">'+ring(h,NEED)+'<div><b>'+h.toFixed(1)+' of '+NEED+' hours</b><br><span style="font-size:13px;font-weight:600">of recorded 1-to-1 mentoring</span></div></div>'
+   +'<ol class="mb-steps"><li><span class="n '+(h>=NEED?'ok':'')+'">1</span>Mentor juniors 1-to-1 for 10 hours, recording each session</li><li><span class="n '+(M.status==='review'||M.status==='approved'?'ok':'')+'">2</span>Send the recordings for review</li><li><span class="n '+(M.status==='approved'?'ok':'')+'">3</span>A Rank 1 expert approves, and you get the Mentor badge</li></ol>'
+   +st+(M.sessions.length?'<ul class="sess">'+M.sessions.map(z=>'<li><span class="h">'+z.hrs+'h</span><span class="t">'+fd(z.date)+' · '+esc(z.who)+'</span><a href="'+esc(z.rec)+'" target="_blank" rel="noopener">▶ Recording</a></li>').join('')+'</ul>':'<p class="empty">No sessions logged yet.</p>')};
+drawMentor();
+$('mentor').addEventListener('click',e=>{const t=e.target;
+  if(t.id==='mLog'){$('lgF').reset();['lgWho','lgDate','lgRec'].forEach(i=>$('e-'+i).textContent='');$('lgDate').max=new Date().toISOString().slice(0,10);try{$('logD').showModal()}catch(x){$('logD').setAttribute('open','')}}
+  if(t.id==='mSend'){M.status='review';M.submittedAt=new Date().toISOString().slice(0,10);putM(ACCT,M);drawMentor();toast('Sent! A Rank 1 expert will review your recordings.')}
+  const ap=t.closest('[data-appr]'),ch=t.closest('[data-chg]');
+  const finish=(a,status,msg)=>{if(/^s\d/.test(a)){let d=[];try{d=JSON.parse(localStorage.getItem('tec-reviewed-samples'))||[]}catch(x){}d.push(a);try{localStorage.setItem('tec-reviewed-samples',JSON.stringify(d))}catch(x){}}
+    else{const m=getM(a);m.status=status;m.reviewedAt=new Date().toISOString().slice(0,10);m.reviewer=me.name;if(status==='changes')m.note='Please add a recording where the junior’s goal and your advice are clear, then send again.';putM(a,m)}
+    drawMentor();toast(msg)};
+  if(ap)finish(ap.dataset.appr,'approved','Mentor badge given. It now shows on their profile photo.');
+  if(ch)finish(ch.dataset.chg,'changes','We’ve asked them to improve their recordings.')});
+$('lgX').addEventListener('click',()=>$('logD').close());$('logD').addEventListener('click',e=>{if(e.target===$('logD'))$('logD').close()});
+$('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=(i,m)=>{$('e-'+i).textContent=m;ok=false};['lgWho','lgDate','lgRec'].forEach(i=>$('e-'+i).textContent='');
+  if($('lgWho').value.trim().length<2)bad('lgWho','Add the junior’s name');
+  const d=$('lgDate').value;if(!d)bad('lgDate','Pick the date');else if(new Date(d+'T00:00')>new Date())bad('lgDate','Can’t be in the future');
+  if(!/^https?:\/\/\S+\.\S+/.test($('lgRec').value.trim()))bad('lgRec','Paste the full recording link, starting with https://');
+  if(!ok)return;
+  M.sessions.push({who:$('lgWho').value.trim()+' (Rank '+down+')',date:d,hrs:+$('lgHrs').value,rec:$('lgRec').value.trim()});if(M.status==='changes')M.status='none';
+  putM(ACCT,M);$('logD').close();drawMentor();toast('Session added. '+Math.max(0,NEED-hrs(M)).toFixed(1)+' hours to go.')});
 
 /* ---------- home: profile completion ---------- */
 {const P=pfAll.profile,pre=pfAll.prefs||{};let checks;
@@ -452,7 +540,7 @@ const spy=()=>{if(Date.now()<lock)return;
   if(scrollY<40){setOn(links[0]);return}
   const cur=links.find(a=>a.classList.contains('on'));const top=a=>Math.round(target(a).getBoundingClientRect().top);
   let pick=links[0];links.forEach(a=>{if(top(a)<=140)pick=a});
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)pick=links[links.length-2];
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)pick=links[links.length-1];
   /* Events and Jobs sit side by side: keep the one already chosen */
   if(cur&&top(cur)===top(pick))return;
   setOn(pick)};
