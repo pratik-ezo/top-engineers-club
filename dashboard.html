@@ -197,6 +197,9 @@ if(!(r>=1&&r<=4)){try{r=+localStorage.getItem('tec-rank')}catch(e){}}
 if(!(r>=1&&r<=4))r=3;
 try{localStorage.setItem('tec-rank',r)}catch(e){}
 const me=ME[r],up=r-1,down=r+1;
+/* details approved in onboarding (onboarding.html) replace the sample name and role */
+try{const pf=JSON.parse(localStorage.getItem('tec-profile-'+(new URLSearchParams(location.search).get('me')?'me':r)));
+  if(pf&&pf.name){me.name=pf.name;me.ini=(pf.name[0]+((pf.last||'')[0]||'')).toUpperCase();if(pf.role)me.role=pf.role+(pf.years?' · '+pf.years+' years':'')}}catch(e){}
 
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
 const avatar=(ini,col)=>'<span class="av" style="background:'+col+'">'+esc(ini)+'</span>';

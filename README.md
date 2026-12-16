@@ -1,0 +1,26 @@
+# Top Engineers Club website
+
+An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.io/top-engineers-club/
+
+## Pages
+
+| Page | What it does |
+|---|---|
+| `index.html` | Public website: ranks, 5-second quiz, benefits, members, events, FAQ, apply form |
+| `login.html` | Member log in (sample). Pick a sample member to preview |
+| `onboarding.html` | After log in: Step 0 payment, Step 1 complete profile from LinkedIn, Step 2 start |
+| `dashboard.html` | Member dashboard: rank progress, learn from seniors, help juniors and earn, events, jobs |
+
+This is a sample version. Forms, payment and log in don't send or store anything on a server.
+Sample members and their data are made up.
+
+## Connecting the LinkedIn profile API
+
+Step 1 of onboarding reads a member's public LinkedIn profile with the Apify actor
+`harvestapi/linkedin-profile-scraper`. The Apify token must stay secret, so the page calls a
+small proxy, not Apify directly:
+
+1. Deploy `api/linkedin-proxy.worker.js` as a Cloudflare Worker (steps are at the top of the file).
+2. Put the worker's URL in `PROFILE_API` near the top of the script in `onboarding.html`.
+
+Until then, onboarding shows sample profile data.

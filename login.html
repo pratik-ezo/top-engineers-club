@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in · Top Engineers Club</title>
-<meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview the member dashboard; real login by WhatsApp or email code comes later. Bright yellow, blue and coral sticker style matching the main site.">
+<meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; real login by WhatsApp or email code comes later. Bright yellow, blue and coral sticker style matching the main site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -58,12 +58,12 @@ input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-ra
 <div class="row"><input id="id" autocomplete="username" placeholder="+91 or name@email.com"><button class="btn" type="submit">Send code →</button></div>
 <p class="msg" id="msg" role="status"></p>
 </form>
-<p class="or">OR PREVIEW AS A SAMPLE MEMBER</p>
+<p class="or">OR PREVIEW AS A SAMPLE MEMBER (ALREADY PAID)</p>
 <div class="demo">
-<a href="dashboard.html?rank=4" style="background:var(--mint)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
-<a href="dashboard.html?rank=3" style="background:var(--lilac)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
-<a href="dashboard.html?rank=2" style="background:var(--sun)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
-<a href="dashboard.html?rank=1" style="background:var(--coral)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
+<a href="onboarding.html?rank=4" style="background:var(--mint)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
+<a href="onboarding.html?rank=3" style="background:var(--lilac)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
+<a href="onboarding.html?rank=2" style="background:var(--sun)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
+<a href="onboarding.html?rank=1" style="background:var(--coral)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
 </div>
 <p class="note">This is a sample website. Real login will open once applications start. The sample members and their data are made up, to show how the dashboard works.</p>
 </div>
@@ -71,8 +71,9 @@ input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-ra
 <script>
 {
 const f=document.getElementById('lf'),m=document.getElementById('msg');
-f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('id').value.trim();m.style.display='block';
-  m.textContent=v?'This sample website doesn’t send codes yet. Pick a sample member below to see the dashboard.':'Enter your WhatsApp number or email.'});
+f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('id').value.trim();
+  if(!v){m.style.display='block';m.textContent='Enter your WhatsApp number or email.';return}
+  m.style.display='block';m.textContent='This sample website doesn’t send codes yet. Opening setup as a new member…';setTimeout(()=>{location.href='onboarding.html'},1200)});
 }
 </script>
 </body>

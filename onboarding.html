@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your membership · Top Engineers Club</title>
+<meta name="claude:search" content="Onboarding page shown after a member logs in to Top Engineers Club. A stepper shows Step 0 payment (done for sample members, with a Pay button otherwise), Step 1 complete profile, where the member pastes a LinkedIn profile link, the page fetches the profile (name, headline, location, current role, experience, education, skills, certifications) through a LinkedIn profile API, works out years of experience and the suggested rank, and asks the member to approve, then Step 2 opens the dashboard. Bright sticker style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.top{border-bottom:2.5px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:10}
+.top .wrap{max-width:1240px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+.out{color:var(--ink);font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:420px){.logo span{display:none}}
+main{padding:28px 0 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}
+.btn.y{background:var(--sun)}.btn.g{background:var(--mint)}.btn.b{background:var(--blue);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 #16181F}
+.box{background:#fff;border:2.5px solid #16181F;border-radius:24px;box-shadow:6px 6px 0 #16181F}
+.mute{color:var(--mute)}
+.tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;color:#16181F}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.intro h1{font-size:clamp(30px,5vw,46px);margin:12px 0 6px}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.st{border:2.5px solid #16181F;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:#fff;opacity:.55}
+.st .n{width:36px;height:36px;border-radius:50%;border:2.5px solid #16181F;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;flex:none;background:#fff}
+.st b{display:block;font:700 15px 'Space Grotesk',sans-serif;line-height:1.2}.st small{font-size:12.5px;color:var(--mute)}
+.st.now{opacity:1;background:var(--sun);box-shadow:4px 4px 0 #16181F}
+.st.ok{opacity:1;background:#E5F8EF}.st.ok .n{background:var(--mint)}
+@media(max-width:620px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* cards */
+.card{padding:clamp(20px,3.4vw,30px);margin-top:20px}
+.card h2{font-size:24px;margin:8px 0 6px}
+.paid{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tick{width:46px;height:46px;border-radius:50%;background:var(--mint);border:2.5px solid #16181F;display:grid;place-items:center;font-size:22px;font-weight:700;flex:none}
+.amt{font:700 36px 'Space Grotesk',sans-serif}
+label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.field input{font:16px Inter,sans-serif;min-height:50px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.lirow{display:flex;gap:10px;margin-top:16px}
+.lirow input{flex:1}
+@media(max-width:560px){.lirow{flex-direction:column}}
+.err{color:#C0261B;font-size:13px;font-weight:600;min-height:1.2em;margin-top:4px}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+/* loading */
+.load{display:none;margin-top:18px;border:2.5px dashed #16181F;border-radius:18px;padding:16px;background:#F4F1FF}
+.load li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;opacity:.4;transition:opacity .3s}
+.load li.on{opacity:1}.load li+li{margin-top:6px}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid #16181F;border-right-color:transparent;animation:sp .8s linear infinite;flex:none}
+.load li.done .spin{animation:none;border-color:#16181F;background:var(--mint)}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* profile result */
+.res{display:none;margin-top:22px;scroll-margin-top:90px}#c2{scroll-margin-top:90px}
+.phead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px;border:2.5px solid #16181F;border-radius:20px;background:#EEF3FF}
+.photo{width:76px;height:76px;border-radius:22px;border:2.5px solid #16181F;background:var(--lilac);display:grid;place-items:center;font:700 26px 'Space Grotesk',sans-serif;overflow:hidden;flex:none}
+.photo img{width:100%;height:100%;object-fit:cover}
+.phead .nm{font:700 22px 'Space Grotesk',sans-serif}
+.rk{margin-left:auto;text-align:center;border:2.5px solid #16181F;border-radius:16px;padding:8px 14px;box-shadow:3px 3px 0 #16181F;transform:rotate(-2deg)}
+.rk b{display:block;font:700 20px 'Space Grotesk',sans-serif}.rk small{font-size:12px;font-weight:600}
+@media(max-width:560px){.rk{margin-left:0}}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.fgrid .w{grid-column:1/-1}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.sec{margin-top:20px}
+.sec h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.tl li{display:flex;gap:12px;border:2px solid #16181F;border-radius:14px;padding:10px 12px;background:#FFFDF8}
+.tl li+li{margin-top:8px}
+.tl .ic{width:40px;height:40px;border-radius:12px;border:2px solid #16181F;display:grid;place-items:center;flex:none;background:var(--sun);font-size:18px}
+.tl b{display:block;font-size:15px}.tl span{font-size:13.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13.5px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:4px 12px;background:#fff}
+.confirm{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px;border:2.5px solid #16181F;border-radius:16px;background:#FFF1D1;cursor:pointer}
+.confirm input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:#16181F}
+.acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.lnk{background:none;border:0;font:700 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;color:#16181F}
+.demo{font-size:13px;color:var(--mute);margin-top:14px;border-top:2px dashed #E3DCCD;padding-top:12px}
+/* done */
+.done{display:none;text-align:center;padding:30px 24px}
+.done .big{font-size:52px;line-height:1}
+.done h2{font-size:clamp(26px,4vw,34px);margin:12px 0 8px}
+dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(440px,92vw);background:#fff;color:#16181F;box-shadow:8px 8px 0 #16181F}
+dialog::backdrop{background:rgba(22,24,31,.55)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
+.x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
+.pop{animation:pop .4s cubic-bezier(.3,1.5,.6,1)}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
+<a class="out" href="login.html">Log out</a>
+</div></div>
+
+<main><div class="wrap">
+<div class="intro">
+<span class="tag" style="background:var(--coral)">Welcome to the club</span>
+<h1 id="hello">Let’s set up your membership</h1>
+<p class="mute">Two quick steps. Then your dashboard opens.</p>
+</div>
+
+<ol class="steps" aria-label="Setup steps">
+<li class="st" id="s0"><span class="n">0</span><span><b>Payment</b><small id="s0t">₹1,000 a year</small></span></li>
+<li class="st" id="s1"><span class="n">1</span><span><b>Complete profile</b><small id="s1t">From your LinkedIn</small></span></li>
+<li class="st" id="s2"><span class="n">2</span><span><b>Start</b><small>Open your dashboard</small></span></li>
+</ol>
+
+<!-- step 0 -->
+<section class="box card" id="c0" aria-labelledby="c0h">
+<span class="tag" style="background:var(--sun)">Step 0</span>
+<h2 id="c0h">Membership payment</h2>
+<div id="c0body"></div>
+</section>
+
+<!-- step 1 -->
+<section class="box card" id="c1" aria-labelledby="c1h">
+<span class="tag" style="background:var(--lilac)">Step 1</span>
+<h2 id="c1h">Complete your profile</h2>
+<p class="mute">Paste your LinkedIn profile link. We’ll fill in your details from it, and you check them before approving.</p>
+<form id="lf" novalidate>
+<div class="lirow field"><input id="li" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name" aria-label="LinkedIn profile link"><button class="btn b" type="submit" id="go">Submit</button></div>
+<p class="err" id="e-li"></p>
+<p class="hint">Find it on LinkedIn: open your profile → “Contact info” → copy the profile link.</p>
+</form>
+<ul class="load" id="load" aria-live="polite">
+<li><span class="spin"></span>Opening your LinkedIn profile…</li>
+<li><span class="spin"></span>Reading work experience and education…</li>
+<li><span class="spin"></span>Working out your rank…</li>
+</ul>
+<div class="res" id="res">
+<div class="phead"><div class="photo" id="pPhoto"></div><div><p class="nm" id="pName"></p><p class="mute" id="pHead" style="font-size:14px"></p></div>
+<div class="rk" id="pRank"><small>Your rank</small><b></b><small></small></div></div>
+<div class="fgrid">
+<div class="field"><label for="fFirst">First name</label><input id="fFirst"></div>
+<div class="field"><label for="fLast">Last name</label><input id="fLast"></div>
+<div class="field w"><label for="fHead">Headline</label><input id="fHead"></div>
+<div class="field"><label for="fRole">Current role</label><input id="fRole"></div>
+<div class="field"><label for="fComp">Current company</label><input id="fComp"></div>
+<div class="field"><label for="fLoc">Location</label><input id="fLoc"></div>
+<div class="field"><label for="fYrs">Years of work</label><input id="fYrs" readonly></div>
+</div>
+<div class="sec"><h3>💼 Experience</h3><ul class="tl" id="pExp"></ul></div>
+<div class="sec"><h3>🎓 Education</h3><ul class="tl" id="pEdu"></ul></div>
+<div class="sec"><h3>⭐ Skills</h3><div class="chips" id="pSkills"></div></div>
+<div class="sec" id="certSec"><h3>📜 Certifications</h3><div class="chips" id="pCerts"></div></div>
+<label class="confirm"><input type="checkbox" id="ok"><span>This is my LinkedIn profile and the details above are correct.</span></label>
+<p class="err" id="e-ok"></p>
+<div class="acts"><button type="button" class="btn g" id="approve">✓ Approve and finish step 1</button><button type="button" class="lnk" id="again">Use a different link</button></div>
+<p class="demo" id="demoNote"></p>
+</div>
+</section>
+
+<!-- step 2 -->
+<section class="box card done" id="c2" aria-live="polite">
+<p class="big">🎉</p>
+<h2 id="dT">You’re all set!</h2>
+<p class="mute" id="dS"></p>
+<p style="margin-top:20px"><a class="btn y" id="toDash" href="dashboard.html">Go to my dashboard →</a></p>
+</section>
+</div></main>
+
+<dialog id="pay" aria-labelledby="payT"><div class="dlg">
+<button type="button" class="x" id="payX" aria-label="Close">×</button>
+<h3 id="payT" style="font-size:22px">Pay ₹1,000</h3>
+<p>On the real website, this opens a secure payment page (UPI, card or net banking).</p>
+<p class="mute" style="font-size:14px">This is a sample website, so no money is taken. Tap below to continue as if you had paid.</p>
+<button type="button" class="btn y" id="payOk">Continue as paid (sample)</button>
+</div></dialog>
+
+<script>
+{
+/* ------------------------------------------------------------
+   LinkedIn profile API
+   The page calls PROFILE_API with {url}. It must return the
+   profile in the format of the Apify actor
+   harvestapi/linkedin-profile-scraper (an array or one object).
+   Keep the Apify token on a server, never in this page:
+   see api/linkedin-proxy.worker.js in this repository.
+   While PROFILE_API is empty, the page uses sample data.
+------------------------------------------------------------- */
+const PROFILE_API='';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const COL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
+const WHO={1:'Industry experts, consultants',2:'5+ years of experience',3:'1 to 4 years of experience',4:'Students, freshers, interns'};
+
+const qs=new URLSearchParams(location.search);
+const demoRank=+qs.get('rank');
+const isDemo=demoRank>=1&&demoRank<=4;
+const DEMO_NAMES={1:'Rajesh',2:'Anita',3:'Priya',4:'Rohan'};
+
+/* sample API answers, in the actor's output format */
+const d=(m,y)=>({month:m,year:y,text:m+' '+y});
+const SAMPLE={
+1:{publicIdentifier:'rajesh-kulkarni-sample',firstName:'Rajesh',lastName:'Kulkarni',headline:'Plant Operations Head | Lean Manufacturing | Consultant',location:{linkedinText:'Thane, Maharashtra, India'},photo:'',
+ experience:[{position:'Head of Plant Operations',companyName:'Sample Chemicals Ltd',employmentType:'Full-time',duration:'9 yrs',startDate:d('Apr',2017),endDate:{text:'Present'}},{position:'Production Manager',companyName:'Sample Engineering Works',employmentType:'Full-time',duration:'13 yrs',startDate:d('Jun',2004),endDate:d('Mar',2017)}],
+ education:[{schoolName:'Sample Institute of Technology, Mumbai',degree:'B.E.',fieldOfStudy:'Chemical Engineering',period:'2000 - 2004'}],
+ skills:[{name:'Plant operations'},{name:'Lean manufacturing'},{name:'Team leadership'},{name:'Six Sigma'}],certifications:[{title:'Lean Six Sigma Black Belt'}]},
+2:{publicIdentifier:'anita-patil-sample',firstName:'Anita',lastName:'Patil',headline:'Project Manager, PMP | Agile delivery | IT services',location:{linkedinText:'Mumbai, Maharashtra, India'},photo:'',
+ experience:[{position:'Project Manager',companyName:'Sample IT Services',employmentType:'Full-time',duration:'5 yrs',startDate:d('Jan',2021),endDate:{text:'Present'}},{position:'Software Engineer',companyName:'Sample Tech Solutions',employmentType:'Full-time',duration:'4 yrs',startDate:d('Jul',2017),endDate:d('Dec',2020)}],
+ education:[{schoolName:'Sample College of Engineering',degree:'B.E.',fieldOfStudy:'Information Technology',period:'2013 - 2017'}],
+ skills:[{name:'Project management'},{name:'Agile'},{name:'Stakeholder management'},{name:'JIRA'}],certifications:[{title:'PMP'},{title:'Certified ScrumMaster'}]},
+3:{publicIdentifier:'priya-shah-sample',firstName:'Priya',lastName:'Shah',headline:'Data Analyst | SQL · Power BI · Python',location:{linkedinText:'Mumbai, Maharashtra, India'},photo:'',
+ experience:[{position:'Data Analyst',companyName:'Sample E-commerce Pvt Ltd',employmentType:'Full-time',duration:'2 yrs 4 mos',startDate:d('Aug',2024),endDate:{text:'Present'}},{position:'Junior Analyst',companyName:'Sample Retail Analytics',employmentType:'Full-time',duration:'1 yr',startDate:d('Jul',2023),endDate:d('Jul',2024)},{position:'Data Intern',companyName:'Sample Startup',employmentType:'Internship',duration:'6 mos',startDate:d('Jan',2023),endDate:d('Jun',2023)}],
+ education:[{schoolName:'Sample Engineering College, Thane',degree:'B.E.',fieldOfStudy:'Computer Engineering',period:'2019 - 2023'}],
+ skills:[{name:'SQL'},{name:'Power BI'},{name:'Python'},{name:'Excel'}],certifications:[]},
+4:{publicIdentifier:'rohan-more-sample',firstName:'Rohan',lastName:'More',headline:'Final-year Mechanical Engineering student',location:{linkedinText:'Mulund, Mumbai, India'},photo:'',
+ experience:[{position:'Summer Intern',companyName:'Sample Auto Parts',employmentType:'Internship',duration:'2 mos',startDate:d('May',2026),endDate:d('Jun',2026)}],
+ education:[{schoolName:'Sample Engineering College, Mumbai',degree:'B.E.',fieldOfStudy:'Mechanical Engineering',period:'2023 - 2027'}],
+ skills:[{name:'AutoCAD'},{name:'SolidWorks'},{name:'Excel'}],certifications:[]}
+};
+
+/* state */
+const st=isDemo?{}:(store.get('tec-onboard')||{});
+if(isDemo){st.paid=true;st.rank=demoRank}
+let profile=null,rank=null,years=0;
+
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const toDate=x=>x&&x.year?new Date(x.year,MON[x.month]??0,1):null;
+/* years of full-time work since the first full-time job (internships don't count) */
+const workYears=p=>{const ft=(p.experience||[]).filter(e=>!/intern/i.test((e.employmentType||'')+' '+(e.position||'')));
+  const starts=ft.map(e=>toDate(e.startDate)).filter(Boolean);if(!starts.length)return 0;
+  return Math.max(0,(Date.now()-Math.min(...starts))/(365.25*864e5))};
+const rankFor=(y,p)=>{if(isDemo&&demoRank===1)return 1;return y<1?4:y<5?3:2};
+
+/* stepper */
+const draw=()=>{
+  const s0=$('s0'),s1=$('s1'),s2=$('s2');[s0,s1,s2].forEach(x=>x.className='st');
+  s0.classList.add(st.paid?'ok':'now');if(st.paid){s0.querySelector('.n').textContent='✓';$('s0t').textContent='Paid'}
+  if(st.paid){s1.classList.add(st.approved?'ok':'now');if(st.approved){s1.querySelector('.n').textContent='✓';$('s1t').textContent='Approved'}}
+  if(st.approved)s2.classList.add('now');
+  $('c0body').innerHTML=st.paid
+   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">Membership for 1 year'+(isDemo?' · sample member':'')+'</p></div></div>'
+   :'<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">₹1,000 <span style="font:600 16px Inter,sans-serif">a year</span></p><button type="button" class="btn y" id="payBtn">Pay ₹1,000 →</button></div>';
+  $('c1').style.opacity=st.paid?1:.45;$('c1').inert=!st.paid;
+  $('c2').style.display=st.approved?'block':'none';
+  if(st.approved){$('c1').style.display='none';$('dS').textContent='Your profile is approved. You’re in Rank '+st.rank+' · '+WHO[st.rank]+'.';
+    $('toDash').href='dashboard.html?rank='+st.rank+(isDemo?'':'&me=1')}
+};
+if(isDemo)$('hello').textContent='Hi '+DEMO_NAMES[demoRank]+', let’s set up your membership';
+draw();
+
+/* step 0: payment */
+const pay=$('pay');
+document.addEventListener('click',e=>{if(e.target.id==='payBtn'){try{pay.showModal()}catch(x){pay.setAttribute('open','')}}});
+$('payX').addEventListener('click',()=>pay.close());
+$('payOk').addEventListener('click',()=>{st.paid=true;if(!isDemo)store.set('tec-onboard',st);pay.close();draw();$('li').focus()});
+
+/* step 1: LinkedIn */
+const LI=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i;
+const fetchProfile=async url=>{
+  if(PROFILE_API){const r=await fetch(PROFILE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+    if(!r.ok)throw new Error('api');const j=await r.json();const p=Array.isArray(j)?j[0]:j;if(!p||!p.firstName)throw new Error('empty');return p}
+  await new Promise(r=>setTimeout(r,2400));return SAMPLE[isDemo?demoRank:3]};
+const steps=[...$('load').children];
+const runLoad=()=>{steps.forEach(s=>s.className='');let i=0;steps[0].classList.add('on');
+  return setInterval(()=>{if(i<steps.length){steps[i].classList.add('done');i++;if(steps[i])steps[i].classList.add('on')}},800)};
+
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('e-li').textContent='';
+  const v=$('li').value.trim();
+  if(!LI.test(v)){$('e-li').textContent='Paste a LinkedIn profile link, like https://www.linkedin.com/in/your-name';return}
+  $('go').disabled=true;$('li').readOnly=true;$('res').style.display='none';$('load').style.display='block';const t=runLoad();
+  try{profile=await fetchProfile(v);clearInterval(t);steps.forEach(s=>s.className='on done');setTimeout(()=>{$('load').style.display='none';show(profile,v)},350)}
+  catch(err){clearInterval(t);$('load').style.display='none';$('e-li').textContent='We couldn’t read that profile. Check the link is public and try again.'}
+  finally{$('go').disabled=false;$('li').readOnly=false}});
+
+const show=(p,url)=>{
+  years=workYears(p);rank=rankFor(years,p);
+  const ini=((p.firstName||'?')[0]+(p.lastName||'')[0]).toUpperCase();
+  $('pPhoto').innerHTML=p.photo?'<img alt="" src="'+esc(p.photo)+'">':esc(ini);$('pPhoto').style.background=COL[rank];
+  $('pName').textContent=(p.firstName||'')+' '+(p.lastName||'');$('pHead').textContent=p.headline||'';
+  const rk=$('pRank');rk.style.background=COL[rank];rk.querySelector('b').textContent='Rank '+rank;rk.querySelectorAll('small')[1].textContent=WHO[rank];
+  const cur=(p.experience||[]).find(x=>/present/i.test((x.endDate&&x.endDate.text)||''))||(p.experience||[])[0]||{};
+  $('fFirst').value=p.firstName||'';$('fLast').value=p.lastName||'';$('fHead').value=p.headline||'';
+  $('fRole').value=cur.position||'';$('fComp').value=cur.companyName||'';$('fLoc').value=(p.location&&(p.location.linkedinText||p.location.parsed&&p.location.parsed.city))||'';
+  $('fYrs').value=years<1?(years>0?'Less than 1 year':'Not started yet'):years.toFixed(1)+' years (full-time)';
+  $('pExp').innerHTML=(p.experience||[]).slice(0,4).map(x=>'<li><span class="ic">💼</span><div><b>'+esc(x.position)+' · '+esc(x.companyName)+'</b><span>'+esc(x.startDate&&x.startDate.text)+' – '+esc(x.endDate&&x.endDate.text)+(x.duration?' · '+esc(x.duration):'')+(x.employmentType?' · '+esc(x.employmentType):'')+'</span></div></li>').join('')||'<li><span class="ic">💼</span><div><b>No work experience yet</b><span>That’s fine. You start at Rank 4.</span></div></li>';
+  $('pEdu').innerHTML=(p.education||[]).slice(0,3).map(x=>'<li><span class="ic" style="background:#B9A8FF">🎓</span><div><b>'+esc([x.degree,x.fieldOfStudy].filter(Boolean).join(', '))+'</b><span>'+esc(x.schoolName)+(x.period?' · '+esc(x.period):'')+'</span></div></li>').join('')||'<li><span class="ic">🎓</span><div><b>No education listed</b></div></li>';
+  $('pSkills').innerHTML=(p.skills||[]).slice(0,10).map(s=>'<span>'+esc(s.name)+'</span>').join('')||'<span>None listed</span>';
+  const certs=(p.certifications||[]);$('certSec').style.display=certs.length?'block':'none';$('pCerts').innerHTML=certs.map(c=>'<span>'+esc(c.title)+'</span>').join('');
+  $('ok').checked=false;$('e-ok').textContent='';
+  $('demoNote').textContent=PROFILE_API?'Rank '+rank+' is a suggestion from your years of work. Our team checks it before your welcome call.'
+   :'Sample website: these details are sample data, not read from the link you entered. Once the LinkedIn API is connected, your real profile appears here.'+(rank===1?' Rank 1 is given by our team to industry experts and consultants.':'');
+  $('res').style.display='block';$('res').classList.remove('pop');void $('res').offsetWidth;$('res').classList.add('pop');
+  $('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+
+$('again').addEventListener('click',()=>{$('res').style.display='none';$('li').value='';$('li').focus()});
+$('approve').addEventListener('click',()=>{
+  if(!$('ok').checked){$('e-ok').textContent='Tick the box to confirm your details.';return}
+  if(!$('fFirst').value.trim()){$('e-ok').textContent='Add your first name.';return}
+  st.approved=true;st.rank=rank;
+  const prof={name:$('fFirst').value.trim(),last:$('fLast').value.trim(),role:[$('fRole').value.trim(),$('fComp').value.trim()].filter(Boolean).join(' · '),years:+years.toFixed(1),rank};
+  store.set('tec-profile-'+(isDemo?demoRank:'me'),prof);if(!isDemo)store.set('tec-onboard',st);
+  draw();$('c2').scrollIntoView({behavior:'smooth',block:'center'})});
+$('ok').addEventListener('change',()=>{$('e-ok').textContent=''});
+}
+</script>
+</body>
+</html>
