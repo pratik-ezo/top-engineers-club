@@ -2,6 +2,14 @@
 
 An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.io/top-engineers-club/
 
+## Versions
+
+**Version 2.0 (16 Dec 2026)**: member area added: log in, onboarding (payment, LinkedIn profile, photo,
+career preferences and rank), member dashboard (learn, events, jobs, earn, Mentor badge), courses,
+jobs board, admin panel and WhatsApp help button. Member ID at first login.
+
+**Version 1.0 (15 Dec 2026)**: public website (`index.html`).
+
 ## Pages
 
 | Page | What it does |
