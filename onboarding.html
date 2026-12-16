@@ -18,7 +18,16 @@ p{margin:0}ul{margin:0;padding:0;list-style:none}
 .top .wrap{max-width:1240px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
 .logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
-.out{color:var(--ink);font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.me{position:relative}
+.avbtn{position:relative;width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;background:var(--lilac);display:grid;place-items:center;cursor:pointer;padding:0;font:700 16px 'Space Grotesk',sans-serif;color:#16181F;box-shadow:2px 2px 0 #16181F}
+.avbtn .im{width:100%;height:100%;border-radius:11px;overflow:hidden;display:grid;place-items:center}
+.avbtn img{width:100%;height:100%;object-fit:cover}
+.avbtn::after{content:"✏️";position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #16181F;font-size:11px;display:grid;place-items:center}
+.menu{position:absolute;right:0;top:58px;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:5px 5px 0 #16181F;padding:6px;min-width:260px;z-index:30;display:flex;flex-direction:column}
+.menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:13px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
+.menu a,.menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px Inter,sans-serif;color:#16181F;text-decoration:none;background:none;border:0;cursor:pointer;text-align:left;width:100%}
+.menu a:hover,.menu button:not(:disabled):hover{background:#FFF1D1}
+.menu button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:420px){.logo span{display:none}}
 main{padding:28px 0 60px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
@@ -32,10 +41,18 @@ main{padding:28px 0 60px}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .intro h1{font-size:clamp(30px,5vw,46px);margin:12px 0 6px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
-.st{border:2.5px solid #16181F;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:#fff;opacity:.55}
+.steps{list-style:none;padding:0}
+.st{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:2.5px solid #16181F;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:#fff;opacity:.55;min-height:64px;transition:transform .15s}
+.st:not(:disabled):hover{transform:translate(-1px,-1px)}
+.st:disabled{cursor:not-allowed}
+.st.here{box-shadow:4px 4px 0 #16181F;outline:none}
+.st.here::after{content:"";}
+.st .edit{margin-left:auto;font-size:12px;font-weight:700;text-decoration:underline;display:none}
+.st.ok:not(.here) .edit{display:inline}
 .st .n{width:36px;height:36px;border-radius:50%;border:2.5px solid #16181F;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;flex:none;background:#fff}
 .st b{display:block;font:700 15px 'Space Grotesk',sans-serif;line-height:1.2}.st small{font-size:12.5px;color:var(--mute)}
-.st.now{opacity:1;background:var(--sun);box-shadow:4px 4px 0 #16181F}
+.st.now{opacity:1;background:var(--sun)}
+.st.here.ok{background:#C9F1DE}
 .st.ok{opacity:1;background:#E5F8EF}.st.ok .n{background:var(--mint)}
 @media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
 .card{padding:clamp(20px,3.4vw,30px);margin-top:20px}
@@ -115,6 +132,11 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .rkbig b{font:700 38px 'Space Grotesk',sans-serif;line-height:1.1}.rkbig span{font-size:14px;font-weight:700}
 .jobs{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .jobs li{font-size:14px;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#E5F8EF}
+.prefs{margin-top:18px;padding:18px;border:2.5px solid #16181F;border-radius:20px;background:#FFFDF8}
+.prefs h3{font-size:20px}
+.f .sub{font-size:12.5px;color:var(--mute);margin-top:3px}
+.rfile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rfile .fn{font-size:14px;font-weight:600;border:2px solid #16181F;border-radius:12px;padding:8px 12px;background:#E5F8EF}
 .claim{margin-top:18px;padding:18px;border:2.5px solid #16181F;border-radius:20px;background:#FFF1D1}
 .done .big{font-size:52px;line-height:1}
 .done h2{font-size:clamp(26px,4vw,34px);margin:12px 0 8px}
@@ -129,21 +151,28 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <body>
 <div class="top"><div class="wrap">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
-<a class="out" href="login.html">Log out</a>
+<div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="avImg">🙂</span></button>
+<div class="menu" id="avMenu" hidden>
+<p class="who" id="avWho"><b>My account</b>Edit your details any time</p>
+<button type="button" data-go="1">✏️ Edit my profile</button>
+<button type="button" data-go="2">📷 Photo, rank and preferences</button>
+<a href="dashboard.html" id="mDash">🏠 My dashboard</a>
+<a href="login.html">↩️ Log out</a>
+</div></div>
 </div></div>
 
 <main><div class="wrap">
 <div class="intro">
 <span class="tag" style="background:var(--coral)">Welcome to the club</span>
 <h1 id="hello">Let’s set up your membership</h1>
-<p class="mute">Three quick steps. Then your dashboard opens.</p>
+<p class="mute">Three quick steps. Then your dashboard opens. You can tap a finished step to go back and change it.</p>
 </div>
 
 <ol class="steps" aria-label="Setup steps">
-<li class="st" id="s0"><span class="n">0</span><span><b>Payment</b><small id="s0t">₹1,000 a year</small></span></li>
-<li class="st" id="s1"><span class="n">1</span><span><b>Complete profile</b><small id="s1t">From your LinkedIn</small></span></li>
-<li class="st" id="s2"><span class="n">2</span><span><b>Photo and rank</b><small id="s2t">Check your rank</small></span></li>
-<li class="st" id="s3"><span class="n">3</span><span><b>Start</b><small>Open your dashboard</small></span></li>
+<li><button type="button" class="st" id="s0" data-go="0"><span class="n">0</span><span><b>Payment</b><small id="s0t">₹1,000 a year</small></span><span class="edit">Edit</span></button></li>
+<li><button type="button" class="st" id="s1" data-go="1"><span class="n">1</span><span><b>Complete profile</b><small id="s1t">From your LinkedIn</small></span><span class="edit">Edit</span></button></li>
+<li><button type="button" class="st" id="s2" data-go="2"><span class="n">2</span><span><b>Photo and rank</b><small id="s2t">Check your rank</small></span><span class="edit">Edit</span></button></li>
+<li><button type="button" class="st" id="s3" data-go="3"><span class="n">3</span><span><b>Start</b><small>Open your dashboard</small></span></button></li>
 </ol>
 
 <section class="box card" id="c0" aria-labelledby="c0h">
@@ -199,8 +228,8 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section class="box card" id="c2" aria-labelledby="c2h" style="display:none;scroll-margin-top:90px">
 <span class="tag" style="background:var(--mint)">Step 2</span>
-<h2 id="c2h">Add your photo and check your rank</h2>
-<p class="mute">Members see your photo when you connect. Then confirm the rank from your work experience.</p>
+<h2 id="c2h">Photo, career preferences and rank</h2>
+<p class="mute">Members see your photo when you connect. Add your career preferences, then confirm the rank from your work experience.</p>
 <div class="ph2">
 <div class="pp" id="ppPrev" aria-label="Your photo"></div>
 <div class="ppside">
@@ -213,6 +242,22 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <button type="button" class="lnk" id="ppDel" hidden style="font-size:14px">Remove</button>
 </div>
 <p class="err" id="e-photo" role="alert"></p>
+</div>
+</div>
+<div class="prefs" id="prefs">
+<h3>🎯 Career preferences</h3>
+<p class="yrs" style="font-size:14px">Helps seniors share the right jobs and referrals with you. Only the club team sees your salary.</p>
+<div class="fgrid" style="margin-top:12px">
+<div class="f"><label for="pfLoc">Preferred location <span class="req">*</span></label><input id="pfLoc" placeholder="For example: Mumbai, Pune or Remote"><p class="err"></p></div>
+<div class="f"><label for="pfRole">Preferred role <span class="req">*</span></label><input id="pfRole" placeholder="For example: Data Analyst"><p class="err"></p></div>
+<div class="f"><label for="pfCtc">Current salary (CTC, lakhs a year)</label><input id="pfCtc" inputmode="decimal" placeholder="For example: 6.5"><p class="sub">Leave empty if you’re a student.</p><p class="err"></p></div>
+<div class="f"><label for="pfExp">Preferred salary (CTC, lakhs a year) <span class="req">*</span></label><input id="pfExp" inputmode="decimal" placeholder="For example: 9"><p class="err"></p></div>
+<div class="f"><label for="pfYrs">Total years of experience <span class="req">*</span></label><input id="pfYrs" inputmode="decimal" placeholder="For example: 3.5"><p class="sub" id="pfYrsHint"></p><p class="err"></p></div>
+<div class="f"><label for="pfMail">Email <span class="req">*</span></label><input id="pfMail" type="email" autocomplete="email" placeholder="name@email.com"><p class="err"></p></div>
+<div class="f"><label for="pfWa">WhatsApp number <span class="req">*</span></label><input id="pfWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210"><p class="err"></p></div>
+<div class="f w"><span class="lblx" style="font-size:13.5px;font-weight:700;display:block;margin-bottom:5px">Resume <span class="req">*</span></span>
+<div class="rfile"><label class="btn sm" for="pfCv" style="margin:0">📄 Upload resume</label><input type="file" id="pfCv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><span class="fn" id="pfCvName" hidden></span><button type="button" class="lnk" id="pfCvDel" hidden style="font-size:14px">Remove</button></div>
+<p class="sub">PDF or Word, up to 5 MB.</p><p class="err" id="e-cv"></p></div>
 </div>
 </div>
 <div class="rankbox" id="rankBox">
@@ -234,7 +279,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div>
 <div class="acts"><button type="submit" class="btn y">Send my claim</button><button type="button" class="lnk" id="clCancel">Cancel</button></div>
 </form>
-<p class="hint" style="margin-top:14px"><button type="button" class="lnk" id="backEdit" style="font-size:14px">← Go back and edit my profile</button></p>
+<p class="hint" style="margin-top:14px"><button type="button" class="lnk" id="backEdit" style="font-size:14px">← Back to step 1 to edit my profile</button></p>
 </section>
 
 <section class="box card done" id="c3" aria-live="polite">
@@ -355,8 +400,11 @@ const BASICS=[['firstName','First name','text',1],['lastName','Last name','text'
  ['openToWork','Open to new jobs','check'],['hiring','I’m hiring','check']];
 
 /* ---------- state ---------- */
-const st=isDemo?{}:(store.get('tec-onboard')||{});
-if(isDemo){st.paid=true;st.rank=demoRank}
+const KEY=isDemo?'tec-onboard-'+demoRank:'tec-onboard',PKEY='tec-profile-'+(isDemo?demoRank:'me');
+const st=store.get(KEY)||{};
+if(isDemo){st.paid=true;if(!st.rank)st.rank=demoRank}
+const save=()=>store.set(KEY,st);
+let view=0,filled=false;
 let raw={},rows={},skills=[],rank=4,years=0;
 
 /* ---------- helpers ---------- */
@@ -405,7 +453,7 @@ const fill=(p,url,mode)=>{
   rows.experience=(p.experience||[]).map(e=>({position:e.position||'',companyName:e.companyName||'',employmentType:e.employmentType||'',workplaceType:e.workplaceType||'',startDate:toMonth(e.startDate),endDate:isPresent(e.endDate)?'':toMonth(e.endDate),current:isPresent(e.endDate),location:e.location||'',description:e.description||'',skills:e.skills||[]}));
   rows.education=(p.education||[]).map(e=>({schoolName:e.schoolName||'',degree:e.degree||'',fieldOfStudy:e.fieldOfStudy||'',startDate:toMonth(e.startDate),endDate:toMonth(e.endDate)}));
   ['certifications','languages','projects','honorsAndAwards','courses','publications','volunteering','patents'].forEach(k=>rows[k]=(p[k]||[]).map(x=>({...x})));
-  if(!rows.experience.length&&mode!=='api')rows.experience=[{employmentType:'Full-time'}];
+  if(!rows.experience.length&&(mode==='manual'||mode==='error'))rows.experience=[{employmentType:'Full-time'}];
   if(!rows.education.length)rows.education=[{}];
   Object.keys(SECT).forEach(drawSection);
   document.querySelectorAll('details.grp').forEach(d=>{const c=d.querySelector('.cnt');if(c&&!['experience','education','skills'].includes(c.dataset.c))d.open=rows[c.dataset.c].length>0});
@@ -418,6 +466,7 @@ const fill=(p,url,mode)=>{
   let banner;
   if(mode==='error')banner='<div class="banner warn">⚠️ <span>Something went wrong. We couldn’t read your LinkedIn profile (it may be private, or the link may be wrong). Please fill in your details below yourself.</span></div>';
   else if(mode==='manual')banner='<div class="banner info">✍️ <span>Fill in your details below. Fields marked <span class="req">*</span> are needed.</span></div>';
+  else if(mode==='edit')banner='<div class="banner info">✏️ <span>These are your saved details. Change anything you like, then approve again.</span></div>';
   else{const miss=[['firstName','first name'],['lastName','last name'],['headline','headline']].filter(([k])=>!p[k]).map(x=>x[1]);
     if(!pr.city&&!L.linkedinText)miss.push('location');if(!(p.experience||[]).length)miss.push('work experience');if(!(p.education||[]).length)miss.push('education');
     banner=miss.length?'<div class="banner warn">⚠️ <span>Some details were missing on LinkedIn ('+miss.join(', ')+'). Please fill them in below.</span></div>':'<div class="banner info">✅ <span>We filled this in from your LinkedIn. Check everything and fix anything that’s wrong.</span></div>'}
@@ -425,17 +474,18 @@ const fill=(p,url,mode)=>{
   updHead();updRank();
   $('ok').checked=false;$('e-ok').textContent='';
   $('demoNote').textContent=PROFILE_API?'Your rank is a suggestion from your years of full-time work. Our team checks it before your welcome call.'
-   :mode==='api'?'Sample website: these are sample details, not read from the link you entered. Tip: a link ending in /in/error shows what happens when a profile can’t be read.'+(rank===1?' Rank 1 is given by our team to industry experts and consultants.':'')
+   :mode==='edit'?'Sample website: your details are saved only in this browser.':mode==='api'?'Sample website: these are sample details, not read from the link you entered. Tip: a link ending in /in/error shows what happens when a profile can’t be read.'+(rank===1?' Rank 1 is given by our team to industry experts and consultants.':'')
    :'Sample website: nothing you enter here is sent anywhere.';
-  const R=$('res');R.style.display='block';R.classList.remove('pop');void R.offsetWidth;R.classList.add('pop');
-  R.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+  const R=$('res');R.style.display='block';R.classList.remove('pop');void R.offsetWidth;R.classList.add('pop');filled=true;
+  if(mode!=='edit')R.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 
 const mark=(el,msg)=>{const f=el.closest('.f');f.classList.add('bad');const er=f.querySelector('.err');if(er)er.textContent=msg;return el};
 /* ---------- step 2: photo and rank ---------- */
 let saved=null,counted=[],photo='';
 const fmtM=v=>{const d=fromMonth(v);return d?d.text:''};
+const liPhoto=()=>raw.linkedinPhoto||(raw.photo&&!/^data:/.test(raw.photo)?raw.photo:'');
 const drawPhoto=()=>{const p=$('ppPrev');p.classList.toggle('has',!!photo);p.innerHTML=photo?'<img alt="Your photo" src="'+photo+'">':'🙂';
-  $('ppDel').hidden=!photo;$('ppLi').hidden=!raw.photo||photo===raw.photo};
+  $('ppDel').hidden=!photo;$('ppLi').hidden=!liPhoto()||photo===liPhoto()};
 const drawStep2=()=>{if(!saved){saved=store.get('tec-profile-'+(isDemo?demoRank:'me'))||{rank:st.rank,years:0}}
   if(!counted.length&&saved.profile)counted=(saved.profile.experience||[]).filter(x=>counts(x)&&x.startDate).map(x=>x.position+' · '+x.companyName+' ('+x.startDate.text+' – '+(x.endDate&&x.endDate.text==='Present'?'now':(x.endDate&&x.endDate.text)||'')+')');
   if(!photo&&saved.photo)photo=saved.photo;
@@ -444,7 +494,33 @@ const drawStep2=()=>{if(!saved){saved=store.get('tec-profile-'+(isDemo?demoRank:
   $('rkWhy').textContent=r===1&&isDemo?'You’re an industry expert, so our team placed you in Rank 1.':y>0?'You have '+y.toFixed(1)+' years of full-time work, from these jobs:':'You don’t have full-time work yet, so you start in Rank 4. You move up after a year of full-time work.';
   $('rkJobs').innerHTML=counted.map(j=>'<li>'+esc(j)+'</li>').join('');
   $('clRank').innerHTML='<option value="">Choose…</option>'+[1,2,3,4].filter(k=>k!==r).map(k=>'<option value="'+k+'">Rank '+k+' · '+WHO[k]+'</option>').join('');
-  drawPhoto()};
+  drawPhoto();drawPrefs()};
+let cv=null;
+const drawCv=()=>{$('pfCvName').hidden=!cv;$('pfCvDel').hidden=!cv;if(cv)$('pfCvName').textContent='📄 '+cv.name+' · '+(cv.size<1048576?Math.max(1,Math.round(cv.size/1024))+' KB':(cv.size/1048576).toFixed(1)+' MB')};
+const drawPrefs=()=>{const p=saved.prefs||{};const login=store.get('tec-login-id')||'';
+  $('pfLoc').value=p.locations||saved.profile&&saved.profile.location&&saved.profile.location.parsed&&saved.profile.location.parsed.city||'';
+  $('pfRole').value=p.role||'';$('pfCtc').value=p.currentCtcLpa??'';$('pfExp').value=p.expectedCtcLpa??'';
+  $('pfYrs').value=p.totalYears??(saved.years?(+saved.years).toFixed(1):'');
+  $('pfYrsHint').textContent='Full-time work from your profile: '+(saved.years?(+saved.years).toFixed(1)+' years':'none yet')+'. Your rank uses full-time work only.';
+  $('pfMail').value=p.email||(/@/.test(login)?login:'');$('pfWa').value=p.whatsapp||(/@/.test(login)?'':login);
+  cv=p.resume||null;drawCv()};
+$('pfCv').addEventListener('change',e=>{const f=e.target.files[0];$('e-cv').textContent='';const box=$('e-cv').closest('.f');box.classList.remove('bad');if(!f)return;
+  if(!/\.(pdf|docx?)$/i.test(f.name)){$('e-cv').textContent='Please choose a PDF or Word file.';box.classList.add('bad');return}
+  if(f.size>5*1024*1024){$('e-cv').textContent='That file is over 5 MB. Please choose a smaller one.';box.classList.add('bad');return}
+  cv={name:f.name,size:f.size,type:f.type||'',addedAt:new Date().toISOString()};drawCv();e.target.value=''});
+$('pfCvDel').addEventListener('click',()=>{cv=null;drawCv()});
+$('prefs').addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&f.classList.contains('bad')){f.classList.remove('bad');f.querySelector('.err').textContent=''}
+  if(!$('prefs').querySelector('.f.bad')&&photo)$('e-rk').textContent=''});
+const num=v=>v.replace(/,/g,'').trim();
+const checkPrefs=()=>{const P=$('prefs');P.querySelectorAll('.f.bad').forEach(f=>{f.classList.remove('bad');const er=f.querySelector('.err');if(er)er.textContent=''});
+  const bad=[];const need=(id,msg)=>{if(!$(id).value.trim())bad.push(mark($(id),msg||'Please fill this in'))};
+  need('pfLoc');need('pfRole');need('pfExp');need('pfYrs');need('pfMail');need('pfWa');
+  const money=id=>{const v=num($(id).value);if(v&&!(/^\d{1,3}(\.\d{1,2})?$/.test(v)&&+v<=500))bad.push(mark($(id),'Enter lakhs a year as a number, like 6.5'))};money('pfCtc');money('pfExp');
+  const y=num($('pfYrs').value);if(y&&!(/^\d{1,2}(\.\d)?$/.test(y)&&+y<=60))bad.push(mark($('pfYrs'),'Enter years as a number, like 3.5'));
+  const m=$('pfMail').value.trim();if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))bad.push(mark($('pfMail'),'Enter a valid email'));
+  const w=$('pfWa').value.replace(/[\s-]/g,'').replace(/^(\+?91|0)(?=\d{10}$)/,'');if($('pfWa').value.trim()&&!/^[6-9]\d{9}$/.test(w))bad.push(mark($('pfWa'),'Enter a 10-digit mobile number'));
+  if(!cv){const b=$('e-cv');b.textContent='Upload your resume';b.closest('.f').classList.add('bad');bad.push($('pfCv').previousElementSibling)}
+  return{bad,prefs:{locations:$('pfLoc').value.trim(),role:$('pfRole').value.trim(),currentCtcLpa:num($('pfCtc').value)===''?null:+num($('pfCtc').value),expectedCtcLpa:+num($('pfExp').value),totalYears:+y,email:m,whatsapp:'+91'+w,resume:cv}}};
 $('ppFile').addEventListener('change',e=>{const f=e.target.files[0];$('e-photo').textContent='';if(!f)return;
   if(!/^image\/(png|jpeg|webp)$/.test(f.type)){$('e-photo').textContent='Please choose a JPG or PNG photo.';return}
   if(f.size>5*1024*1024){$('e-photo').textContent='That photo is over 5 MB. Please choose a smaller one.';return}
@@ -452,13 +528,16 @@ $('ppFile').addEventListener('change',e=>{const f=e.target.files[0];$('e-photo')
   img.onload=()=>{const S=360,c=document.createElement('canvas');c.width=c.height=S;const k=Math.min(img.width,img.height);
     c.getContext('2d').drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,S,S);photo=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);drawPhoto()};
   img.onerror=()=>{$('e-photo').textContent='We couldn’t open that photo. Try another one.';URL.revokeObjectURL(url)};img.src=url;e.target.value=''});
-$('ppLi').addEventListener('click',()=>{photo=raw.photo;$('e-photo').textContent='';drawPhoto()});
+$('ppLi').addEventListener('click',()=>{photo=liPhoto();$('e-photo').textContent='';drawPhoto()});
 $('ppDel').addEventListener('click',()=>{photo='';drawPhoto()});
-const finish2=claim=>{if(!photo){$('e-photo').textContent='Add your photo first.';$('ppPrev').scrollIntoView({block:'center'});return false}
-  saved.photo=photo;if(saved.profile)saved.profile.photo=photo;if(claim)saved.claim=claim;
-  store.set('tec-profile-'+(isDemo?demoRank:'me'),saved);
-  st.rankDone=true;if(claim)st.claim=claim;if(!isDemo)store.set('tec-onboard',st);
-  draw();$('c3').scrollIntoView({behavior:'smooth',block:'center'});return true};
+const finish2=claim=>{const{bad,prefs}=checkPrefs();
+  if(!photo){$('e-photo').textContent='Add your photo first.'}
+  if(!photo||bad.length){const t=!photo?$('ppPrev'):bad[0];t.scrollIntoView({block:'center'});if(t.focus)t.focus({preventScroll:true});
+    $('e-rk').textContent=(!photo?'Add your photo. ':'')+(bad.length?bad.length+(bad.length>1?' career preference fields need':' career preference field needs')+' attention (marked in red).':'');return false}
+  $('e-rk').textContent='';
+  saved.photo=photo;saved.prefs=prefs;if(saved.profile)saved.profile.photo=photo;
+  if(claim){saved.claim=claim;st.claim=claim}else{delete saved.claim;delete st.claim}
+  store.set(PKEY,saved);st.rankDone=true;save();go(3);return true};
 $('rkOk').addEventListener('click',()=>{$('e-rk').textContent='';finish2(null)});
 $('rkNo').addEventListener('click',()=>{$('claim').hidden=false;$('rkActs').hidden=true;$('clRank').focus()});
 $('clCancel').addEventListener('click',()=>{$('claim').hidden=true;$('rkActs').hidden=false});
@@ -470,35 +549,54 @@ $('claim').addEventListener('submit',e=>{e.preventDefault();
   if(bad.length){bad[0].focus();return}
   finish2({rank:+$('clRank').value,reason:$('clWhy').value.trim(),proof:pr,at:new Date().toISOString(),status:'under review'})});
 $('claim').addEventListener('input',e=>{const f=e.target.closest('.f');if(f){f.classList.remove('bad');f.querySelector('.err').textContent=''}});
-$('backEdit').addEventListener('click',()=>{st.approved=false;st.rankDone=false;draw();$('c1').scrollIntoView({behavior:'smooth',block:'start'})});
+$('backEdit').addEventListener('click',()=>go(1));
 
 /* ---------- stepper ---------- */
+const can=k=>k===0||(k===1&&st.paid)||(k===2&&st.approved)||(k===3&&st.rankDone);
+const first=()=>!st.paid?0:!st.approved?1:!st.rankDone?2:3;
+const go=k=>{if(!can(k))return;view=k;draw();const c=$('c'+k);c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 const draw=()=>{
-  const s0=$('s0'),s1=$('s1'),s2=$('s2'),s3=$('s3');[s0,s1,s2,s3].forEach(x=>x.className='st');
+  const s0=$('s0'),s1=$('s1'),s2=$('s2'),s3=$('s3');[s0,s1,s2,s3].forEach((x,k)=>{x.className='st';x.disabled=!can(k);x.removeAttribute('aria-current')});
   [[s1,'1'],[s2,'2']].forEach(([x,n])=>x.querySelector('.n').textContent=n);$('s1t').textContent='From your LinkedIn';$('s2t').textContent='Check your rank';
   s0.classList.add(st.paid?'ok':'now');if(st.paid){s0.querySelector('.n').textContent='✓';$('s0t').textContent='Paid'}
   if(st.paid){s1.classList.add(st.approved?'ok':'now');if(st.approved){s1.querySelector('.n').textContent='✓';$('s1t').textContent='Approved'}}
   if(st.approved){s2.classList.add(st.rankDone?'ok':'now');if(st.rankDone){s2.querySelector('.n').textContent='✓';$('s2t').textContent=st.claim?'Claim sent':'Approved'}}
-  if(st.rankDone)s3.classList.add('now');
+  if(st.rankDone)s3.classList.add(view===3?'ok':'now');
+  const H=$('s'+view);H.classList.add('here');H.setAttribute('aria-current','step');if(!H.classList.contains('ok'))H.classList.add('now');
   $('c0body').innerHTML=st.paid
-   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">Membership for 1 year'+(isDemo?' · sample member':'')+'</p></div></div>'
+   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">Membership for 1 year'+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn y sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+first()+' →')+'</button></div>'
    :'<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">₹1,000 <span style="font:600 16px Inter,sans-serif">a year</span></p><button type="button" class="btn y" id="payBtn">Pay ₹1,000 →</button></div>';
-  $('c1').style.opacity=st.paid?1:.45;$('c1').inert=!st.paid;
-  $('c1').style.display=st.approved?'none':'block';
-  $('c2').style.display=st.approved&&!st.rankDone?'block':'none';
-  $('c3').style.display=st.rankDone?'block':'none';
-  if(st.approved&&!st.rankDone)drawStep2();
+  [0,1,2,3].forEach(k=>$('c'+k).style.display=view===k?'block':'none');
+  if(view===1&&st.approved&&!filled){const sv=store.get(PKEY);if(sv&&sv.profile){saved=sv;fill(JSON.parse(JSON.stringify(sv.profile)),'','edit')}}
+  if(view===2){saved=saved||store.get(PKEY);drawStep2()}
+  drawMe();
   if(st.rankDone){$('dS').textContent=st.claim?'Your claim for Rank '+st.claim.rank+' is with our team. We’ll message you within 2 working days. Until then you’re in Rank '+st.rank+' · '+WHO[st.rank]+'.':'Your profile and rank are approved. You’re in Rank '+st.rank+' · '+WHO[st.rank]+'.';
     $('toDash').href='dashboard.html?rank='+st.rank+(isDemo?'':'&me=1')}
 };
+/* header avatar menu: edit details any time */
+const drawMe=()=>{const sv=saved||store.get(PKEY)||{};const pic=photo||sv.photo;const nm=sv.name||(isDemo?DEMO_NAMES[demoRank]:'');
+  $('avImg').innerHTML=pic?'<img alt="" src="'+esc(pic)+'">':esc(nm?(nm[0]+((sv.last||'')[0]||'')).toUpperCase():'🙂');
+  $('avBtn').style.background=COL[st.rank||4];
+  $('avWho').innerHTML='<b>'+esc(nm?nm+' '+(sv.last||''):'My account')+'</b>'+(st.rank&&st.approved?'Rank '+st.rank+' · ':'')+'Edit your details any time';
+  $('avMenu').querySelectorAll('[data-go]').forEach(b=>b.disabled=!can(+b.dataset.go));
+  const d=$('mDash');d.hidden=!st.rankDone;d.href='dashboard.html?rank='+st.rank+(isDemo?'':'&me=1')};
+const menu=$('avMenu'),mb=$('avBtn');
+const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',e=>{e.stopPropagation();setMenu(menu.hidden)});
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#avMenu'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.disabled){setMenu(false);go(+g.dataset.go)}});
+
 if(isDemo)$('hello').textContent='Hi '+DEMO_NAMES[demoRank]+', let’s set up your membership';
+{const want=+qs.get('step');view=qs.has('step')&&can(want)?want:first();if(qs.has('step'))$('hello').textContent='Your details'}
+if(st.approved)saved=store.get(PKEY);
 draw();
 
 /* step 0 */
 const pay=$('pay');
 document.addEventListener('click',e=>{if(e.target.id==='payBtn'){try{pay.showModal()}catch(x){pay.setAttribute('open','')}}});
 $('payX').addEventListener('click',()=>pay.close());
-$('payOk').addEventListener('click',()=>{st.paid=true;if(!isDemo)store.set('tec-onboard',st);pay.close();draw();$('li').focus()});
+$('payOk').addEventListener('click',()=>{st.paid=true;save();pay.close();go(1);$('li').focus()});
 
 /* step 1: fetch */
 const LI=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{2,100}\/?(\?.*)?$/i;
@@ -562,7 +660,7 @@ R.addEventListener('submit',e=>{e.preventDefault();
   updRank();
   const b=k=>$('b-0-'+k).value.trim();
   /* the approved profile, in the same shape as the API output, plus the club's own fields */
-  const profile={...['id','publicIdentifier','photo','premium','influencer','verified','registeredAt','connectionsCount','followerCount'].reduce((o,k)=>(raw[k]!==undefined&&(o[k]=raw[k]),o),{}),
+  const profile={linkedinPhoto:liPhoto(),...['id','publicIdentifier','photo','premium','influencer','verified','registeredAt','connectionsCount','followerCount'].reduce((o,k)=>(raw[k]!==undefined&&(o[k]=raw[k]),o),{}),
     linkedinUrl:b('linkedinUrl'),firstName:b('firstName'),lastName:b('lastName'),headline:b('headline'),about:b('about'),
     openToWork:$('b-0-openToWork').checked,hiring:$('b-0-hiring').checked,
     location:{linkedinText:[b('city'),b('state'),b('country')].filter(Boolean).join(', '),parsed:{city:b('city'),state:b('state'),postalCode:b('pincode').replace(/\s/g,''),country:b('country')}},
@@ -573,10 +671,14 @@ R.addEventListener('submit',e=>{e.preventDefault();
     certifications:rows.certifications,languages:rows.languages,projects:rows.projects,honorsAndAwards:rows.honorsAndAwards,courses:rows.courses,publications:rows.publications,volunteering:rows.volunteering,patents:rows.patents,
     club:{rank,yearsFullTime:+years.toFixed(1),approvedAt:new Date().toISOString(),source:raw.firstName?'linkedin':'manual'}};
   const cur=rows.experience.find(x=>x.current)||rows.experience[0]||{};
-  saved={name:profile.firstName,last:profile.lastName,role:[cur.position,cur.companyName].filter(Boolean).join(' · '),years:+years.toFixed(1),rank,profile};
+  const old=saved||store.get(PKEY)||{};
+  saved={...old,name:profile.firstName,last:profile.lastName,role:[cur.position,cur.companyName].filter(Boolean).join(' · '),years:+years.toFixed(1),rank,profile};
+  if(old.photo)profile.photo=old.photo;
+  store.set(PKEY,saved);
   counted=rows.experience.filter(x=>counts(x)&&x.startDate).map(x=>x.position+' · '+x.companyName+' ('+fmtM(x.startDate)+' – '+(x.current?'now':fmtM(x.endDate))+')');
-  st.approved=true;st.rank=rank;st.rankDone=false;delete st.claim;if(!isDemo)store.set('tec-onboard',st);
-  draw();$('c2').scrollIntoView({behavior:'smooth',block:'start'})});
+  if(st.rankDone&&st.rank!==rank){st.rankDone=false;delete st.claim;delete saved.claim;store.set(PKEY,saved)}
+  st.approved=true;st.rank=rank;save();
+  go(2)});
 $('ok').addEventListener('change',()=>{$('e-ok').textContent=''});
 }
 </script>

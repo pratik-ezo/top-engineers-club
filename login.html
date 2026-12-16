@@ -73,6 +73,7 @@ input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-ra
 const f=document.getElementById('lf'),m=document.getElementById('msg');
 f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('id').value.trim();
   if(!v){m.style.display='block';m.textContent='Enter your WhatsApp number or email.';return}
+  try{localStorage.setItem('tec-login-id',JSON.stringify(v))}catch(e){}
   m.style.display='block';m.textContent='This sample website doesn’t send codes yet. Opening setup as a new member…';setTimeout(()=>{location.href='onboarding.html'},1200)});
 }
 </script>
