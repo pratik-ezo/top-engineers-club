@@ -9,8 +9,9 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 | `index.html` | Public website: ranks, 5-second quiz, benefits, members, events, FAQ, apply form |
 | `login.html` | Member log in (sample). Pick a sample member to preview |
 | `onboarding.html` | After log in, 4 steps: 1 payment; 2 complete profile from LinkedIn (with pincode); 3 photo, career preferences (location, role, CTC, years, email, WhatsApp with country code, optional resume) and rank (approve or raise a claim); 4 add Top Engineers Club to LinkedIn as volunteer experience (copy-ready text and how-to), then open the dashboard. Finished steps can be reopened, and the profile icon lets members edit details any time |
-| `dashboard.html` | Member dashboard: rank progress, learn from seniors, help juniors and earn, events, jobs |
+| `dashboard.html` | Member dashboard: photo with a LinkedIn-style rank ribbon, profile completion %, rank progress, Learn benefits (4 meetups a year with attendance, 2 free 1-to-1 sessions with booking, 5 free courses with progress), seniors, earn, events, jobs |
 | `admin.html` | Admin panel for the club team (button below the login card): summary, members by rank, searchable members table, member details with rank change, rank claims to approve or reject, CSV download. On the real site it must sit behind an admin login |
+| `courses.html` | Member courses: 5 courses free with membership (video, mark completed, claim a printable certificate) and 5 advanced paid versions (Buy course ₹500 unlocks them) |
 
 Each member gets a 9-character member ID (capital letters and numbers, no 0/O or 1/I) the first time they log in.
 In this sample it's made in the browser; the real site should make it on the server and check it's not already used.

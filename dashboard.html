@@ -46,11 +46,23 @@ nav a:hover,nav a.on{background:var(--sun)}
 @media(max-width:460px){.logo span{display:none}}
 /* page */
 main{padding:28px 0 60px}
+html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .grid{display:grid;gap:22px}
 .hello{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
 @media(max-width:900px){.hello{grid-template-columns:minmax(0,1fr)}}
 .welcome{padding:26px;position:relative;overflow:hidden}
-.welcome h1{font-size:clamp(30px,4vw,44px);margin:10px 0 6px}
+.welcome h1{font-size:clamp(28px,3.4vw,40px);margin:8px 0 6px}
+.wgrid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:560px){.wgrid{grid-template-columns:minmax(0,1fr)}.pcol{flex-direction:row;align-items:center}}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{width:170px;height:170px;flex:none}.frame svg{width:100%;height:100%;display:block}
+@media(max-width:560px){.frame{width:130px;height:130px}}
+.comp{width:100%;display:flex;flex-direction:column;gap:6px}
+.cp1{font-size:14px;font-weight:600}.cp1 b{font:700 22px 'Space Grotesk',sans-serif}
+.cbar{height:12px;border:2px solid #16181F;border-radius:999px;background:#F3EDE0;overflow:hidden}
+.cbar i{display:block;height:100%;width:0;background:var(--mint);border-right:2px solid #16181F;transition:width 1s}
+.cmiss{font-size:12.5px;color:var(--mute)}
+.comp .btn{align-self:flex-start}
 .rankbig{display:inline-flex;align-items:center;gap:8px;font:700 18px 'Space Grotesk',sans-serif;border:2.5px solid #16181F;border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 #16181F;transform:rotate(-2deg)}
 .claimnote{margin-top:12px;font-size:14px;font-weight:600;background:#FFF1D1;border:2px dashed #16181F;border-radius:12px;padding:8px 12px}
 .mid{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#fff;margin-top:8px}
@@ -70,6 +82,25 @@ main{padding:28px 0 60px}
 .stat{padding:16px 18px;display:flex;flex-direction:column;gap:2px}
 .stat b{font:700 34px/1.1 'Space Grotesk',sans-serif}.stat span{font-size:14px;font-weight:600}
 .stat small{font-size:12.5px;color:#2F323C}
+.learn .ph{margin-bottom:12px}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.offers{grid-template-columns:minmax(0,1fr)}}
+.offer{padding:20px;display:flex;flex-direction:column;gap:12px}
+.oh{display:flex;gap:12px;align-items:flex-start}
+.oi{width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font-size:24px;flex:none}
+.oh small{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.oh h3{font-size:19px;margin-top:2px}
+.ocount{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid #16181F;border-radius:14px;padding:10px 12px;background:#FFFDF8}
+.ocount b{font:700 26px 'Space Grotesk',sans-serif}.ocount span{font-size:13px;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #16181F;background:#fff}.dots i.on{background:var(--mint)}.dots i.miss{background:#EEE9DD}.dots i.up{background:var(--sun)}
+.next{border:2.5px dashed #16181F;border-radius:14px;padding:10px 12px;background:#FFF1D1;display:flex;flex-direction:column;gap:6px}
+.next .k{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.next p{font-size:14.5px}
+.next .btn{align-self:flex-start}
+.done-list{display:flex;flex-direction:column;gap:6px}
+.done-list li{font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.done-list .ic{flex:none}
+.offer .more{margin-top:auto}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .panel{padding:22px;display:flex;flex-direction:column;gap:14px}
@@ -111,7 +142,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <body>
 <header><div class="wrap">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Dashboard"><a href="#top" class="on">Home</a><a href="#learn">Learn</a><a href="#earn">Earn</a><a href="#events">Events</a><a href="#jobs">Jobs</a></nav>
+<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#earn">Earn</a><a href="#events">Events</a><a href="#jobs">Jobs</a></nav>
 <div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="hAv"></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"></p>
@@ -123,14 +154,20 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <main id="top"><div class="wrap grid">
 
-<section class="hello">
-<div class="box welcome rv">
+<section class="hello" id="home">
+<div class="box welcome rv"><div class="wgrid">
+<div class="pcol">
+<div class="frame" id="frame" role="img"></div>
+<div class="comp"><p class="cp1"><b id="compPct"></b> profile complete</p><div class="cbar"><i id="compFill"></i></div><p class="cmiss" id="compMiss"></p><a class="btn sm y" id="compBtn" href="onboarding.html">Complete my profile →</a></div>
+</div>
+<div class="tcol">
 <p class="mute" id="today"></p>
 <h1 id="hi"></h1>
 <p class="mute" id="who"></p>
 <p class="mid">🪪 Member ID <b id="mid"></b></p>
 <p style="margin-top:14px"><span class="rankbig" id="rankBig"></span></p>
 <div class="prog"><p><b id="progT"></b></p><div class="bar" role="img" id="progBar"><i id="progFill"></i></div><p class="mute" id="progS"></p></div>
+</div></div>
 </div>
 <div class="box side rv">
 <p class="status"><span class="dot"></span>Membership active</p>
@@ -143,8 +180,13 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section class="stats" id="stats"></section>
 
+<section id="learn" class="learn" aria-labelledby="learnH">
+<div class="ph"><div><h2 id="learnH" style="font-size:26px">📘 Learn: your membership benefits</h2><p class="mute" id="learnS"></p></div></div>
+<div class="offers" id="offers"></div>
+</section>
+
 <section class="two">
-<div class="box panel" id="learn">
+<div class="box panel" id="seniors">
 <div class="ph"><div><h2 id="lT"></h2><p class="mute" id="lS"></p></div></div>
 <ul class="list" id="lList"></ul>
 </div>
@@ -176,6 +218,18 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </form>
 </div></dialog>
 
+<dialog id="book" aria-labelledby="bT"><div class="dlg">
+<button type="button" class="x" id="bX" aria-label="Close">×</button>
+<h3 id="bT">Book a free 1-to-1 session</h3>
+<p style="font-size:14px;color:#4B4F5C">One hour with a senior, on a video call or in person.</p>
+<form id="bf" novalidate style="display:flex;flex-direction:column;gap:10px">
+<div><label for="bWho">Senior</label><select id="bWho"></select></div>
+<div><label for="bDate">Date</label><input id="bDate" type="date"><span class="err" id="e-bDate"></span></div>
+<div><label for="bTime">Time</label><select id="bTime"><option>10:00 am</option><option>12:00 pm</option><option>4:00 pm</option><option>6:00 pm</option><option>8:00 pm</option></select></div>
+<div><label for="bTopic">What do you want to talk about?</label><input id="bTopic" placeholder="For example: moving into data engineering"><span class="err" id="e-bTopic"></span></div>
+<button class="btn y" type="submit">Request this session</button>
+</form>
+</div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -252,7 +306,11 @@ if(me.claim){const c=document.createElement('p');c.className='claimnote';c.textC
 $('progT').textContent=me.progT;$('progS').textContent=me.progS;
 $('progBar').setAttribute('aria-label',me.pct+'% of the way to the next rank');
 requestAnimationFrame(()=>requestAnimationFrame(()=>{$('progFill').style.width=me.pct+'%'}));
-const nx=new Date();nx.setFullYear(nx.getFullYear()+1);
+const isMe=!!new URLSearchParams(location.search).get('me');const ACCT=isMe?'me':String(r);
+const pfAll=(()=>{try{return JSON.parse(localStorage.getItem('tec-profile-'+ACCT))||{}}catch(e){return{}}})();
+/* membership year: sample members joined in March; a new member's year starts when they finished setup */
+const START=isMe&&pfAll.profile&&pfAll.profile.club&&pfAll.profile.club.approvedAt?new Date(pfAll.profile.club.approvedAt):isMe?new Date():new Date(2026,2,10);
+const nx=new Date(START);nx.setFullYear(nx.getFullYear()+1);
 $('renew').textContent='Renews on '+nx.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'. We’ll remind you on WhatsApp.';
 $('grpT').textContent='Your Rank '+r+' WhatsApp group';
 $('grpBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
@@ -308,10 +366,98 @@ $('jobList').addEventListener('click',e=>{const b=e.target.closest('[data-job]')
 /* ladder */
 $('ladder').innerHTML=[1,2,3,4].map(k=>'<div class="rung'+(k===r?' me':'')+'" style="--w:'+(62+k*9)+'%;background:'+COL[k]+'">Rank '+k+'<span class="pin">You’re here</span></div>').join('');
 
-/* nav highlight */
+/* ---------- home: photo with rank ribbon ---------- */
+const RIB={1:'#FF6B4A',2:'#E0A100',3:'#7B61FF',4:'#1E9E6A'};
+const frame=()=>{const pic=me.photo;
+  $('frame').setAttribute('aria-label',me.name+', Rank '+r+' member');
+  $('frame').innerHTML='<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="pc"><circle cx="70" cy="70" r="51"/></clipPath>'
+   +'<path id="rib" d="M 9 70 A 61 61 0 0 0 131 70"/></defs>'
+   +'<circle cx="70" cy="70" r="69" fill="#fff" stroke="#16181F" stroke-width="2"/>'
+   +(pic?'<image href="'+esc(pic)+'" x="19" y="19" width="102" height="102" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>'
+        :'<circle cx="70" cy="70" r="51" fill="'+COL[r]+'"/><text x="70" y="70" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#16181F">'+esc(me.ini)+'</text>')
+   +'<path d="M 9 70 A 61 61 0 0 0 131 70" fill="none" stroke="'+RIB[r]+'" stroke-width="18"/>'
+   +'<text font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1"><textPath href="#rib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+r+' · TOP ENGINEERS</textPath></text></svg>'};
+frame();
+
+/* ---------- home: profile completion ---------- */
+{const P=pfAll.profile,pre=pfAll.prefs||{};let checks;
+ if(P){const loc=(P.location&&P.location.parsed)||{};
+  checks=[['Photo',!!pfAll.photo],['Headline',!!P.headline],['About you',!!P.about],['Work experience',!!(P.experience||[]).length],['Education',!!(P.education||[]).length],['3+ skills',(P.skills||[]).length>=3],['Pincode',!!loc.postalCode],['Career preferences',!!(pre.role&&pre.locations)],['Email and WhatsApp',!!(pre.email&&pre.whatsapp)],['Resume',!!pre.resume],['LinkedIn link',!!P.linkedinUrl]]}
+ else checks=[['Photo',false],['Headline',true],['About you',false],['Work experience',true],['Education',true],['3+ skills',true],['Pincode',true],['Career preferences',true],['Email and WhatsApp',true],['Resume',false],['LinkedIn link',true]];
+ const ok=checks.filter(c=>c[1]).length,pct=Math.round(ok/checks.length*100),miss=checks.filter(c=>!c[1]).map(c=>c[0]);
+ $('compPct').textContent=pct+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('compFill').style.width=pct+'%'}));
+ $('compMiss').textContent=miss.length?'Add: '+miss.join(', '):'🎉 Your profile is complete.';
+ const base='onboarding.html?'+(isMe?'':'rank='+r+'&');
+ const photoSide=miss.some(m=>['Photo','Career preferences','Email and WhatsApp','Resume'].includes(m));
+ $('compBtn').href=base+'step='+(photoSide?2:1);$('compBtn').hidden=!miss.length}
+
+/* ---------- learn: membership benefits ---------- */
+const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+$('learnS').textContent='Your membership year: '+fmt(START)+' to '+fmt(nx)+'.';
+const LKEY='tec-learn-'+ACCT;
+let L=(()=>{try{return JSON.parse(localStorage.getItem(LKEY))}catch(e){return null}})();
+if(!L){L=isMe?{completed:[],claimed:[],bought:[],sessions:[],rsvp:false}
+  :{completed:['excel','sql'],claimed:['excel'],bought:[],rsvp:false,sessions:[{who:(SENIORS[r][0]||[])[1]||'Senior member',date:'2026-08-09',time:'6:00 pm',topic:'Planning my next career move',done:true}]};
+  try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}
+const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
+/* 4 meetups a year: third Saturday of the 1st, 4th, 7th and 10th month after joining */
+const satur=(y,m)=>{const d=new Date(y,m,1);const add=(6-d.getDay()+7)%7;return new Date(y,m,1+add+14)};
+const MEET=[1,4,7,10].map((k,i)=>{const d=satur(START.getFullYear(),START.getMonth()+k);return{d,place:['Mulund West','Online','Thane West','Mulund West'][i]}});
+const today=new Date();today.setHours(0,0,0,0);
+const ATT=isMe?[]:[0,1];
+const COURSES=[['excel','Excel for engineers'],['sql','SQL basics'],['powerbi','Power BI dashboards'],['ai','AI tools for engineers'],['pm','Project management basics']];
+const drawOffers=()=>{
+  const past=MEET.filter(m=>m.d<today),up=MEET.find(m=>m.d>=today);
+  const mDots=MEET.map((m,i)=>'<i class="'+(ATT.includes(i)?'on':m.d<today?'miss':'up')+'" title="'+fmt(m.d)+'"></i>').join('');
+  const used=L.sessions.length,doneS=L.sessions.filter(x=>x.done),nextS=L.sessions.find(x=>!x.done);
+  const comp=COURSES.filter(c=>L.completed.includes(c[0])),nextC=COURSES.find(c=>!L.completed.includes(c[0]));
+  const cLink='courses.html?'+(isMe?'me=1':'rank='+r);
+  $('offers').innerHTML=
+  '<article class="box offer"><div class="oh"><span class="oi" style="background:#FFC233">📍</span><div><small>Offering 1</small><h3>4 meetups a year</h3></div></div>'
+   +'<div class="ocount"><div><b>'+ATT.length+' of 4</b><br><span>attended</span></div><div class="dots" aria-hidden="true">'+mDots+'</div></div>'
+   +(up?'<div class="next"><p class="k">⏰ Coming up</p><p><b>Meetup '+(MEET.indexOf(up)+1)+'</b> · '+fmt(up.d)+' · '+up.place+'</p><button type="button" class="btn sm '+(L.rsvp?'g':'y')+'" id="rsvp">'+(L.rsvp?'Going ✓':'I’m going')+'</button></div>':'<div class="next"><p>All 4 meetups for this year are done. New dates come with your renewal.</p></div>')
+   +'<ul class="done-list">'+MEET.map((m,i)=>m.d<today?'<li><span class="ic">'+(ATT.includes(i)?'✅':'➖')+'</span><span>Meetup '+(i+1)+' · '+fmt(m.d)+' · '+m.place+(ATT.includes(i)?' · attended':' · missed')+'</span></li>':'').join('')+'</ul></article>'
+  +'<article class="box offer"><div class="oh"><span class="oi" style="background:#B9A8FF">🤝</span><div><small>Offering 2</small><h3>2 free 1-to-1 sessions with a senior (1 hour)</h3></div></div>'
+   +'<div class="ocount"><div><b>'+used+' of 2</b><br><span>used</span></div><div class="dots" aria-hidden="true">'+[0,1].map(i=>'<i class="'+(L.sessions[i]?(L.sessions[i].done?'on':'up'):'')+'"></i>').join('')+'</div></div>'
+   +(nextS?'<div class="next"><p class="k">⏰ Coming up</p><p><b>'+esc(nextS.who)+'</b> · '+fmt(new Date(nextS.date+'T12:00'))+', '+esc(nextS.time)+'</p><p style="font-size:13px">Topic: '+esc(nextS.topic)+'</p></div>'
+     :used<2?'<div class="next"><p class="k">✨ Ready to book</p><p>You have '+(2-used)+' free session'+(2-used>1?'s':'')+' left this year.</p><button type="button" class="btn sm y" id="bookBtn">Book a session</button></div>'
+     :'<div class="next"><p>You’ve used both free sessions this year. You can still book paid sessions with seniors.</p></div>')
+   +'<ul class="done-list">'+doneS.map(x=>'<li><span class="ic">✅</span><span>'+fmt(new Date(x.date+'T12:00'))+' with a '+esc(x.who)+' · '+esc(x.topic)+'</span></li>').join('')+'</ul></article>'
+  +'<article class="box offer"><div class="oh"><span class="oi" style="background:#35C78E">🎓</span><div><small>Offering 3</small><h3>5 paid courses free, with certificates</h3></div></div>'
+   +'<div class="ocount"><div><b>'+comp.length+' of 5</b><br><span>completed</span></div><div class="dots" aria-hidden="true">'+COURSES.map(c=>'<i class="'+(L.completed.includes(c[0])?'on':'')+'"></i>').join('')+'</div></div>'
+   +(nextC?'<div class="next"><p class="k">▶️ Up next</p><p><b>'+nextC[1]+'</b></p></div>':'<div class="next"><p>🎉 You’ve finished all 5 courses.</p></div>')
+   +'<ul class="done-list">'+comp.map(c=>'<li><span class="ic">✅</span><span>'+c[1]+(L.claimed.includes(c[0])?' · certificate claimed':' · <b>certificate ready to claim</b>')+'</span></li>').join('')+'</ul>'
+   +'<a class="btn sm b more" href="'+cLink+'">Go to my courses →</a></article>';
+  const rs=$('rsvp');if(rs)rs.addEventListener('click',()=>{L.rsvp=!L.rsvp;saveL();drawOffers();toast(L.rsvp?'Seat saved for the next meetup.':'Seat cancelled.')});
+  const bb=$('bookBtn');if(bb)bb.addEventListener('click',openBook)};
+const bk=$('book');
+const openBook=()=>{$('bWho').innerHTML=(SENIORS[r]||[]).map(m=>'<option>'+esc(m[1])+' · '+esc(m[2])+'</option>').join('');
+  $('bf').reset();['bDate','bTopic'].forEach(i=>$('e-'+i).textContent='');const t=new Date();t.setDate(t.getDate()+1);$('bDate').min=t.toISOString().slice(0,10);
+  try{bk.showModal()}catch(e){bk.setAttribute('open','')}};
+$('bX').addEventListener('click',()=>bk.close());bk.addEventListener('click',e=>{if(e.target===bk)bk.close()});
+$('bf').addEventListener('submit',e=>{e.preventDefault();let ok=true;const d=$('bDate').value;
+  if(!d||new Date(d+'T23:59')<new Date()){$('e-bDate').textContent='Pick a date from tomorrow';ok=false}else $('e-bDate').textContent='';
+  if($('bTopic').value.trim().length<3){$('e-bTopic').textContent='Add a short topic';ok=false}else $('e-bTopic').textContent='';
+  if(!ok)return;L.sessions.push({who:$('bWho').value.split(' · ')[0],date:d,time:$('bTime').value,topic:$('bTopic').value.trim(),done:false});saveL();bk.close();drawOffers();
+  toast('Session requested. The senior confirms on WhatsApp (sample: nothing is sent).')});
+drawOffers();
+
+/* ---------- nav highlight: Home first, then the section you scroll to or tap ---------- */
 const links=[...document.querySelectorAll('nav a')];
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
-['top','learn','earn','events','jobs'].forEach(id=>io.observe($(id)));
+const target=a=>document.querySelector(a.getAttribute('href'));
+const setOn=a=>links.forEach(x=>{x.classList.toggle('on',x===a);if(x===a)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+let lock=0;
+links.forEach(a=>a.addEventListener('click',()=>{setOn(a);lock=Date.now()+900}));
+const spy=()=>{if(Date.now()<lock)return;
+  if(scrollY<40){setOn(links[0]);return}
+  const cur=links.find(a=>a.classList.contains('on'));const top=a=>Math.round(target(a).getBoundingClientRect().top);
+  let pick=links[0];links.forEach(a=>{if(top(a)<=140)pick=a});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)pick=links[links.length-2];
+  /* Events and Jobs sit side by side: keep the one already chosen */
+  if(cur&&top(cur)===top(pick))return;
+  setOn(pick)};
+addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
+setOn(links[0]);
 }
 </script>
 </body>
