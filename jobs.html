@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs for you · Top Engineers Club</title>
+<meta name="claude:search" content="Jobs for you page for Top Engineers Club members. Openings shared by club members, filtered by the member's rank by default, with search, job type, location and referral filters, and Apply or Ask for referral buttons that remember applied jobs. Members share a job with title, company, location, ranks, type, salary, an apply link or an image or document, and whether they can refer. Floating WhatsApp help button. Bright sticker style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--red:#C0261B}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+.back{margin-left:auto;color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:460px){.logo span{display:none}}
+main{padding:28px 0 90px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font:700 14.5px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}.btn.y{background:var(--sun)}.btn.g{background:var(--mint)}.btn.b{background:var(--blue);color:#fff}.btn.done{background:#E9E4D8;box-shadow:none}
+.box{background:#fff;border:2.5px solid #16181F;border-radius:22px;box-shadow:5px 5px 0 #16181F}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:8px 0 6px}
+.tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:var(--sun)}
+.filters{margin-top:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.frow input[type=search],.frow select{font:15px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
+.frow input[type=search]{flex:1;min-width:220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips .lab{font-size:13px;font-weight:700;color:var(--mute)}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer;color:#16181F}
+.chips button[aria-pressed=true]{background:#16181F;color:#fff}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:#16181F}
+.count{margin:18px 0 12px;font-weight:600;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+@media(max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+.job{padding:18px;display:flex;flex-direction:column;gap:10px}
+.job .top{display:flex;gap:12px;align-items:flex-start}
+.logo2{width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font:700 18px 'Space Grotesk',sans-serif;flex:none}
+.job h3{font-size:19px}.job .co{font-size:14px;color:var(--mute)}
+.cl{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:700 12px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;white-space:nowrap;background:#fff}
+.desc{font-size:14px}
+.att{display:flex;align-items:center;gap:10px;border:2px dashed #16181F;border-radius:12px;padding:8px 10px;font-size:13.5px;background:#FFFDF8}
+.att img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid #16181F;cursor:zoom-in}
+.att button{background:none;border:0;font:700 13.5px Inter,sans-serif;text-decoration:underline;cursor:pointer;color:#16181F;min-height:36px;padding:0}
+.by{font-size:13px;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
+.new{background:var(--coral)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.del{background:none;border:0;font:700 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;color:var(--red);min-height:44px}
+dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;background:#fff;color:#16181F;box-shadow:8px 8px 0 #16181F}
+dialog::backdrop{background:rgba(22,24,31,.6)}
+.dlg{padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.fg .w{grid-column:1/-1}
+@media(max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}}
+.f label,.f .lb{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
+.req{color:var(--red)}
+.f input,.f select,.f textarea{font:15.5px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.f textarea{padding:10px 12px;min-height:90px;resize:vertical}
+.f.bad input,.f.bad textarea,.f.bad .rk{border-color:var(--red)}
+.f .err{color:var(--red);font-size:12.5px;font-weight:600;margin-top:3px}
+.rk{display:flex;gap:8px;flex-wrap:wrap;border:2.5px solid transparent;border-radius:12px}
+.rk label{display:inline-flex;align-items:center;gap:6px;border:2px solid #16181F;border-radius:999px;padding:0 12px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;margin:0}
+.rk input{width:18px;height:18px;accent-color:#16181F}
+.or{font-size:12.5px;color:var(--mute)}
+.upl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.upl .fn{font-size:14px;font-weight:600;border:2px solid #16181F;border-radius:12px;padding:6px 10px;background:#E5F8EF}
+.img-view img{max-width:100%;border-radius:14px;border:2.5px solid #16181F}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:#16181F;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;z-index:60;transition:transform .3s;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+/* WhatsApp help button */
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
+.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
+.wa a:hover{transform:translate(-2px,-2px)}
+.wa svg{width:32px;height:32px}
+.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
+.wa .tip.on{opacity:1;transform:none;pointer-events:auto}
+.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
+@keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
+<a class="back" id="backLink" href="dashboard.html">← Back to my dashboard</a>
+</div></header>
+
+<main><div class="wrap">
+<div class="hero">
+<div><span class="tag">💼 Jobs board</span><h1>Jobs for you</h1><p style="color:var(--mute)">Openings shared by club members. Many come with a referral from a senior.</p></div>
+<button type="button" class="btn g" id="shareBtn">📣 Share a job</button>
+</div>
+
+<section class="box filters" aria-label="Filter jobs">
+<div class="frow"><input type="search" id="q" placeholder="Search job title, company or skill" aria-label="Search jobs">
+<select id="fType" aria-label="Job type"><option value="">All job types</option><option>Full-time</option><option>Internship</option><option>Contract</option><option>Part-time</option></select>
+<select id="fLoc" aria-label="Location"><option value="">All locations</option></select>
+<label class="tog"><input type="checkbox" id="fRef"> With referral only</label></div>
+<div class="chips" role="group" aria-label="For rank" id="fRank"><span class="lab">For:</span></div>
+</section>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="list"></div>
+<p style="font-size:13px;color:var(--mute);text-align:center;margin-top:28px">Sample jobs board. Most jobs here are made up; jobs shared in this browser are marked “shared by you”.</p>
+</div></main>
+
+<dialog id="share" aria-labelledby="sT"><div class="dlg">
+<button type="button" class="x" id="sX" aria-label="Close">×</button>
+<h2 id="sT" style="font-size:24px">📣 Share a job</h2>
+<p style="font-size:14px;color:var(--mute)">Share an opening from your company or network. Add a link, or a photo or document of the job post.</p>
+<form id="sf" novalidate class="fg">
+<div class="f w"><label for="jT">Job title <span class="req">*</span></label><input id="jT" placeholder="For example: Data Analyst"><p class="err"></p></div>
+<div class="f"><label for="jC">Company <span class="req">*</span></label><input id="jC" placeholder="Company name"><p class="err"></p></div>
+<div class="f"><label for="jL">Location <span class="req">*</span></label><input id="jL" placeholder="For example: Mumbai or Remote"><p class="err"></p></div>
+<div class="f w"><span class="lb">Who is it for? <span class="req">*</span></span><div class="rk" id="jR">
+<label><input type="checkbox" value="1"> Rank 1</label><label><input type="checkbox" value="2"> Rank 2</label><label><input type="checkbox" value="3"> Rank 3</label><label><input type="checkbox" value="4"> Rank 4</label></div><p class="err" id="e-jR"></p></div>
+<div class="f"><label for="jType">Job type</label><select id="jType"><option>Full-time</option><option>Internship</option><option>Contract</option><option>Part-time</option></select></div>
+<div class="f"><label for="jSal">Salary (CTC, lakhs a year)</label><input id="jSal" placeholder="For example: 6 to 9"><p class="err"></p></div>
+<div class="f w"><label for="jLink">Apply link</label><input id="jLink" type="url" placeholder="https://company.com/careers/…"><p class="err"></p></div>
+<div class="f w"><span class="lb">Or job post photo or document</span><div class="upl"><label class="btn" for="jFile" style="margin:0">📎 Add image or document</label><input type="file" id="jFile" accept="image/png,image/jpeg,image/webp,.pdf,.doc,.docx" hidden><span class="fn" id="jFn" hidden></span><button type="button" class="del" id="jFdel" hidden style="color:#16181F">Remove</button></div><p class="or">JPG, PNG, PDF or Word, up to 5 MB. Add a link, a file, or both.</p><p class="err" id="e-jFile"></p></div>
+<div class="f w"><label for="jD">About the job</label><textarea id="jD" placeholder="Skills needed, experience, how to reach you"></textarea></div>
+<div class="f w"><label class="tog" style="font-size:15px"><input type="checkbox" id="jRef" checked> I can refer members for this job</label></div>
+<div class="f w"><button type="submit" class="btn y">Share this job</button></div>
+</form>
+</div></dialog>
+
+<dialog id="imgD" aria-label="Job post image"><div class="dlg img-view"><button type="button" class="x" id="iX" aria-label="Close">×</button><img id="iImg" alt="Job post"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
+<a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
+
+<script>
+{
+/* support WhatsApp number (country code + number, digits only) */
+const SUPPORT_WA='917666555854';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800)};
+const COL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
+
+const qs=new URLSearchParams(location.search);
+const isMe=!!qs.get('me');let r=+qs.get('rank');
+const pf=get('tec-profile-'+(isMe?'me':r))||{};
+if(isMe&&pf.rank)r=pf.rank;if(!(r>=1&&r<=4))r=3;
+const ACCT=isMe?'me':String(r);
+const ME=pf.name?[pf.name,pf.last].filter(Boolean).join(' '):({1:'Rajesh Kulkarni',2:'Anita Patil',3:'Priya Shah',4:'Rohan More'}[r]);
+$('backLink').href='dashboard.html?'+(isMe?'me=1':'rank='+r);
+
+/* WhatsApp help */
+$('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(()=>{try{const i=localStorage.getItem('tec-id-'+ACCT);return i?' My member ID: '+i:''}catch(e){return''}})());
+{const tip=$('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
+ const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
+ if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
+ $('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
+
+/* sample jobs (made up) */
+const ago=d=>{const t=new Date();t.setDate(t.getDate()-d);return t.toISOString()};
+const SAMPLE=[
+ {id:'s1',title:'Graduate Engineer Trainee',company:'Sample Auto Parts',loc:'Thane',ranks:[4],type:'Full-time',sal:'3 to 4',ref:true,by:'Mahesh Iyer',byRank:1,at:ago(1),link:'https://example.com/careers/get',desc:'B.E. Mechanical, 2026 or 2027 pass-outs. Shop-floor rotation for 12 months.'},
+ {id:'s2',title:'Data Analyst Intern',company:'Sample IT Services',loc:'Pune',ranks:[4],type:'Internship',sal:'0.3 a month',ref:true,by:'Anita Patil',byRank:2,at:ago(2),link:'https://example.com/careers/da-intern',desc:'6-month internship. Excel and basic SQL. Can convert to full-time.'},
+ {id:'s3',title:'Junior Site Engineer',company:'Sample Builders',loc:'Mumbai',ranks:[4,3],type:'Full-time',sal:'3.5 to 5',ref:false,by:'Kunal Thakur',byRank:3,at:ago(4),file:{name:'site-engineer-jd.pdf',type:'application/pdf',size:182000},desc:'Civil engineers for a residential project in Mulund. Walk-in on Saturdays.'},
+ {id:'s4',title:'Senior Data Analyst',company:'Sample Fintech',loc:'Mumbai',ranks:[3],type:'Full-time',sal:'9 to 13',ref:true,by:'Nikhil Jain',byRank:2,at:ago(1),link:'https://example.com/careers/sda',desc:'2 to 4 years with SQL and Power BI. Hybrid, 3 days in office.'},
+ {id:'s5',title:'SAP MM Associate',company:'Sample Consulting',loc:'Navi Mumbai',ranks:[3],type:'Full-time',sal:'7 to 10',ref:true,by:'Sunita Menon',byRank:1,at:ago(6),link:'https://example.com/careers/sapmm',desc:'Procurement background preferred. SAP certification is a plus.'},
+ {id:'s6',title:'QA Automation Engineer',company:'Sample Software',loc:'Remote',ranks:[3],type:'Contract',sal:'8 to 11',ref:false,by:'Heena Mistry',byRank:3,at:ago(9),link:'https://example.com/careers/qa',desc:'12-month contract. Selenium or Playwright.'},
+ {id:'s7',title:'Delivery Manager',company:'Sample IT Services',loc:'Mumbai',ranks:[2],type:'Full-time',sal:'28 to 36',ref:true,by:'Mahesh Iyer',byRank:1,at:ago(3),link:'https://example.com/careers/dm',desc:'8+ years, PMP preferred. Banking clients.'},
+ {id:'s8',title:'Plant Production Manager',company:'Sample Chemicals Ltd',loc:'Thane',ranks:[2],type:'Full-time',sal:'22 to 30',ref:true,by:'Mahesh Iyer',byRank:1,at:ago(5),desc:'Chemical engineers with 8 to 12 years in continuous process plants.'},
+ {id:'s9',title:'ERP Programme Lead',company:'Sample Engineering Works',loc:'Pune',ranks:[2,1],type:'Full-time',sal:'35 to 45',ref:false,by:'Vikram Desai',byRank:2,at:ago(12),link:'https://example.com/careers/erp',desc:'Lead a 3-plant SAP S/4HANA rollout.'},
+ {id:'s10',title:'Independent Lean Consultant',company:'Sample Manufacturing Group',loc:'Mumbai',ranks:[1],type:'Contract',sal:'',ref:false,by:'Sunita Menon',byRank:1,at:ago(7),link:'https://example.com/careers/lean',desc:'6-month engagement to set up lean practices in 2 plants.'},
+ {id:'s11',title:'Power BI Developer',company:'Sample Retail Analytics',loc:'Remote',ranks:[3,2],type:'Full-time',sal:'10 to 16',ref:true,by:'Pooja Shetty',byRank:3,at:ago(2),link:'https://example.com/careers/pbi',desc:'DAX and data modelling. 3+ years.'},
+ {id:'s12',title:'Design Engineer (CAD)',company:'Sample Auto Parts',loc:'Thane',ranks:[4,3],type:'Full-time',sal:'4 to 6',ref:true,by:'Yash Pawar',byRank:4,at:ago(3),link:'https://example.com/careers/cad',desc:'AutoCAD and SolidWorks. Freshers with good projects welcome.'}];
+const shared=()=>get('tec-jobs')||[];
+const all=()=>shared().concat(SAMPLE);
+const AKEY='tec-applied-'+ACCT;let applied=get(AKEY)||[];
+
+/* filters: default to the member's rank */
+let fr=String(r);
+$('fRank').insertAdjacentHTML('beforeend',[['','All ranks'],['1','Rank 1'],['2','Rank 2'],['3','Rank 3'],['4','Rank 4']].map(x=>'<button type="button" data-r="'+x[0]+'" aria-pressed="'+(x[0]===fr)+'">'+x[1]+(x[0]===String(r)?' (you)':'')+'</button>').join(''));
+const locs=()=>[...new Set(all().map(j=>j.loc))].sort();
+const fillLocs=()=>{const v=$('fLoc').value;$('fLoc').innerHTML='<option value="">All locations</option>'+locs().map(l=>'<option>'+esc(l)+'</option>').join('');$('fLoc').value=v};
+fillLocs();
+const since=iso=>{const d=Math.round((Date.now()-new Date(iso))/864e5);return d<=0?'today':d===1?'yesterday':d+' days ago'};
+const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('fType').value,l=$('fLoc').value,ref=$('fRef').checked;
+  const L=all().filter(j=>(!fr||j.ranks.includes(+fr))&&(!t||j.type===t)&&(!l||j.loc===l)&&(!ref||j.ref)&&(!q||[j.title,j.company,j.desc,j.loc].join(' ').toLowerCase().includes(q)))
+   .sort((a,b)=>new Date(b.at)-new Date(a.at));
+  $('count').textContent=L.length+' job'+(L.length===1?'':'s')+(fr?' for Rank '+fr:' for all ranks')+(L.length?'':'. Try another filter.');
+  $('list').innerHTML=L.map(j=>{const mine=j.acct===ACCT&&!j.id.startsWith('s'),ap=applied.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5;
+    const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const att=j.file?'<div class="att">'+(j.file.thumb?'<img src="'+esc(j.file.thumb)+'" alt="Job post image" data-img="'+j.id+'">':'<span style="font-size:26px">'+(/pdf/i.test(j.file.name)?'📄':'📝')+'</span>')+'<div><b>'+esc(j.file.name)+'</b><br>'+(j.file.thumb?'<button type="button" data-img="'+j.id+'">View image</button>':'<span style="color:var(--mute)">Document attached'+(j.id.startsWith('s')?' (sample)':'')+'</span>')+'</div></div>':'';
+    const act=mine?'<span class="by">Members can apply or ask you for a referral.</span>':ap?'<button type="button" class="btn done" disabled>Applied ✓</button>':j.link?'<button type="button" class="btn b" data-apply="'+j.id+'">Apply ↗</button>'+(j.ref?'<button type="button" class="btn" data-refer="'+j.id+'">Ask for referral</button>':''):'<button type="button" class="btn y" data-refer="'+j.id+'">'+(j.ref?'Ask for referral':'Apply via member')+'</button>';
+    return '<article class="box job"><div class="top"><span class="logo2" style="background:'+COL[j.ranks[0]]+'">'+esc(ini)+'</span><div style="flex:1"><h3>'+esc(j.title)+'</h3><p class="co">'+esc(j.company)+' · '+esc(j.loc)+'</p></div>'+(fresh?'<span class="chip new">New</span>':'')+'</div>'
+     +'<div class="cl">'+j.ranks.map(k=>'<span class="chip" style="background:'+COL[k]+'">Rank '+k+'</span>').join('')+'<span class="chip">'+esc(j.type)+'</span>'+(j.sal?'<span class="chip">₹'+esc(j.sal)+' LPA</span>':'')+(j.ref?'<span class="chip" style="background:#E5F8EF">🤝 Referral</span>':'')+'</div>'
+     +(j.desc?'<p class="desc">'+esc(j.desc)+'</p>':'')+att
+     +'<p class="by">Shared by '+esc(j.by)+' · Rank '+j.byRank+' · '+since(j.at)+(mine?' · <b>shared by you</b>':'')+'</p>'
+     +'<div class="acts">'+act+(mine?'<button type="button" class="del" data-del="'+j.id+'">Remove</button>':'')+'</div></article>'}).join('')||'<p class="empty box">No jobs match these filters yet.</p>'};
+draw();
+$('fRank').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;fr=b.dataset.r;$('fRank').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+['q','fType','fLoc','fRef'].forEach(id=>$(id).addEventListener('input',draw));
+const mark=id=>{if(!applied.includes(id)){applied.push(id);put(AKEY,applied)}};
+$('list').addEventListener('click',e=>{const a=e.target.closest('[data-apply]'),rf=e.target.closest('[data-refer]'),im=e.target.closest('[data-img]'),dl=e.target.closest('[data-del]');
+  const job=id=>all().find(j=>j.id===id);
+  if(a){const j=job(a.dataset.apply);window.open(j.link,'_blank','noopener');mark(j.id);draw();toast('Opened the job page. We’ve marked it as applied.')}
+  if(rf){const j=job(rf.dataset.refer);mark(j.id);draw();toast('Referral request sent to '+j.by+' (sample: nothing is sent).')}
+  if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;try{$('imgD').showModal()}catch(x){$('imgD').setAttribute('open','')}}
+  if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));fillLocs();draw();toast('Job removed.')}});
+$('iX').addEventListener('click',()=>$('imgD').close());$('imgD').addEventListener('click',e=>{if(e.target===$('imgD'))$('imgD').close()});
+
+/* share a job */
+const S=$('share');let file=null;
+const openShare=()=>{$('sf').reset();file=null;drawFile();$('sf').querySelectorAll('.f.bad').forEach(f=>{f.classList.remove('bad');const er=f.querySelector('.err');if(er)er.textContent=''});
+  const def=r===4?[4]:[Math.min(4,r+1)];$('jR').querySelectorAll('input').forEach(i=>i.checked=def.includes(+i.value));
+  try{S.showModal()}catch(e){S.setAttribute('open','')}};
+$('shareBtn').addEventListener('click',openShare);
+$('sX').addEventListener('click',()=>S.close());S.addEventListener('click',e=>{if(e.target===S)S.close()});
+const drawFile=()=>{$('jFn').hidden=!file;$('jFdel').hidden=!file;if(file)$('jFn').textContent=(file.thumb?'🖼️ ':'📄 ')+file.name+' · '+(file.size<1048576?Math.max(1,Math.round(file.size/1024))+' KB':(file.size/1048576).toFixed(1)+' MB')};
+$('jFile').addEventListener('change',e=>{const f=e.target.files[0];$('e-jFile').textContent='';e.target.value='';if(!f)return;
+  const isImg=/^image\/(png|jpeg|webp)$/.test(f.type),isDoc=/\.(pdf|docx?)$/i.test(f.name);
+  if(!isImg&&!isDoc){$('e-jFile').textContent='Please choose a JPG, PNG, PDF or Word file.';return}
+  if(f.size>5*1024*1024){$('e-jFile').textContent='That file is over 5 MB.';return}
+  if(isDoc){file={name:f.name,type:f.type,size:f.size};drawFile();return}
+  const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);file={name:f.name,type:'image/jpeg',size:f.size,thumb:c.toDataURL('image/jpeg',.78)};URL.revokeObjectURL(u);drawFile()};
+  img.onerror=()=>{$('e-jFile').textContent='We couldn’t open that image.';URL.revokeObjectURL(u)};img.src=u});
+$('jFdel').addEventListener('click',()=>{file=null;drawFile()});
+const bad=(el,msg)=>{const f=el.closest('.f');f.classList.add('bad');const er=f.querySelector('.err');if(er)er.textContent=msg;return el};
+$('sf').addEventListener('input',e=>{const f=e.target.closest('.f');if(f){f.classList.remove('bad');const er=f.querySelector('.err');if(er)er.textContent=''}});
+$('sf').addEventListener('submit',e=>{e.preventDefault();
+  $('sf').querySelectorAll('.f.bad').forEach(f=>{f.classList.remove('bad');const er=f.querySelector('.err');if(er)er.textContent=''});
+  const B=[];['jT','jC','jL'].forEach(id=>{if($(id).value.trim().length<2)B.push(bad($(id),'Please fill this in'))});
+  const ranks=[...$('jR').querySelectorAll('input:checked')].map(i=>+i.value);if(!ranks.length)B.push(bad($('jR'),'Pick at least one rank'));
+  const link=$('jLink').value.trim();if(link&&!/^https?:\/\/\S+\.\S+/.test(link))B.push(bad($('jLink'),'Paste a full link starting with https://'));
+  if(!link&&!file)B.push(bad($('jLink'),'Add an apply link, or an image or document below'));
+  const sal=$('jSal').value.trim();if(sal&&!/^[\d.\s]+(to|-|–)?[\d.\s]*$/i.test(sal))B.push(bad($('jSal'),'Use numbers, like 6 to 9'));
+  if(B.length){const f=B[0];(f.focus?f:f.querySelector('input')).focus();return}
+  const job={id:'u'+Date.now().toString(36),title:$('jT').value.trim(),company:$('jC').value.trim(),loc:$('jL').value.trim(),ranks:ranks.sort(),type:$('jType').value,sal:sal.replace(/-|–/,' to '),ref:$('jRef').checked,
+    by:ME,byRank:r,acct:ACCT,at:new Date().toISOString(),link,file,desc:$('jD').value.trim()};
+  if(!put('tec-jobs',[job].concat(shared()))){if(job.file&&job.file.thumb){delete job.file.thumb;put('tec-jobs',[job].concat(shared()))}}
+  S.close();fillLocs();if(fr&&!ranks.includes(+fr)){fr='';$('fRank').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===''))}
+  draw();window.scrollTo({top:$('count').offsetTop-90,behavior:'smooth'});toast('Thanks! Your job is now on the board.')});
+if(qs.get('share'))openShare();
+}
+</script>
+</body>
+</html>

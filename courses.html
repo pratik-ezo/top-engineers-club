@@ -190,5 +190,31 @@ $('cX').addEventListener('click',()=>$('certDlg').close());$('cClose').addEventL
 $('cPrint').addEventListener('click',()=>window.print());
 }
 </script>
+
+<!-- WhatsApp help button -->
+<style>
+/* WhatsApp help button */
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
+.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
+.wa a:hover{transform:translate(-2px,-2px)}
+.wa svg{width:32px;height:32px}
+.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
+.wa .tip.on{opacity:1;transform:none;pointer-events:auto}
+.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
+@keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
+</style>
+<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
+<a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
+<script>
+{/* support WhatsApp number (country code + number, digits only) */
+const SUPPORT_WA='917666555854';
+const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
+g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
+const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
+const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
+if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
+g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
+</script>
 </body>
 </html>

@@ -67,6 +67,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .claimnote{margin-top:12px;font-size:14px;font-weight:600;background:#FFF1D1;border:2px dashed #16181F;border-radius:12px;padding:8px 12px}
 .mid{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#fff;margin-top:8px}
 .mid b{font:700 15px 'Space Grotesk',monospace;letter-spacing:.12em}
+.short{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.short .nb{background:var(--sun);color:#16181F;border-radius:999px;padding:0 8px;font-size:12px}
 .prog{margin-top:18px}.prog .bar{height:16px;border:2.5px solid #16181F;border-radius:999px;background:#F3EDE0;overflow:hidden;margin:8px 0 6px}
 .prog .bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--blue) 0 10px,#3D6CE6 10px 20px);border-right:2.5px solid #16181F;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .prog p{font-size:14px}
@@ -184,6 +185,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <p class="mute" id="who"></p>
 <p class="mid">🪪 Member ID <b id="mid"></b></p>
 <p style="margin-top:14px"><span class="rankbig" id="rankBig"></span></p>
+<p class="short"><a class="btn b sm" id="jobsShort" href="jobs.html">💼 Jobs for you <span class="nb" id="jobsN"></span></a><a class="btn sm" id="coursesShort" href="courses.html">🎓 My courses</a></p>
 <div class="prog"><p><b id="progT"></b></p><div class="bar" role="img" id="progBar"><i id="progFill"></i></div><p class="mute" id="progS"></p></div>
 </div></div>
 </div>
@@ -210,7 +212,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section class="two">
 <div class="box panel" id="events"><div class="ph"><div><h2>Upcoming events</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
-<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div></div><ul class="list" id="jobList"></ul></div>
+<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div><a class="btn sm y" id="jobsAll" href="jobs.html">See all jobs →</a></div><ul class="list" id="jobList"></ul></div>
 </section>
 
 <section id="earn" class="learn" aria-labelledby="earnH">
@@ -221,6 +223,10 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div id="eBody"></div>
 </div>
 <div class="box panel" id="mentor"></div>
+</div>
+<div class="box panel" id="shareJobs" style="margin-top:22px">
+<div class="ph"><div><h2>📣 Share a job</h2><p class="mute">Know an opening? Share it with members: add the details and drop a link, a photo or a document. If you can refer people, say so.</p></div><a class="btn g sm" id="shareLink" href="jobs.html?share=1">+ Share a job</a></div>
+<ul class="list" id="myJobs"></ul>
 </div>
 </section>
 
@@ -391,6 +397,13 @@ $('evList').innerHTML=EVENTS.map((v,i)=>'<li class="item"><span class="dt"><b>'+
 $('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
   b.setAttribute('aria-pressed',on);b.textContent=on?'Going ✓':'I’m going';b.style.background=on?'#35C78E':'#fff';toast(on?'Seat saved for '+EVENTS[+b.dataset.ev][2]+'.':'Seat cancelled.')});
 
+/* jobs board links, shared jobs */
+{const p=isMe?'me=1':'rank='+r;['jobsShort','jobsAll'].forEach(id=>$(id).href='jobs.html?'+p);$('coursesShort').href='courses.html?'+p;$('shareLink').href='jobs.html?'+p+'&share=1';
+ let sj=[];try{sj=JSON.parse(localStorage.getItem('tec-jobs'))||[]}catch(e){}
+ const mine=sj.filter(j=>j.acct===ACCT);
+ $('myJobs').innerHTML=mine.length?mine.map(j=>'<li class="item"><div class="tx"><b>'+esc(j.title)+'</b><span>'+esc(j.company)+' · '+esc(j.loc)+' · for Rank '+j.ranks.join(', ')+(j.ref?' · you can refer':'')+'</span></div><div class="acts"><a class="btn sm" href="jobs.html?'+p+'">View</a></div></li>').join('')
+   :'<li class="empty">You haven’t shared a job yet. Members at every rank can share openings.</li>';
+ const n=sj.filter(j=>j.ranks.includes(r)&&j.acct!==ACCT).length+({1:2,2:4,3:6,4:4}[r]);$('jobsN').textContent=n}
 /* jobs */
 if(me.prefs&&me.prefs.role)document.querySelector('#jobs .ph p').textContent='Shared by seniors. You’re looking for '+me.prefs.role+' roles in '+me.prefs.locations+'.';
 $('jobList').innerHTML=JOBS[r].map(j=>'<li class="item"><div class="tx"><b>'+esc(j[0])+'</b><span>'+esc(j[1])+'</span><span style="margin-top:4px"><span class="tag" style="background:#FFC233">For '+esc(j[2])+'</span></span></div><div class="acts"><button type="button" class="btn y sm" data-job="'+esc(j[0])+'">Ask for referral</button></div></li>').join('');
@@ -547,6 +560,32 @@ const spy=()=>{if(Date.now()<lock)return;
 addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
 setOn(links[0]);
 }
+</script>
+
+<!-- WhatsApp help button -->
+<style>
+/* WhatsApp help button */
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
+.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
+.wa a:hover{transform:translate(-2px,-2px)}
+.wa svg{width:32px;height:32px}
+.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
+.wa .tip.on{opacity:1;transform:none;pointer-events:auto}
+.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
+@keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
+</style>
+<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
+<a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
+<script>
+{/* support WhatsApp number (country code + number, digits only) */
+const SUPPORT_WA='917666555854';
+const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
+g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
+const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
+const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
+if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
+g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
 </script>
 </body>
 </html>

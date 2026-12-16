@@ -12,9 +12,12 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 | `dashboard.html` | Member dashboard: photo with a LinkedIn-style rank ribbon (shows MENTOR and a medal once earned), profile completion %, Learn benefits (meetups, 1-to-1 sessions, courses), seniors, events, jobs, and Earn at the bottom: requests, classes and the Mentor badge (10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert; Rank 1 members see the review queue) |
 | `admin.html` | Admin panel for the club team (button below the login card): summary, members by rank, searchable members table, member details with rank change, rank claims to approve or reject, CSV download. On the real site it must sit behind an admin login |
 | `courses.html` | Member courses: 5 courses free with membership (video, mark completed, claim a printable certificate) and 5 advanced paid versions (Buy course ₹500 unlocks them) |
+| `jobs.html` | Jobs for you: openings shared by members, filtered to the member's rank by default, with search, type, location and referral filters; Apply or Ask for referral; Share a job with a link, image or document |
 
 Each member gets a 9-character member ID (capital letters and numbers, no 0/O or 1/I) the first time they log in.
 In this sample it's made in the browser; the real site should make it on the server and check it's not already used.
+
+A floating WhatsApp button (with a "Need any help?" bubble) opens a chat with support. The number is `SUPPORT_WA` near the end of each page.
 
 This is a sample version. Forms, payment and log in don't send or store anything on a server.
 Sample members and their data are made up.
