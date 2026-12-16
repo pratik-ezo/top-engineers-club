@@ -322,7 +322,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </ol>
 </div>
 <div class="cps" id="cps"></div>
-<div class="acts"><button type="button" class="btn sm" id="cpAll">📋 Copy everything</button><a class="btn b sm" id="liOpen" href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener">Open my LinkedIn profile ↗</a><button type="button" class="btn g sm" id="liDone">✓ I’ve added it</button></div>
+<div class="acts"><a class="btn b sm" id="liOpen" href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener">Open my LinkedIn profile ↗</a></div>
 <p class="yrs" id="liMsg" role="status" style="margin-top:8px"></p>
 </div>
 <p style="margin-top:22px"><a class="btn y" id="toDash" href="dashboard.html">Go to my dashboard →</a></p>
@@ -631,15 +631,12 @@ const liText=()=>{const sv=saved||store.get(PKEY)||{};const r=st.rank||4;const n
   return[['Organization','Top Engineers Club'],['Role',ROLE[r]],['Cause','Education'],['Currently volunteering','Yes, tick the box'],['Start date',MONTHS[now.getMonth()]+' '+now.getFullYear()],['Description',desc]]};
 const drawLi=()=>{const t=liText();
   $('cps').innerHTML=t.map((x,i)=>'<div class="cp"><div class="tx"><p class="k">'+x[0]+'</p><p class="v'+(x[0]==='Description'?' long':'')+'">'+esc(x[1])+'</p></div>'+(i===3?'':'<button type="button" data-cp="'+i+'" aria-label="Copy '+x[0]+'">Copy</button>')+'</div>').join('');
-  const sv=saved||store.get(PKEY)||{};const u=sv.profile&&sv.profile.linkedinUrl;$('liOpen').href=u&&/linkedin\.com\/in\//.test(u)?(/^http/.test(u)?u:'https://'+u):'https://www.linkedin.com/in/me/';
-  $('liMsg').textContent=st.liAdded?'✅ Thanks! Your LinkedIn now shows Top Engineers Club.':'';$('liDone').hidden=!!st.liAdded};
+  const sv=saved||store.get(PKEY)||{};const u=sv.profile&&sv.profile.linkedinUrl;$('liOpen').href=u&&/linkedin\.com\/in\//.test(u)?(/^http/.test(u)?u:'https://'+u):'https://www.linkedin.com/in/me/';};
 const copy=async(txt,btn)=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
   const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(x){}ta.remove()}
   if(btn){const o=btn.textContent;btn.textContent=ok?'Copied ✓':'Select it';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1800)}
   if(!ok)$('liMsg').textContent='Your browser blocked copying. Press and hold the text to select and copy it.'};
 $('cps').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(liText()[+b.dataset.cp][1],b)});
-$('cpAll').addEventListener('click',e=>copy(liText().map(x=>x[0]+': '+x[1]).join('\n\n'),e.currentTarget));
-$('liDone').addEventListener('click',()=>{st.liAdded=true;save();drawLi()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
   document.querySelectorAll('.tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('.hsteps').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
