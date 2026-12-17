@@ -19,7 +19,7 @@ const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-
   return Math.round(c.filter(Boolean).length/c.length*100)};
 const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
 const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&(st.paid||st.rankDone))}catch(e){return false}};
-const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
+const dashFor=acct=>'explorer.html'+(acct==='me'?'':'?rank='+acct)+'#home';
 /* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
    switching login puts the previous member's data aside and brings back the new member's data. */
 const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req','tec-li'];
@@ -64,7 +64,7 @@ const liSave=o=>{try{localStorage.setItem('tec-li',JSON.stringify(o))}catch(e){}
 const liOk=v=>/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i.test(String(v||'').trim());
 /* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
 /* Rules, all in one place: change the numbers here */
-const CLUB={FEE:2000,MENTOR:4000,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
+const CLUB={FEE:1999,MENTOR:3999,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
 /* Plans: Free is Rs 0. Member and Mentor are yearly. The rank discount is bigger for juniors (up to Rs 1,000). */
 const PLANS={member:{name:'Member',base:CLUB.FEE},mentor:{name:'Mentor',base:CLUB.MENTOR}};
 const RANK_DISC={4:1000,3:750,2:500,1:250};
@@ -126,7 +126,10 @@ const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('r
   const go=u=>{document.documentElement.style.visibility='hidden';location.replace(u)};
   if(sample){if(!demoOn())go('login.html?team=1');return}
   if(!loginGet()){go('login.html');return}
-  if(page==='onboarding')return;
+  if(page==='setup')return;
   if(!hasPaid('me')){go('explorer.html');return}
-  if(!setupDone('me')){go('onboarding.html');return}
-  if(!q.get('me'))go(page+'.html?me=1'+(page==='dashboard'?'#home':''))};
+  if(!setupDone('me')){go('explorer.html#setup');return}
+  if(!q.get('me'))go(page+'.html?me=1'+(page==='dash'?'#home':''))};
+
+/* when a page is shown inside the member page (explorer.html), hide its own header */
+try{if(self!==top){const st=document.createElement('style');st.textContent='body>header,header.top,body>.top,body>footer,.back{display:none!important}';document.head.appendChild(st);document.documentElement.classList.add('emb')}}catch(e){}

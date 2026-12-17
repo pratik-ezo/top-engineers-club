@@ -233,3 +233,5 @@ header .btn.press{animation-duration:2.8s}
 header .btn.press::before{inset:-2px}
 .btn.press.onblue::before{border-color:#fff}
 .btn.press.onblue .tapi{fill:#fff}
+/* members section: trim a little on short screens so it stays one screen */
+@media(max-height:800px){#members .shead,.rowsS .shead{margin-bottom:10px}#members .mc,#rowsA .mc{min-height:140px}#members .mc .av2,#rowsA .mc .av2{width:54px;height:54px}}

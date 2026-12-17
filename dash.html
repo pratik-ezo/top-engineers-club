@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
-<script>gateMember('dashboard')</script>
+<script>gateMember('dash')</script>
 <style>
 :root{color-scheme:light;--bg:#FFF8EC;--card:#fff;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--navy:#16181F}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -204,8 +204,8 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="hAv"></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"></p>
-<a id="mEdit" href="onboarding.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Edit my profile</a>
-<a id="mPrefs" href="onboarding.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#target"/></svg> Photo, rank and career preferences</a>
+<a id="mEdit" href="setup.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Edit my profile</a>
+<a id="mPrefs" href="setup.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#target"/></svg> Photo, rank and career preferences</a>
 <button type="button" id="mOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button>
 </div></div>
 </div></header>
@@ -218,7 +218,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="box welcome rv"><div class="wgrid">
 <div class="pcol">
 <div class="frame" id="frame" role="img"></div>
-<div class="comp"><p class="cp1"><b id="compPct"></b> profile complete</p><div class="cbar"><i id="compFill"></i></div><p class="cmiss" id="compMiss"></p><a class="btn sm b" id="compBtn" href="onboarding.html">Complete my profile →</a></div>
+<div class="comp"><p class="cp1"><b id="compPct"></b> profile complete</p><div class="cbar"><i id="compFill"></i></div><p class="cmiss" id="compMiss"></p><a class="btn sm b" id="compBtn" href="setup.html">Complete my profile →</a></div>
 </div>
 <div class="tcol">
 <p class="mute" id="today"></p>
@@ -387,7 +387,7 @@ const me=ME[r],up=r-1,down=r+1;
    Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
    server should make the ID and check it isn't already used. */
 const MID=memberId(new URLSearchParams(location.search).get('me')?'me':r);
-/* details approved in onboarding (onboarding.html) replace the sample name and role */
+/* details approved in onboarding (setup.html) replace the sample name and role */
 try{const pf=JSON.parse(localStorage.getItem('tec-profile-'+(new URLSearchParams(location.search).get('me')?'me':r)));
   if(pf&&pf.name){me.name=pf.name;me.ini=(pf.name[0]+((pf.last||'')[0]||'')).toUpperCase();if(pf.role)me.role=pf.role+(pf.years?' · '+pf.years+' years':'')}
   if(pf&&pf.photo&&/^data:image\//.test(pf.photo))me.photo=pf.photo;
@@ -403,7 +403,7 @@ const avatar=(ini,col)=>'<span class="av" style="background:'+col+'">'+esc(ini)+
 /* header + welcome */
 $('hAv').textContent=me.ini;$('avBtn').style.background=COL[r];
 if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent='';$('hAv').appendChild(im)}
-{const isMe=new URLSearchParams(location.search).get('me');const base='onboarding.html?'+(isMe?'':'rank='+r+'&');
+{const isMe=new URLSearchParams(location.search).get('me');const base='setup.html?'+(isMe?'':'rank='+r+'&');
  $('mEdit').href=base+'step=1';$('mPrefs').href=base+'step=2';
  $('avWho').innerHTML='<b>'+esc(me.name)+'</b>ID '+MID+' · Rank '+r+'<br>Edit your details any time';
  const menu=$('avMenu'),mb=$('avBtn');const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
@@ -569,7 +569,7 @@ $('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=
  const ok=checks.filter(c=>c[1]).length,pct=Math.round(ok/checks.length*100),miss=checks.filter(c=>!c[1]).map(c=>c[0]);
  $('compPct').textContent=pct+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('compFill').style.width=pct+'%'}));
  $('compMiss').textContent=miss.length?'Add: '+miss.join(', '):'Your profile is complete.';
- const base='onboarding.html?'+(isMe?'':'rank='+r+'&');
+ const base='setup.html?'+(isMe?'':'rank='+r+'&');
  const photoSide=miss.some(m=>['Photo','Career preferences','Email and WhatsApp','Resume'].includes(m));
  $('compBtn').href=base+'step='+(photoSide?2:1);$('compBtn').hidden=!miss.length;
  self.COMP={pct,miss,href:base+'step='+(photoSide?2:1)}}

@@ -46,8 +46,9 @@ jobs board, admin panel and WhatsApp help button. Member ID at first login.
 |---|---|
 | `index.html` | Public website: ranks, 5-second quiz, benefits, members, events, FAQ, apply form |
 | `login.html` | Member log in (sample). Pick a sample member to preview |
-| `onboarding.html` | After log in, 4 steps: 1 payment; 2 complete profile from LinkedIn (with pincode); 3 photo, career preferences (location, role, CTC, years, email, WhatsApp with country code, optional resume) and rank (approve or raise a claim); 4 add Top Engineers Club to LinkedIn as volunteer experience (copy-ready text and how-to), then open the dashboard. Finished steps can be reopened, and the profile icon lets members edit details any time |
-| `dashboard.html` | Member dashboard: photo with a LinkedIn-style rank ribbon (shows MENTOR and a medal once earned), profile completion %, Learn benefits (meetups, 1-to-1 sessions, courses), seniors, events, jobs, and Earn at the bottom: requests, classes and the Mentor badge (10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert; Rank 1 members see the review queue) |
+| `explorer.html` | The one member page: a left menu with the free Explorer, setup and dashboard shown inside it (it picks what to show from the member's state). `free.html`, `setup.html` and `dash.html` are its parts. |
+| `setup.html` | After log in, 4 steps: 1 payment; 2 complete profile from LinkedIn (with pincode); 3 photo, career preferences (location, role, CTC, years, email, WhatsApp with country code, optional resume) and rank (approve or raise a claim); 4 add Top Engineers Club to LinkedIn as volunteer experience (copy-ready text and how-to), then open the dashboard. Finished steps can be reopened, and the profile icon lets members edit details any time |
+| `dash.html` | Member dashboard: photo with a LinkedIn-style rank ribbon (shows MENTOR and a medal once earned), profile completion %, Learn benefits (meetups, 1-to-1 sessions, courses), seniors, events, jobs, and Earn at the bottom: requests, classes and the Mentor badge (10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert; Rank 1 members see the review queue) |
 | `admin.html` | Admin panel for the club team (button below the login card): summary, members by rank, searchable members table, member details with rank change, rank claims to approve or reject, CSV download. On the real site it must sit behind an admin login |
 | `courses.html` | Member courses: 5 courses free with membership (video, mark completed, claim a printable certificate) and 5 advanced paid versions (Buy course ₹500 unlocks them) |
 | `jobs.html` | Jobs for you: openings shared by members, filtered to the member's rank by default, with search, type, location and referral filters; Apply or Ask for referral; Share a job with a link, image or document |
@@ -67,7 +68,7 @@ Step 1 of onboarding reads a member's public LinkedIn profile with the Apify act
 small proxy, not Apify directly:
 
 1. Deploy `api/linkedin-proxy.worker.js` as a Cloudflare Worker (steps are at the top of the file).
-2. Put the worker's URL in `PROFILE_API` near the top of the script in `onboarding.html`.
+2. Put the worker's URL in `PROFILE_API` near the top of the script in `setup.html`.
 
 Until then, onboarding shows sample profile data. In the sample, a link ending in `/in/error` shows what
 happens when a profile can't be read: the member is asked to fill in the form by hand.
@@ -81,7 +82,7 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
 - **Join free:** `login.html?explorer=1` asks for a name and a WhatsApp number (demo code 123456) and opens `explorer.html`.
 - **Email or Google login without a phone number:** opens `explorer.html` with the content locked until a WhatsApp number is added and checked.
 - **What Explorers get:** pick a rank, see event dates, register for open talks (`open:true` in `assets/events-data.js`), preview 3 jobs, join the AI tools waiting list. Meetups, applying for jobs, courses, referrals and the wallet are for paid members.
-- **Becoming a member:** the Explorer page links to `onboarding.html`. Anyone who has paid, or finished setup, skips the Explorer page.
+- **Becoming a member:** the Explorer page links to `setup.html`. Anyone who has paid, or finished setup, skips the Explorer page.
 - **Shared code:** `exGet`/`exSave`, `hasPaid`, `signOut`, `quizRankGet`/`quizRankSet` and `RANK_INFO` are in `assets/site.js`.
 
 ## Legal pages
@@ -92,7 +93,7 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
 
 - **Free** ₹0 (job portal with apply links, a free online seminar, WhatsApp channel, rank check). **Member** ₹2,000 a year. **Mentor** ₹4,000 a year, for Rank 3, 2 and 1 after approval.
 - **Rank discount** (`RANK_DISC` in `assets/site.js`): Rank 4 ₹1,000, Rank 3 ₹750, Rank 2 ₹500, Rank 1 ₹250. A friend's referral code takes another ₹100 off. Prices come from `planPrice(plan, rank, ref)`.
-- **Flow:** the visitor picks a rank and a plan on `plans.html` (saved as `tec-plan-pick`), joins free, then pays in `onboarding.html` step 1. The plan, amount and date are saved with the member's setup (`st.plan`, `st.paidAmt`, `st.paidOn`).
+- **Flow:** the visitor picks a rank and a plan on `plans.html` (saved as `tec-plan-pick`), joins free, then pays in `setup.html` step 1. The plan, amount and date are saved with the member's setup (`st.plan`, `st.paidAmt`, `st.paidOn`).
 - **Billing view:** paid members see their plan, amount, receipt and renewal date on `plans.html`, and can ask to upgrade Member to Mentor (+₹2,000).
 - Seminar topics and sample events are in `assets/events-data.js`.
 

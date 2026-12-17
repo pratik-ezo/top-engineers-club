@@ -97,6 +97,22 @@ details p{padding:0 0 16px;color:var(--mute)}
 .fine{text-align:center;color:var(--mute);font-size:14px;margin-top:14px}
 @media(max-width:900px){.pcs{grid-template-columns:minmax(0,1fr);max-width:480px;margin-inline:auto}.pc.rec{order:-1}}
 </style>
+<style id="fitp">
+/* one screen: desktop compact, phone swipe */
+html,body{min-height:100svh}
+.wrap.pp{min-height:calc(100svh - 74px);padding:14px 0 18px;gap:14px;justify-content:center}
+.pph h1{margin:4px 0 4px;font-size:clamp(28px,4vw,40px)}.pph .mute{margin:0}
+.pc{padding:16px 20px;gap:8px}.pc ul{gap:7px;font-size:15px;margin-top:4px}.pt{margin:2px 0 0;font-size:clamp(18px,2vw,22px)}
+.pc .btn{min-height:46px}.pr b{font-size:clamp(28px,3vw,34px)}.pr{margin:0}
+.fine{margin:0;text-align:center;font-size:13px}
+@media(max-width:900px){
+ .wrap.pp{padding:10px 0 14px;gap:10px;justify-content:flex-start}.pcs::after{content:"";flex:0 0 1px}
+ .pcs{display:flex!important;max-width:none!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+ .pcs .pc{flex:0 0 82%;scroll-snap-align:center;order:0!important}
+ .pc.rec{order:0!important}
+ .pc ul{font-size:14.5px;gap:6px}.pc{padding:14px 16px}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -126,14 +142,14 @@ if(!ref&&incomingRef())ref=incomingRef();
 if(plan==='mentor'&&rank&&!mentorOk(rank))plan='member';
 const save=()=>pickSet({plan,rank,ref});
 const R=n=>rupee(n);
-if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashFor('me'):'onboarding.html'):'explorer.html'}
+if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashFor('me'):'explorer.html#setup'):'explorer.html'}
 const ic=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const li=(n,t)=>'<li>'+ic(n)+'<span>'+t+'</span></li>';
 /* plans: fixed yearly prices; every button goes to the free join page */
 const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
   const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
   const price=n=>'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>';
-  const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?'onboarding.html':'login.html?explorer=1')+'" data-plan="'+p+'">'+label+'</a>';
+  const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?'explorer.html#setup':'login.html?explorer=1')+'" data-plan="'+p+'">'+label+'</a>';
   $('plans').innerHTML=
    card('Free','Try the club',price(0),
      paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="explorer.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
-<script>gateMember('onboarding')</script>
+<script>gateMember('setup')</script>
 <style>
 :root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--red:#C0261B}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -184,7 +184,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <p class="who" id="avWho"><b>My account</b>Edit your details any time</p>
 <button type="button" data-go="1"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Edit my profile</button>
 <button type="button" data-go="2"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#camera"/></svg> Photo, rank and preferences</button>
-<a href="dashboard.html" id="mDash"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> My dashboard</a>
+<a href="dash.html" id="mDash"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> My dashboard</a>
 <button type="button" id="mOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button>
 </div></div>
 </div></div>
@@ -337,7 +337,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="acts"><a class="btn b sm" id="liOpen" href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener">Open my LinkedIn profile ↗</a></div>
 <p class="yrs" id="liMsg" role="status" style="margin-top:8px"></p>
 </div>
-<p style="margin-top:22px"><a class="btn b" id="toDash" href="dashboard.html">Go to my dashboard →</a></p>
+<p style="margin-top:22px"><a class="btn b" id="toDash" href="dash.html">Go to my dashboard →</a></p>
 </section>
 </div></main>
 
@@ -590,7 +590,7 @@ const draw=()=>{
   drawMe();
   if(st.rankDone)drawLi();
   if(st.rankDone){$('dS').textContent=st.claim?'Your claim for Rank '+st.claim.rank+' is with our team. We’ll message you within 2 working days. Until then you’re in Rank '+st.rank+' · '+WHO[st.rank]+'.':'Your profile and rank are approved. You’re in Rank '+st.rank+' · '+WHO[st.rank]+'.';
-    $('toDash').href='dashboard.html?rank='+st.rank+(isDemo?'':'&me=1')}
+    $('toDash').href='dash.html?rank='+st.rank+(isDemo?'':'&me=1')}
 };
 /* ---------- last step: LinkedIn volunteer experience ---------- */
 const ROLE={1:'Industry Expert & Mentor (Rank 1)',2:'Senior Mentor (Rank 2)',3:'Mentor (Rank 3)',4:'Member (Rank 4)'};
@@ -622,7 +622,7 @@ const drawMe=()=>{const sv=saved||store.get(PKEY)||{};const pic=photo||sv.photo;
   $('avBtn').style.background=COL[st.rank||4];
   $('avWho').innerHTML='<b>'+esc(nm?nm+' '+(sv.last||''):'My account')+'</b>'+'ID '+MID+(st.rank&&st.approved?' · Rank '+st.rank:'')+'<br>Edit your details any time';
   $('avMenu').querySelectorAll('[data-go]').forEach(b=>b.disabled=!can(+b.dataset.go));
-  const d=$('mDash');d.hidden=!st.rankDone;d.href='dashboard.html?rank='+st.rank+(isDemo?'':'&me=1')};
+  const d=$('mDash');d.hidden=!st.rankDone;d.href='dash.html?rank='+st.rank+(isDemo?'':'&me=1')};
 const menu=$('avMenu'),mb=$('avBtn');
 const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
 mb.addEventListener('click',e=>{e.stopPropagation();setMenu(menu.hidden)});

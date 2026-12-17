@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer · Top Engineers Club</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<script src="assets/jobs-data.js"></script>
+<script src="assets/events-data.js"></script>
+<style>
+:root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}.mute{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:2.5px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
+.logo i{width:38px;height:38px;border-radius:12px;background:#16181F;display:grid;place-items:center}
+.tr{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font:700 16px var(--f);border:2.5px solid #16181F;cursor:pointer;color:#fff;background:var(--blue);box-shadow:4px 4px 0 #16181F;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
+.btn.w{background:#fff;color:#16181F}.btn.sm{min-height:44px;padding:0 16px;font-size:15px;box-shadow:3px 3px 0 #16181F}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.wrap{width:min(1080px,100% - 40px);margin:0 auto;padding:28px 0 90px;display:flex;flex-direction:column;gap:28px}
+.stack{display:flex;flex-direction:column;gap:28px}
+.box{background:#fff;border:2.5px solid #16181F;border-radius:22px;box-shadow:6px 6px 0 #16181F;padding:clamp(18px,3vw,28px)}
+.tag{display:inline-block;font:700 13px var(--f);background:#16181F;color:#fff;border-radius:999px;padding:5px 12px}
+.sec h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:6px}.sec>.mute{margin-bottom:16px}
+.hello{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--blue);color:#fff}
+.hello h1{font-size:clamp(30px,4.6vw,46px);margin:12px 0 10px}.hello p{color:#E3EBFF}
+.hello .tag{background:#fff;color:#16181F}
+.up{background:#fff;color:#16181F;border-radius:18px;border:2.5px solid #16181F;padding:18px;display:flex;flex-direction:column;gap:6px}
+.up b{font:700 34px/1 'Space Grotesk',sans-serif}.up small{color:var(--mute);font-size:14px}
+@media(max-width:820px){.hello{grid-template-columns:minmax(0,1fr)}}
+label{font-size:14px;font-weight:700;display:block;margin:12px 0 6px}
+input{font:16px var(--f);min-height:50px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:180px}
+.msg{background:#EEF2FF;border:2px dashed #16181F;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
+.gate{background:#FFF1C9}
+.gate h2{font-size:26px;margin-bottom:6px}
+.lock{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+.rk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.rk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rk4 button{border:2.5px solid #16181F;border-radius:18px;padding:14px;text-align:left;font:inherit;color:#16181F;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:3px 3px 0 #16181F;min-height:96px;transition:transform .15s}
+.rk4 button:hover{transform:translate(-2px,-2px)}
+.rk4 b{font:700 20px 'Space Grotesk',sans-serif}.rk4 span{font-size:14px}
+.rk4 button[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:3px}
+.pick{margin-top:14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:#fff;border:2.5px solid #16181F;border-radius:20px;box-shadow:4px 4px 0 #16181F;padding:18px;display:flex;flex-direction:column;gap:10px}
+.ev{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:start}
+.dt{background:var(--blue);color:#fff;border:2.5px solid #16181F;border-radius:14px;text-align:center;padding:8px 2px}
+.dt b{display:block;font:700 28px/1 'Space Grotesk',sans-serif}.dt span{font-size:13px;font-weight:700}
+.card h3{font-size:18px}.card .sub{font-size:14px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;border:2px solid #16181F;border-radius:999px;padding:2px 10px;background:#fff}
+.chip.free{background:#D8F5E8}.chip.mem{background:#EEF2FF}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.lk{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--mute);min-height:44px}
+.soon{background:#EEF2FF;display:grid;gap:16px}
+.soon ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.soon li{background:#fff;border:2.5px solid #16181F;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.soon li b{display:flex;gap:8px;align-items:center}.soon li span{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:2px solid #E3DCCD;vertical-align:top}
+th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
+.yes{color:#0E8A55;font-weight:700}.no{color:#8A8F9C}
+.cta{margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:520px){.top{padding:10px 14px}.logo span{display:none}}
+.libox .lihd{display:flex;gap:14px;align-items:flex-start}.libox h2{margin:0 0 4px}.libox form{margin-top:12px}
+.libox .inb{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#0A66C2;color:#fff;font:800 20px Arial,sans-serif;border:2.5px solid #16181F}
+.libox .lnk{background:none;border:0;min-height:44px;font:600 14px var(--f);color:inherit;text-decoration:underline;cursor:pointer}.libox.on{background:#EAF3FC}.libox.on .lnk{padding-left:54px}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
+<div class="tr"><a class="btn sm" href="plans.html" id="upTop">See plans</a><button type="button" class="btn sm w" id="out"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button></div>
+</header>
+<main class="wrap">
+
+<section class="box hello" aria-labelledby="hi">
+<div><span class="tag">Free plan</span><h1 id="hi">Welcome</h1>
+<p>You’re on the Free plan. Browse and apply for jobs, join the free seminar, and open the WhatsApp channel. Upgrade when you want a senior to guide you.</p></div>
+<div class="up"><b><span style="font-size:18px;font-weight:600">from </span><span data-rupee="LOWEST">₹1,000</span></b><span style="font-weight:700">a year for Member, after your rank discount</span><small id="upRef">Full refund in the first 7 days.</small><a class="btn sm" href="plans.html" id="upBtn">See plans</a></div>
+</section>
+
+<section class="box" id="picked" hidden style="background:#E9FBF2"></section>
+
+<section class="box libox" id="liBox" aria-labelledby="lih">
+<div class="lihd"><span class="inb" aria-hidden="true">in</span><div><h2 id="lih">Connect your LinkedIn</h2><p class="mute" id="liTxt">We use it to check your rank and fill your profile when you become a member. We never post for you.</p></div></div>
+<form id="liF" novalidate><div class="row"><input id="liIn" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name" aria-label="LinkedIn profile link"><button class="btn" type="submit" style="background:#0A66C2">Connect</button></div><p class="msg" id="limsg" role="status" hidden></p></form>
+<p id="liDone" hidden><button type="button" class="lnk" id="liChg">Change link</button></p>
+</section>
+
+<section class="box gate" id="gate" hidden aria-labelledby="gh">
+<h2 id="gh">Add your WhatsApp number to unlock Explorer</h2>
+<p class="mute">It’s free. We use the number to send you seminar links and to keep the club to real people.</p>
+<form id="pf" novalidate>
+<label for="ph">WhatsApp number</label>
+<div class="row"><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"><button class="btn" type="submit">Send code</button></div>
+</form>
+<form id="cf" novalidate hidden>
+<label for="cd">Enter the 6-digit code</label>
+<div class="row"><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="letter-spacing:.4em;font-weight:700"><button class="btn" type="submit">Unlock</button></div>
+<p class="mute" style="font-size:14px;margin-top:8px">Demo website: use code <b>123456</b>.</p>
+</form>
+<p class="msg" id="gmsg" role="status" hidden></p>
+</section>
+
+<div id="content" class="stack">
+
+<section class="sec" aria-labelledby="rh">
+<h2 id="rh">Your rank</h2>
+<p class="mute">Ranks match you with seniors one step ahead. Pick the one that fits you today. We confirm it from your LinkedIn when you join.</p>
+<div class="rk4" id="rk4"></div>
+<p class="pick" id="pick" role="status"></p>
+</section>
+
+<section class="sec" aria-labelledby="eh">
+<h2 id="eh">Coming up</h2>
+<p class="mute">Open talks are free. Meetups and practice evenings are for Member and Mentor plans.</p>
+<div class="grid" id="evs"></div>
+<p class="msg" id="emsg" role="status" hidden></p>
+<p class="mute" style="font-size:14px;margin-top:10px">Example events. Real dates are shared when the club opens.</p>
+</section>
+
+<section class="sec" aria-labelledby="jh">
+<h2 id="jh">Jobs for your rank</h2>
+<p class="mute" id="jsub">Every opening members share.</p>
+<div class="grid" id="jobs"></div>
+<p class="mute" style="font-size:14px;margin-top:10px">Example jobs.</p>
+</section>
+
+<section class="sec" aria-labelledby="sh">
+<h2 id="sh">A free online seminar</h2>
+<p class="mute">Learn from seniors in industry. We send the link on WhatsApp before each seminar.</p>
+<div class="grid" id="sem"></div>
+<p class="mute" style="font-size:14px;margin-top:10px" id="semNote"></p>
+</section>
+
+<section class="box sec" aria-labelledby="wh" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div><h2 id="wh">WhatsApp channel</h2><p class="mute" style="margin:6px 0 0">Job alerts, seminar links and career tips, straight on your phone.</p></div>
+<a class="btn" target="_blank" rel="noopener" href="https://wa.me/917666555854?text=Hi%2C%20please%20add%20me%20to%20the%20Top%20Engineers%20Club%20WhatsApp%20channel.">Ask to join the channel</a>
+</section>
+
+<section class="box soon sec" aria-labelledby="ah">
+<div><span class="chip">Coming soon</span><h2 id="ah" style="margin-top:10px">AI tools for your career</h2><p class="mute" style="margin:0">Built for engineers and free for Explorers when they launch. Tell us you’re interested and we’ll message you on WhatsApp.</p></div>
+<ul>
+<li><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#file"/></svg>Resume check</b><span>Upload your resume and get fixes for your rank and your field.</span></li>
+<li><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg>Career roadmap</b><span>The skills and steps to reach the next rank, for your branch.</span></li>
+<li><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mic"/></svg>Mock interview</b><span>Practise questions and get feedback before the real thing.</span></li>
+</ul>
+<div><button type="button" class="btn" id="aiBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#bot"/></svg><span id="aiTxt">Tell me when it’s ready</span></button></div>
+</section>
+
+<section class="box sec" aria-labelledby="ch">
+<h2 id="ch">Free and paid plans</h2>
+<p class="mute">Start free. Pay only when you want a senior to guide you. <a href="plans.html" style="color:var(--blue);font-weight:700">Compare all plans</a></p>
+<table><thead><tr><th scope="col">What you get</th><th scope="col" class="c">Free<br>₹0</th><th scope="col" class="c">Member<br>from <span data-rupee="LOWEST">₹1,000</span> a year</th></tr></thead><tbody id="cmp"></tbody></table>
+<div class="cta"><a class="btn" href="plans.html" id="upBtn2">See plans and my price <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><span class="mute" style="font-size:15px">Check your rank for up to ₹1,000 off. Full refund within 7 days.</span></div>
+</section>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let login='';try{login=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}
+if(!login){top.location.replace('login.html?explorer=1')}
+
+let ex=exGet()||{name:'',phone:phoneOf(login),since:new Date().toISOString().slice(0,10)};
+if(!ex.phone&&phoneOf(login))ex.phone=phoneOf(login);exSave(ex);
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const say=(el,t)=>{el.hidden=!t;el.textContent=t||''};
+const lockSvg='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>';
+let rank=quizRankGet();
+
+$('hi').textContent='Welcome'+(ex.name?', '+ex.name:'');
+{const r=incomingRef();if(r)$('upRef').textContent='Friend’s code '+r+' saves you '+rupee(CLUB.REF_DISCOUNT)+' more.'}
+
+/* LinkedIn: asked right after login; can be added or changed here */
+const drawLi=()=>{const l=liGet(),on=!!(l&&l.url);$('liF').hidden=on;$('liDone').hidden=!on;$('lih').textContent=on?'LinkedIn connected ✓':'Connect your LinkedIn';
+  $('liTxt').textContent=on?l.url.replace(/^https?:\/\/(www\.)?/,'')+'. We use it to check your rank and fill your profile when you become a member.':'We use it to check your rank and fill your profile when you become a member. We never post for you.';
+  $('liBox').classList.toggle('on',on)};
+$('liF').addEventListener('submit',e=>{e.preventDefault();const v=$('liIn').value.trim();
+  if(!liOk(v)){say($('limsg'),'Paste your profile link. It looks like https://www.linkedin.com/in/your-name');return}
+  liSave({url:/^http/i.test(v)?v:'https://'+v,at:new Date().toISOString().slice(0,10)});say($('limsg'),'');drawLi()});
+$('liChg').addEventListener('click',()=>{const l=liGet();$('liIn').value=l?l.url:'';$('liF').hidden=false;$('liDone').hidden=true;$('liIn').focus()});
+drawLi();
+/* phone gate */
+const unlocked=()=>!!ex.phone;
+const applyLock=()=>{const on=unlocked();$('gate').hidden=on;$('content').classList.toggle('lock',!on);if(on)$('content').removeAttribute('inert');else $('content').setAttribute('inert','')};
+let pend='';
+$('pf').addEventListener('submit',e=>{e.preventDefault();const d=phoneOf($('ph').value.replace(/[\s()-]/g,'').replace(/^\+?91/,''));
+  if(!d){say($('gmsg'),'Enter a 10-digit Indian mobile number.');return}pend=d;say($('gmsg'),'We sent a code to +91 '+d.slice(0,5)+' '+d.slice(5)+' on WhatsApp.');$('pf').hidden=true;$('cf').hidden=false;$('cd').focus()});
+$('cd').addEventListener('input',()=>{$('cd').value=$('cd').value.replace(/\D/g,'').slice(0,6)});
+$('cf').addEventListener('submit',e=>{e.preventDefault();if($('cd').value!=='123456'){say($('gmsg'),'That code is not right. Try again.');return}
+  ex.phone=pend;exSave(ex);say($('gmsg'),'');applyLock();$('hi').scrollIntoView({block:'start'})});
+
+/* rank picker */
+const drawRank=()=>{$('rk4').innerHTML=[4,3,2,1].map(k=>{const r=RANK_INFO[k];return'<button type="button" data-k="'+k+'" aria-pressed="'+(rank===k)+'" style="background:'+r[2]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span></button>'}).join('');
+  $('pick').innerHTML=rank?'<b>You picked '+RANK_INFO[rank][0]+'.</b> Events and jobs below are for your rank. Not sure? <a href="index.html#find" style="color:var(--blue);font-weight:700">Take the 5 second quiz</a>.':'Pick a rank to see events and jobs for you. Not sure? <a href="index.html#find" style="color:var(--blue);font-weight:700">Take the 5 second quiz</a>.'};
+$('rk4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rank=+b.dataset.k;quizRankSet(rank);drawRank();drawEv();drawJobs()});
+
+/* events */
+let going=lsGet('tec-xevents',[]);
+const drawEv=()=>{const list=TEC_EVENTS.filter(e=>!rank||e.ranks.includes(rank));
+  $('evs').innerHTML=(list.length?list:TEC_EVENTS).map(e=>{const d=tecDay(e.d),on=going.includes(e.id);
+   return'<article class="card"><div class="ev"><div class="dt"><b>'+d.n+'</b><span>'+d.m+'</span></div><div><h3>'+esc(e.t)+'</h3><p class="sub">'+esc(e.place)+'<br>'+esc(e.who)+'</p></div></div>'
+   +'<div class="chips"><span class="chip '+(e.open?'free':'mem')+'">'+(e.open?'Open talk · free':'Members only')+'</span><span class="chip">'+e.left+' of '+e.seats+' seats left</span></div>'
+   +(e.open?'<button type="button" class="btn sm'+(on?' w':'')+'" data-go="'+e.id+'">'+(on?'Seat saved · cancel':'Register free')+'</button>':'<a class="lk" href="#ch">'+lockSvg+' Join to attend</a>')+'</article>'}).join('')};
+$('evs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go,ev=TEC_EVENTS.find(x=>x.id===id);
+  if(going.includes(id)){going=going.filter(x=>x!==id);say($('emsg'),'Seat cancelled.')}else{going.push(id);say($('emsg'),'Seat saved for “'+ev.t+'”. We’ll send the link on WhatsApp the day before.')}
+  lsSet('tec-xevents',going);drawEv()});
+
+/* jobs: free members see every opening and apply by the company's link */
+const WA='https://wa.me/917666555854?text=';
+const drawJobs=()=>{const all=TEC_SAMPLE_JOBS.filter(j=>!rank||j.ranks.includes(rank));
+  $('jsub').textContent=all.length+' openings'+(rank?' for '+RANK_INFO[rank][0]:'')+'. Apply with one tap. Referrals from seniors are part of the Member plan.';
+  $('jobs').innerHTML=all.map(j=>'<article class="card"><h3>'+esc(j.title)+'</h3><p class="sub">'+esc(j.company)+' · '+esc(j.loc)+'</p><div class="chips"><span class="chip">'+esc(j.type)+'</span>'+(j.ref?'<span class="chip mem">Referral: Member plan</span>':'')+'</div><p class="sub">'+esc(j.desc)+'</p>'
+   +(j.link?'<a class="btn sm" href="'+esc(j.link)+'" target="_blank" rel="noopener">Apply</a>':'<a class="btn sm" href="'+WA+encodeURIComponent('Hi, I want to apply for '+j.title+' ('+j.company+').')+'" target="_blank" rel="noopener">Ask on WhatsApp</a>')+'</article>').join('')};
+/* seminars */
+$('sem').innerHTML=TEC_SEMINARS.slice(0,6).map(x=>'<article class="card"><div class="ev"><div class="dt"><b style="font-size:20px">▶</b><span>Online</span></div><div><h3 style="font-size:16px">'+esc(x[1])+'</h3><p class="sub">Online · free</p></div></div></article>').join('');$('semNote').textContent=TEC_SEMINAR_NOTE;
+/* a plan picked on the plans page: carry on to payment */
+{const pk=pickGet();if(pk){const pp=planPrice(pk.plan,pk.rank||quizRankGet()||0,validRef(pk.ref)?1:0);$('picked').hidden=false;
+  $('picked').innerHTML='<h2 style="font-size:24px">You picked the '+PLANS[pk.plan].name+' plan</h2><p class="mute" style="margin:6px 0 14px">'+rupee(pp.total)+' for one year'+(pp.rank?' after your Rank '+(pk.rank||quizRankGet())+' discount':'')+'. Demo website: no money is taken.</p><p><a class="btn" href="setup.html">Continue to payment</a> <a class="btn sm w" href="plans.html" style="margin-left:6px">Change plan</a></p>'}}
+
+/* AI tools: waiting list */
+let wait=lsGet('tec-ai-wait',false);
+const drawAi=()=>{$('aiTxt').textContent=wait?'You’re on the list. We’ll message you.':'Tell me when it’s ready';$('aiBtn').setAttribute('aria-pressed',wait)};
+$('aiBtn').addEventListener('click',()=>{wait=!wait;lsSet('tec-ai-wait',wait);drawAi()});
+
+/* comparison */
+const Y='<span class="yes">✓</span>',N='<span class="no">–</span>';
+$('cmp').innerHTML=[['Job portal: see every opening and apply',Y,Y],['A free online seminar',Y,Y],['WhatsApp channel',Y,Y],['Find your rank',Y,Y],['AI career tools when they launch',Y,Y],['Your rank’s WhatsApp group',N,Y],['4 meetups a year',N,Y],['Introductions and job referrals from seniors',N,Y],['2 free 1-to-1 sessions',N,Y],['5 courses with certificates',N,Y],['Referral code and club wallet',N,Y]]
+ .map(r=>'<tr><th scope="row" style="font-weight:600">'+r[0]+'</th><td class="c">'+r[1]+'</td><td class="c">'+r[2]+'</td></tr>').join('');
+
+$('out').addEventListener('click',()=>{signOut();location.href='login.html'});
+applyLock();drawRank();drawEv();drawJobs();drawAi();
+}
+</script>
+</body>
+</html>
