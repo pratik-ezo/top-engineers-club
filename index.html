@@ -59,6 +59,8 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 .menu{display:none;width:46px;height:46px;border-radius:14px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
 .logo{min-height:44px}.lg{color:var(--ink);font:700 15px var(--f);min-height:44px;display:inline-flex;align-items:center;padding:0 8px;margin-left:auto;text-underline-offset:4px}.lg:hover{text-decoration:underline}nav .mlog{display:none}
 @media(max-width:980px){nav .mlog{display:flex}.lg{display:none}}header .btn .short{display:none}
+/* the header has only Log in and Join free: no menu needed, on any screen */
+#menuBtn,#nav{display:none!important}.lg{display:inline-flex!important;white-space:nowrap}header .lg+.btn{margin-left:0}
 @media(max-width:980px){.menu{display:grid;place-items:center}
  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:4px;background:var(--bg);border-bottom:2.5px solid var(--line);padding:10px 20px 16px}
  header.open nav{display:flex}nav a{min-height:48px;display:flex;align-items:center;font-size:17px}
@@ -68,7 +70,7 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#top"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Main" id="nav"><a href="plans.html">Plans</a><a href="login.html" class="mlog">Member log in</a></nav>
+<nav aria-label="Main" id="nav"><a href="login.html" class="mlog">Member log in</a></nav>
 <a class="lg" href="login.html">Log in</a>
 <a class="btn b" href="login.html?explorer=1"><span class="long">Join free</span><span class="short">Join</span></a>
 <button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
@@ -528,7 +530,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <footer><div class="wrap"><div class="fgrid">
 <div><p class="fl"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>Top Engineers Club</p><p class="tagl">In the AI era, your network is your net worth.</p><p>An initiative by Nanda’s Engineering Classes. Open to every engineer.</p></div>
 <div><h4>Club</h4><ul><li><a href="#ranks">The ranks</a></li><li><a href="#find">Find your rank</a></li><li><a href="#inside">Benefits</a></li><li><a href="#events">Events</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Join</h4><ul><li><a href="login.html?explorer=1">Join free as an Explorer</a></li><li><a href="#apply">Become a member</a></li><li><a href="login.html">Log in</a></li></ul></div>
+<div><h4>Join</h4><ul><li><a href="login.html?explorer=1">Join free as an Explorer</a></li><li><a href="plans.html">Plans and pricing</a></li><li><a href="login.html">Log in</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="legal.html#privacy">Privacy policy</a></li><li><a href="legal.html#terms">Terms of use</a></li><li><a href="legal.html#conduct">Code of conduct</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="https://wa.me/917666555854" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>WhatsApp +91 76665 55854</a></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Mulund West, Mumbai</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Thane West</li></ul></div>
 </div>
@@ -651,7 +653,7 @@ $('ins').innerHTML=ins.map(x=>'<div class="box rv"><span class="ico" aria-hidden
 
 /* events & refs */
 const evShow=TEC_EVENTS.filter(e=>e.id!=='e1');
-$('evgrid').innerHTML=evShow.map(e=>{const d=tecDay(e.d);return'<div class="box evc rv"><div class="dt"><b>'+d.n+'</b><span>'+d.m+'</span></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.place)+' · '+esc(e.who)+'</p><div class="chips"><span class="chip '+(e.open?'free':'mem')+'">'+(e.open?'Open talk · free':'Members only')+'</span><span class="chip">'+e.left+' of '+e.seats+' seats left</span></div>'+(e.open?'<a class="btn b" href="login.html?explorer=1">Register free</a>':'<a class="btn" href="#apply">Join to attend</a>')+'</div></div>'}).join('');
+$('evgrid').innerHTML=evShow.map(e=>{const d=tecDay(e.d);return'<div class="box evc rv"><div class="dt"><b>'+d.n+'</b><span>'+d.m+'</span></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.place)+' · '+esc(e.who)+'</p><div class="chips"><span class="chip '+(e.open?'free':'mem')+'">'+(e.open?'Open talk · free':'Members only')+'</span><span class="chip">'+e.left+' of '+e.seats+' seats left</span></div>'+(e.open?'<a class="btn b" href="login.html?explorer=1">Register free</a>':'<a class="btn" href="plans.html">Join to attend</a>')+'</div></div>'}).join('');
 $('past').innerHTML='<b>Past sessions:</b>'+TEC_PAST.map(x=>'<span class="pc">'+esc(x.d)+' · '+esc(x.t)+'</span>').join('')+'<span>Recordings for members.</span>';
 const RC={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 const refs=[['Data analyst','IT company · Pune · Referred by a Rank 2 member',[3,4]],['Graduate engineer trainee','Manufacturing · Thane · Shared by a Rank 1 expert',[4]],['SAP MM associate','Consulting · Mumbai · Referred by a Rank 2 member',[3]]];
