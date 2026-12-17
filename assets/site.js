@@ -132,4 +132,4 @@ const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('r
   if(!q.get('me'))go(page+'.html?me=1'+(page==='dash'?'#home':''))};
 
 /* when a page is shown inside the member page (explorer.html), hide its own header */
-try{if(self!==top){const st=document.createElement('style');st.textContent='body>header,header.top,body>.top,body>footer,.back{display:none!important}';document.head.appendChild(st);document.documentElement.classList.add('emb')}}catch(e){}
+try{if(self!==top){const st=document.createElement('style');st.textContent='body>header,header.top,body>.top,body>footer,.back,.wa{display:none!important}';document.head.appendChild(st);document.documentElement.classList.add('emb')}}catch(e){}
