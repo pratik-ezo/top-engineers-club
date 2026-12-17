@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top Engineers Club · Your network is your net worth</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%23FFC233' stroke='%2316181F' stroke-width='5'/%3E%3Crect x='24' y='14' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='18' y='24' width='28' height='7' rx='3' fill='%232457D6'/%3E%3Crect x='13' y='34' width='38' height='7' rx='3' fill='%2316181F'/%3E%3Crect x='13' y='44' width='38' height='7' rx='3' fill='%2316181F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
 <meta name="description" content="In the AI era, your network is your net worth. Top Engineers Club connects verified engineers, from students to experts, to learn from seniors, help juniors and grow their careers. An initiative by Nanda’s Engineering Classes.">
 <meta property="og:title" content="Top Engineers Club: your network is your net worth">
 <meta property="og:description" content="In the AI era, your network is your net worth. Top Engineers Club connects verified engineers, from students to experts, to learn from seniors, help juniors and grow their careers. An initiative by Nanda’s Engineering Classes.">
@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=Caveat:wght@700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FFF8EC,#14161F);--card:light-dark(#FFFFFF,#1E2230);--ink:light-dark(#16181F,#F3F1EA);--mute:light-dark(#4B4F5C,#B9BDC9);--line:light-dark(#16181F,#F3F1EA);--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--navy:#16181F}
+:root{color-scheme:light dark;--bg:light-dark(#FFF8EC,#14161F);--card:light-dark(#FFFFFF,#1E2230);--ink:light-dark(#16181F,#F3F1EA);--mute:light-dark(#4B4F5C,#B9BDC9);--line:light-dark(#16181F,#F3F1EA);--blue:#2457D6;--blue-soft:#E3EBFF;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--navy:#16181F;--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E}
+/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4. Buttons and decoration use blue, white and ink. */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
@@ -27,10 +28,11 @@ p{margin:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .tag{display:inline-block;font:700 14px Inter,sans-serif;background:#16181F;color:#fff;border-radius:999px;padding:6px 14px}
 .stk{display:inline-flex;align-items:center;gap:6px;font:700 15px Inter,sans-serif;color:#16181F;border:2.5px solid #16181F;border-radius:14px;padding:8px 14px;box-shadow:3px 3px 0 #16181F}
 .sec{padding:96px 0}.head{max-width:780px;display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
-.mute{color:var(--mute)}.note{font-size:13px;color:var(--mute);margin-top:16px}
+.mute{color:var(--mute)}.note{font-size:14px;color:var(--mute);margin-top:16px}
 .box{border:2.5px solid #16181F;border-radius:26px;box-shadow:6px 6px 0 #16181F;color:#16181F}
 .rv{transition:opacity .6s,transform .6s}.rv.pre{opacity:0;transform:translateY(24px)}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -40,9 +42,9 @@ p{margin:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px 'Space Grotesk',sans-serif;flex:none}
-.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+.logo i{width:38px;height:38px;border-radius:12px;background:#16181F;border:2.5px solid #16181F;display:grid;place-items:center}
 nav{display:flex;gap:4px;flex:1;justify-content:center}
-nav a{color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif;padding:10px 12px;border-radius:999px}nav a:hover{background:var(--sun);color:#16181F}
+nav a{color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif;padding:10px 12px;border-radius:999px}nav a:hover{background:var(--blue-soft);color:#16181F}
 header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 .menu{display:none;width:46px;height:46px;border-radius:14px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
 .logo{min-height:44px}.lg{color:var(--ink);font:700 15px Inter,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 8px;margin-left:auto;text-underline-offset:4px}.lg:hover{text-decoration:underline}nav .mlog{display:none}
@@ -55,11 +57,11 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 @media(max-width:400px){.logo{font-size:15px}header .btn .long{display:none}header .btn .short{display:inline}header .wrap{padding:0 14px}}
 </style>
 <header><div class="wrap">
-<a class="logo" href="#top"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
+<a class="logo" href="#top"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
 <nav aria-label="Main" id="nav"><a href="#ranks">The ranks</a><a href="#find">Find your rank</a><a href="#inside">Benefits</a><a href="#members">Members</a><a href="#events">Events</a><a href="#faq">FAQ</a><a href="login.html" class="mlog">Member log in</a></nav>
 <a class="lg" href="login.html">Log in</a>
-<a class="btn y" href="#apply"><span class="long">Apply to join</span><span class="short">Join</span></a>
-<button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+<a class="btn b" href="#apply"><span class="long">Apply to join</span><span class="short">Join</span></a>
+<button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
 </div></header>
 
 <style>
@@ -69,67 +71,53 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 @media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(40px,min(5.4vw,8.2vh),78px);margin:clamp(10px,2vh,18px) 0 clamp(10px,2vh,18px)}
 .hero .lead{font-size:clamp(16px,2.2vh,19px);max-width:560px}
-.cta{margin-top:clamp(16px,3vh,30px)!important}.stks{margin-top:clamp(14px,3vh,30px)!important}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.findbtn{position:relative;background:var(--coral);overflow:visible;animation:wig 3.2s ease-in-out infinite}
-.findbtn::before{content:"";position:absolute;inset:-3px;border-radius:999px;border:3px solid var(--coral);animation:ring 1.6s ease-out infinite;pointer-events:none}
-.findbtn::after{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 48%,transparent 66%) no-repeat;background-size:250% 100%;animation:shine 2.6s ease-in-out infinite;pointer-events:none}
+.cta{margin-top:clamp(16px,3vh,30px)!important}.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.findbtn{position:relative;background:#fff;overflow:visible;animation:wig 3.2s ease-in-out infinite}
+.findbtn::before{content:"";position:absolute;inset:-3px;border-radius:999px;border:3px solid var(--blue);animation:ring 1.6s ease-out infinite;pointer-events:none}
+.findbtn::after{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(110deg,transparent 30%,rgba(36,87,214,.14) 48%,transparent 66%) no-repeat;background-size:250% 100%;animation:shine 2.6s ease-in-out infinite;pointer-events:none}
 .findbtn .arr{display:inline-block;animation:nudge 1s ease-in-out infinite}
 .findbtn .spark{display:inline-block;animation:twinkle 1.4s ease-in-out infinite}
-.findbtn .sec60{position:absolute;top:-16px;right:-14px;background:var(--sun);border:2px solid #16181F;border-radius:999px;font-size:12px;padding:2px 8px;transform:rotate(8deg);box-shadow:2px 2px 0 #16181F}
+.findbtn .sec60{position:absolute;top:-16px;right:-14px;background:#16181F;color:#fff;border:2px solid #16181F;border-radius:999px;font-size:13px;padding:2px 8px;transform:rotate(8deg);box-shadow:2px 2px 0 #16181F}
 .findbtn:hover{animation-play-state:paused}
 @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25,1.6)}}
 @keyframes shine{0%,40%{background-position:120% 0}100%{background-position:-120% 0}}
 @keyframes nudge{50%{transform:translateX(5px)}}
 @keyframes twinkle{50%{transform:scale(1.3) rotate(15deg)}}
 @keyframes wig{0%,84%,100%{transform:none}87%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}93%{transform:rotate(-2deg)}96%{transform:rotate(1deg)}}
-.stks{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stks .stk:nth-child(1){background:var(--sun);transform:rotate(-3deg)}.stks .stk:nth-child(2){background:var(--lilac);transform:rotate(2deg)}.stks .stk:nth-child(3){background:var(--mint);transform:rotate(-1.5deg)}
 .stage{position:relative;background:var(--blue);aspect-ratio:1/1;overflow:visible;margin:24px 22px 24px auto;width:100%}
 @media(max-width:960px){.stage{max-width:520px;margin:24px auto}}
 @media(min-width:961px){.stage{width:min(100%,calc(100vh - 175px));min-width:380px}}
-.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
 .float{position:absolute;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:4px 4px 0 #16181F;padding:10px 14px;font:700 14px Inter,sans-serif;color:#16181F;display:flex;gap:10px;align-items:center;animation:bob 4s ease-in-out infinite}
-.float small{display:block;font-weight:400;color:#4B4F5C;font-size:12px}
-.float b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #16181F}
+.float small{display:block;font-weight:400;color:#4B4F5C;font-size:13px}
+.float b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #16181F;background:var(--blue-soft);color:var(--blue)}
 .f1{right:28px;top:-24px}.f2{right:-24px;top:21%;animation-delay:-1.3s}.f3{left:-24px;bottom:-24px;animation-delay:-2.6s}
 @media(max-width:560px){.float{display:none}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .blob{position:absolute;border-radius:50%;z-index:-1}
 </style>
 <section class="hero" id="top">
-<div class="blob" style="width:340px;height:340px;background:var(--sun);opacity:.35;left:-120px;top:40px"></div>
-<div class="blob" style="width:260px;height:260px;background:var(--lilac);opacity:.35;right:-80px;bottom:-60px"></div>
+<div class="blob" style="width:340px;height:340px;background:var(--blue-soft);left:-120px;top:40px"></div>
+<div class="blob" style="width:260px;height:260px;background:var(--blue-soft);right:-80px;bottom:-60px"></div>
 <div class="wrap">
 <div>
 <span class="tag">Members only · Started by Nanda’s Engineering Classes</span>
 <h1>In the AI era, your network is your net worth.</h1>
 <p class="lead mute">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. Join verified engineers, from students to experts: learn from seniors, help juniors and, as you grow, get paid for it.</p>
-<div class="cta"><a class="btn y" href="#apply">Apply to join →</a><a class="btn findbtn" href="#find"><span class="spark" aria-hidden="true">✨</span>Find your rank <span class="arr" aria-hidden="true">→</span><span class="sec60">5 sec quiz</span></a></div>
+<div class="cta"><a class="btn b" href="#apply">Apply to join <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><a class="btn findbtn" href="#find"><svg class="i spark" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg>Find your rank <svg class="i arr" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg><span class="sec60">5 sec quiz</span></a></div>
 </div>
 <div class="stage box" aria-label="Animation: members on four ranks, with sparks of help travelling between ranks" role="img">
 <svg id="net" viewBox="0 0 600 600" aria-hidden="true"></svg>
-<div class="float f1"><b style="background:var(--sun)">✓</b><span>A senior said yes<small>Rank 3 member got a Rank 2 guide</small></span></div>
-<div class="float f2"><b style="background:var(--coral)">₹</b><span>Class booked<small>Weekend SQL class by a Rank 3</small></span></div>
-<div class="float f3"><b style="background:var(--mint)">↑</b><span>New job referral<small>Data analyst job</small></span></div>
+<div class="float f1"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></b><span>A senior said yes<small>Rank 3 member got a Rank 2 guide</small></span></div>
+<div class="float f2"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg></b><span>Class booked<small>Weekend SQL class by a Rank 3</small></span></div>
+<div class="float f3"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg></b><span>New job referral<small>Data analyst job</small></span></div>
 </div>
 </div></section>
 
 <style>
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
-.trio .box{padding:30px;display:flex;flex-direction:column;gap:12px;min-height:250px}
-.trio .big{font:700 64px/1 'Space Grotesk',sans-serif}
-.trio .box:nth-child(1){background:var(--sun)}.trio .box:nth-child(2){background:var(--coral);transform:rotate(1deg)}.trio .box:nth-child(3){background:var(--lilac)}
-</style>
+@media(max-width:860px){</style>
 <section class="sec find" id="find"><div class="wrap">
-<div class="head" style="margin:0"><span class="tag" style="background:var(--coral);color:#16181F;align-self:flex-start">5-second quiz</span><h2>Where do you <span class="hl">really</span> stand?</h2><p class="mute">Every engineer fits one of these 4 ranks. Answer 2 or 3 easy questions to find yours. You’ll see <b>who will help you</b> and <b>who you can help (and earn from)</b>.</p>
-<div class="ladder" id="ladder">
-<div class="rung" data-r="1" style="--w:76%;background:var(--coral)"><b>Rank 1</b><span>Industry experts, consultants<small>Guide Rank 2 · hire engineers · paid talks</small></span><i class="pin">You’re here</i></div>
-<div class="rung" data-r="2" style="--w:84%;background:var(--sun)"><b>Rank 2</b><span>5+ years of experience<small>Learn from experts · teach Rank 3 and earn</small></span><i class="pin">You’re here</i></div>
-<div class="rung" data-r="3" style="--w:92%;background:var(--lilac)"><b>Rank 3</b><span>1 to 4 years of experience<small>Get job referrals · teach Rank 4 and earn</small></span><i class="pin">You’re here</i></div>
-<div class="rung" data-r="4" style="--w:100%;background:var(--mint)"><b>Rank 4</b><span>Students, freshers, interns<small>A senior guide, interview practice, job news</small></span><i class="pin">You’re here</i></div>
-</div>
+<div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">5-second quiz</span><h2>Where do you <span class="hl">really</span> stand?</h2><p class="mute">Every engineer fits one of these 4 ranks. Answer 2 or 3 easy questions to find yours. You’ll see <b>who will help you</b> and <b>who you can help (and earn from)</b>.</p>
 </div>
 <div class="box quizbox rv" id="quiz" aria-live="polite"></div>
 </div></section>
@@ -142,7 +130,7 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 #sticks .spk{animation:spk 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes clasp{50%{transform:scale(1.35)}}@keyframes spk{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
 @media(min-width:901px){
- .lv{padding:clamp(24px,4vh,64px) 0;min-height:calc(100vh - 75px);display:flex;align-items:center}
+ .lv{padding:clamp(56px,8vh,96px) 0}
  .lv .wrap{width:100%}.lv .head{margin-bottom:0;gap:clamp(8px,1.4vh,14px)}
  .lv h2{font-size:clamp(30px,min(4vw,6vh),56px)}
  .stairs{margin-top:clamp(64px,9vh,90px)}
@@ -165,75 +153,64 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 @media(max-width:900px){.s3,.s2,.s1{min-height:0}}
 .step .who{font-weight:700}
 .step .top{display:flex;align-items:center;gap:12px}.step .top .n{flex:none}.step .top .who{line-height:1.25}
-.step .lab{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.step .lab{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
 .step .earnl{border-top:2px dashed rgba(22,24,31,.45);padding-top:10px;margin-top:8px}
 </style>
 <section class="sec lv" id="ranks"><div class="wrap">
-<div class="head"><span class="tag" style="background:var(--sun);color:#16181F;align-self:flex-start">The ranks</span><h2>4 ranks. Each one helps the next.</h2></div>
+<div class="head"><span class="tag" style="background:var(--blue);align-self:flex-start">The ranks</span><h2>4 ranks. Each one helps the next.</h2></div>
 <div class="stairs" id="stairs">
 <svg id="sticks" aria-hidden="true"></svg>
-<div class="box step s4 rv"><div class="top"><span class="n">4</span><p class="who">Students, freshers, interns</p></div><p class="lab">📘 Learn</p><ul><li>Career guidance from Rank 3 seniors</li><li>Interview practice and CV checks</li><li>Job and internship openings</li></ul><p class="lab earnl">💰 Earn</p><ul><li>Starts at Rank 3, after your first job</li></ul></div>
-<div class="box step s3 rv"><div class="top"><span class="n">3</span><p class="who">1 to 4 years of experience</p></div><p class="lab">📘 Learn</p><ul><li>Advice and job referrals from Rank 2</li><li>Help with PMP, SAP and ERP certifications</li></ul><p class="lab earnl">💰 Earn</p><ul><li>Teach skill classes to Rank 4</li><li>Paid one-on-one guidance</li></ul></div>
-<div class="box step s2 rv"><div class="top"><span class="n">2</span><p class="who">5+ years of experience</p></div><p class="lab">📘 Learn</p><ul><li>Guidance from Rank 1 experts</li><li>How to lead teams, speak at events</li></ul><p class="lab earnl">💰 Earn</p><ul><li>Teach certifications to Rank 3</li><li>Run paid workshops</li><li>Referral bonuses</li></ul></div>
-<div class="box step s1 rv"><div class="top"><span class="n">1</span><p class="who">Industry experts, consultants</p></div><p class="lab">📘 Get</p><ul><li>Checked engineers you can hire</li><li>Get known among senior engineers</li></ul><p class="lab earnl">💰 Earn</p><ul><li>Paid talks</li><li>Consulting work</li></ul></div>
+<div class="box step s4 rv"><div class="top"><span class="n">4</span><p class="who">Students, freshers, interns</p></div><p class="lab"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Learn</p><ul><li>Career guidance from Rank 3 seniors</li><li>Interview practice and CV checks</li><li>Job and internship openings</li></ul><p class="lab earnl"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn</p><ul><li>Starts at Rank 3, after your first job</li></ul></div>
+<div class="box step s3 rv"><div class="top"><span class="n">3</span><p class="who">1 to 4 years of experience</p></div><p class="lab"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Learn</p><ul><li>Advice and job referrals from Rank 2</li><li>Help with PMP, SAP and ERP certifications</li></ul><p class="lab earnl"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn</p><ul><li>Teach skill classes to Rank 4</li><li>Paid one-on-one guidance</li></ul></div>
+<div class="box step s2 rv"><div class="top"><span class="n">2</span><p class="who">5+ years of experience</p></div><p class="lab"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Learn</p><ul><li>Guidance from Rank 1 experts</li><li>How to lead teams, speak at events</li></ul><p class="lab earnl"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn</p><ul><li>Teach certifications to Rank 3</li><li>Run paid workshops</li><li>Referral bonuses</li></ul></div>
+<div class="box step s1 rv"><div class="top"><span class="n">1</span><p class="who">Industry experts, consultants</p></div><p class="lab"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Get</p><ul><li>Checked engineers you can hire</li><li>Get known among senior engineers</li></ul><p class="lab earnl"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn</p><ul><li>Paid talks</li><li>Consulting work</li></ul></div>
 </div>
 </div></section>
 
 <style>
-.hl{background:var(--sun);color:#16181F;padding:0 .12em;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
-.ladder{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px;max-width:520px}
-.rung{width:var(--w);display:flex;gap:12px;align-items:center;border:2.5px solid #16181F;border-radius:16px;box-shadow:3px 3px 0 #16181F;padding:10px 14px;color:#16181F;position:relative;transition:opacity .3s,transform .3s}
-.rung b{font:700 18px 'Space Grotesk',sans-serif;white-space:nowrap}
-.rung span{font-size:14px;font-weight:700;line-height:1.3}.rung small{display:block;font-weight:500;font-size:12.5px;color:#2F323C}
-.rung .pin{position:absolute;right:-12px;top:-14px;background:#16181F;color:#fff;font:700 12px Inter,sans-serif;font-style:normal;padding:4px 10px;border-radius:999px;transform:rotate(6deg) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
-.rung{max-width:100%}@media(max-width:560px){.rung{width:100%!important}.ladder{max-width:none}}
-.ladder.picked .rung{opacity:.35}.ladder.picked .rung.me{opacity:1;transform:scale(1.05)}.ladder.picked .rung.me .pin{transform:rotate(6deg) scale(1)}
-.ticks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:14px;font-weight:700}
-.hook{font:700 15px Inter,sans-serif;background:#FFF1D1;border:2px dashed #16181F;border-radius:14px;padding:10px 14px;margin:14px 0 0}
+.hl{background:var(--blue);color:#fff;padding:0 .12em;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
 /* tapping finger hint on the first question */
 .opts.hint button{position:relative;animation:tapb 4s infinite}
-.opts.hint button::after{content:"👆";position:absolute;right:26px;top:50%;margin-top:-4px;font-size:34px;line-height:1;opacity:0;pointer-events:none;animation:tapf 4s infinite;filter:drop-shadow(2px 2px 0 rgba(22,24,31,.35))}
+.opts.hint button::after{content:"";width:34px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff' stroke='%2316181F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5.5a1.5 1.5 0 013 0V11'/%3E%3Cpath d='M12 10.5a1.5 1.5 0 013 0v1a1.5 1.5 0 013 0v4.5a5 5 0 01-5 5h-1.5a5 5 0 01-4-2l-3-4a1.5 1.5 0 012.3-1.9L9 15V5.5'/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;right:26px;top:50%;margin-top:-4px;opacity:0;pointer-events:none;animation:tapf 4s infinite;filter:drop-shadow(2px 2px 0 rgba(22,24,31,.35))}
 .opts.hint button:nth-child(2),.opts.hint button:nth-child(2)::after{animation-delay:1s}
 .opts.hint button:nth-child(3),.opts.hint button:nth-child(3)::after{animation-delay:2s}
 .opts.hint button:nth-child(4),.opts.hint button:nth-child(4)::after{animation-delay:3s}
 .opts.hint:hover button,.opts.hint:hover button::after,.opts.hint:focus-within button,.opts.hint:focus-within button::after{animation:none}
 @keyframes tapf{0%{opacity:0;transform:translate(18px,22px)}4%{opacity:1;transform:translate(0,6px)}9%{transform:translate(0,0) scale(.82)}13%{transform:translate(0,6px) scale(1)}17%{transform:translate(0,0) scale(.82)}21%{opacity:1;transform:translate(0,6px) scale(1)}25%,100%{opacity:0;transform:translate(0,6px)}}
-@keyframes tapb{0%,7%{background:#fff}9%{background:#FFE7A3;transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}13%{background:#FFF4D6;transform:none;box-shadow:3px 3px 0 #16181F}17%{background:#FFE7A3;transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}22%{background:#FFF4D6;transform:none;box-shadow:3px 3px 0 #16181F}25%,100%{background:#fff}}
+@keyframes tapb{0%,7%{background:#fff}9%{background:#DCE6FF;transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}13%{background:#EEF2FF;transform:none;box-shadow:3px 3px 0 #16181F}17%{background:#DCE6FF;transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}22%{background:#EEF2FF;transform:none;box-shadow:3px 3px 0 #16181F}25%,100%{background:#fff}}
 @media(min-width:921px){
- .find{padding:clamp(20px,3vh,40px) 0 clamp(40px,6vh,80px);min-height:calc(100vh - 75px);display:flex;align-items:center}
+ .find{padding:clamp(56px,8vh,96px) 0}
  .find .wrap{width:100%;align-items:center}
  .find h2{font-size:clamp(32px,min(4vw,6.2vh),56px)}
  .find .head{gap:clamp(8px,1.4vh,14px)}
  .find .head .mute{font-size:clamp(15px,2vh,17px)}
- .ladder{margin-top:clamp(10px,2vh,22px);gap:clamp(6px,1vh,10px)}
- .rung{padding:clamp(6px,1vh,10px) 14px}
- .quizbox{min-height:0;padding:clamp(18px,2.6vh,28px)}
+   .quizbox{min-height:0;padding:clamp(18px,2.6vh,28px)}
  .q{font-size:clamp(22px,3.2vh,28px);margin:clamp(10px,1.6vh,18px) 0}
  .opts button{min-height:clamp(46px,6vh,56px)}
 }
 .find .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:start}
 @media(max-width:920px){.find .wrap{grid-template-columns:minmax(0,1fr)}}
-.quizbox{background:#fff;padding:28px;min-height:430px}
+.quizbox{background:#fff;padding:28px;min-height:360px}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 14px Inter,sans-serif}
-.dots{display:flex;gap:6px}.dots i{width:26px;height:8px;border-radius:4px;background:#E6E1D6;border:1.5px solid #16181F}.dots i.on{background:var(--coral)}
+.dots{display:flex;gap:6px}.dots i{width:26px;height:8px;border-radius:4px;background:#E6E1D6;border:1.5px solid #16181F}.dots i.on{background:var(--blue)}
 .q{font:700 28px/1.15 'Space Grotesk',sans-serif;margin:18px 0}
 .opts{display:grid;gap:10px}
-.opts button{min-height:56px;border-radius:16px;border:2.5px solid #16181F;background:#fff;color:#16181F;font:700 16px Inter,sans-serif;cursor:pointer;padding:10px 16px;text-align:left;transition:transform .12s,background .12s;box-shadow:3px 3px 0 #16181F}
-.opts button:hover{background:var(--sun);transform:translate(-1px,-1px)}
+.opts button{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:16px;border:2.5px solid #16181F;background:#fff;color:#16181F;font:700 16px Inter,sans-serif;cursor:pointer;padding:10px 16px;text-align:left;transition:transform .12s,background .12s;box-shadow:3px 3px 0 #16181F}
+.opts button:hover{background:var(--blue-soft);transform:translate(-1px,-1px)}
 .lnk{background:none;border:0;font:700 15px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0;text-decoration:underline;color:#16181F}
 .res .lvb{display:inline-block;font:700 30px 'Space Grotesk',sans-serif;padding:8px 18px;border:2.5px solid #16181F;border-radius:16px;box-shadow:4px 4px 0 #16181F;transform:rotate(-2deg);margin:8px 0 12px}
 .res .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
 @media(max-width:520px){.res .two{grid-template-columns:minmax(0,1fr)}}
 .res .two>div{border:2.5px solid #16181F;border-radius:18px;padding:16px}
 .res h3{font-size:17px;margin-bottom:6px}.res ul{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:4px}
-.first{background:#FFF1D1;border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:16px}
+.first{background:#EEF2FF;border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:16px}
 .pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
 </style>
 
 
 <style>
 @media(min-width:901px){
- .fit{min-height:calc(100vh - 75px);display:flex;align-items:center;padding:clamp(20px,3.5vh,56px) 0}
+ .fit{padding:clamp(56px,8vh,96px) 0}
  .fit .wrap{width:100%}.fit .head{margin-bottom:clamp(14px,2.4vh,32px);gap:clamp(6px,1.2vh,14px)}
  .fit h2{font-size:clamp(30px,min(4vw,6vh),56px)}.fit .head .mute{font-size:clamp(15px,2vh,17px)}
  .ins{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,2.2vh,22px)!important}
@@ -262,15 +239,15 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 }
 .ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .ins .box{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:6px 6px 0 var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
-.ico{width:54px;height:54px;border-radius:16px;border:2.5px solid #16181F;display:grid;place-items:center;font-size:24px;color:#16181F;font-weight:700}
+.ico{width:54px;height:54px;border-radius:16px;border:2.5px solid #16181F;display:grid;place-items:center;font-size:26px;color:var(--blue);background:var(--blue-soft)}
 </style>
 <section class="sec fit" id="inside"><div class="wrap">
-<div class="head"><span class="tag" style="align-self:flex-start;background:var(--lilac);color:#16181F">Benefits</span><h2>What you get as a member</h2></div>
+<div class="head"><span class="tag" style="align-self:flex-start">Benefits</span><h2>What you get as a member</h2></div>
 <div class="ins" id="ins"></div>
 </div></section>
 
 <style>
-.mem{background:var(--sun);color:#16181F}
+.mem{background:var(--blue-soft);color:#16181F}
 .frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-bottom:26px}.frow .filt{margin:0!important}.frow .note{margin:0!important}
 .mem .mute{color:#3A3D47}
 .filt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
@@ -278,12 +255,12 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 .filt button[aria-pressed=true]{background:#16181F;color:#fff}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .mcard{background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
-.mcard:nth-child(odd){transform:rotate(-1deg)}.mcard:nth-child(even){transform:rotate(1deg)}.mcard:hover{transform:rotate(0) translateY(-4px)}
+.mcard:hover{transform:translateY(-4px)}
 .mtop{display:flex;gap:12px;align-items:center}
 .mcard .rk{display:inline-block;font:700 12px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 8px;margin-right:4px;color:#16181F}
 .av{width:56px;height:56px;border-radius:18px;border:2.5px solid #16181F;display:grid;place-items:center;font:700 19px 'Space Grotesk',sans-serif;flex:none}
 .mcard b{font:700 17px 'Space Grotesk',sans-serif;display:block}.mcard .sub{font-size:14px;color:#4B4F5C}
-.chip{display:inline-block;font-size:12px;font-weight:700;border:2px solid #16181F;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.chip{display:inline-block;font-size:13px;font-weight:700;border:2px solid #16181F;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
 .mcard .btn{min-height:44px;font-size:14px;margin-top:auto;box-shadow:3px 3px 0 #16181F}
 </style>
 <section class="sec mem fit" id="members"><div class="wrap">
@@ -293,37 +270,37 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 </div></section>
 
 <style>
-.ev{background:var(--coral);color:#16181F}.ev .mute{color:#2B1A14}
+.ev{background:var(--navy);color:#fff}.ev .mute{color:#C6CAD6}.ev .tag{background:var(--blue)}.ev .box{border-color:#fff;box-shadow:6px 6px 0 #fff;color:#16181F}
 .evgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
 .evc{background:#fff;padding:20px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px}
-.dt{background:var(--sun);border:2.5px solid #16181F;border-radius:16px;text-align:center;padding:8px 4px;align-self:start}
+.dt{background:var(--blue);color:#fff;border:2.5px solid #16181F;border-radius:16px;text-align:center;padding:8px 4px;align-self:start}
 .dt b{display:block;font:700 30px/1 'Space Grotesk',sans-serif}.dt span{font-size:13px;font-weight:700}
 .evc h3{font-size:18px}.evc p{font-size:15px;color:#4B4F5C}
 .refs{margin-top:46px;display:flex;flex-direction:column;gap:12px}
 .rrow{background:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
-.rrow b{font:700 18px 'Space Grotesk',sans-serif}.rrow p{font-size:14px;color:#4B4F5C}
+.rrow b{font:700 18px 'Space Grotesk',sans-serif}.rrow p{font-size:15px;color:#4B4F5C}
 </style>
 <section class="sec ev fit" id="events"><div class="wrap">
 <div class="head"><span class="tag" style="align-self:flex-start">Events and referrals</span><h2>Meet people. Get job referrals.</h2><p class="mute">Each rank has its own meetups, plus open talks by Rank 1 experts. Seniors share job openings and refer members.</p></div>
 <div class="evgrid" id="evgrid"></div>
 <div class="refs" id="refs"></div>
-<p class="note" style="color:#2B1A14">These are sample events and jobs, to show how it will work.</p>
+<p class="note" style="color:#C6CAD6">These are sample events and jobs, to show how it will work.</p>
 </div></section>
 
 <style>
 .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
 @media(max-width:900px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.road{grid-template-columns:minmax(0,1fr)}}
 .road .box{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:6px 6px 0 var(--line);padding:24px;display:flex;flex-direction:column;gap:8px}
-.road .box::before{counter-increment:s;content:counter(s);width:46px;height:46px;border-radius:50%;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center;font:700 22px 'Space Grotesk',sans-serif;color:#16181F}
-.road .box:nth-child(2)::before{background:var(--lilac)}.road .box:nth-child(3)::before{background:var(--mint)}.road .box:nth-child(4)::before{background:var(--coral)}
+.road .box::before{counter-increment:s;content:counter(s);width:46px;height:46px;border-radius:50%;background:var(--blue);border:2.5px solid #16181F;display:grid;place-items:center;font:700 22px 'Space Grotesk',sans-serif;color:#fff}
+
 .since{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
 @media(max-width:860px){.since{grid-template-columns:minmax(0,1fr)}}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.nums .box{padding:20px;text-align:center}.nums b{display:block;font:700 40px/1 'Space Grotesk',sans-serif}.nums span{font-size:14px;font-weight:600}
+.nums .box{padding:20px;text-align:center;background:#fff}.nums b{display:block;font:700 40px/1 'Space Grotesk',sans-serif;color:var(--blue)}.nums span{font-size:14px;font-weight:600}
 @media(max-width:520px){.nums{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec fit" id="how"><div class="wrap">
-<div class="head"><span class="tag" style="align-self:flex-start;background:var(--mint);color:#16181F">How to join</span><h2>Every member is checked</h2><p class="mute">We check every member, so seniors know who they are helping.</p></div>
+<div class="head"><span class="tag" style="align-self:flex-start">How to join</span><h2>Every member is checked</h2><p class="mute">We check every member, so seniors know who they are helping.</p></div>
 <div class="road">
 <div class="box rv"><h3>Apply</h3><p class="mute">Fill a short form with your LinkedIn profile.</p></div>
 <div class="box rv"><h3>We check it</h3><p class="mute">We check your work experience and give you your rank.</p></div>
@@ -353,22 +330,22 @@ details p{padding-bottom:20px;color:var(--mute)}
 .apply{background:var(--blue);color:#fff}
 .apply .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
 @media(max-width:900px){.apply .wrap{grid-template-columns:minmax(0,1fr)}}
-.fee{background:var(--sun);padding:22px;margin-top:22px;transform:rotate(-1.5deg)}
+.fee{background:#fff;padding:22px;margin-top:22px}
 .fee .amt{font:700 52px/1 'Space Grotesk',sans-serif}.fee .amt span{font:600 17px Inter,sans-serif}
 .fee p{font-size:15px;margin-top:8px}
-.hand{font:700 36px/1.1 Caveat,cursive;color:var(--sun);margin-top:26px}
+.hand{font:700 36px/1.1 Caveat,cursive;color:#fff;margin-top:26px}
 .fm{background:#fff;color:#16181F;padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:560px){.fm{grid-template-columns:minmax(0,1fr)}}
 .f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
 label,.lb{font-size:14px;font-weight:700}.my{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fm input,.fm select,.dlg input,.dlg textarea{font:16px Inter,sans-serif;min-height:50px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
 .dlg textarea{padding:10px 14px;min-height:90px;resize:vertical}
-.err{color:#C0261B;font-size:13px;font-weight:600;min-height:1em}
-.done{grid-column:1/-1;background:#E8F8F0;border:2.5px solid #16181F;border-radius:16px;padding:16px;display:none}
+.err{color:#C0261B;font-size:14px;font-weight:600;min-height:1em}
+.done{grid-column:1/-1;background:#EEF2FF;border:2.5px solid #16181F;border-radius:16px;padding:16px;display:none}
 .done b{font:700 20px 'Space Grotesk',sans-serif}
 </style>
 <section class="sec apply fit" id="apply"><div class="wrap">
-<div><span class="tag" style="background:var(--sun);color:#16181F">Apply to join</span><h2 style="margin:16px 0 14px">Join the club</h2><p style="color:#DCE4FA">It takes 2 minutes. We check your profile, give you your rank and call you to say welcome.</p>
+<div><span class="tag" style="background:#fff;color:#16181F">Apply to join</span><h2 style="margin:16px 0 14px">Join the club</h2><p style="color:#DCE4FA">It takes 2 minutes. We check your profile, give you your rank and call you to say welcome.</p>
 <div class="box fee"><p class="amt">₹1,000 <span>a year</span></p><p>Same for every rank. Includes 4 meetups a year, 2 free 1-to-1 sessions with a senior, 5 courses with certificates, your rank’s WhatsApp group, introductions and job referrals. Advanced courses are ₹500 each.</p></div>
 <p class="hand">Your network is your net worth.</p></div>
 <form class="box fm" id="jf" novalidate>
@@ -379,7 +356,7 @@ label,.lb{font-size:14px;font-weight:700}.my{display:grid;grid-template-columns:
 <div class="f" id="fjRow"><span class="lb" id="fjL">When did your first full-time job start?</span><div class="my"><select id="fj" aria-labelledby="fjL" aria-label="Month"><option value="">Month</option><option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option><option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option><option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select><select id="fjY" aria-label="Year"><option value="">Year</option></select></div><span class="err" id="e-fj"></span></div>
 <div class="f"><label for="li">LinkedIn profile link</label><input id="li" type="url" placeholder="linkedin.com/in/your-name"><span class="err" id="e-li"></span></div>
 <div class="f"><label for="goal">What do you need most?</label><select id="goal"><option>A senior to guide me</option><option>A job referral</option><option>Help with a certification</option><option>To teach and earn</option><option>To hire engineers</option></select></div>
-<div class="f w"><button class="btn y" type="submit">Submit my application →</button></div>
+<div class="f w"><button class="btn b" type="submit">Submit my application <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button></div>
 <div class="done" id="done" role="status"></div>
 </form>
 </div></section>
@@ -388,31 +365,40 @@ label,.lb{font-size:14px;font-weight:700}.my{display:grid;grid-template-columns:
 <section class="sec fit began" id="began"><div class="wrap">
 <div class="since">
 <div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">Where it began</span><h2>20 years of Nanda’s students, together again</h2><p class="mute">Nanda’s Engineering Classes has taught engineers for 20 years. Those students are now in college, in jobs, leading teams and hiring. Now they can help each other. The club is open to every engineer.</p></div>
-<div class="nums"><div class="box rv" style="background:var(--sun)"><b>20</b><span>years teaching</span></div><div class="box rv" style="background:var(--lilac);transform:rotate(2deg)"><b class="cnt" data-to="2000" data-suf="+">2,000+</b><span>former students</span></div><div class="box rv" style="background:var(--mint)"><b>2</b><span>centres: Mulund W, Thane W</span></div></div>
+<div class="nums"><div class="box rv"><b>20</b><span>years teaching</span></div><div class="box rv"><b class="cnt" data-to="2000" data-suf="+">2,000+</b><span>former students</span></div><div class="box rv"><b>2</b><span>centres in Mulund West and Thane West</span></div></div>
 </div>
 </div></section>
 
 
 <style>
-footer{background:var(--navy);color:#fff;padding:60px 0 30px;overflow:hidden}
+footer{background:var(--navy);color:#fff;padding:56px 0 28px;overflow:hidden}
 @media(min-width:901px){
  .fit.began{min-height:0!important;padding:clamp(28px,6vh,90px) 0!important}
  .began h2{font-size:clamp(30px,min(3.6vw,5.4vh),52px)}
- footer{padding:clamp(24px,4.5vh,60px) 0 clamp(16px,2.6vh,30px)}
- footer .big{font-size:clamp(48px,min(9vw,14vh),150px)!important}
- footer .row{margin-top:clamp(12px,2.4vh,30px)}
- /* together the last section and footer fill exactly one screen */
- .endscreen{min-height:calc(100vh - 75px);display:flex;flex-direction:column}
- .endscreen .began{flex:1;display:flex;align-items:center}
 }
-footer .big{font:700 clamp(48px,11vw,150px)/.9 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:var(--sun)}
-footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px;color:#C6CAD6}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+@media(max-width:860px){footer .fgrid{grid-template-columns:1fr 1fr}}@media(max-width:480px){footer .fgrid{grid-template-columns:1fr}}
+footer h4{font:700 15px Inter,sans-serif;margin:0 0 10px;color:#fff}
+footer p,footer li{font-size:15px;color:#C6CAD6;line-height:1.6}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+footer li{display:flex;align-items:center;gap:8px;min-height:36px}
+footer a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:36px}footer a:hover{text-decoration:underline}
+footer .fl{display:flex;align-items:center;gap:10px;font:700 20px 'Space Grotesk',sans-serif;color:#fff;margin-bottom:10px}
+footer .fl i{width:38px;height:38px;border-radius:12px;background:#16181F;border:2.5px solid #fff;display:grid;place-items:center}
+footer .tagl{font:700 18px 'Space Grotesk',sans-serif;color:#fff;margin-bottom:6px}
+footer .bot{border-top:1px solid #3A3D47;margin-top:34px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:#A9AEBB}
 dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(460px,92vw);background:#fff;color:#16181F;box-shadow:8px 8px 0 #16181F}
 dialog::backdrop{background:rgba(22,24,31,.55)}
 .dlg{padding:26px;display:flex;flex-direction:column;gap:12px;position:relative}
 .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
 </style>
-<footer><div class="wrap"><p class="big">Top Engineers Club</p><div class="row"><span>In the AI era, your network is your net worth. An initiative by Nanda’s Engineering Classes · Demo website</span><span>Mulund West, Mumbai · Thane West</span></div></div></footer>
+<footer><div class="wrap"><div class="fgrid">
+<div><p class="fl"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>Top Engineers Club</p><p class="tagl">In the AI era, your network is your net worth.</p><p>An initiative by Nanda’s Engineering Classes. Open to every engineer.</p></div>
+<div><h4>Club</h4><ul><li><a href="#ranks">The ranks</a></li><li><a href="#find">Find your rank</a></li><li><a href="#inside">Benefits</a></li><li><a href="#events">Events</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Members</h4><ul><li><a href="#apply">Apply to join</a></li><li><a href="login.html">Member log in</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="https://wa.me/917666555854" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>WhatsApp +91 76665 55854</a></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Mulund West, Mumbai</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Thane West</li></ul></div>
+</div>
+<div class="bot"><span>© 2026 Top Engineers Club · Nanda’s Engineering Classes</span><span>Demo website</span></div></div></footer>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dlg">
@@ -423,7 +409,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="f"><label for="inm">Your name</label><input id="inm" autocomplete="name"><span class="err" id="e-inm"></span></div>
 <div class="f"><label for="iwhy">What would you like help with?</label><textarea id="iwhy" placeholder="For example: moving from support to data analytics"></textarea><span class="err" id="e-iwhy"></span></div>
 <button class="btn b" type="submit">Send request</button>
-<p id="inDone" role="status" style="display:none;background:#FFF1D1;border-radius:12px;padding:12px;font-size:14px"></p>
+<p id="inDone" role="status" style="display:none;background:#EEF2FF;border-radius:12px;padding:12px;font-size:14px"></p>
 </form>
 </div></dialog>
 
@@ -444,9 +430,10 @@ const skins=['#7A4E2A','#3B2A1E','#A8693A','#5A3A24','#8C5A34'];
 const N=[];tiers.forEach((t,i)=>{for(let j=0;j<t.n;j++){const x=300+(j-(t.n-1)/2)*(t.w/(t.n+.2));const g=el('g',{});
   g.appendChild(el('circle',{r:22,fill:t.c,stroke:'#16181F','stroke-width':3}));g.appendChild(el('circle',{r:8,cy:-4,fill:skins[(i+j)%5]}));g.appendChild(el('path',{d:'M-11 13a11 9 0 0 1 22 0z',fill:'#16181F'}));
   gN.appendChild(g);N.push({lv:i,x,y:t.y,g,ph:Math.random()*6})}});
-const links=[];N.forEach(a=>N.forEach(b=>{if(b.lv===a.lv-1&&Math.abs(a.x-b.x)<150){const l=el('line',{stroke:'rgba(255,255,255,.45)','stroke-width':2.5,'stroke-linecap':'round'});gL.appendChild(l);links.push({a,b,l})}}));
+/* each member links up to the nearest senior one rank above: one clear line each */
+const links=[];N.forEach(a=>{if(!a.lv)return;let b=null;N.forEach(c=>{if(c.lv===a.lv-1&&(!b||Math.abs(c.x-a.x)<Math.abs(b.x-a.x)))b=c});const l=el('line',{stroke:'rgba(255,255,255,.55)','stroke-width':3,'stroke-linecap':'round'});gL.appendChild(l);links.push({a,b,l})});
 svg.append(gB,gL,gS,gN);
-const sparks=[];for(let i=0;i<9;i++){const c=el('circle',{r:7,fill:i%3?'#FFC233':'#FF6B4A',stroke:'#16181F','stroke-width':2});gS.appendChild(c);sparks.push({c,k:i%links.length,t:i/9,up:i%2===0})}
+const sparks=[];for(let i=0;i<5;i++){const c=el('circle',{r:6,fill:'#fff',stroke:'#16181F','stroke-width':2});gS.appendChild(c);sparks.push({c,k:(i*5)%links.length,t:i/5,up:i%2===0})}
 const frame=ms=>{const t=ms/1000;
   N.forEach(n=>{n.cx=n.x+Math.sin(t*.8+n.ph)*6;n.cy=n.y+Math.cos(t*1.1+n.ph)*5;n.g.setAttribute('transform','translate('+n.cx.toFixed(1)+' '+n.cy.toFixed(1)+')')});
   links.forEach(L=>{L.l.setAttribute('x1',L.a.cx);L.l.setAttribute('y1',L.a.cy);L.l.setAttribute('x2',L.b.cx);L.l.setAttribute('y2',L.b.cy)});
@@ -478,13 +465,13 @@ const drawSticks=()=>{stairUp();if(innerWidth<=900){sk.innerHTML='';return}
     out+=fig(lx,ly,cc[i],m,[lx-16,ly-62],3);
     out+=fig(ux,uy,cc[i+1],m,[ux+18,uy-16],-6);
     out+='<circle class="hand" cx="'+m[0]+'" cy="'+m[1]+'" r="6" fill="#fff"/>'
-      +'<g class="spk" fill="#FFC233"><path d="M'+m[0]+' '+(m[1]-26)+'l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>';}
+      +'<g class="spk" fill="#fff"><path d="M'+m[0]+' '+(m[1]-26)+'l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>';}
   sk.innerHTML=out};
 drawSticks();addEventListener('resize',drawSticks);if(document.fonts)document.fonts.ready.then(drawSticks);
 
 /* mobile menu */
 const hdr=document.querySelector('header'),mb=$('menuBtn');
-const setMenu=o=>{hdr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+const setMenu=o=>{hdr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+(o?'x':'menu')+'"/></svg>';mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
 mb.addEventListener('click',()=>setMenu(!hdr.classList.contains('open')));
 $('nav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 
@@ -493,10 +480,10 @@ const LV={1:{n:'Rank 1',d:'Industry experts, consultants',c:'#FF6B4A',st:'exp',l
 2:{n:'Rank 2',d:'5+ years of experience',c:'#FFC233',st:'work',lh:'What you’ll learn',learn:['Guidance and contacts from Rank 1 experts','How to lead and manage teams','Help with certifications, chances to speak at events'],earn:['Teach PMP, SAP or ERP to Rank 3','Paid workshops and guidance sessions','Your company’s referral bonus when someone you refer gets hired']},
 3:{n:'Rank 3',d:'1 to 4 years of experience',c:'#B9A8FF',st:'work',lh:'What you’ll learn',learn:['Career advice and job referrals from Rank 2','Help with PMP, SAP and ERP certifications','Courses that help you reach Rank 2'],earn:['Teach weekend classes in Excel, SQL, Power BI and AI','Paid one-on-one guidance for students','Paid interview practice and CV checks']},
 4:{n:'Rank 4',d:'Students, freshers, interns',c:'#35C78E',st:'study',lh:'What you’ll learn',learn:['One-on-one career guidance from Rank 3','Interview practice and CV checks','Job and internship openings from members','Free recorded starter courses'],earn:['You can start earning at Rank 3. After your first job, you can teach paid classes to students.']}};
-const Q={who:{q:'Where are you right now?',o:[['study','🎓 I’m studying engineering'],['fresh','🚀 I just finished college, or I’m an intern'],['work','💼 I have a full-time engineering job'],['exp','🏆 I run a business or I’m a consultant']]},
-yrs:{q:'How many years have you worked?',o:[['0','🌱 Less than 1 year'],['1','📈 1 to 2 years'],['3','⚡ 3 to 4 years'],['5','🧭 5 to 9 years'],['10','🏔️ 10 years or more']]},
+const Q={who:{q:'Where are you right now?',o:[['study','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#cap\"/></svg> I’m studying engineering'],['fresh','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#rocket\"/></svg> I just finished college, or I’m an intern'],['work','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#briefcase\"/></svg> I have a full-time engineering job'],['exp','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#trophy\"/></svg> I run a business or I’m a consultant']]},
+yrs:{q:'How many years have you worked?',o:[['0','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#seed\"/></svg> Less than 1 year'],['1','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#trend\"/></svg> 1 to 2 years'],['3','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#zap\"/></svg> 3 to 4 years'],['5','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#compass\"/></svg> 5 to 9 years'],['10','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#mountain\"/></svg> 10 years or more']]},
 hire:{q:'Do you make hiring decisions?',o:[['yes','Yes, I hire or lead a team that hires'],['no','Not yet']]},
-goal:{q:'Last one! What do you need most?',o:[['mentor','🤝 A senior to guide me'],['ref','🎯 A referral for a better job'],['cert','📜 Help with a certification'],['earn','💰 To earn by teaching what I know'],['hire','🔍 Good engineers to hire']]}};
+goal:{q:'Last one! What do you need most?',o:[['mentor','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#handshake\"/></svg> A senior to guide me'],['ref','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#target\"/></svg> A referral for a better job'],['cert','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#cert\"/></svg> Help with a certification'],['earn','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#rupee\"/></svg> To earn by teaching what I know'],['hire','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#search\"/></svg> Good engineers to hire']]}};
 let A={},hist=[],pickedSt='work';
 const steps=()=>{const s=['who'];if(A.who==='work')s.push('yrs');s.push('goal');return s};
 const levelOf=()=>A.who==='exp'?1:A.who!=='work'?4:A.yrs==='0'?4:(A.yrs==='1'||A.yrs==='3')?3:2;
@@ -504,10 +491,10 @@ const whyOf=k=>A.who==='study'?'You’re still studying, so seniors a few years 
 const above={1:'other Rank 1 experts',2:'a Rank 1 expert',3:'a Rank 2 senior',4:'a Rank 3 senior'};
 const firstOf=(g,k)=>({mentor:k===1?'Join a meeting with other Rank 1 experts.':'Ask to connect with '+above[k]+' who guides juniors.',ref:k===1?'Share job openings from your company with members.':'Look at the job openings and ask '+above[k]+' to refer you.',cert:k<=2?'Start or join a PMP, SAP or ERP study group.':'Join a PMP, SAP or ERP study group.',earn:k===4?'You can start earning at Rank 3. For now, get guidance so you’re ready.':k===1?'Give a paid talk to members.':'Teach a weekend class or give paid one-on-one guidance to Rank '+(k+1)+'.',hire:'Share your job openings and meet checked Rank 2 and Rank 3 members.'})[g];
 const ask=()=>{const st=steps(),i=hist.length,key=st[i];if(!key)return result();const q=Q[key];
-  $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question 🔥':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+(i?'<button type="button" class="lnk" id="qBack" style="margin-top:12px">← Back</button>':'')+'</div>'};
-const mark=k=>{const L=$('ladder');L.classList.toggle('picked',!!k);L.querySelectorAll('.rung').forEach(r=>r.classList.toggle('me',+r.dataset.r===k))};
+  $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+(i?'<button type="button" class="lnk" id="qBack" style="margin-top:12px">← Back</button>':'')+'</div>'};
+const mark=()=>{};
 const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);
-  $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700">🎉 This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team checks every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#FFF1D1"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn y" href="#apply" id="goApply">Apply as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
+  $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team checks every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#F3F0E8"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn b" href="#apply" id="goApply">Apply as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.v){const key=steps()[hist.length];A[key]=b.dataset.v;hist.push(key);if(key==='who'){delete A.yrs;delete A.hire}if(key==='yrs')delete A.hire;ask();return}
   if(b.id==='qBack'){delete A[hist.pop()];mark(0);ask();return}
@@ -518,19 +505,20 @@ ask();
 /* members */
 const members=[[1,'RK','Plant operations head','Manufacturing · 22 years',['Leadership tips','Hiring'],'#FF6B4A'],[1,'SM','SAP consultant','Independent · 18 years',['Paid talks','Consulting'],'#FF6B4A'],[2,'AP','Project manager, PMP','IT services · 9 years',['Guidance','Job referrals'],'#FFC233'],[2,'NJ','Senior data engineer','Fintech · 7 years',['Interview practice','Job referrals'],'#FFC233'],[2,'VD','ERP lead','Manufacturing · 11 years',['Certification help'],'#FFC233'],[3,'PS','Data analyst','E-commerce · 3 years',['SQL classes','Guidance'],'#B9A8FF'],[3,'KT','Site engineer','Construction · 2 years',['Career advice','Quick chat'],'#B9A8FF'],[3,'HM','QA engineer','Software · 4 years',['Interview practice','CV check'],'#B9A8FF']];
 $('filt').innerHTML=[['0','All'],['1','Rank 1'],['2','Rank 2'],['3','Rank 3']].map(f=>'<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]==='0')+'">'+f[1]+'</button>').join('');
-let fl=0;const drawM=()=>{$('mgrid').innerHTML=members.filter(m=>!fl||m[0]===fl).map(m=>'<article class="box mcard"><div class="mtop"><div class="av" style="background:'+m[5]+'">'+m[1]+'</div><div><b>'+esc(m[2])+'</b><span class="sub"><b class="rk" style="background:'+m[5]+'">Rank '+m[0]+'</b> '+esc(m[3])+'</span></div></div><div>'+m[4].map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</div><button type="button" class="btn y" data-intro="'+esc(m[2]+', Rank '+m[0])+'">Ask to connect</button></article>').join('');
+let fl=0;const drawM=()=>{$('mgrid').innerHTML=members.filter(m=>!fl||m[0]===fl).map(m=>'<article class="box mcard"><div class="mtop"><div class="av" style="background:'+m[5]+'">'+m[1]+'</div><div><b>'+esc(m[2])+'</b><span class="sub"><b class="rk" style="background:'+m[5]+'">Rank '+m[0]+'</b> '+esc(m[3])+'</span></div></div><div>'+m[4].map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</div><button type="button" class="btn b" data-intro="'+esc(m[2]+', Rank '+m[0])+'">Ask to connect</button></article>').join('');
   document.querySelectorAll('#filt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===fl))};
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fl=+b.dataset.f;drawM()}});drawM();
 
 /* inside */
-const ins=[['👥','Member list','See who is one rank above you and how they can help.','#FFC233'],['🤝','Introductions','Ask for a guide or a job referral. We connect you.','#B9A8FF'],['💬','WhatsApp groups','One group for each rank: jobs, tips and events.','#35C78E'],['🧭','2 free 1-to-1 sessions','Two one-hour sessions a year with a senior from the rank above.','#FF6B4A'],['📌','Job referrals','Seniors share job openings and refer members.','#FFC233'],['📚','5 courses with certificates','Excel, SQL, Power BI, AI tools and project management, free. Advanced courses ₹500 each.','#B9A8FF'],['₹','Teach and earn','From Rank 3 up, teach juniors and get paid.','#35C78E'],['📍','4 meetups a year','One every 3 months with your rank, online and in person.','#FF6B4A']];
-$('ins').innerHTML=ins.map(x=>'<div class="box rv"><span class="ico" style="background:'+x[3]+'" aria-hidden="true">'+x[0]+'</span><h3>'+x[1]+'</h3><p class="mute">'+x[2]+'</p></div>').join('');
+const ins=[['users','Member list','See who is one rank above you and how they can help.'],['handshake','Introductions','Ask for a guide or a job referral. We connect you.'],['chat','WhatsApp groups','One group for each rank: jobs, tips and events.'],['compass','2 free 1-to-1 sessions','Two one-hour sessions a year with a senior from the rank above.'],['briefcase','Job referrals','Seniors share job openings and refer members.'],['cert','5 courses with certificates','Excel, SQL, Power BI, AI tools and project management, free. Advanced courses ₹500 each.'],['rupee','Teach and earn','From Rank 3 up, teach juniors and get paid.'],['pin','4 meetups a year','One every 3 months with your rank, online and in person.']];
+$('ins').innerHTML=ins.map(x=>'<div class="box rv"><span class="ico" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[0]+'"/></svg></span><h3>'+x[1]+'</h3><p class="mute">'+x[2]+'</p></div>').join('');
 
 /* events & refs */
 const ev=[['16','Jan','Rank meetups, Mulund West','Each rank meets in its own group: stories, questions and introductions.'],['24','Jan','Ask an expert: how to become a manager','Online talk by a Rank 1 expert, for Ranks 2 and 3.'],['30','Jan','Interview practice evening','Rank 2 and 3 members take practice interviews for students and freshers.'],['6','Feb','PMP study group kickoff','Online, for Ranks 2 and 3. Seniors share how they cleared it.']];
 $('evgrid').innerHTML=ev.map(e=>'<div class="box evc rv"><div class="dt"><b>'+e[0]+'</b><span>'+e[1]+'</span></div><div><h3>'+e[2]+'</h3><p>'+e[3]+'</p></div></div>').join('');
-const refs=[['Data analyst','IT company · Pune · Referred by a Rank 2 member','Ranks 3 and 4'],['Graduate engineer trainee','Manufacturing · Thane · Shared by a Rank 1 expert','Rank 4'],['SAP MM associate','Consulting · Mumbai · Referred by a Rank 2 member','Rank 3']];
-$('refs').innerHTML=refs.map(r=>'<div class="box rrow"><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><span class="chip" style="background:#FFC233">For '+r[2]+'</span><a class="btn" href="#apply" style="min-height:44px;font-size:14px">Members only</a></div>').join('');
+const RC={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
+const refs=[['Data analyst','IT company · Pune · Referred by a Rank 2 member',[3,4]],['Graduate engineer trainee','Manufacturing · Thane · Shared by a Rank 1 expert',[4]],['SAP MM associate','Consulting · Mumbai · Referred by a Rank 2 member',[3]]];
+$('refs').innerHTML=refs.map(r=>'<div class="box rrow"><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><span>'+r[2].map(k=>'<span class="chip" style="background:'+RC[k]+'">Rank '+k+'</span>').join('')+'</span><a class="btn" href="#apply" style="min-height:44px;font-size:14px">Join to see details '+'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>').join('');
 
 /* reveal + counter */
 if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target)}}),{threshold:.15});
@@ -578,7 +566,7 @@ $('jf').addEventListener('submit',ev=>{ev.preventDefault();let ok=true;const bad
 @media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
 @media(max-width:900px){.wa{transition:opacity .3s,transform .3s}.wa.away{opacity:0;transform:translateY(16px);pointer-events:none}}
 </style>
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
+<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
 <a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 <script>
 {/* support WhatsApp number (country code + number, digits only) */

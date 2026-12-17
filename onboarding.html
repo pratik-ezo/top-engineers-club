@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up your membership · Top Engineers Club</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%23FFC233' stroke='%2316181F' stroke-width='5'/%3E%3Crect x='24' y='14' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='18' y='24' width='28' height='7' rx='3' fill='%232457D6'/%3E%3Crect x='13' y='34' width='38' height='7' rx='3' fill='%2316181F'/%3E%3Crect x='13' y='44' width='38' height='7' rx='3' fill='%2316181F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
 <meta name="description" content="Set up your Top Engineers Club membership.">
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Onboarding page shown after a member logs in to Top Engineers Club. It shows the member’s 9-character member ID. A stepper shows Step 1 payment (done for sample members, Pay button otherwise), Step 2 complete profile, Step 3 add a photo, career preferences and approve the rank (or raise a claim), and Step 4 add Top Engineers Club as LinkedIn volunteer experience with copy-ready text, then open the dashboard. In Step 2 the member pastes a LinkedIn profile link; the page fetches the profile through a LinkedIn profile API and fills an editable form covering basics, about, location with pincode, open to work and hiring, LinkedIn stats, work experience, education, skills, certifications, projects, volunteering, courses, publications, honors and awards, languages and patents. If the lookup fails, it asks the member to fill the form by hand. Rank is worked out live from years of full-time work, and the member approves to finish. Bright sticker style.">
@@ -20,32 +20,32 @@ p{margin:0}ul{margin:0;padding:0;list-style:none}
 .top{border-bottom:2.5px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:10}
 .top .wrap{max-width:1240px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
-.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+.logo i{width:38px;height:38px;border-radius:12px;background:#16181F;border:2.5px solid #16181F;display:grid;place-items:center}
 .me{position:relative}
-.avbtn{position:relative;width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;background:var(--lilac);display:grid;place-items:center;cursor:pointer;padding:0;font:700 16px 'Space Grotesk',sans-serif;color:#16181F;box-shadow:2px 2px 0 #16181F}
+.avbtn{position:relative;width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;background:var(--blue-soft);display:grid;place-items:center;cursor:pointer;padding:0;font:700 16px 'Space Grotesk',sans-serif;color:#16181F;box-shadow:2px 2px 0 #16181F}
 .avbtn .im{width:100%;height:100%;border-radius:11px;overflow:hidden;display:grid;place-items:center}
 .avbtn img{width:100%;height:100%;object-fit:cover}
-.avbtn::after{content:"✏️";position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #16181F;font-size:11px;display:grid;place-items:center}
+.avbtn::after{content:"";background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/12px no-repeat;position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #16181F;display:grid;place-items:center}
 .menu{position:absolute;right:0;top:58px;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:5px 5px 0 #16181F;padding:6px;min-width:260px;z-index:30;display:flex;flex-direction:column}
-.menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:13px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
+.menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:14px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
 .menu a,.menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px Inter,sans-serif;color:#16181F;text-decoration:none;background:none;border:0;cursor:pointer;text-align:left;width:100%}
-.menu a:hover,.menu button:not(:disabled):hover{background:#FFF1D1}
+.menu a:hover,.menu button:not(:disabled):hover{background:var(--soft)}
 .menu button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:420px){.logo span{display:none}}
 main{padding:28px 0 60px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}
-.btn.y{background:var(--sun)}.btn.g{background:var(--mint)}.btn.b{background:var(--blue);color:#fff}
+.btn.b{background:var(--blue);color:#fff}
 .btn.sm{min-height:44px;padding:0 16px;font-size:14px;box-shadow:3px 3px 0 #16181F;align-self:flex-start}
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 #16181F}
 .box{background:#fff;border:2.5px solid #16181F;border-radius:24px;box-shadow:6px 6px 0 #16181F}
 .mute{color:var(--mute)}
-.tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;color:#16181F}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;color:#fff;background:#16181F}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .intro h1{font-size:clamp(30px,5vw,46px);margin:12px 0 6px}
 .mid{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:4px 6px 4px 14px;background:#fff;margin-bottom:10px}
 .mid b{font:700 16px 'Space Grotesk',monospace;letter-spacing:.12em}
-.mid button{min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #16181F;background:var(--sun);font:700 12.5px Inter,sans-serif;cursor:pointer;color:#16181F}
+.mid button{min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13px Inter,sans-serif;cursor:pointer;color:#16181F}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
 .steps{list-style:none;padding:0}
 .st{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:2.5px solid #16181F;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:#fff;opacity:.55;min-height:64px;transition:transform .15s}
@@ -56,15 +56,15 @@ main{padding:28px 0 60px}
 .st .edit{margin-left:auto;font-size:12px;font-weight:700;text-decoration:underline;display:none}
 .st.ok:not(.here) .edit{display:inline}
 .st .n{width:36px;height:36px;border-radius:50%;border:2.5px solid #16181F;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;flex:none;background:#fff}
-.st b{display:block;font:700 15px 'Space Grotesk',sans-serif;line-height:1.2}.st small{font-size:12.5px;color:var(--mute)}
-.st.now{opacity:1;background:var(--sun)}
+.st b{display:block;font:700 15px 'Space Grotesk',sans-serif;line-height:1.2}.st small{font-size:14px;color:var(--mute)}
+.st.now{opacity:1;background:var(--blue-soft)}
 .st.here.ok{background:#C9F1DE}
-.st.ok{opacity:1;background:#E5F8EF}.st.ok .n{background:var(--mint)}
+.st.ok{opacity:1;background:#fff}.st.ok .n{background:var(--blue);color:#fff}
 @media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
 .card{padding:clamp(20px,3.4vw,30px);margin-top:20px}
 .card h2{font-size:24px;margin:8px 0 6px}
 .paid{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.tick{width:46px;height:46px;border-radius:50%;background:var(--mint);border:2.5px solid #16181F;display:grid;place-items:center;font-size:22px;font-weight:700;flex:none}
+.tick{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;border:2.5px solid #16181F;display:grid;place-items:center;font-size:22px;font-weight:700;flex:none}
 .amt{font:700 36px 'Space Grotesk',sans-serif}
 label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .req{color:var(--red)}
@@ -72,25 +72,25 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .f textarea{padding:10px 12px;min-height:96px;resize:vertical;line-height:1.45}
 .f input[readonly],.f input:disabled{background:#EEE9DD}
 .f.bad input,.f.bad select,.f.bad textarea{border-color:var(--red);background:#FFF0EE}
-.f .err{color:var(--red);font-size:12.5px;font-weight:600;min-height:0;margin-top:3px}
-.err{color:var(--red);font-size:13px;font-weight:600;min-height:1.2em;margin-top:4px}
+.f .err{color:var(--red);font-size:14px;font-weight:600;min-height:0;margin-top:3px}
+.err{color:var(--red);font-size:14px;font-weight:600;min-height:1.2em;margin-top:4px}
 .chk{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:600;font-size:15px;cursor:pointer;margin:0}
 .chk input{width:22px;height:22px;accent-color:#16181F;flex:none}
 .lirow{display:flex;gap:10px;margin-top:16px}.lirow .f{flex:1}
 @media(max-width:560px){.lirow{flex-direction:column}}
-.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
 .lnk{background:none;border:0;font:700 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;color:#16181F;padding:0}
 .load{display:none;margin-top:18px;border:2.5px dashed #16181F;border-radius:18px;padding:16px;background:#F4F1FF}
 .load li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;opacity:.4;transition:opacity .3s}
 .load li.on{opacity:1}.load li+li{margin-top:6px}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid #16181F;border-right-color:transparent;animation:sp .8s linear infinite;flex:none}
-.load li.done .spin{animation:none;background:var(--mint)}
+.load li.done .spin{animation:none;background:var(--blue)}
 @keyframes sp{to{transform:rotate(360deg)}}
 .res{display:none;margin-top:22px;scroll-margin-top:90px}
 .banner{border:2.5px solid #16181F;border-radius:16px;padding:12px 16px;margin-bottom:16px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
-.banner.warn{background:#FFE3DD}.banner.info{background:#E5F8EF}
+.banner.warn{background:#FFE3DD}.banner.info{background:var(--soft)}
 .phead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px;border:2.5px solid #16181F;border-radius:20px;background:#EEF3FF}
-.photo{width:76px;height:76px;border-radius:22px;border:2.5px solid #16181F;background:var(--lilac);display:grid;place-items:center;font:700 26px 'Space Grotesk',sans-serif;overflow:hidden;flex:none}
+.photo{width:76px;height:76px;border-radius:22px;border:2.5px solid #16181F;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font:700 26px 'Space Grotesk',sans-serif;overflow:hidden;flex:none}
 .photo img{width:100%;height:100%;object-fit:cover}
 .phead .nm{font:700 22px 'Space Grotesk',sans-serif}
 .rk{margin-left:auto;text-align:center;border:2.5px solid #16181F;border-radius:16px;padding:8px 14px;box-shadow:3px 3px 0 #16181F;transform:rotate(-2deg);transition:background .3s}
@@ -101,7 +101,7 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .grp{margin-top:16px;border:2.5px solid #16181F;border-radius:20px;overflow:hidden;background:#fff}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 18px;min-height:56px;font:700 18px 'Space Grotesk',sans-serif;background:#FFFDF8}
 .grp>summary::-webkit-details-marker{display:none}
-.grp>summary .cnt{font:700 12.5px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;background:var(--sun)}
+.grp>summary .cnt{font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;background:var(--blue-soft)}
 .grp>summary::after{content:"+";margin-left:auto;font:700 24px Inter,sans-serif}
 .grp[open]>summary::after{content:"–"}
 .grp[open]>summary{border-bottom:2px solid #16181F}
@@ -115,18 +115,18 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .row .rh b{font:700 15px 'Space Grotesk',sans-serif}
 .row .rh .rm{background:none;border:2px solid #16181F;border-radius:999px;min-height:44px;padding:0 14px;font:700 13px Inter,sans-serif;cursor:pointer;color:#16181F}
 .counted{font:700 12px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 8px;margin-left:8px}
-.counted.y{background:var(--mint)}.counted.n{background:#EEE9DD}
+.counted.y{background:var(--blue-soft)}.counted.n{background:#EEE9DD}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:2px 4px 2px 12px;background:#fff}
 .chips span small{font-weight:500;color:var(--mute)}
 .chips button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:17px;color:#16181F}
 .chips button:hover{background:#FFE3DD}
 .addskill{display:flex;gap:8px;align-items:flex-start}.addskill .f{flex:1}
-.yrs{font-size:13px;color:var(--mute)}
-.confirm{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px;border:2.5px solid #16181F;border-radius:16px;background:#FFF1D1;cursor:pointer;font-size:15px;font-weight:600}
+.yrs{font-size:14px;color:var(--mute)}
+.confirm{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px;border:2.5px solid #16181F;border-radius:16px;background:var(--soft);cursor:pointer;font-size:15px;font-weight:600}
 .confirm input{width:24px;height:24px;flex:none;margin:0;accent-color:#16181F}
 .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.demo{font-size:13px;color:var(--mute);margin-top:14px;border-top:2px dashed #E3DCCD;padding-top:12px}
+.demo{font-size:14px;color:var(--mute);margin-top:14px;border-top:2px dashed #E3DCCD;padding-top:12px}
 .done{display:none;text-align:center;padding:30px 24px;scroll-margin-top:90px}
 .li{text-align:left;margin-top:24px;padding:20px;border:2.5px solid #16181F;border-radius:22px;background:#EEF3FF}
 .lihead{display:flex;gap:14px;align-items:flex-start}.lihead h3{font-size:22px;margin-bottom:4px}
@@ -142,8 +142,8 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .cp .v{font-size:15px;font-weight:600;white-space:pre-wrap;word-break:break-word}
 .cp .v.long{font-weight:400;font-size:14px;max-height:180px;overflow:auto}
 .cp .tx{flex:1}
-.cp button{flex:none;min-height:40px;min-width:76px;border-radius:999px;border:2px solid #16181F;background:var(--sun);font:700 13px Inter,sans-serif;cursor:pointer;color:#16181F}
-.cp button.ok{background:var(--mint)}
+.cp button{flex:none;min-height:40px;min-width:76px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13px Inter,sans-serif;cursor:pointer;color:#16181F}
+.cp button.ok{background:var(--done)}
 .ph2{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:16px;border:2.5px solid #16181F;border-radius:20px;background:#EEF3FF}
 .pp{width:120px;height:120px;border-radius:50%;border:3px dashed #16181F;background:#fff;display:grid;place-items:center;font-size:40px;overflow:hidden;flex:none}
 .pp.has{border-style:solid;box-shadow:4px 4px 0 #16181F}
@@ -153,14 +153,14 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .rkbig{display:inline-flex;flex-direction:column;align-items:center;margin:12px 0;padding:12px 26px;border:2.5px solid #16181F;border-radius:20px;box-shadow:5px 5px 0 #16181F;transform:rotate(-2deg)}
 .rkbig b{font:700 38px 'Space Grotesk',sans-serif;line-height:1.1}.rkbig span{font-size:14px;font-weight:700}
 .jobs{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center}
-.jobs li{font-size:14px;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#E5F8EF}
+.jobs li{font-size:14px;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:var(--blue-soft)}
 .prefs{margin-top:18px;padding:18px;border:2.5px solid #16181F;border-radius:20px;background:#FFFDF8}
 .prefs h3{font-size:20px}
-.f .sub{font-size:12.5px;color:var(--mute);margin-top:3px}
+.f .sub{font-size:14px;color:var(--mute);margin-top:3px}
 .tel{display:flex;gap:8px}.tel select{flex:0 0 112px;width:112px}.tel input{flex:1}
 .rfile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.rfile .fn{font-size:14px;font-weight:600;border:2px solid #16181F;border-radius:12px;padding:8px 12px;background:#E5F8EF}
-.claim{margin-top:18px;padding:18px;border:2.5px solid #16181F;border-radius:20px;background:#FFF1D1}
+.rfile .fn{font-size:14px;font-weight:600;border:2px solid #16181F;border-radius:12px;padding:8px 12px;background:var(--blue-soft)}
+.claim{margin-top:18px;padding:18px;border:2.5px solid #16181F;border-radius:20px;background:var(--soft)}
 .done .big{font-size:52px;line-height:1}
 .done h2{font-size:clamp(26px,4vw,34px);margin:12px 0 8px}
 dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(440px,92vw);background:#fff;color:#16181F;box-shadow:8px 8px 0 #16181F}
@@ -169,26 +169,31 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
 .pop{animation:pop .4s cubic-bezier(.3,1.5,.6,1)}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4.
+   Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
+:root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
-<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
-<div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="avImg">🙂</span></button>
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
+<div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="avImg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"/></svg></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"><b>My account</b>Edit your details any time</p>
-<button type="button" data-go="1">✏️ Edit my profile</button>
-<button type="button" data-go="2">📷 Photo, rank and preferences</button>
-<a href="dashboard.html" id="mDash">🏠 My dashboard</a>
+<button type="button" data-go="1"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Edit my profile</button>
+<button type="button" data-go="2"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#camera"/></svg> Photo, rank and preferences</button>
+<a href="dashboard.html" id="mDash"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> My dashboard</a>
 <a href="login.html">↩️ Log out</a>
 </div></div>
 </div></div>
 
 <main><div class="wrap">
 <div class="intro">
-<span class="tag" style="background:var(--coral)">Welcome to the club</span>
+<span class="tag">Welcome to the club</span>
 <h1 id="hello">Let’s set up your membership</h1>
-<p class="mid">🪪 Your member ID <b id="mid"></b><button type="button" id="midCopy" aria-label="Copy member ID">Copy</button></p>
+<p class="mid"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg> Your member ID <b id="mid"></b><button type="button" id="midCopy" aria-label="Copy member ID">Copy</button></p>
 <p class="mute">Four quick steps. Then your dashboard opens. You can tap a finished step to go back and change it.</p>
 </div>
 
@@ -200,13 +205,13 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </ol>
 
 <section class="box card" id="c0" aria-labelledby="c0h">
-<span class="tag" style="background:var(--sun)">Step 1</span>
+<span class="tag">Step 1</span>
 <h2 id="c0h">Membership payment</h2>
 <div id="c0body"></div>
 </section>
 
 <section class="box card" id="c1" aria-labelledby="c1h">
-<span class="tag" style="background:var(--lilac)">Step 2</span>
+<span class="tag">Step 2</span>
 <h2 id="c1h">Complete your profile</h2>
 <p class="mute">Paste your LinkedIn profile link. We’ll fill in your details from it. You check and edit them, then approve.</p>
 <form id="lf" novalidate>
@@ -226,32 +231,32 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="phead"><div class="photo" id="pPhoto"></div><div style="flex:1;min-width:180px"><p class="nm" id="pName"></p><p class="mute" id="pHead" style="font-size:14px"></p><div class="stats" id="pStats"></div></div>
 <div class="rk" id="pRank"><small>Your rank</small><b></b><small></small><small class="yrs" id="pYrs"></small></div></div>
 
-<details class="grp" open><summary>👤 Basic details</summary><div class="gb fgrid" id="basics"></div></details>
-<details class="grp" open><summary>💼 Work experience <span class="cnt" data-c="experience"></span></summary><div class="gb"><p class="yrs">Only full-time jobs count towards your rank. Part-time jobs and internships stay on your profile but aren’t counted.</p><div class="list" data-list="experience"></div><button type="button" class="btn sm" data-add="experience">+ Add a job</button></div></details>
-<details class="grp" open><summary>🎓 Education <span class="cnt" data-c="education"></span></summary><div class="gb"><div class="list" data-list="education"></div><button type="button" class="btn sm" data-add="education">+ Add education</button></div></details>
-<details class="grp" open><summary>⭐ Skills <span class="cnt" data-c="skills"></span></summary><div class="gb">
+<details class="grp" open><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"/></svg> Basic details</summary><div class="gb fgrid" id="basics"></div></details>
+<details class="grp" open><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg> Work experience <span class="cnt" data-c="experience"></span></summary><div class="gb"><p class="yrs">Only full-time jobs count towards your rank. Part-time jobs and internships stay on your profile but aren’t counted.</p><div class="list" data-list="experience"></div><button type="button" class="btn sm" data-add="experience">+ Add a job</button></div></details>
+<details class="grp" open><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Education <span class="cnt" data-c="education"></span></summary><div class="gb"><div class="list" data-list="education"></div><button type="button" class="btn sm" data-add="education">+ Add education</button></div></details>
+<details class="grp" open><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#star"/></svg> Skills <span class="cnt" data-c="skills"></span></summary><div class="gb">
 <div class="f"><label for="topSkills">Top skills</label><input id="topSkills" placeholder="For example: SQL • Power BI"></div>
 <div class="chips" id="skillChips"></div>
 <div class="addskill"><div class="f"><input id="newSkill" placeholder="Add a skill" aria-label="Add a skill"></div><button type="button" class="btn sm" id="addSkill">Add</button></div>
 </div></details>
-<details class="grp"><summary>📜 Certifications <span class="cnt" data-c="certifications"></span></summary><div class="gb"><div class="list" data-list="certifications"></div><button type="button" class="btn sm" data-add="certifications">+ Add a certification</button></div></details>
-<details class="grp"><summary>🗣️ Languages <span class="cnt" data-c="languages"></span></summary><div class="gb"><div class="list" data-list="languages"></div><button type="button" class="btn sm" data-add="languages">+ Add a language</button></div></details>
-<details class="grp"><summary>🛠️ Projects <span class="cnt" data-c="projects"></span></summary><div class="gb"><div class="list" data-list="projects"></div><button type="button" class="btn sm" data-add="projects">+ Add a project</button></div></details>
-<details class="grp"><summary>🏆 Honors and awards <span class="cnt" data-c="honorsAndAwards"></span></summary><div class="gb"><div class="list" data-list="honorsAndAwards"></div><button type="button" class="btn sm" data-add="honorsAndAwards">+ Add an award</button></div></details>
-<details class="grp"><summary>📚 Courses <span class="cnt" data-c="courses"></span></summary><div class="gb"><div class="list" data-list="courses"></div><button type="button" class="btn sm" data-add="courses">+ Add a course</button></div></details>
-<details class="grp"><summary>📰 Publications <span class="cnt" data-c="publications"></span></summary><div class="gb"><div class="list" data-list="publications"></div><button type="button" class="btn sm" data-add="publications">+ Add a publication</button></div></details>
-<details class="grp"><summary>🤝 Volunteering <span class="cnt" data-c="volunteering"></span></summary><div class="gb"><div class="list" data-list="volunteering"></div><button type="button" class="btn sm" data-add="volunteering">+ Add volunteering</button></div></details>
-<details class="grp"><summary>💡 Patents <span class="cnt" data-c="patents"></span></summary><div class="gb"><div class="list" data-list="patents"></div><button type="button" class="btn sm" data-add="patents">+ Add a patent</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cert"/></svg> Certifications <span class="cnt" data-c="certifications"></span></summary><div class="gb"><div class="list" data-list="certifications"></div><button type="button" class="btn sm" data-add="certifications">+ Add a certification</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mic"/></svg> Languages <span class="cnt" data-c="languages"></span></summary><div class="gb"><div class="list" data-list="languages"></div><button type="button" class="btn sm" data-add="languages">+ Add a language</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#tool"/></svg> Projects <span class="cnt" data-c="projects"></span></summary><div class="gb"><div class="list" data-list="projects"></div><button type="button" class="btn sm" data-add="projects">+ Add a project</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#trophy"/></svg> Honors and awards <span class="cnt" data-c="honorsAndAwards"></span></summary><div class="gb"><div class="list" data-list="honorsAndAwards"></div><button type="button" class="btn sm" data-add="honorsAndAwards">+ Add an award</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Courses <span class="cnt" data-c="courses"></span></summary><div class="gb"><div class="list" data-list="courses"></div><button type="button" class="btn sm" data-add="courses">+ Add a course</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#news"/></svg> Publications <span class="cnt" data-c="publications"></span></summary><div class="gb"><div class="list" data-list="publications"></div><button type="button" class="btn sm" data-add="publications">+ Add a publication</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg> Volunteering <span class="cnt" data-c="volunteering"></span></summary><div class="gb"><div class="list" data-list="volunteering"></div><button type="button" class="btn sm" data-add="volunteering">+ Add volunteering</button></div></details>
+<details class="grp"><summary><svg class="i" aria-hidden="true"><use href="assets/icons.svg#bulb"/></svg> Patents <span class="cnt" data-c="patents"></span></summary><div class="gb"><div class="list" data-list="patents"></div><button type="button" class="btn sm" data-add="patents">+ Add a patent</button></div></details>
 
 <label class="confirm"><input type="checkbox" id="ok"><span>This is my profile and the details above are correct.</span></label>
 <p class="err" id="e-ok" role="alert"></p>
-<div class="acts"><button type="submit" class="btn g" id="approve">✓ Approve and finish step 2</button><button type="button" class="lnk" id="again">Start again with a different link</button></div>
+<div class="acts"><button type="submit" class="btn b" id="approve">✓ Approve and finish step 2</button><button type="button" class="lnk" id="again">Start again with a different link</button></div>
 <p class="demo" id="demoNote"></p>
 </form>
 </section>
 
 <section class="box card" id="c2" aria-labelledby="c2h" style="display:none;scroll-margin-top:90px">
-<span class="tag" style="background:var(--mint)">Step 3</span>
+<span class="tag">Step 3</span>
 <h2 id="c2h">Photo, career preferences and rank</h2>
 <p class="mute">Members see your photo when you connect. Add your career preferences, then confirm the rank from your work experience.</p>
 <div class="ph2">
@@ -260,7 +265,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <p><b>Your photo</b> <span class="req">*</span></p>
 <p class="yrs">A clear photo of your face. JPG or PNG, up to 5 MB.</p>
 <div class="acts" style="margin-top:10px">
-<label class="btn y sm" for="ppFile" style="margin:0">📷 Upload a photo</label>
+<label class="btn b sm" for="ppFile" style="margin:0"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#camera"/></svg> Upload a photo</label>
 <input type="file" id="ppFile" accept="image/png,image/jpeg,image/webp" hidden>
 <button type="button" class="btn sm" id="ppLi" hidden>Use my LinkedIn photo</button>
 <button type="button" class="lnk" id="ppDel" hidden style="font-size:14px">Remove</button>
@@ -269,7 +274,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div>
 </div>
 <div class="prefs" id="prefs">
-<h3>🎯 Career preferences</h3>
+<h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#target"/></svg> Career preferences</h3>
 <p class="yrs" style="font-size:14px">Helps seniors share the right jobs and referrals with you. Only the club team sees your salary.</p>
 <div class="fgrid" style="margin-top:12px">
 <div class="f"><label for="pfLoc">Preferred location <span class="req">*</span></label><input id="pfLoc" placeholder="For example: Mumbai, Pune or Remote"><p class="err"></p></div>
@@ -280,7 +285,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="f"><label for="pfMail">Email <span class="req">*</span></label><input id="pfMail" type="email" autocomplete="email" placeholder="name@email.com"><p class="err"></p></div>
 <div class="f"><label for="pfWa">WhatsApp number <span class="req">*</span></label><div class="tel"><select id="pfCc" aria-label="Country code"></select><input id="pfWa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210"></div><p class="err"></p></div>
 <div class="f w"><span class="lblx" style="font-size:13.5px;font-weight:700;display:block;margin-bottom:5px">Resume <span class="mute" style="font-weight:500">(optional)</span></span>
-<div class="rfile"><label class="btn sm" for="pfCv" style="margin:0">📄 Upload resume</label><input type="file" id="pfCv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><span class="fn" id="pfCvName" hidden></span><button type="button" class="lnk" id="pfCvDel" hidden style="font-size:14px">Remove</button></div>
+<div class="rfile"><label class="btn sm" for="pfCv" style="margin:0"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#file"/></svg> Upload resume</label><input type="file" id="pfCv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><span class="fn" id="pfCvName" hidden></span><button type="button" class="lnk" id="pfCvDel" hidden style="font-size:14px">Remove</button></div>
 <p class="sub">PDF or Word, up to 5 MB. Seniors can see it when you ask for a referral.</p><p class="err" id="e-cv"></p></div>
 </div>
 </div>
@@ -291,7 +296,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <ul class="jobs" id="rkJobs"></ul>
 <p class="yrs" style="margin-top:8px">Rank 2: 5 years or more · Rank 3: 1 to 4 years · Rank 4: under 1 year · Rank 1: industry experts and consultants, given by our team.</p>
 </div>
-<div class="acts" id="rkActs"><button type="button" class="btn g" id="rkOk">✓ Approve my rank</button><button type="button" class="btn" id="rkNo">I disagree, raise a claim</button></div>
+<div class="acts" id="rkActs"><button type="button" class="btn b" id="rkOk">✓ Approve my rank</button><button type="button" class="btn" id="rkNo">I disagree, raise a claim</button></div>
 <p class="err" id="e-rk" role="alert"></p>
 <form class="claim" id="claim" novalidate hidden>
 <h3 style="font-size:20px">Raise a rank claim</h3>
@@ -301,20 +306,20 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="f"><label for="clProof">Proof link (optional)</label><input id="clProof" type="url" placeholder="Offer letter, certificate or company page"><p class="err"></p></div>
 <div class="f w"><label for="clWhy">Why? <span class="req">*</span></label><textarea id="clWhy" placeholder="For example: my LinkedIn misses 2 years of full-time work at ABC Ltd (2019–2021)."></textarea><p class="err"></p></div>
 </div>
-<div class="acts"><button type="submit" class="btn y">Send my claim</button><button type="button" class="lnk" id="clCancel">Cancel</button></div>
+<div class="acts"><button type="submit" class="btn b">Send my claim</button><button type="button" class="lnk" id="clCancel">Cancel</button></div>
 </form>
 <p class="hint" style="margin-top:14px"><button type="button" class="lnk" id="backEdit" style="font-size:14px">← Back to step 2 to edit my profile</button></p>
 </section>
 
 <section class="box card done" id="c3" aria-live="polite">
-<p class="big">🎉</p>
+<p class="big" style="color:var(--blue)"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg></p>
 <h2>You’re all set!</h2>
 <p class="mute" id="dS"></p>
 <div class="li" id="liBox">
 <div class="lihead"><span class="libadge">in</span><div><h3>Add Top Engineers Club to your LinkedIn</h3><p class="yrs" style="font-size:14px">Show recruiters you’re part of a verified engineering community. We’ve written it for you. Copy each part into LinkedIn’s “Add volunteer experience” form.</p></div></div>
 <div class="howto">
 <p><b>How to add it (2 minutes)</b></p>
-<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="app">📱 LinkedIn app</button><button type="button" role="tab" aria-selected="false" data-tab="web">💻 Computer</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="app"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg> LinkedIn app</button><button type="button" role="tab" aria-selected="false" data-tab="web"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#laptop"/></svg> Computer</button></div>
 <ol class="hsteps" data-pane="app">
 <li>Open the LinkedIn app, tap your <b>profile photo</b>, then tap it again to open your profile.</li>
 <li>Tap <b>Add section</b> (below your name), then <b>Additional</b> → <b>Add volunteer experience</b>.</li>
@@ -332,7 +337,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="acts"><a class="btn b sm" id="liOpen" href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener">Open my LinkedIn profile ↗</a></div>
 <p class="yrs" id="liMsg" role="status" style="margin-top:8px"></p>
 </div>
-<p style="margin-top:22px"><a class="btn y" id="toDash" href="dashboard.html">Go to my dashboard →</a></p>
+<p style="margin-top:22px"><a class="btn b" id="toDash" href="dashboard.html">Go to my dashboard →</a></p>
 </section>
 </div></main>
 
@@ -341,7 +346,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <h3 id="payT" style="font-size:22px">Pay ₹1,000</h3>
 <p>On the real website, this opens a secure payment page (UPI, card or net banking).</p>
 <p class="mute" style="font-size:14px">This is a sample website, so no money is taken. Tap below to continue as if you had paid.</p>
-<button type="button" class="btn y" id="payOk">Continue as paid (sample)</button>
+<button type="button" class="btn b" id="payOk">Continue as paid (sample)</button>
 </div></dialog>
 
 <script>
@@ -493,7 +498,7 @@ const rowHtml=(sec,i,v)=>{const S=SECT[sec];const tag=sec==='experience'?'<span 
 const drawSection=sec=>{const L=document.querySelector('[data-list="'+sec+'"]');L.innerHTML=rows[sec].map((v,i)=>rowHtml(sec,i,v)).join('')||'<p class="yrs">Nothing added yet.</p>';
   document.querySelector('[data-c="'+sec+'"]').textContent=rows[sec].length;
   if(sec==='experience')rows.experience.forEach((v,i)=>{const e=$('experience-'+i+'-endDate');if(e)e.disabled=!!v.current})};
-const drawSkills=()=>{$('skillChips').innerHTML=skills.map((s,i)=>'<span>'+esc(s.name)+(s.endorsements?' <small>· '+esc(String(s.endorsements).replace(/ endorsements?/,''))+' 👍</small>':'')+'<button type="button" data-rs="'+i+'" aria-label="Remove '+esc(s.name)+'">×</button></span>').join('')||'<p class="yrs">No skills yet. Add a few below.</p>';
+const drawSkills=()=>{$('skillChips').innerHTML=skills.map((s,i)=>'<span>'+esc(s.name)+(s.endorsements?' <small>· '+esc(String(s.endorsements).replace(/ endorsements?/,''))+' <svg class="i" aria-hidden="true"><use href="assets/icons.svg#thumb"/></svg></small>':'')+'<button type="button" data-rs="'+i+'" aria-label="Remove '+esc(s.name)+'">×</button></span>').join('')||'<p class="yrs">No skills yet. Add a few below.</p>';
   document.querySelector('[data-c="skills"]').textContent=skills.length};
 const readRow=el=>{const o={};el.querySelectorAll('[data-k]').forEach(x=>{const k=x.dataset.k;o[k]=x.type==='checkbox'?x.checked:k==='skills'?x.value.split(',').map(s=>s.trim()).filter(Boolean):x.value.trim()});return o};
 const sync=sec=>{rows[sec]=[...document.querySelectorAll('[data-list="'+sec+'"] .row')].map(readRow)};
@@ -522,16 +527,16 @@ const fill=(p,url,mode)=>{
   skills=(p.skills||[]).map(s=>({name:s.name,endorsements:s.endorsements||''}));drawSkills();
   $('topSkills').value=p.topSkills||'';
   $('pPhoto').innerHTML='';if(p.photo){const im=new Image();im.alt='';im.onerror=()=>{raw.photo='';updHead()};im.src=p.photo;$('pPhoto').appendChild(im)}
-  const stats=[];if(p.connectionsCount)stats.push('🔗 '+(p.connectionsCount>=500?'500+':p.connectionsCount)+' connections');if(p.followerCount)stats.push('👥 '+p.followerCount.toLocaleString('en-IN')+' followers');
-  if(p.verified)stats.push('✅ Verified');if(p.premium)stats.push('⭐ Premium');if(p.registeredAt)stats.push('📅 On LinkedIn since '+new Date(p.registeredAt).getFullYear());
+  const stats=[];if(p.connectionsCount)stats.push((p.connectionsCount>=500?'500+':p.connectionsCount)+' connections');if(p.followerCount)stats.push(p.followerCount.toLocaleString('en-IN')+' followers');
+  if(p.verified)stats.push('✓ Verified');if(p.premium)stats.push('Premium');if(p.registeredAt)stats.push('On LinkedIn since '+new Date(p.registeredAt).getFullYear());
   $('pStats').innerHTML=stats.map(s=>'<span>'+esc(s)+'</span>').join('');
   let banner;
-  if(mode==='error')banner='<div class="banner warn">⚠️ <span>Something went wrong. We couldn’t read your LinkedIn profile (it may be private, or the link may be wrong). Please fill in your details below yourself.</span></div>';
-  else if(mode==='manual')banner='<div class="banner info">✍️ <span>Fill in your details below. Fields marked <span class="req">*</span> are needed.</span></div>';
-  else if(mode==='edit')banner='<div class="banner info">✏️ <span>These are your saved details. Change anything you like, then approve again.</span></div>';
+  if(mode==='error')banner='<div class="banner warn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#alert"/></svg> <span>Something went wrong. We couldn’t read your LinkedIn profile (it may be private, or the link may be wrong). Please fill in your details below yourself.</span></div>';
+  else if(mode==='manual')banner='<div class="banner info"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> <span>Fill in your details below. Fields marked <span class="req">*</span> are needed.</span></div>';
+  else if(mode==='edit')banner='<div class="banner info"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> <span>These are your saved details. Change anything you like, then approve again.</span></div>';
   else{const miss=[['firstName','first name'],['lastName','last name'],['headline','headline']].filter(([k])=>!p[k]).map(x=>x[1]);
     if(!pr.city&&!L.linkedinText)miss.push('location');if(!(p.experience||[]).length)miss.push('work experience');if(!(p.education||[]).length)miss.push('education');
-    banner=miss.length?'<div class="banner warn">⚠️ <span>Some details were missing on LinkedIn ('+miss.join(', ')+'). Please fill them in below.</span></div>':'<div class="banner info">✅ <span>We filled this in from your LinkedIn. Check everything and fix anything that’s wrong.</span></div>'}
+    banner=miss.length?'<div class="banner warn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#alert"/></svg> <span>Some details were missing on LinkedIn ('+miss.join(', ')+'). Please fill them in below.</span></div>':'<div class="banner info"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg> <span>We filled this in from your LinkedIn. Check everything and fix anything that’s wrong.</span></div>'}
   $('banner').innerHTML=banner;
   updHead();updRank();
   $('ok').checked=false;$('e-ok').textContent='';
@@ -546,7 +551,7 @@ const mark=(el,msg)=>{const f=el.closest('.f');f.classList.add('bad');const er=f
 let saved=null,counted=[],photo='';
 const fmtM=v=>{const d=fromMonth(v);return d?d.text:''};
 const liPhoto=()=>raw.linkedinPhoto||(raw.photo&&!/^data:/.test(raw.photo)?raw.photo:'');
-const drawPhoto=()=>{const p=$('ppPrev');p.classList.toggle('has',!!photo);p.innerHTML=photo?'<img alt="Your photo" src="'+photo+'">':'🙂';
+const drawPhoto=()=>{const p=$('ppPrev');p.classList.toggle('has',!!photo);p.innerHTML=photo?'<img alt="Your photo" src="'+photo+'">':'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>';
   $('ppDel').hidden=!photo;$('ppLi').hidden=!liPhoto()||photo===liPhoto()};
 const drawStep2=()=>{if(!saved){saved=store.get('tec-profile-'+(isDemo?demoRank:'me'))||{rank:st.rank,years:0}}
   if(!counted.length&&saved.profile)counted=(saved.profile.experience||[]).filter(x=>counts(x)&&x.startDate).map(x=>x.position+' · '+x.companyName+' ('+x.startDate.text+' – '+(x.endDate&&x.endDate.text==='Present'?'now':(x.endDate&&x.endDate.text)||'')+')');
@@ -558,7 +563,7 @@ const drawStep2=()=>{if(!saved){saved=store.get('tec-profile-'+(isDemo?demoRank:
   $('clRank').innerHTML='<option value="">Choose…</option>'+[1,2,3,4].filter(k=>k!==r).map(k=>'<option value="'+k+'">Rank '+k+' · '+WHO[k]+'</option>').join('');
   drawPhoto();drawPrefs()};
 let cv=null;
-const drawCv=()=>{$('pfCvName').hidden=!cv;$('pfCvDel').hidden=!cv;if(cv)$('pfCvName').textContent='📄 '+cv.name+' · '+(cv.size<1048576?Math.max(1,Math.round(cv.size/1024))+' KB':(cv.size/1048576).toFixed(1)+' MB')};
+const drawCv=()=>{$('pfCvName').hidden=!cv;$('pfCvDel').hidden=!cv;if(cv)$('pfCvName').textContent=cv.name+' · '+(cv.size<1048576?Math.max(1,Math.round(cv.size/1024))+' KB':(cv.size/1048576).toFixed(1)+' MB')};
 const CODES=[['+91','🇮🇳 India'],['+971','🇦🇪 UAE'],['+966','🇸🇦 Saudi Arabia'],['+974','🇶🇦 Qatar'],['+968','🇴🇲 Oman'],['+965','🇰🇼 Kuwait'],['+973','🇧🇭 Bahrain'],['+1','🇺🇸 USA / Canada'],['+44','🇬🇧 UK'],['+61','🇦🇺 Australia'],['+65','🇸🇬 Singapore'],['+49','🇩🇪 Germany'],['+64','🇳🇿 New Zealand']];
 $('pfCc').innerHTML=CODES.map(c=>'<option value="'+c[0]+'">'+c[1].split(' ')[0]+' '+c[0]+'</option>').join('');$('pfCc').value='+91';
 const drawPrefs=()=>{const p=saved.prefs||{};const login=store.get('tec-login-id')||'';
@@ -634,8 +639,8 @@ const draw=()=>{
   if(st.rankDone)s3.classList.add(view===3?'ok':'now');
   const H=$('s'+view);H.classList.add('here');H.setAttribute('aria-current','step');if(!H.classList.contains('ok'))H.classList.add('now');
   $('c0body').innerHTML=st.paid
-   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">₹1,000 paid · membership for 1 year · receipt TEC-'+MID+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn y sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+(first()+1)+' →')+'</button></div>'
-   :'<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">₹1,000 <span style="font:600 16px Inter,sans-serif">a year</span></p><button type="button" class="btn y" id="payBtn">Pay ₹1,000 →</button></div>';
+   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">₹1,000 paid · membership for 1 year · receipt TEC-'+MID+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn b sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+(first()+1)+' →')+'</button></div>'
+   :'<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">₹1,000 <span style="font:600 16px Inter,sans-serif">a year</span></p><button type="button" class="btn b" id="payBtn">Pay ₹1,000 →</button></div>';
   [0,1,2,3].forEach(k=>$('c'+k).style.display=view===k?'block':'none');
   if(view===1&&st.approved&&!filled){const sv=store.get(PKEY);if(sv&&sv.profile){saved=sv;fill(JSON.parse(JSON.stringify(sv.profile)),'','edit')}}
   if(view===2){saved=saved||store.get(PKEY);drawStep2()}
@@ -670,7 +675,7 @@ if(/iPhone|Android/i.test(navigator.userAgent)===false){document.querySelector('
 
 /* header avatar menu: edit details any time */
 const drawMe=()=>{const sv=saved||store.get(PKEY)||{};const pic=photo||sv.photo;const nm=sv.name||(isDemo?DEMO_NAMES[demoRank]:'');
-  $('avImg').innerHTML=pic?'<img alt="" src="'+esc(pic)+'">':esc(nm?(nm[0]+((sv.last||'')[0]||'')).toUpperCase():'🙂');
+  $('avImg').innerHTML=pic?'<img alt="" src="'+esc(pic)+'">':esc(nm?(nm[0]+((sv.last||'')[0]||'')).toUpperCase():'');if(!pic&&!nm)$('avImg').innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>';
   $('avBtn').style.background=COL[st.rank||4];
   $('avWho').innerHTML='<b>'+esc(nm?nm+' '+(sv.last||''):'My account')+'</b>'+'ID '+MID+(st.rank&&st.approved?' · Rank '+st.rank:'')+'<br>Edit your details any time';
   $('avMenu').querySelectorAll('[data-go]').forEach(b=>b.disabled=!can(+b.dataset.go));
@@ -804,7 +809,7 @@ $('ok').addEventListener('change',()=>{$('e-ok').textContent=''});
 @media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
 @media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
 </style>
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
+<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
 <a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 <script>
 {/* support WhatsApp number (country code + number, digits only) */

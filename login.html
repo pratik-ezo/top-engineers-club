@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in · Top Engineers Club</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%23FFC233' stroke='%2316181F' stroke-width='5'/%3E%3Crect x='24' y='14' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='18' y='24' width='28' height='7' rx='3' fill='%232457D6'/%3E%3Crect x='13' y='34' width='38' height='7' rx='3' fill='%2316181F'/%3E%3Crect x='13' y='44' width='38' height='7' rx='3' fill='%2316181F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
 <meta name="description" content="Log in to Top Engineers Club with your WhatsApp number or email.">
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; each account gets a 9-character member ID at first login; real login by WhatsApp or email code comes later. An Admin panel button below the card opens the club team’s admin page. Bright yellow, blue and coral sticker style matching the main site.">
@@ -18,30 +18,30 @@ h1,h2{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-he
 p{margin:0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:2.5px solid var(--ink)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
-.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+.logo i{width:38px;height:38px;border-radius:12px;background:#16181F;border:2.5px solid #16181F;display:grid;place-items:center}
 .back{color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 20px 40px;position:relative;overflow:hidden}
 .blob{position:absolute;border-radius:50%;z-index:-1}
 .card{width:min(560px,100%);background:#fff;border:2.5px solid #16181F;border-radius:26px;box-shadow:8px 8px 0 #16181F;padding:clamp(22px,4vw,34px)}
-.tag{display:inline-block;font:700 13px Inter,sans-serif;background:var(--coral);border-radius:999px;padding:5px 12px}
+.tag{display:inline-block;font:700 13px Inter,sans-serif;background:#16181F;color:#fff;border-radius:999px;padding:5px 12px}
 h1{font-size:clamp(32px,5vw,44px);margin:14px 0 8px}
 .mute{color:var(--mute)}
 label{font-size:14px;font-weight:700;display:block;margin:20px 0 6px}
 .row{display:flex;gap:10px}
 input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:var(--sun);box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#fff;background:var(--blue);box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
-.msg{display:none;background:#FFF1D1;border:2px dashed #16181F;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
-.or{display:flex;align-items:center;gap:12px;margin:24px 0 14px;font-size:13px;font-weight:700;color:var(--mute)}
+.msg{display:none;background:var(--soft);border:2px dashed #16181F;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
+.or{display:flex;align-items:center;gap:12px;margin:24px 0 14px;font-size:14px;font-weight:700;color:var(--mute)}
 .or::before,.or::after{content:"";flex:1;height:2px;background:#E3DCCD}
 .demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .demo a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:2.5px solid #16181F;border-radius:16px;box-shadow:3px 3px 0 #16181F;color:#16181F;text-decoration:none;transition:transform .15s}
 .demo a:hover{transform:translate(-2px,-2px)}
 .demo b{font:700 17px 'Space Grotesk',sans-serif}.demo span{font-size:13px}
-.note{font-size:13px;color:var(--mute);margin-top:16px}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
 [hidden]{display:none!important}
 .sent{font-size:14px;color:var(--mute);margin:-2px 0 10px}
-.hint{font-size:13px;color:var(--mute);margin-top:10px}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
 .lnk{background:none;border:0;padding:6px 2px;min-height:44px;font:600 14px Inter,sans-serif;color:inherit;text-decoration:underline;cursor:pointer}
 .team{margin-top:14px;font-size:14px;color:var(--mute)}
 #code{letter-spacing:.4em;font-weight:700}
@@ -50,22 +50,27 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 dialog h2{font:700 24px 'Space Grotesk',sans-serif;margin:0 0 4px}
 dialog label{display:block;margin-top:14px}dialog input{width:100%;margin-top:6px}
 dialog .row{margin-top:14px;align-items:center}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:460px){.row{flex-direction:column}.demo{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4.
+   Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
+:root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <div class="top">
-<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
 <a class="back" href="index.html">← Back to website</a>
 </div>
 <main>
-<div class="blob" style="width:360px;height:360px;background:var(--sun);opacity:.35;left:-120px;top:-60px"></div>
-<div class="blob" style="width:300px;height:300px;background:var(--lilac);opacity:.35;right:-90px;bottom:-80px"></div>
+<div class="blob" style="width:360px;height:360px;background:var(--blue-soft);left:-120px;top:-60px"></div>
+<div class="blob" style="width:300px;height:300px;background:var(--blue-soft);right:-90px;bottom:-80px"></div>
 <div class="card">
 <span class="tag">Members only</span>
-<h1>Welcome back 👋</h1>
+<h1>Welcome back</h1>
 <p class="mute">Log in with the WhatsApp number or email you used to apply. We’ll send you a one-time code.</p>
 <form id="lf" novalidate>
 <label for="id">WhatsApp number or email</label>
@@ -81,10 +86,10 @@ dialog .row{margin-top:14px;align-items:center}
 </form>
 <p class="or">OR PREVIEW AS A SAMPLE MEMBER (ALREADY PAID)</p>
 <div class="demo">
-<a href="onboarding.html?rank=4" style="background:var(--mint)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
-<a href="onboarding.html?rank=3" style="background:var(--lilac)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
-<a href="onboarding.html?rank=2" style="background:var(--sun)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
-<a href="onboarding.html?rank=1" style="background:var(--coral)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
+<a href="onboarding.html?rank=4" style="background:var(--r4)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
+<a href="onboarding.html?rank=3" style="background:var(--r3)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
+<a href="onboarding.html?rank=2" style="background:var(--r2)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
+<a href="onboarding.html?rank=1" style="background:var(--r1)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
 </div>
 <p class="note">This is a sample website. Real login will open once applications start. The sample members and their data are made up, to show how the dashboard works.</p>
 </div>
@@ -169,7 +174,7 @@ $('tf').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim
 @media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
 @media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
 </style>
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
+<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
 <a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 <script>
 {/* support WhatsApp number (country code + number, digits only) */

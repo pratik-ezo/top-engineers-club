@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My dashboard · Top Engineers Club</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%23FFC233' stroke='%2316181F' stroke-width='5'/%3E%3Crect x='24' y='14' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='18' y='24' width='28' height='7' rx='3' fill='%232457D6'/%3E%3Crect x='13' y='34' width='38' height='7' rx='3' fill='%2316181F'/%3E%3Crect x='13' y='44' width='38' height='7' rx='3' fill='%2316181F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
 <meta name="description" content="Your Top Engineers Club member dashboard.">
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. Earn is at the bottom with a Mentor badge: 10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert, after which MENTOR shows on the profile photo ribbon. It greets the member, shows their 9-character member ID, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
@@ -19,32 +19,32 @@ p{margin:0}ul{margin:0;padding:0;list-style:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #16181F}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}
-.btn.y{background:var(--sun)}.btn.b{background:var(--blue);color:#fff}.btn.g{background:var(--mint)}.btn.c{background:var(--coral)}
+.btn.b{background:var(--blue);color:#fff}
 .btn.done{background:#E9E4D8;box-shadow:none;cursor:default}
 .btn.sm{min-height:44px;padding:0 14px;font-size:14px}
 .box{background:var(--card);border:2.5px solid #16181F;border-radius:22px;box-shadow:5px 5px 0 #16181F}
 .tag{display:inline-block;font:700 12.5px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:2px 10px;color:#16181F}
 .mute{color:var(--mute)}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 /* header */
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--ink)}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:70px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px;flex:none}
-.logo i{width:38px;height:38px;border-radius:12px;background:var(--sun);border:2.5px solid #16181F;display:grid;place-items:center}
+.logo i{width:38px;height:38px;border-radius:12px;background:#16181F;border:2.5px solid #16181F;display:grid;place-items:center}
 nav{display:flex;gap:4px;flex:1;justify-content:center}
 nav a{color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-nav a:hover,nav a.on{background:var(--sun)}
+nav a:hover{background:var(--blue-soft)}nav a.on{background:var(--blue);color:#fff}
 .me{display:flex;align-items:center;gap:10px;margin-left:auto}
 .av{width:44px;height:44px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font:700 17px 'Space Grotesk',sans-serif;flex:none;color:#16181F}
 .me{position:relative}
 .avbtn{position:relative;width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;cursor:pointer;padding:0;font:700 16px 'Space Grotesk',sans-serif;color:#16181F;box-shadow:2px 2px 0 #16181F}
 .avbtn .im{width:100%;height:100%;border-radius:11px;overflow:hidden;display:grid;place-items:center}
 .avbtn img{width:100%;height:100%;object-fit:cover}
-.avbtn::after{content:"✏️";position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #16181F;font-size:11px;display:grid;place-items:center}
+.avbtn::after{content:"";position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/12px no-repeat;border:2px solid #16181F}
 .menu{position:absolute;right:0;top:58px;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:5px 5px 0 #16181F;padding:6px;min-width:270px;z-index:30;display:flex;flex-direction:column}
-.menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:13px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
+.menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:14px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
 .menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px Inter,sans-serif;color:#16181F;text-decoration:none}
-.menu a:hover{background:#FFF1D1}
+.menu a:hover{background:var(--soft)}
 @media(max-width:980px){nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:space-around;gap:2px;background:var(--card);border-top:2.5px solid #16181F;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}nav a{flex:1;justify-content:center;font-size:14px;padding:8px 2px}body{padding-bottom:76px}}
 @media(max-width:460px){.logo span{display:none}}
 /* page */
@@ -63,14 +63,14 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .comp{width:100%;display:flex;flex-direction:column;gap:6px}
 .cp1{font-size:14px;font-weight:600}.cp1 b{font:700 22px 'Space Grotesk',sans-serif}
 .cbar{height:12px;border:2px solid #16181F;border-radius:999px;background:#F3EDE0;overflow:hidden}
-.cbar i{display:block;height:100%;width:0;background:var(--mint);border-right:2px solid #16181F;transition:width 1s}
-.cmiss{font-size:12.5px;color:var(--mute)}
+.cbar i{display:block;height:100%;width:0;background:var(--blue);border-right:2px solid #16181F;transition:width 1s}
+.cmiss{font-size:14px;color:var(--mute)}
 .comp .btn{align-self:flex-start}
 .rankbig{display:inline-flex;align-items:center;gap:8px;font:700 18px 'Space Grotesk',sans-serif;border:2.5px solid #16181F;border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 #16181F;transform:rotate(-2deg)}
-.claimnote{margin-top:12px;font-size:14px;font-weight:600;background:#FFF1D1;border:2px dashed #16181F;border-radius:12px;padding:8px 12px}
+.claimnote{margin-top:12px;font-size:14px;font-weight:600;background:var(--soft);border:2px dashed #16181F;border-radius:12px;padding:8px 12px}
 .mid{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#fff;margin-top:8px}
 .mid b{font:700 15px 'Space Grotesk',monospace;letter-spacing:.12em}
-.short{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.short .nb{background:var(--sun);color:#16181F;border-radius:999px;padding:0 8px;font-size:12px}
+.short{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.short .nb{background:#fff;color:#16181F;border-radius:999px;padding:0 8px;font-size:13px}
 .prog{margin-top:18px}.prog .bar{height:16px;border:2.5px solid #16181F;border-radius:999px;background:#F3EDE0;overflow:hidden;margin:8px 0 6px}
 .prog .bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--blue) 0 10px,#3D6CE6 10px 20px);border-right:2.5px solid #16181F;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .prog p{font-size:14px}
@@ -78,31 +78,35 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .side .mute{color:#DCE4FA}
 .side h2{font-size:22px}
 .status{display:flex;align-items:center;gap:10px;font-weight:700}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--mint);border:2px solid #16181F;box-shadow:0 0 0 0 rgba(53,199,142,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(53,199,142,0)}100%{box-shadow:0 0 0 0 rgba(53,199,142,0)}}
+.dot{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #16181F;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .side .btn{align-self:flex-start}
+#earn .two{align-items:start}
+.sidel{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1.5px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:12px}
+.sidel li{display:flex;gap:12px;align-items:center}.sidel .si{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px;flex:none}
+.sidel b{display:block;font-size:15px}.sidel small{display:block;color:#DCE4FA;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{padding:16px 18px;display:flex;flex-direction:column;gap:2px}
-.stat b{font:700 34px/1.1 'Space Grotesk',sans-serif}.stat span{font-size:14px;font-weight:600}
-.stat small{font-size:12.5px;color:#2F323C}
+.stat{padding:16px 18px;display:flex;flex-direction:column;gap:2px;background:#fff}
+.stat b{font:700 34px/1.1 'Space Grotesk',sans-serif;color:var(--blue)}.stat span{font-size:14px;font-weight:600}
+.stat small{font-size:14px;color:#4B4F5C}
 .learn .ph{margin-bottom:12px}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 @media(max-width:1000px){.offers{grid-template-columns:minmax(0,1fr)}}
 .offer{padding:20px;display:flex;flex-direction:column;gap:12px}
 .oh{display:flex;gap:12px;align-items:flex-start}
-.oi{width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font-size:24px;flex:none}
+.oi{width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font-size:24px;flex:none;background:var(--blue-soft);color:var(--blue)}
 .oh small{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .oh h3{font-size:19px;margin-top:2px}
 .ocount{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid #16181F;border-radius:14px;padding:10px 12px;background:#FFFDF8}
-.ocount b{font:700 26px 'Space Grotesk',sans-serif}.ocount span{font-size:13px;font-weight:600}
-.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #16181F;background:#fff}.dots i.on{background:var(--mint)}.dots i.miss{background:#EEE9DD}.dots i.up{background:var(--sun)}
-.next{border:2.5px dashed #16181F;border-radius:14px;padding:10px 12px;background:#FFF1D1;display:flex;flex-direction:column;gap:6px}
+.ocount b{font:700 26px 'Space Grotesk',sans-serif}.ocount span{font-size:14px;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #16181F;background:#fff}.dots i.on{background:var(--blue)}.dots i.miss{background:#EEE9DD}.dots i.up{background:var(--blue-soft)}
+.next{border:2.5px dashed #16181F;border-radius:14px;padding:10px 12px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
 .next .k{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .next p{font-size:14.5px}
 .next .btn{align-self:flex-start}
 .done-list{display:flex;flex-direction:column;gap:6px}
-.done-list li{font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.done-list li{font-size:14px;display:flex;gap:8px;align-items:flex-start}
 .done-list .ic{flex:none}
 .offer .more{margin-top:auto}
 .mb-prog{display:flex;align-items:center;gap:14px;border:2px solid #16181F;border-radius:14px;padding:12px;background:#FFFDF8}
@@ -111,14 +115,14 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .mb-steps{display:flex;flex-direction:column;gap:6px;font-size:14px}
 .mb-steps li{display:flex;gap:8px;align-items:flex-start}
 .mb-steps .n{width:24px;height:24px;border-radius:50%;border:2px solid #16181F;display:grid;place-items:center;font:700 12px Inter,sans-serif;flex:none;background:#fff}
-.mb-steps .n.ok{background:var(--mint)}
+.mb-steps .n.ok{background:var(--blue);color:#fff}
 .sess{display:flex;flex-direction:column;gap:8px}
 .sess li{display:flex;align-items:center;gap:10px;border:2px solid #16181F;border-radius:12px;padding:8px 10px;background:#fff;font-size:13.5px;flex-wrap:wrap}
 .sess li .h{font:700 15px 'Space Grotesk',sans-serif;min-width:44px}
 .sess li .t{flex:1;min-width:150px}
 .sess a{font-weight:700;color:#16181F}
-.badge-on{display:flex;gap:14px;align-items:center;border:2.5px solid #16181F;border-radius:16px;padding:14px;background:linear-gradient(135deg,#FFE7A3,#FFC233)}
-.medal{width:62px;height:62px;border-radius:50%;background:#16181F;color:#FFC233;display:grid;place-items:center;font-size:30px;border:3px solid #fff;box-shadow:0 0 0 2.5px #16181F;flex:none}
+.badge-on{display:flex;gap:14px;align-items:center;border:2.5px solid #16181F;border-radius:16px;padding:14px;background:linear-gradient(135deg,#EEF2FF,#D4E0FF)}
+.medal{width:62px;height:62px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:30px;border:3px solid #fff;box-shadow:0 0 0 2.5px #16181F;flex:none}
 .rev{border:2px solid #16181F;border-radius:16px;padding:12px;background:#FFFDF8;display:flex;flex-direction:column;gap:8px}
 .rev .acts{display:flex;gap:8px;flex-wrap:wrap}
 .status-chip{font:700 12px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;white-space:nowrap}
@@ -131,13 +135,13 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .item{display:flex;align-items:center;gap:12px;border:2px solid #16181F;border-radius:16px;padding:10px 12px;background:#FFFDF8}
 .item .av{width:44px;height:44px;border-radius:12px;font-size:15px}
 .item .tx{flex:1;display:flex;flex-direction:column}
-.item .tx b{font:700 16px 'Space Grotesk',sans-serif}.item .tx span{font-size:13.5px;color:var(--mute)}
+.item .tx b{font:700 16px 'Space Grotesk',sans-serif}.item .tx span{font-size:14px;color:var(--mute)}
 .item .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:560px){.item{flex-wrap:wrap}.item .acts{width:100%;justify-content:flex-start}}
-.lock{border:2.5px dashed #16181F;border-radius:18px;padding:18px;background:#F4FBF7;display:flex;flex-direction:column;gap:8px}
+.lock{border:2.5px dashed #16181F;border-radius:18px;padding:18px;background:#F3F0E8;display:flex;flex-direction:column;gap:8px}
 .lock b{font:700 18px 'Space Grotesk',sans-serif}
 .empty{font-size:14px;color:var(--mute);padding:6px 2px}
-.dt{width:56px;flex:none;text-align:center;background:var(--sun);border:2px solid #16181F;border-radius:12px;padding:4px 0;line-height:1.1}
+.dt{width:56px;flex:none;text-align:center;background:var(--blue);color:#fff;border:2px solid #16181F;border-radius:12px;padding:4px 0;line-height:1.1}
 .dt b{display:block;font:700 22px 'Space Grotesk',sans-serif}.dt span{font-size:12px;font-weight:700}
 .list.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
 @media(max-width:420px){.list.cols{grid-template-columns:minmax(0,1fr)}}
@@ -147,7 +151,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .three{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,.8fr);gap:22px}
 @media(max-width:1100px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three>:last-child{grid-column:1/-1}}
 @media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
-.sample{font-size:13px;color:var(--mute);text-align:center;margin-top:26px}
+.sample{font-size:14px;color:var(--mute);text-align:center;margin-top:26px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#16181F;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:15px;z-index:40;transition:transform .3s;max-width:90vw}
 .toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
 dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(460px,92vw);background:#fff;color:#16181F;box-shadow:8px 8px 0 #16181F}
@@ -156,20 +160,25 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .dlg label{font-size:14px;font-weight:700}
 .dlg input,.dlg select{font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
 .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
-.err{color:#C0261B;font-size:13px;font-weight:600;min-height:1em}
+.err{color:#C0261B;font-size:14px;font-weight:600;min-height:1em}
 .rv{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4.
+   Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
+:root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#2457D6"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#16181F"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#16181F"/></svg></i><span>Top Engineers Club</span></a>
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
 <nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#events">Events</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a></nav>
 <div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="hAv"></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"></p>
-<a id="mEdit" href="onboarding.html">✏️ Edit my profile</a>
-<a id="mPrefs" href="onboarding.html">🎯 Photo, rank and career preferences</a>
+<a id="mEdit" href="onboarding.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Edit my profile</a>
+<a id="mPrefs" href="onboarding.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#target"/></svg> Photo, rank and career preferences</a>
 <a href="login.html">↩️ Log out</a>
 </div></div>
 </div></header>
@@ -180,15 +189,15 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="box welcome rv"><div class="wgrid">
 <div class="pcol">
 <div class="frame" id="frame" role="img"></div>
-<div class="comp"><p class="cp1"><b id="compPct"></b> profile complete</p><div class="cbar"><i id="compFill"></i></div><p class="cmiss" id="compMiss"></p><a class="btn sm y" id="compBtn" href="onboarding.html">Complete my profile →</a></div>
+<div class="comp"><p class="cp1"><b id="compPct"></b> profile complete</p><div class="cbar"><i id="compFill"></i></div><p class="cmiss" id="compMiss"></p><a class="btn sm b" id="compBtn" href="onboarding.html">Complete my profile →</a></div>
 </div>
 <div class="tcol">
 <p class="mute" id="today"></p>
 <h1 id="hi"></h1>
 <p class="mute" id="who"></p>
-<p class="mid">🪪 Member ID <b id="mid"></b></p>
+<p class="mid"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg> Member ID <b id="mid"></b></p>
 <p style="margin-top:14px"><span class="rankbig" id="rankBig"></span></p>
-<p class="short"><a class="btn b sm" id="jobsShort" href="jobs.html">💼 Jobs for you <span class="nb" id="jobsN"></span></a><a class="btn sm" id="coursesShort" href="courses.html">🎓 My courses</a></p>
+<p class="short"><a class="btn b sm" id="jobsShort" href="jobs.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg> Jobs for you <span class="nb" id="jobsN"></span></a><a class="btn sm" id="coursesShort" href="courses.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> My courses</a></p>
 <div class="prog"><p><b id="progT"></b></p><div class="bar" role="img" id="progBar"><i id="progFill"></i></div><p class="mute" id="progS"></p></div>
 </div></div>
 </div>
@@ -197,14 +206,15 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <p class="mute" id="renew"></p>
 <h2 id="grpT"></h2>
 <p class="mute" id="grpS">Jobs, tips and events from members at your rank.</p>
-<button type="button" class="btn y" id="grpBtn">💬 Open WhatsApp group</button>
+<button type="button" class="btn" id="grpBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Open WhatsApp group</button>
+<ul class="sidel" id="sideList" aria-label="Your membership at a glance"></ul>
 </div>
 </section>
 
 <section class="stats" id="stats"></section>
 
 <section id="learn" class="learn" aria-labelledby="learnH">
-<div class="ph"><div><h2 id="learnH" style="font-size:26px">📘 Learn: your membership benefits</h2><p class="mute" id="learnS"></p></div></div>
+<div class="ph"><div><h2 id="learnH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Learn: your membership benefits</h2><p class="mute" id="learnS"></p></div></div>
 <div class="offers" id="offers"></div>
 </section>
 
@@ -215,20 +225,20 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section class="two">
 <div class="box panel" id="events"><div class="ph"><div><h2>Upcoming events</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
-<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div><a class="btn sm y" id="jobsAll" href="jobs.html">See all jobs →</a></div><ul class="list" id="jobList"></ul><p class="mute" id="jobsCount" style="font-size:13px;margin-top:10px"></p></div>
+<div class="box panel" id="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div><a class="btn sm b" id="jobsAll" href="jobs.html">See all jobs →</a></div><ul class="list" id="jobList"></ul><p class="mute" id="jobsCount" style="font-size:14px;margin-top:10px"></p></div>
 </section>
 
 <section id="earn" class="learn" aria-labelledby="earnH">
-<div class="ph"><div><h2 id="earnH" style="font-size:26px">💰 Earn: help juniors and grow</h2><p class="mute" id="earnS">Teach, mentor and earn the Mentor badge.</p></div></div>
+<div class="ph"><div><h2 id="earnH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn: help juniors and grow</h2><p class="mute" id="earnS">Teach, mentor and earn the Mentor badge.</p></div></div>
 <div class="two">
 <div class="box panel">
-<div class="ph"><div><h2 id="eT"></h2><p class="mute" id="eS"></p></div><button type="button" class="btn g sm" id="offerBtn">+ Offer a class</button></div>
+<div class="ph"><div><h2 id="eT"></h2><p class="mute" id="eS"></p></div><button type="button" class="btn b sm" id="offerBtn">+ Offer a class</button></div>
 <div id="eBody"></div>
 </div>
 <div class="box panel" id="mentor"></div>
 </div>
 <div class="box panel" id="shareJobs" style="margin-top:22px">
-<div class="ph"><div><h2>📣 Share a job</h2><p class="mute">Know an opening? Share it with members: add the details and drop a link, a photo or a document. If you can refer people, say so.</p></div><a class="btn g sm" id="shareLink" href="jobs.html?share=1">+ Share a job</a></div>
+<div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share a job</h2><p class="mute">Know an opening? Share it with members: add the details and drop a link, a photo or a document. If you can refer people, say so.</p></div><a class="btn b sm" id="shareLink" href="jobs.html?share=1">+ Share a job</a></div>
 <ul class="list" id="myJobs"></ul>
 </div>
 </section>
@@ -244,7 +254,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div><label for="cT">What will you teach?</label><input id="cT" placeholder="For example: SQL for beginners"><span class="err" id="e-cT"></span></div>
 <div><label for="cD">When?</label><input id="cD" type="date"><span class="err" id="e-cD"></span></div>
 <div><label for="cF">Fee per student (₹)</label><input id="cF" type="number" inputmode="numeric" min="0" step="50" placeholder="499"><span class="err" id="e-cF"></span></div>
-<button class="btn y" type="submit">Add my class</button>
+<button class="btn b" type="submit">Add my class</button>
 </form>
 </div></dialog>
 
@@ -257,7 +267,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div><label for="bDate">Date</label><input id="bDate" type="date"><span class="err" id="e-bDate"></span></div>
 <div><label for="bTime">Time</label><select id="bTime"><option>10:00 am</option><option>12:00 pm</option><option>4:00 pm</option><option>6:00 pm</option><option>8:00 pm</option></select></div>
 <div><label for="bTopic">What do you want to talk about?</label><input id="bTopic" placeholder="For example: moving into data engineering"><span class="err" id="e-bTopic"></span></div>
-<button class="btn y" type="submit">Request this session</button>
+<button class="btn b" type="submit">Request this session</button>
 </form>
 </div></dialog>
 <dialog id="logD" aria-labelledby="lgT"><div class="dlg">
@@ -269,7 +279,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div><label for="lgDate">Date</label><input id="lgDate" type="date"><span class="err" id="e-lgDate"></span></div>
 <div><label for="lgHrs">Length</label><select id="lgHrs"><option value="0.5">30 minutes</option><option value="1" selected>1 hour</option><option value="1.5">1.5 hours</option><option value="2">2 hours</option></select></div>
 <div><label for="lgRec">Recording link</label><input id="lgRec" type="url" placeholder="Google Drive or unlisted YouTube link"><span class="err" id="e-lgRec"></span></div>
-<button class="btn y" type="submit">Add session</button>
+<button class="btn b" type="submit">Add session</button>
 </form>
 </div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -284,9 +294,9 @@ const WHO={1:'Industry experts, consultants',2:'5+ years of experience',3:'1 to 
 
 /* sample members */
 const ME={
- 1:{name:'Rajesh',ini:'RK',role:'Plant operations head · Manufacturing · 22 years',progT:'You’re at the top rank 🏆',pct:100,progS:'Rank 1 is for industry experts and consultants. Thank you for lifting everyone below.',stats:[['5','Rank 2 seniors guided','this month'],['2','Paid talks given','this year'],['₹18,000','Earned','this month'],['3','People hired','through the club']]},
+ 1:{name:'Rajesh',ini:'RK',role:'Plant operations head · Manufacturing · 22 years',progT:'You’re at the top rank',pct:100,progS:'Rank 1 is for industry experts and consultants. Thank you for lifting everyone below.',stats:[['5','Rank 2 seniors guided','this month'],['2','Paid talks given','this year'],['₹18,000','Earned','this month'],['3','People hired','through the club']]},
  2:{name:'Anita',ini:'AP',role:'Project manager, PMP · IT services · 9 years',progT:'Rank 1 is for experts and consultants',pct:72,progS:'Keep guiding Rank 3. Experts and consultants can apply for Rank 1.',stats:[['2','Experts connected','so far'],['6','Sessions taught','this month'],['₹9,600','Earned','this month'],['4','Referrals given','this year']]},
- 3:{name:'Priya',ini:'PS',role:'Data analyst · E-commerce · 3 years',progT:'3 of 5 years to Rank 2',pct:60,progS:'You’ll move to Rank 2 in about 2 years.',stats:[['3','Seniors connected','so far'],['4','Sessions taught','this month'],['₹2,400','Earned','this month'],['1','Referral asked','this month']]},
+ 3:{name:'Priya',ini:'PS',role:'Data analyst · E-commerce · 3 years',progT:'3 of 5 years to Rank 2',pct:60,bar:true,progS:'You’ll move to Rank 2 in about 2 years.',stats:[['3','Seniors connected','so far'],['4','Sessions taught','this month'],['₹2,400','Earned','this month'],['1','Referral asked','this month']]},
  4:{name:'Rohan',ini:'RM',role:'Final-year mechanical engineering student',progT:'Your first job moves you up',pct:25,progS:'After 1 year of full-time work you move to Rank 3 and can start earning.',stats:[['2','Seniors connected','so far'],['1','Mock interview','this month'],['—','Earning','starts at Rank 3'],['3','Jobs saved','this week']]}
 };
 const SENIORS={
@@ -346,12 +356,12 @@ if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}})}
 const h=new Date().getHours();
 $('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+me.name+' 👋';
+$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+me.name;
 $('who').textContent=me.role;$('mid').textContent=MID;
 $('rankBig').innerHTML='Rank '+r+' · '+WHO[r];$('rankBig').style.background=COL[r];
-if(me.claim){const c=document.createElement('p');c.className='claimnote';c.textContent='⏳ Your claim for Rank '+me.claim.rank+' is under review. We’ll message you within 2 working days.';$('rankBig').parentNode.after(c)}
+if(me.claim){const c=document.createElement('p');c.className='claimnote';c.textContent='Your claim for Rank '+me.claim.rank+' is under review. We’ll message you within 2 working days.';$('rankBig').parentNode.after(c)}
 $('progT').textContent=me.progT;$('progS').textContent=me.progS;
-$('progBar').setAttribute('aria-label',me.pct+'% of the way to the next rank');
+$('progBar').setAttribute('aria-label',me.pct+'% of the way to the next rank');if(!me.bar)$('progBar').hidden=true;
 requestAnimationFrame(()=>requestAnimationFrame(()=>{$('progFill').style.width=me.pct+'%'}));
 const isMe=!!new URLSearchParams(location.search).get('me');const ACCT=isMe?'me':String(r);
 const pfAll=(()=>{try{return JSON.parse(localStorage.getItem('tec-profile-'+ACCT))||{}}catch(e){return{}}})();
@@ -363,25 +373,24 @@ $('grpT').textContent='Your Rank '+r+' WhatsApp group';
 $('grpBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
 
 /* stats */
-const sc=['#FFC233','#B9A8FF','#35C78E','#FF6B4A'];
-$('stats').innerHTML=me.stats.map((s,i)=>'<div class="box stat rv" style="background:'+sc[i]+';animation-delay:'+(i*.06)+'s"><b>'+s[0]+'</b><span>'+s[1]+'</span><small>'+s[2]+'</small></div>').join('');
+$('stats').innerHTML=me.stats.map((s,i)=>'<div class="box stat rv" style="animation-delay:'+(i*.06)+'s"><b>'+s[0]+'</b><span>'+s[1]+'</span><small>'+s[2]+'</small></div>').join('');
 
 /* learn */
 if(up){$('lT').textContent='Learn from Rank '+up;$('lS').textContent='Seniors one rank above you who are open to help.'}
 else{$('lT').textContent='Your expert network';$('lS').textContent='Other Rank 1 experts and consultants.'}
-$('lList').innerHTML=SENIORS[r].map(m=>'<li class="item">'+avatar(m[0],COL[Math.max(1,up||1)])+'<div class="tx"><b>'+esc(m[1])+'</b><span>'+esc(m[2])+' · '+esc(m[3])+'</span></div><div class="acts"><button type="button" class="btn y sm" data-ask="'+esc(m[1])+'">Ask to connect</button></div></li>').join('');
+$('lList').innerHTML=SENIORS[r].map(m=>'<li class="item">'+avatar(m[0],COL[Math.max(1,up||1)])+'<div class="tx"><b>'+esc(m[1])+'</b><span>'+esc(m[2])+' · '+esc(m[3])+'</span></div><div class="acts"><button type="button" class="btn b sm" data-ask="'+esc(m[1])+'">Ask to connect</button></div></li>').join('');
 $('lList').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b||b.classList.contains('done'))return;b.classList.add('done');b.textContent='Requested ✓';toast('Request sent to the '+b.dataset.ask+'. We’ll tell you when they reply.')});
 
 /* earn */
 let classes=(CLASSES[r]||[]).slice();
 const drawEarn=()=>{
   if(r===4){$('eT').textContent='Earn by helping juniors';$('eS').textContent='Unlocks at Rank 3.';$('offerBtn').hidden=true;
-    $('eBody').innerHTML='<div class="lock"><b>🔒 Earning starts at Rank 3</b><p>After 1 year of full-time work, you can teach paid classes and give paid one-on-one guidance to students.</p><p class="mute" style="font-size:14px">For now: connect with Rank 3 seniors, practise interviews and apply for jobs below.</p></div>';return}
+    $('eBody').innerHTML='<div class="lock"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Earning starts at Rank 3</b><p>After 1 year of full-time work, you can teach paid classes and give paid one-on-one guidance to students.</p><p class="mute" style="font-size:14px">For now: connect with Rank 3 seniors, practise interviews and apply for jobs below.</p></div>';return}
   $('eT').textContent=r===1?'Help Rank 2 and earn':'Help Rank '+down+' and earn';
   $('eS').textContent='Requests from juniors one rank below you.';
   const req=REQUESTS[r].filter(q=>!q.done);
-  $('eBody').innerHTML='<ul class="list" id="rq">'+(req.length?req.map((q,i)=>'<li class="item">'+avatar(q[0],COL[r===1?2:down])+'<div class="tx"><b>'+esc(q[1])+'</b><span>'+esc(q[2])+'</span></div><div class="acts"><button type="button" class="btn g sm" data-acc="'+REQUESTS[r].indexOf(q)+'">Accept</button><button type="button" class="btn sm" data-dec="'+REQUESTS[r].indexOf(q)+'">Not now</button></div></li>').join(''):'<li class="empty">No new requests. Nice work! 🎉</li>')+'</ul>'
-   +'<h3 style="font-size:17px;margin-top:6px">Your classes</h3><ul class="list">'+(classes.length?classes.map(c=>'<li class="item"><span class="dt" style="background:#35C78E"><b>₹</b><span>paid</span></span><div class="tx"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+' · '+esc(c[2])+'</span></div></li>').join(''):'<li class="empty">No classes yet. Tap “Offer a class” to add one.</li>')+'</ul>'};
+  $('eBody').innerHTML='<ul class="list" id="rq">'+(req.length?req.map((q,i)=>'<li class="item">'+avatar(q[0],COL[r===1?2:down])+'<div class="tx"><b>'+esc(q[1])+'</b><span>'+esc(q[2])+'</span></div><div class="acts"><button type="button" class="btn b sm" data-acc="'+REQUESTS[r].indexOf(q)+'">Accept</button><button type="button" class="btn sm" data-dec="'+REQUESTS[r].indexOf(q)+'">Not now</button></div></li>').join(''):'<li class="empty">No new requests right now.</li>')+'</ul>'
+   +'<h3 style="font-size:17px;margin-top:22px">Your classes</h3><ul class="list">'+(classes.length?classes.map(c=>'<li class="item"><span class="dt" style="background:var(--blue-soft);color:var(--blue)"><b>₹</b><span>paid</span></span><div class="tx"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+' · '+esc(c[2])+'</span></div></li>').join(''):'<li class="empty">No classes yet. Tap “Offer a class” to add one.</li>')+'</ul>'};
 drawEarn();
 $('eBody').addEventListener('click',e=>{const a=e.target.closest('[data-acc]'),d=e.target.closest('[data-dec]');
   if(a){const q=REQUESTS[r][+a.dataset.acc];q.done=1;drawEarn();toast('Accepted. We’ll connect you with '+q[1].split(',')[0]+' on WhatsApp.')}
@@ -413,7 +422,7 @@ $('of').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=(
 if(me.prefs&&me.prefs.role)document.querySelector('#jobs .ph p').textContent='Shared by seniors. You’re looking for '+me.prefs.role+' roles in '+me.prefs.locations+'.';
 {const AKEY='tec-applied-'+ACCT;let ap=[];try{ap=JSON.parse(localStorage.getItem(AKEY))||[]}catch(e){}
  const JL=tecJobsFor(r,ACCT),top=JL.slice(0,3);
- const drawJ=()=>{$('jobList').innerHTML=top.map(j=>'<li class="item"><div class="tx"><b>'+esc(j.title)+'</b><span>'+esc(j.company)+' · '+esc(j.loc)+' · shared by '+esc(j.by)+' (Rank '+j.byRank+')</span><span style="margin-top:4px">'+j.ranks.map(k=>'<span class="tag" style="background:'+['','#FF6B4A','#FFC233','#B9A8FF','#35C78E'][k]+';margin-right:4px">Rank '+k+'</span>').join('')+(j.ref?'<span class="tag" style="background:#E5F8EF">🤝 Referral</span>':'')+'</span></div><div class="acts">'
+ const drawJ=()=>{$('jobList').innerHTML=top.map(j=>'<li class="item"><div class="tx"><b>'+esc(j.title)+'</b><span>'+esc(j.company)+' · '+esc(j.loc)+' · shared by '+esc(j.by)+' (Rank '+j.byRank+')</span><span style="margin-top:4px">'+j.ranks.map(k=>'<span class="tag" style="background:'+['','#FF6B4A','#FFC233','#B9A8FF','#35C78E'][k]+';margin-right:4px">Rank '+k+'</span>').join('')+(j.ref?'<span class="tag" style="background:var(--blue-soft)"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg> Referral</span>':'')+'</span></div><div class="acts">'
    +(ap.includes(j.id)?'<button type="button" class="btn sm done" disabled>Applied ✓</button>':(j.link?'<button type="button" class="btn b sm" data-apply="'+esc(j.id)+'">Apply ↗</button>':'<button type="button" class="btn b sm" data-refer="'+esc(j.id)+'">Apply via '+esc(j.by.split(' ')[0])+'</button>')+(j.ref&&j.link?'<button type="button" class="btn sm" data-refer="'+esc(j.id)+'">Ask for referral</button>':''))+'</div></li>').join('')||'<li class="empty">No jobs for your rank yet. Check back soon.</li>';
   $('jobsCount').textContent=JL.length>top.length?'Showing '+top.length+' of '+JL.length+' jobs for your rank.':JL.length+' job'+(JL.length===1?'':'s')+' for your rank.'};
  drawJ();
@@ -425,7 +434,7 @@ if(me.prefs&&me.prefs.role)document.querySelector('#jobs .ph p').textContent='Sh
 
 
 /* ---------- home: photo with rank ribbon ---------- */
-const RIB={1:'#FF6B4A',2:'#E0A100',3:'#7B61FF',4:'#1E9E6A'};
+const RIB=COL;
 const MKEY=k=>'tec-mentor-'+k;
 const getM=k=>{try{return JSON.parse(localStorage.getItem(MKEY(k)))}catch(e){return null}};
 const putM=(k,v)=>{try{localStorage.setItem(MKEY(k),JSON.stringify(v))}catch(e){}};
@@ -438,7 +447,7 @@ const frame=()=>{const pic=me.photo;
    +(pic?'<image href="'+esc(pic)+'" x="19" y="19" width="102" height="102" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>'
         :'<circle cx="70" cy="70" r="51" fill="'+COL[r]+'"/><text x="70" y="70" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#16181F">'+esc(me.ini)+'</text>')
    +'<path d="M 9 70 A 61 61 0 0 0 131 70" fill="none" stroke="'+RIB[r]+'" stroke-width="18"/>'
-   +'<text font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1"><textPath href="#rib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+r+' · '+(isMentor?'MENTOR':'TOP ENGINEERS')+'</textPath></text>'+(isMentor?'<circle cx="117" cy="23" r="19" fill="#FFC233" stroke="#16181F" stroke-width="2.5"/><text x="117" y="24" text-anchor="middle" dominant-baseline="central" font-size="19">🏅</text>':'')+'</svg>'};
+   +'<text font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#16181F" letter-spacing="1"><textPath href="#rib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+r+' · '+(isMentor?'MENTOR':'TOP ENGINEERS')+'</textPath></text>'+(isMentor?'<circle cx="117" cy="23" r="19" fill="#2457D6" stroke="#16181F" stroke-width="2.5"/><use href="assets/icons.svg#medal" x="106" y="12" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'};
 frame();
 
 /* ---------- earn: Mentor badge (10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert) ---------- */
@@ -449,7 +458,7 @@ const SEEDM={
 let M=getM(ACCT);if(!M){M=!isMe&&SEEDM[r]?JSON.parse(JSON.stringify(SEEDM[r])):{sessions:[],status:'none'};putM(ACCT,M)}
 const hrs=x=>x.sessions.reduce((a,b)=>a+(+b.hrs||0),0);
 const fd=d=>new Date(d+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-const ring=(v,max)=>{const p=Math.min(1,v/max),C=2*Math.PI*34;return '<svg class="mb-ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#EEE9DD" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="#35C78E" stroke-width="10" stroke-dasharray="'+(C*p)+' '+C+'" transform="rotate(-90 42 42)" stroke-linecap="round"/><text x="42" y="42" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17">'+Math.round(p*100)+'%</text></svg>'};
+const ring=(v,max)=>{const p=Math.min(1,v/max),C=2*Math.PI*34;return '<svg class="mb-ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#EEE9DD" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="#2457D6" stroke-width="10" stroke-dasharray="'+(C*p)+' '+C+'" transform="rotate(-90 42 42)" stroke-linecap="round"/><text x="42" y="42" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17">'+Math.round(p*100)+'%</text></svg>'};
 /* Rank 1 experts review other members' recordings */
 const SAMPLE_REVIEWS=[{acct:'s1',name:'Vikram Desai',rank:2,sessions:[{who:'Kunal Thakur (Rank 3)',date:'2026-04-10',hrs:2,rec:'https://example.com/rec/11'},{who:'Pooja Shetty (Rank 3)',date:'2026-06-05',hrs:2,rec:'https://example.com/rec/12'},{who:'Kunal Thakur (Rank 3)',date:'2026-08-14',hrs:2,rec:'https://example.com/rec/13'},{who:'Pooja Shetty (Rank 3)',date:'2026-10-01',hrs:2.5,rec:'https://example.com/rec/14'},{who:'Heena Mistry (Rank 3)',date:'2026-11-12',hrs:1.5,rec:'https://example.com/rec/15'}],submittedAt:'2026-11-28',sample:true}];
 const NAMES={2:'Anita Patil',3:'Priya Shah',4:'Rohan More',me:'New member'};
@@ -457,24 +466,24 @@ const reviews=()=>{const out=[];['2','3','4','me'].forEach(a=>{let m=getM(a);if(
   let done=[];try{done=JSON.parse(localStorage.getItem('tec-reviewed-samples'))||[]}catch(e){}
   return out.concat(SAMPLE_REVIEWS.filter(x=>!done.includes(x.acct)))};
 const drawMentor=()=>{const box=$('mentor');
-  if(r===4){box.innerHTML='<div class="ph"><div><h2>🏅 Mentor badge</h2><p class="mute">Unlocks at Rank 3.</p></div></div><div class="lock"><b>🔒 Mentor after your first year of work</b><p>From Rank 3, give 10 hours of recorded 1-to-1 mentoring to juniors. A Rank 1 expert reviews them, and you get the Mentor badge on your profile photo.</p></div>';return}
+  if(r===4){box.innerHTML='<div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#medal"/></svg> Mentor badge</h2><p class="mute">Unlocks at Rank 3.</p></div></div><div class="lock"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Mentor after your first year of work</b><p>From Rank 3, give 10 hours of recorded 1-to-1 mentoring to juniors. A Rank 1 expert reviews them, and you get the Mentor badge on your profile photo.</p></div>';return}
   if(r===1){const R=reviews();
-    box.innerHTML='<div class="ph"><div><h2>🏅 Review Mentor badges</h2><p class="mute">As a Rank 1 expert, you check members’ 10 hours of recorded mentoring.</p></div></div>'
+    box.innerHTML='<div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#medal"/></svg> Review Mentor badges</h2><p class="mute">As a Rank 1 expert, you check members’ 10 hours of recorded mentoring.</p></div></div>'
      +(R.length?R.map(x=>'<div class="rev"><p><b>'+esc(x.name)+'</b> · Rank '+x.rank+' · '+hrs(x).toFixed(1)+' hours in '+x.sessions.length+' sessions'+(x.sample?' · <span class="status-chip" style="background:#EEE9DD">sample</span>':'')+'</p>'
-        +'<ul class="sess">'+x.sessions.map(z=>'<li><span class="h">'+z.hrs+'h</span><span class="t">'+fd(z.date)+' · '+esc(z.who)+'</span><a href="'+esc(z.rec)+'" target="_blank" rel="noopener">▶ Recording</a></li>').join('')+'</ul>'
-        +'<div class="acts"><button type="button" class="btn g sm" data-appr="'+x.acct+'">✓ Give Mentor badge</button><button type="button" class="btn sm" data-chg="'+x.acct+'">Ask for changes</button></div></div>').join('')
-      :'<p class="empty">No Mentor badge reviews waiting. 🎉</p>');
+        +'<ul class="sess">'+x.sessions.map(z=>'<li><span class="h">'+z.hrs+'h</span><span class="t">'+fd(z.date)+' · '+esc(z.who)+'</span><a href="'+esc(z.rec)+'" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg> Recording</a></li>').join('')+'</ul>'
+        +'<div class="acts"><button type="button" class="btn b sm" data-appr="'+x.acct+'">✓ Give Mentor badge</button><button type="button" class="btn sm" data-chg="'+x.acct+'">Ask for changes</button></div></div>').join('')
+      :'<p class="empty">No Mentor badge reviews waiting.</p>');
     return}
   const h=hrs(M),left=Math.max(0,NEED-h);
-  const st=M.status==='approved'?'<div class="badge-on"><span class="medal">🏅</span><div><p style="font:700 20px Space Grotesk,sans-serif">You’re a certified Mentor</p><p style="font-size:14px">A Rank 1 expert approved your '+h.toFixed(1)+' hours. The Mentor badge now shows on your profile photo.</p></div></div>'
-    :M.status==='review'?'<div class="next"><p class="k">⏳ Under review</p><p>A Rank 1 expert is watching your recordings. Sent on '+fd(M.submittedAt)+'.</p></div>'
-    :M.status==='changes'?'<div class="next" style="background:#FFE3DD"><p class="k">✏️ Changes asked</p><p>'+esc(M.note||'Please add clearer recordings and send again.')+'</p></div>'
-    :h>=NEED?'<div class="next"><p class="k">✅ 10 hours done</p><p>Send your recordings to a Rank 1 expert for review.</p><button type="button" class="btn sm y" id="mSend">Send for review</button></div>'
-    :'<div class="next"><p class="k">⏰ '+left.toFixed(1)+' hours to go</p><p>Keep mentoring Rank '+down+' members. Log each session with its recording.</p></div>';
-  $('mentor').innerHTML='<div class="ph"><div><h2>🏅 Mentor badge</h2><p class="mute">Give 10 hours of 1-to-1 mentoring. A Rank 1 expert reviews the recordings, then the badge shows on your profile photo.</p></div>'+(M.status==='approved'||M.status==='review'?'':'<button type="button" class="btn g sm" id="mLog">+ Log a session</button>')+'</div>'
+  const st=M.status==='approved'?'<div class="badge-on"><span class="medal"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#medal"/></svg></span><div><p style="font:700 20px Space Grotesk,sans-serif">You’re a certified Mentor</p><p style="font-size:14px">A Rank 1 expert approved your '+h.toFixed(1)+' hours. The Mentor badge now shows on your profile photo.</p></div></div>'
+    :M.status==='review'?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Under review</p><p>A Rank 1 expert is watching your recordings. Sent on '+fd(M.submittedAt)+'.</p></div>'
+    :M.status==='changes'?'<div class="next" style="background:#FFE3DD"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Changes asked</p><p>'+esc(M.note||'Please add clearer recordings and send again.')+'</p></div>'
+    :h>=NEED?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg> 10 hours done</p><p>Send your recordings to a Rank 1 expert for review.</p><button type="button" class="btn sm b" id="mSend">Send for review</button></div>'
+    :'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> '+left.toFixed(1)+' hours to go</p><p>Keep mentoring Rank '+down+' members. Log each session with its recording.</p></div>';
+  $('mentor').innerHTML='<div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#medal"/></svg> Mentor badge</h2><p class="mute">Give 10 hours of 1-to-1 mentoring. A Rank 1 expert reviews the recordings, then the badge shows on your profile photo.</p></div>'+(M.status==='approved'||M.status==='review'?'':'<button type="button" class="btn b sm" id="mLog">+ Log a session</button>')+'</div>'
    +'<div class="mb-prog">'+ring(h,NEED)+'<div><b>'+h.toFixed(1)+' of '+NEED+' hours</b><br><span style="font-size:13px;font-weight:600">of recorded 1-to-1 mentoring</span></div></div>'
    +'<ol class="mb-steps"><li><span class="n '+(h>=NEED?'ok':'')+'">1</span>Mentor juniors 1-to-1 for 10 hours, recording each session</li><li><span class="n '+(M.status==='review'||M.status==='approved'?'ok':'')+'">2</span>Send the recordings for review</li><li><span class="n '+(M.status==='approved'?'ok':'')+'">3</span>A Rank 1 expert approves, and you get the Mentor badge</li></ol>'
-   +st+(M.sessions.length?'<ul class="sess">'+M.sessions.map(z=>'<li><span class="h">'+z.hrs+'h</span><span class="t">'+fd(z.date)+' · '+esc(z.who)+'</span><a href="'+esc(z.rec)+'" target="_blank" rel="noopener">▶ Recording</a></li>').join('')+'</ul>':'<p class="empty">No sessions logged yet.</p>')};
+   +st+(M.sessions.length?'<ul class="sess">'+M.sessions.map(z=>'<li><span class="h">'+z.hrs+'h</span><span class="t">'+fd(z.date)+' · '+esc(z.who)+'</span><a href="'+esc(z.rec)+'" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg> Recording</a></li>').join('')+'</ul>':'<p class="empty">No sessions logged yet.</p>')};
 drawMentor();
 $('mentor').addEventListener('click',e=>{const t=e.target;
   if(t.id==='mLog'){$('lgF').reset();['lgWho','lgDate','lgRec'].forEach(i=>$('e-'+i).textContent='');$('lgDate').max=new Date().toISOString().slice(0,10);try{$('logD').showModal()}catch(x){$('logD').setAttribute('open','')}}
@@ -501,7 +510,7 @@ $('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=
  else checks=[['Photo',false],['Headline',true],['About you',false],['Work experience',true],['Education',true],['3+ skills',true],['Pincode',true],['Career preferences',true],['Email and WhatsApp',true],['Resume',false],['LinkedIn link',true]];
  const ok=checks.filter(c=>c[1]).length,pct=Math.round(ok/checks.length*100),miss=checks.filter(c=>!c[1]).map(c=>c[0]);
  $('compPct').textContent=pct+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('compFill').style.width=pct+'%'}));
- $('compMiss').textContent=miss.length?'Add: '+miss.join(', '):'🎉 Your profile is complete.';
+ $('compMiss').textContent=miss.length?'Add: '+miss.join(', '):'Your profile is complete.';
  const base='onboarding.html?'+(isMe?'':'rank='+r+'&');
  const photoSide=miss.some(m=>['Photo','Career preferences','Email and WhatsApp','Resume'].includes(m));
  $('compBtn').href=base+'step='+(photoSide?2:1);$('compBtn').hidden=!miss.length}
@@ -528,20 +537,20 @@ const drawOffers=()=>{
   const comp=COURSES.filter(c=>L.completed.includes(c[0])),nextC=COURSES.find(c=>!L.completed.includes(c[0]));
   const cLink='courses.html?'+(isMe?'me=1':'rank='+r);
   $('offers').innerHTML=
-  '<article class="box offer"><div class="oh"><span class="oi" style="background:#FFC233">📍</span><div><small>Offering 1</small><h3>4 meetups a year</h3></div></div>'
+  '<article class="box offer"><div class="oh"><span class="oi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg></span><div><small>Offering 1</small><h3>4 meetups a year</h3></div></div>'
    +'<div class="ocount"><div><b>'+ATT.length+' of 4</b><br><span>attended</span></div><div class="dots" aria-hidden="true">'+mDots+'</div></div>'
-   +(up?'<div class="next"><p class="k">⏰ Coming up</p><p><b>Meetup '+(MEET.indexOf(up)+1)+'</b> · '+fmt(up.d)+' · '+up.place+'</p><button type="button" class="btn sm '+(L.rsvp?'g':'y')+'" id="rsvp">'+(L.rsvp?'Going ✓':'I’m going')+'</button></div>':'<div class="next"><p>All 4 meetups for this year are done. New dates come with your renewal.</p></div>')
-   +'<ul class="done-list">'+MEET.map((m,i)=>m.d<today?'<li><span class="ic">'+(ATT.includes(i)?'✅':'➖')+'</span><span>Meetup '+(i+1)+' · '+fmt(m.d)+' · '+m.place+(ATT.includes(i)?' · attended':' · missed')+'</span></li>':'').join('')+'</ul></article>'
-  +'<article class="box offer"><div class="oh"><span class="oi" style="background:#B9A8FF">🤝</span><div><small>Offering 2</small><h3>2 free 1-to-1 sessions with a senior (1 hour)</h3></div></div>'
+   +(up?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Coming up</p><p><b>Meetup '+(MEET.indexOf(up)+1)+'</b> · '+fmt(up.d)+' · '+up.place+'</p><button type="button" class="btn sm '+(L.rsvp?'done':'b')+'" id="rsvp">'+(L.rsvp?'Going ✓':'I’m going')+'</button></div>':'<div class="next"><p>All 4 meetups for this year are done. New dates come with your renewal.</p></div>')
+   +'<ul class="done-list">'+MEET.map((m,i)=>m.d<today?'<li><span class="ic">'+(ATT.includes(i)?'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg>':'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg>')+'</span><span>Meetup '+(i+1)+' · '+fmt(m.d)+' · '+m.place+(ATT.includes(i)?' · attended':' · missed')+'</span></li>':'').join('')+'</ul></article>'
+  +'<article class="box offer"><div class="oh"><span class="oi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg></span><div><small>Offering 2</small><h3>2 free 1-to-1 sessions with a senior (1 hour)</h3></div></div>'
    +'<div class="ocount"><div><b>'+used+' of 2</b><br><span>used</span></div><div class="dots" aria-hidden="true">'+[0,1].map(i=>'<i class="'+(L.sessions[i]?(L.sessions[i].done?'on':'up'):'')+'"></i>').join('')+'</div></div>'
-   +(nextS?'<div class="next"><p class="k">⏰ Coming up</p><p><b>'+esc(nextS.who)+'</b> · '+fmt(new Date(nextS.date+'T12:00'))+', '+esc(nextS.time)+'</p><p style="font-size:13px">Topic: '+esc(nextS.topic)+'</p></div>'
-     :used<2?'<div class="next"><p class="k">✨ Ready to book</p><p>You have '+(2-used)+' free session'+(2-used>1?'s':'')+' left this year.</p><button type="button" class="btn sm y" id="bookBtn">Book a session</button></div>'
+   +(nextS?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Coming up</p><p><b>'+esc(nextS.who)+'</b> · '+fmt(new Date(nextS.date+'T12:00'))+', '+esc(nextS.time)+'</p><p style="font-size:13px">Topic: '+esc(nextS.topic)+'</p></div>'
+     :used<2?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> Ready to book</p><p>You have '+(2-used)+' free session'+(2-used>1?'s':'')+' left this year.</p><button type="button" class="btn sm b" id="bookBtn">Book a session</button></div>'
      :'<div class="next"><p>You’ve used both free sessions this year. You can still book paid sessions with seniors.</p></div>')
-   +'<ul class="done-list">'+doneS.map(x=>'<li><span class="ic">✅</span><span>'+fmt(new Date(x.date+'T12:00'))+' with a '+esc(x.who)+' · '+esc(x.topic)+'</span></li>').join('')+'</ul></article>'
-  +'<article class="box offer"><div class="oh"><span class="oi" style="background:#35C78E">🎓</span><div><small>Offering 3</small><h3>5 paid courses free, with certificates</h3></div></div>'
+   +'<ul class="done-list">'+doneS.map(x=>'<li><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg></span><span>'+fmt(new Date(x.date+'T12:00'))+' with a '+esc(x.who)+' · '+esc(x.topic)+'</span></li>').join('')+'</ul></article>'
+  +'<article class="box offer"><div class="oh"><span class="oi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span><div><small>Offering 3</small><h3>5 paid courses free, with certificates</h3></div></div>'
    +'<div class="ocount"><div><b>'+comp.length+' of 5</b><br><span>completed</span></div><div class="dots" aria-hidden="true">'+COURSES.map(c=>'<i class="'+(L.completed.includes(c[0])?'on':'')+'"></i>').join('')+'</div></div>'
-   +(nextC?'<div class="next"><p class="k">▶️ Up next</p><p><b>'+nextC[1]+'</b></p></div>':'<div class="next"><p>🎉 You’ve finished all 5 courses.</p></div>')
-   +'<ul class="done-list">'+comp.map(c=>'<li><span class="ic">✅</span><span>'+c[1]+(L.claimed.includes(c[0])?' · certificate claimed':' · <b>certificate ready to claim</b>')+'</span></li>').join('')+'</ul>'
+   +(nextC?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg> Up next</p><p><b>'+nextC[1]+'</b></p></div>':'<div class="next"><p>You’ve finished all 5 courses.</p></div>')
+   +'<ul class="done-list">'+comp.map(c=>'<li><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg></span><span>'+c[1]+(L.claimed.includes(c[0])?' · certificate claimed':' · <b>certificate ready to claim</b>')+'</span></li>').join('')+'</ul>'
    +'<a class="btn sm b more" href="'+cLink+'">Go to my courses →</a></article>';
   const rs=$('rsvp');if(rs)rs.addEventListener('click',()=>{L.rsvp=!L.rsvp;saveL();drawOffers();toast(L.rsvp?'Seat saved for the next meetup.':'Seat cancelled.')});
   const bb=$('bookBtn');if(bb)bb.addEventListener('click',openBook);
@@ -554,7 +563,10 @@ const EV_ALL=[{d:new Date(2027,0,23),t:'Expert panel: hiring engineers in 2027',
  {d:new Date(2027,1,6),t:'Mentor badge review circle',p:'Online · 6 pm',ranks:[1]},
  {d:new Date(2027,1,7),t:'Campus to first job: Q&A',p:'Mulund West · 11 am',ranks:[4]}];
 const EVGO='tec-events-'+ACCT;let evGo=[];try{evGo=JSON.parse(localStorage.getItem(EVGO))||[]}catch(e){}
-const drawEvents=()=>{const up=MEET.find(m=>m.d>=today);
+const drawSide=()=>{const up=MEET.find(m=>m.d>=today),left=Math.max(0,2-L.sessions.length),ready=L.completed.filter(c=>!L.claimed.includes(c)).length;
+  $('sideList').innerHTML=[['calendar','Next meetup',up?fmt(up.d)+' · '+up.place:'All 4 done this year'],['users','Free 1-to-1 sessions',left+' of 2 left'],['cert','Certificates',ready?ready+' ready to claim':L.claimed.length+' claimed']]
+   .map(x=>'<li><span class="si"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+x[0]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join('')};
+const drawEvents=()=>{drawSide();const up=MEET.find(m=>m.d>=today);
   const list=(up?[{id:'meet',d:up.d,t:'Rank '+r+' meetup (Meetup '+(MEET.indexOf(up)+1)+' of 4)',p:up.place+' · 6 pm'}]:[])
    .concat(EV_ALL.map((v,i)=>Object.assign({id:'e'+i},v)).filter(v=>v.ranks.includes(r)&&v.d>=today)).sort((a,b)=>a.d-b.d).slice(0,3);
   $('evList').innerHTML=list.map(v=>{const on=v.id==='meet'?!!L.rsvp:evGo.includes(v.id);
@@ -608,7 +620,7 @@ setOn(links[0]);
 @media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
 @media(max-width:980px){.wa{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
 </style>
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help? 👋</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
+<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
 <a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 <script>
 {/* support WhatsApp number (country code + number, digits only) */
