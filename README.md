@@ -105,3 +105,12 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
 - Sample members (`?rank=1..4`) and the admin panel: club team only, after the team passcode
   (Team login on the login page). "End team access on this device" turns it off.
 - Real site: the server must do these checks; the browser checks here are for the demo only.
+
+
+## Smaller files for going live (optional)
+
+`npm install` then `npm run build` writes a shrunk copy of the site to `dist/` (HTML, CSS and JS minified; about 10% smaller after the compression GitHub Pages already applies). The files in the main folder stay readable for editing. The live site currently serves the main folder as it is; to serve `dist/` instead, GitHub Pages has to be set to deploy from a GitHub Actions workflow.
+
+## Member area
+
+`onboarding.html` is the member page (dashboard). It, `setup.html`, `jobs.html` and `courses.html` share one menu from `assets/member.js` and `assets/member.css`. Free and paid members see the same pages; buttons listed in `MEMBER_ONLY` (`assets/site.js`) show free members a small lock and the "Upgrade for ₹1,000" popup.
