@@ -9,21 +9,23 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Member dashboard for Top Engineers Club, shown after login. Earn is at the bottom with a Mentor badge: 10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert, after which MENTOR shows on the profile photo ribbon. It greets the member, shows their 9-character member ID, shows their rank with a progress bar to the next rank, membership status, and stat tiles; lists seniors one rank above to connect with, requests from juniors one rank below to accept for paid sessions, the member's own classes with an Offer a class form, upcoming events to RSVP, job referrals. Content changes for Rank 1 to Rank 4 sample members. Bright sticker style with yellow, blue, coral, lilac and green blocks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
 <style>
 :root{color-scheme:light;--bg:#FFF8EC;--card:#fff;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--navy:#16181F}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
 h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 p{margin:0}ul{margin:0;padding:0;list-style:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px var(--f);border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #16181F}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}
 .btn.b{background:var(--blue);color:#fff}
 .btn.done{background:#E9E4D8;box-shadow:none;cursor:default}
 .btn.sm{min-height:44px;padding:0 14px;font-size:14px}
 .box{background:var(--card);border:2.5px solid #16181F;border-radius:22px;box-shadow:5px 5px 0 #16181F}
-.tag{display:inline-block;font:700 12.5px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:2px 10px;color:#16181F}
+.tag{display:inline-block;font:700 12.5px var(--f);border:2px solid #16181F;border-radius:999px;padding:2px 10px;color:#16181F}
 .mute{color:var(--mute)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 /* header */
@@ -32,7 +34,7 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:70px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px;flex:none}
 .logo i{width:38px;height:38px;border-radius:12px;background:#16181F;border:2.5px solid #16181F;display:grid;place-items:center}
 nav{display:flex;gap:4px;flex:1;justify-content:center}
-nav a{color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font:600 15px var(--f);padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{background:var(--blue-soft)}nav a.on{background:var(--blue);color:#fff}
 .me{display:flex;align-items:center;gap:10px;margin-left:auto}
 .av{width:44px;height:44px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font:700 17px 'Space Grotesk',sans-serif;flex:none;color:#16181F}
@@ -43,7 +45,7 @@ nav a:hover{background:var(--blue-soft)}nav a.on{background:var(--blue);color:#f
 .avbtn::after{content:"";position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/12px no-repeat;border:2px solid #16181F}
 .menu{position:absolute;right:0;top:58px;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:5px 5px 0 #16181F;padding:6px;min-width:270px;z-index:30;display:flex;flex-direction:column}
 .menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:14px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
-.menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px Inter,sans-serif;color:#16181F;text-decoration:none}
+.menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px var(--f);color:#16181F;text-decoration:none}
 .menu a:hover{background:var(--soft)}
 @media(max-width:980px){nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:space-around;gap:2px;background:var(--card);border-top:2.5px solid #16181F;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}nav a{flex:1;justify-content:center;font-size:14px;padding:8px 2px}body{padding-bottom:76px}}
 @media(max-width:460px){.logo span{display:none}}
@@ -84,14 +86,14 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 #earn .two{align-items:start}
 .nextstep{display:flex;align-items:center;gap:18px;padding:18px 22px;background:var(--blue-soft);flex-wrap:wrap}
 .nextstep .ns-ic{width:52px;height:52px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:26px;flex:none;border:2.5px solid #16181F}
-.nextstep .ns-tx{flex:1;min-width:220px}.nextstep .k{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.nextstep .ns-tx{flex:1;min-width:220px}.nextstep .k{font:700 13px var(--f);text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
 .nextstep h2{font-size:24px;margin:2px 0 4px}.nextstep p{font-size:15px}.nextstep .then{font-size:14px;color:var(--mute);margin-top:4px}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media(max-width:1000px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sum{grid-template-columns:minmax(0,1fr)}}
 .sum a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;text-decoration:none;color:inherit;background:#fff}
 .sum a:hover{transform:translate(-2px,-2px)}.sum .h{display:flex;align-items:center;gap:8px;font:700 18px 'Space Grotesk',sans-serif}.sum .h .i{color:var(--blue)}
 .sum p{font-size:14px;color:var(--mute)}.sum .go{margin-top:auto;font-weight:700;font-size:14px;color:var(--blue)}
 .evjobs{display:block}
-.menu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;font:600 15px Inter,sans-serif;color:inherit;cursor:pointer;min-height:44px}.menu button:hover{background:var(--soft)}
+.menu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;font:600 15px var(--f);color:inherit;cursor:pointer;min-height:44px}.menu button:hover{background:var(--soft)}
 .okin{padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .okic{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;border:2.5px solid #16181F}
 .okin h2{font-size:26px}.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
@@ -109,13 +111,13 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .offer{padding:20px;display:flex;flex-direction:column;gap:12px}
 .oh{display:flex;gap:12px;align-items:flex-start}
 .oi{width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font-size:24px;flex:none;background:var(--blue-soft);color:var(--blue)}
-.oh small{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.oh small{font:700 12px var(--f);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .oh h3{font-size:19px;margin-top:2px}
 .ocount{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid #16181F;border-radius:14px;padding:10px 12px;background:#FFFDF8}
 .ocount b{font:700 26px 'Space Grotesk',sans-serif}.ocount span{font-size:14px;font-weight:600}
 .dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #16181F;background:#fff}.dots i.on{background:var(--blue)}.dots i.miss{background:#EEE9DD}.dots i.up{background:var(--blue-soft)}
 .next{border:2.5px dashed #16181F;border-radius:14px;padding:10px 12px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
-.next .k{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.next .k{font:700 12px var(--f);text-transform:uppercase;letter-spacing:.05em}
 .next p{font-size:14.5px}
 .next .btn{align-self:flex-start}
 .done-list{display:flex;flex-direction:column;gap:6px}
@@ -127,7 +129,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .mb-prog b{font:700 24px 'Space Grotesk',sans-serif}
 .mb-steps{display:flex;flex-direction:column;gap:6px;font-size:14px}
 .mb-steps li{display:flex;gap:8px;align-items:flex-start}
-.mb-steps .n{width:24px;height:24px;border-radius:50%;border:2px solid #16181F;display:grid;place-items:center;font:700 12px Inter,sans-serif;flex:none;background:#fff}
+.mb-steps .n{width:24px;height:24px;border-radius:50%;border:2px solid #16181F;display:grid;place-items:center;font:700 12px var(--f);flex:none;background:#fff}
 .mb-steps .n.ok{background:var(--blue);color:#fff}
 .sess{display:flex;flex-direction:column;gap:8px}
 .sess li{display:flex;align-items:center;gap:10px;border:2px solid #16181F;border-radius:12px;padding:8px 10px;background:#fff;font-size:13.5px;flex-wrap:wrap}
@@ -138,7 +140,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .medal{width:62px;height:62px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:30px;border:3px solid #fff;box-shadow:0 0 0 2.5px #16181F;flex:none}
 .rev{border:2px solid #16181F;border-radius:16px;padding:12px;background:#FFFDF8;display:flex;flex-direction:column;gap:8px}
 .rev .acts{display:flex;gap:8px;flex-wrap:wrap}
-.status-chip{font:700 12px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.status-chip{font:700 12px var(--f);border:2px solid #16181F;border-radius:999px;padding:1px 9px;white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .panel{padding:22px;display:flex;flex-direction:column;gap:14px}
@@ -171,16 +173,12 @@ dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(460px,9
 dialog::backdrop{background:rgba(22,24,31,.55)}
 .dlg{padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
 .dlg label{font-size:14px;font-weight:700}
-.dlg input,.dlg select{font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.dlg input,.dlg select{font:16px var(--f);min-height:48px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
 .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
 .err{color:#C0261B;font-size:14px;font-weight:600;min-height:1em}
 .rv{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4.
-   Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
-:root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
-.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -339,18 +337,6 @@ const me=ME[r],up=r-1,down=r+1;
 /* member ID: 9 letters and numbers, made once at first log in.
    Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
    server should make the ID and check it isn't already used. */
-const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-/* Demo: the member ID is worked out from the login (WhatsApp number or email), so the same person
-   gets the same ID on every phone and laptop. On the real site the server makes and stores it. */
-const idFrom=seed=>{let h1=0x811c9dc5,h2=0x1b873593,out='';for(let i=0;i<seed.length;i++){const c=seed.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
-  for(let i=0;i<9;i++){h1=Math.imul(h1^(h2>>>13),16777619)>>>0;h2=Math.imul(h2^(h1>>>11),2246822519)>>>0;out+=ID_CHARS[((h1^h2)>>>0)%32]}
-  if(!/[A-Z]/.test(out))out='K'+out.slice(1);if(!/[0-9]/.test(out))out=out.slice(0,8)+'7';return out};
-const loginSeed=()=>{let v='';try{v=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}v=String(v).trim().toLowerCase();
-  if(!v)return'';if(v.includes('@'))return'mail:'+v;const dg=v.replace(/\D/g,'');return dg?'wa:'+dg.slice(-10):''};
-const newId=()=>{let id;do{const r=crypto.getRandomValues(new Uint32Array(9));id=[...r].map(x=>ID_CHARS[x%32]).join('')}while(!/[A-Z]/.test(id)||!/[0-9]/.test(id));return id};
-const memberId=acct=>{const k='tec-id-'+acct;const seed=acct==='me'?loginSeed():'sample-member-rank-'+acct;let id=null;
-  if(seed)id=idFrom(seed);else{try{id=localStorage.getItem(k)}catch(e){}if(!id||!/^[A-Z0-9]{9}$/.test(id))id=newId()}
-  try{localStorage.setItem(k,id)}catch(e){}return id};
 const MID=memberId(new URLSearchParams(location.search).get('me')?'me':r);
 /* details approved in onboarding (onboarding.html) replace the sample name and role */
 try{const pf=JSON.parse(localStorage.getItem('tec-profile-'+(new URLSearchParams(location.search).get('me')?'me':r)));
@@ -468,7 +454,7 @@ const frame=()=>{const pic=me.photo;
    +(pic?'<image href="'+esc(pic)+'" x="19" y="19" width="102" height="102" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>'
         :'<circle cx="70" cy="70" r="51" fill="'+COL[r]+'"/><text x="70" y="70" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#16181F">'+esc(me.ini)+'</text>')
    +'<path d="M 9 70 A 61 61 0 0 0 131 70" fill="none" stroke="'+RIB[r]+'" stroke-width="18"/>'
-   +'<text font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#16181F" letter-spacing="1"><textPath href="#rib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+r+' · '+(isMentor?'MENTOR':'TOP ENGINEERS')+'</textPath></text>'+(isMentor?'<circle cx="117" cy="23" r="19" fill="#2457D6" stroke="#16181F" stroke-width="2.5"/><use href="assets/icons.svg#medal" x="106" y="12" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'};
+   +'<text font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="#16181F" letter-spacing="1"><textPath href="#rib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+r+' · '+(isMentor?'MENTOR':'TOP ENGINEERS')+'</textPath></text>'+(isMentor?'<circle cx="117" cy="23" r="19" fill="#2457D6" stroke="#16181F" stroke-width="2.5"/><use href="assets/icons.svg#medal" x="106" y="12" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'};
 frame();
 
 /* ---------- earn: Mentor badge (10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert) ---------- */
@@ -645,31 +631,6 @@ document.getElementById('mOut').addEventListener('click',()=>{try{localStorage.r
 }
 </script>
 
-<!-- WhatsApp help button -->
-<style>
-/* WhatsApp help button */
-.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
-.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
-.wa a:hover{transform:translate(-2px,-2px)}
-.wa svg{width:32px;height:32px}
-.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
-.wa .tip.on{opacity:1;transform:none;pointer-events:auto}
-.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
-@keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
-@media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
-@media(max-width:980px){.wa{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
-</style>
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
-<a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
-<script>
-{/* support WhatsApp number (country code + number, digits only) */
-const SUPPORT_WA='917666555854';
-const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
-g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
-const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
-const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
-if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
-g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
-</script>
+<style>@media(max-width:980px){.wa{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}</style>
 </body>
 </html>

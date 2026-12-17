@@ -2,6 +2,15 @@
 
 An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.io/top-engineers-club/
 
+## Shared files (assets/)
+
+- `site.css`: colour rules (one colour per rank), icon style, WhatsApp help button
+- `site.js`: member ID, setup and profile progress helpers, WhatsApp help button (support number `SUPPORT_WA`)
+- `icons.svg`: the icon set used on every page
+- `jobs-data.js`: example jobs shared by the dashboard and the Jobs page
+- `sample-profiles.json`: demo LinkedIn answers, loaded only when a member submits a link
+- `og-image.png`: the preview picture WhatsApp and LinkedIn show for the site link
+
 ## Versions
 
 **Version 2.0 (16 Dec 2026)**: member area added: log in, onboarding (payment, LinkedIn profile, photo,

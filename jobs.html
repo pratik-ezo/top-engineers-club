@@ -9,11 +9,13 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Jobs for you page for Top Engineers Club members. Openings shared by club members, filtered by the member's rank by default, with search, job type, location and referral filters, and Apply or Ask for referral buttons that remember applied jobs. Members share a job with title, company, location, ranks, type, salary, an apply link or an image or document, and whether they can refer. Floating WhatsApp help button. Bright sticker style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
 <style>
 :root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--red:#C0261B}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
 h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -24,23 +26,23 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
 .back{margin-left:auto;color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:460px){.logo span{display:none}}
 main{padding:28px 0 90px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font:700 14.5px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font:700 14.5px var(--f);border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s}
 .btn:hover{transform:translate(-1px,-1px)}.btn.b{background:var(--blue);color:#fff}.btn.done{background:#E9E4D8;box-shadow:none}
 .box{background:#fff;border:2.5px solid #16181F;border-radius:22px;box-shadow:5px 5px 0 #16181F}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .hero h1{font-size:clamp(32px,5vw,48px);margin:8px 0 6px}
-.tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#16181F;color:#fff}
+.tag{display:inline-block;font:700 13px var(--f);border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#16181F;color:#fff}
 .filters{margin-top:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.ftog{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 15px Inter,sans-serif;color:#16181F;cursor:pointer}
+.ftog{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 15px var(--f);color:#16181F;cursor:pointer}
 .ftog .fn:not(:empty){background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
 @media(max-width:700px){.frow #q{flex:1 1 0}.ftog{display:inline-flex}.filters:not(.open) .mf{display:none}}
-.frow input[type=search],.frow select{font:15px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
+.frow input[type=search],.frow select{font:15px var(--f);min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
 .frow input[type=search]{flex:1;min-width:220px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chips .lab{font-size:14px;font-weight:700;color:var(--mute)}
-.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer;color:#16181F}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13.5px var(--f);cursor:pointer;color:#16181F}
 .chips button[aria-pressed=true]{background:#16181F;color:#fff}
 #fRank button[data-r="1"][aria-pressed=true]{background:var(--r1);color:#16181F}#fRank button[data-r="2"][aria-pressed=true]{background:var(--r2);color:#16181F}#fRank button[data-r="3"][aria-pressed=true]{background:var(--r3);color:#16181F}#fRank button[data-r="4"][aria-pressed=true]{background:var(--r4);color:#16181F}
 .tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
@@ -53,16 +55,16 @@ main{padding:28px 0 90px}
 .logo2{width:48px;height:48px;border-radius:14px;border:2.5px solid #16181F;display:grid;place-items:center;font:700 18px 'Space Grotesk',sans-serif;flex:none;background:var(--blue-soft);color:var(--blue)}
 .job h3{font-size:19px}.job .co{font-size:14px;color:var(--mute)}
 .cl{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;white-space:nowrap;background:#fff}
+.chip{font:700 13px var(--f);border:2px solid #16181F;border-radius:999px;padding:1px 9px;white-space:nowrap;background:#fff}
 .desc{font-size:14px}
 .att{display:flex;align-items:center;gap:10px;border:2px dashed #16181F;border-radius:12px;padding:8px 10px;font-size:13.5px;background:#FFFDF8}
 .att img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid #16181F;cursor:zoom-in}
-.att button{background:none;border:0;font:700 13.5px Inter,sans-serif;text-decoration:underline;cursor:pointer;color:#16181F;min-height:36px;padding:0}
+.att button{background:none;border:0;font:700 13.5px var(--f);text-decoration:underline;cursor:pointer;color:#16181F;min-height:36px;padding:0}
 .by{font-size:14px;color:var(--mute)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
 .new{background:#16181F;color:#fff}
 .empty{padding:30px;text-align:center;color:var(--mute)}
-.del{background:none;border:0;font:700 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;color:var(--red);min-height:44px}
+.del{background:none;border:0;font:700 13px var(--f);text-decoration:underline;cursor:pointer;color:var(--red);min-height:44px}
 dialog{border:2.5px solid #16181F;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;background:#fff;color:#16181F;box-shadow:8px 8px 0 #16181F}
 dialog::backdrop{background:rgba(22,24,31,.6)}
 .dlg{padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
@@ -71,7 +73,7 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 @media(max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}}
 .f label,.f .lb{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .req{color:var(--red)}
-.f input,.f select,.f textarea{font:15.5px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.f input,.f select,.f textarea{font:15.5px var(--f);min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
 .f textarea{padding:10px 12px;min-height:90px;resize:vertical}
 .f.bad input,.f.bad textarea,.f.bad .rk{border-color:var(--red)}
 .f .err{color:var(--red);font-size:12.5px;font-weight:600;margin-top:3px}
@@ -85,21 +87,8 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:#16181F;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;z-index:60;transition:transform .3s;max-width:90vw}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 /* WhatsApp help button */
-.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
-.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
-.wa a:hover{transform:translate(-2px,-2px)}
-.wa svg{width:32px;height:32px}
-.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
-.wa .tip.on{opacity:1;transform:none;pointer-events:auto}
-.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
-@media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
-@keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4.
-   Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
-:root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
-.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .okdlg{width:min(460px,92vw)}.okin{padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .okic{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;border:2.5px solid #16181F}
 .okin h2{font-size:26px}.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
@@ -155,14 +144,11 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 <dialog id="imgD" aria-label="Job post image"><div class="dlg img-view"><button type="button" class="x" id="iX" aria-label="Close">×</button><img id="iImg" alt="Job post"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
-<a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 
 <script src="assets/jobs-data.js"></script>
 <script>
 {
 /* support WhatsApp number (country code + number, digits only) */
-const SUPPORT_WA='917666555854';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -181,12 +167,7 @@ const ACCT=isMe?'me':String(r);
 const ME=pf.name?[pf.name,pf.last].filter(Boolean).join(' '):({1:'Rajesh Kulkarni',2:'Anita Patil',3:'Priya Shah',4:'Rohan More'}[r]);
 $('backLink').href='dashboard.html?'+(isMe?'me=1':'rank='+r);
 
-/* WhatsApp help */
-$('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(()=>{try{const i=localStorage.getItem('tec-id-'+ACCT);return i?' My member ID: '+i:''}catch(e){return''}})());
-{const tip=$('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
- const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
- if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
- $('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
+
 
 const SAMPLE=TEC_SAMPLE_JOBS;
 const shared=()=>get('tec-jobs')||[];

@@ -9,11 +9,13 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Onboarding page shown after a member logs in to Top Engineers Club. It shows the member’s 9-character member ID. A stepper shows Step 1 payment (done for sample members, Pay button otherwise), Step 2 complete profile, Step 3 add a photo, career preferences and approve the rank (or raise a claim), and Step 4 add Top Engineers Club as LinkedIn volunteer experience with copy-ready text, then open the dashboard. In Step 2 the member pastes a LinkedIn profile link; the page fetches the profile through a LinkedIn profile API and fills an editable form covering basics, about, location with pincode, open to work and hiring, LinkedIn stats, work experience, education, skills, certifications, projects, volunteering, courses, publications, honors and awards, languages and patents. If the lookup fails, it asks the member to fill the form by hand. Rank is worked out live from years of full-time work, and the member approves to finish. Bright sticker style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
 <style>
 :root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--red:#C0261B}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
 h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 p{margin:0}ul{margin:0;padding:0;list-style:none}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px}
@@ -28,24 +30,24 @@ p{margin:0}ul{margin:0;padding:0;list-style:none}
 .avbtn::after{content:"";background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/12px no-repeat;position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #16181F;display:grid;place-items:center}
 .menu{position:absolute;right:0;top:58px;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:5px 5px 0 #16181F;padding:6px;min-width:260px;z-index:30;display:flex;flex-direction:column}
 .menu .who{padding:8px 12px 10px;border-bottom:2px dashed #E3DCCD;margin-bottom:4px;font-size:14px;color:var(--mute)}.menu .who b{display:block;font-size:15px;color:#16181F}
-.menu a,.menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px Inter,sans-serif;color:#16181F;text-decoration:none;background:none;border:0;cursor:pointer;text-align:left;width:100%}
+.menu a,.menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;font:600 15px var(--f);color:#16181F;text-decoration:none;background:none;border:0;cursor:pointer;text-align:left;width:100%}
 .menu a:hover,.menu button:not(:disabled):hover{background:var(--soft)}
 .menu button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:420px){.logo span{display:none}}
 main{padding:28px 0 60px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px var(--f);border:2.5px solid #16181F;cursor:pointer;color:#16181F;background:#fff;box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #16181F}
 .btn.b{background:var(--blue);color:#fff}
 .btn.sm{min-height:44px;padding:0 16px;font-size:14px;box-shadow:3px 3px 0 #16181F;align-self:flex-start}
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 #16181F}
 .box{background:#fff;border:2.5px solid #16181F;border-radius:24px;box-shadow:6px 6px 0 #16181F}
 .mute{color:var(--mute)}
-.tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;color:#fff;background:#16181F}
+.tag{display:inline-block;font:700 13px var(--f);border:2px solid #16181F;border-radius:999px;padding:3px 12px;color:#fff;background:#16181F}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .intro h1{font-size:clamp(30px,5vw,46px);margin:12px 0 6px}
 .mid{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:4px 6px 4px 14px;background:#fff;margin-bottom:10px}
 .mid b{font:700 16px 'Space Grotesk',monospace;letter-spacing:.12em}
-.mid button{min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13px Inter,sans-serif;cursor:pointer;color:#16181F}
+.mid button{min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13px var(--f);cursor:pointer;color:#16181F}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
 .steps{list-style:none;padding:0}
 .st{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:2.5px solid #16181F;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:#fff;opacity:.55;min-height:64px;transition:transform .15s}
@@ -68,7 +70,7 @@ main{padding:28px 0 60px}
 .amt{font:700 36px 'Space Grotesk',sans-serif}
 label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .req{color:var(--red)}
-.f input,.f select,.f textarea{font:15.5px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.f input,.f select,.f textarea{font:15.5px var(--f);min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
 .f textarea{padding:10px 12px;min-height:96px;resize:vertical;line-height:1.45}
 .f input[readonly],.f input:disabled{background:#EEE9DD}
 .f.bad input,.f.bad select,.f.bad textarea{border-color:var(--red);background:#FFF0EE}
@@ -79,7 +81,7 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .lirow{display:flex;gap:10px;margin-top:16px}.lirow .f{flex:1}
 @media(max-width:560px){.lirow{flex-direction:column}}
 .hint{font-size:14px;color:var(--mute);margin-top:6px}
-.lnk{background:none;border:0;font:700 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;color:#16181F;padding:0}
+.lnk{background:none;border:0;font:700 15px var(--f);text-decoration:underline;cursor:pointer;min-height:44px;color:#16181F;padding:0}
 .load{display:none;margin-top:18px;border:2.5px dashed #16181F;border-radius:18px;padding:16px;background:#F4F1FF}
 .load li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;opacity:.4;transition:opacity .3s}
 .load li.on{opacity:1}.load li+li{margin-top:6px}
@@ -101,8 +103,8 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .grp{margin-top:16px;border:2.5px solid #16181F;border-radius:20px;overflow:hidden;background:#fff}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 18px;min-height:56px;font:700 18px 'Space Grotesk',sans-serif;background:#FFFDF8}
 .grp>summary::-webkit-details-marker{display:none}
-.grp>summary .cnt{font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 9px;background:var(--blue-soft)}
-.grp>summary::after{content:"+";margin-left:auto;font:700 24px Inter,sans-serif}
+.grp>summary .cnt{font:700 13px var(--f);border:2px solid #16181F;border-radius:999px;padding:1px 9px;background:var(--blue-soft)}
+.grp>summary::after{content:"+";margin-left:auto;font:700 24px var(--f)}
 .grp[open]>summary::after{content:"–"}
 .grp[open]>summary{border-bottom:2px solid #16181F}
 .gb{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
@@ -113,8 +115,8 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .row{border:2px solid #16181F;border-radius:16px;padding:14px;background:#FFFDF8}
 .row .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .row .rh b{font:700 15px 'Space Grotesk',sans-serif}
-.row .rh .rm{background:none;border:2px solid #16181F;border-radius:999px;min-height:44px;padding:0 14px;font:700 13px Inter,sans-serif;cursor:pointer;color:#16181F}
-.counted{font:700 12px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:1px 8px;margin-left:8px}
+.row .rh .rm{background:none;border:2px solid #16181F;border-radius:999px;min-height:44px;padding:0 14px;font:700 13px var(--f);cursor:pointer;color:#16181F}
+.counted{font:700 12px var(--f);border:2px solid #16181F;border-radius:999px;padding:1px 8px;margin-left:8px}
 .counted.y{background:var(--blue-soft)}.counted.n{background:#EEE9DD}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;border:2px solid #16181F;border-radius:999px;padding:2px 4px 2px 12px;background:#fff}
@@ -133,7 +135,7 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .libadge{width:44px;height:44px;border-radius:10px;background:#0A66C2;color:#fff;font:700 22px Arial,sans-serif;display:grid;place-items:center;flex:none;border:2.5px solid #16181F}
 .howto{margin-top:16px;background:#fff;border:2px solid #16181F;border-radius:16px;padding:14px 16px}
 .tabs{display:flex;gap:8px;margin:10px 0}
-.tabs button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 14px Inter,sans-serif;cursor:pointer;color:#16181F}
+.tabs button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 14px var(--f);cursor:pointer;color:#16181F}
 .tabs button[aria-selected=true]{background:#16181F;color:#fff}
 .hsteps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px}
 .cps{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -142,7 +144,7 @@ label{font-size:13.5px;font-weight:700;display:block;margin-bottom:5px}
 .cp .v{font-size:15px;font-weight:600;white-space:pre-wrap;word-break:break-word}
 .cp .v.long{font-weight:400;font-size:14px;max-height:180px;overflow:auto}
 .cp .tx{flex:1}
-.cp button{flex:none;min-height:40px;min-width:76px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13px Inter,sans-serif;cursor:pointer;color:#16181F}
+.cp button{flex:none;min-height:40px;min-width:76px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 13px var(--f);cursor:pointer;color:#16181F}
 .cp button.ok{background:var(--done)}
 .ph2{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:16px;border:2.5px solid #16181F;border-radius:20px;background:#EEF3FF}
 .pp{width:120px;height:120px;border-radius:50%;border:3px dashed #16181F;background:#fff;display:grid;place-items:center;font-size:40px;overflow:hidden;flex:none}
@@ -170,10 +172,6 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .pop{animation:pop .4s cubic-bezier(.3,1.5,.6,1)}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4.
-   Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
-:root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
-.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -375,60 +373,7 @@ const demoRank=+qs.get('rank');
 const isDemo=demoRank>=1&&demoRank<=4;
 const DEMO_NAMES={1:'Rajesh',2:'Anita',3:'Priya',4:'Rohan'};
 
-/* ---------- sample API answers, in the actor's output format ---------- */
-const D=(m,y)=>({month:m,year:y,text:m+' '+y});
-const P={text:'Present'};
-const loc=(c,s)=>({linkedinText:c+', '+s+', India',countryCode:'IN',parsed:{city:c,state:s,country:'India',countryCode:'IN'}});
-const sk=a=>a.map(n=>typeof n==='string'?{name:n}:n);
-const SAMPLE={
-1:{id:'sample-1',publicIdentifier:'rajesh-kulkarni-sample',linkedinUrl:'https://www.linkedin.com/in/rajesh-kulkarni-sample',firstName:'Rajesh',lastName:'Kulkarni',
- headline:'Plant Operations Head | Lean Manufacturing | Consultant',about:'22 years in chemical plant operations. I help plants run safer and leaner, and I mentor engineers who want to lead teams.',
- openToWork:false,hiring:true,photo:'',premium:true,influencer:false,location:loc('Thane','Maharashtra'),verified:true,registeredAt:'2009-05-11T00:00:00Z',
- topSkills:'Plant operations • Lean manufacturing',connectionsCount:500,followerCount:2140,currentPosition:[{companyName:'Sample Chemicals Ltd'}],
- experience:[{position:'Head of Plant Operations',location:'Thane, Maharashtra, India',employmentType:'Full-time',workplaceType:'On-site',companyName:'Sample Chemicals Ltd',duration:'9 yrs 9 mos',description:'Run two plants with 300 people. Cut downtime by a third.',skills:['Operations','Leadership'],startDate:D('Apr',2017),endDate:P},
-  {position:'Production Manager',location:'Navi Mumbai, Maharashtra, India',employmentType:'Full-time',workplaceType:'On-site',companyName:'Sample Engineering Works',duration:'12 yrs 10 mos',description:'Led production for the dyes unit.',skills:['Production planning'],startDate:D('Jun',2004),endDate:D('Mar',2017)}],
- education:[{schoolName:'Sample Institute of Technology, Mumbai',degree:'B.E.',fieldOfStudy:'Chemical Engineering',startDate:D('Jul',2000),endDate:D('May',2004),period:'Jul 2000 - May 2004'}],
- certifications:[{title:'Lean Six Sigma Black Belt',issuedAt:'Issued Mar 2015',issuedBy:'Sample Quality Council'}],
- projects:[{title:'Zero-discharge water plant',description:'Built a water recycling unit for the Thane plant.',duration:'Jan 2020 - Dec 2020'}],
- volunteering:[{role:'Guest lecturer',duration:'2018 - Present',organizationName:'Sample Engineering College',cause:'Education'}],receivedRecommendations:[],
- skills:sk([{name:'Plant operations',endorsements:'32 endorsements'},{name:'Lean manufacturing',endorsements:'18 endorsements'},'Team leadership','Six Sigma','Safety management']),
- courses:[],publications:[],patents:[],honorsAndAwards:[{title:'Best Plant Head',issuedBy:'Sample Chemicals Ltd',issuedAt:'Mar 2022',description:'For the safest plant of the year.'}],
- languages:[{name:'Marathi',proficiency:'Native or bilingual proficiency'},{name:'English',proficiency:'Full professional proficiency'},{name:'Hindi',proficiency:'Full professional proficiency'}]},
-2:{id:'sample-2',publicIdentifier:'anita-patil-sample',linkedinUrl:'https://www.linkedin.com/in/anita-patil-sample',firstName:'Anita',lastName:'Patil',
- headline:'Project Manager, PMP | Agile delivery | IT services',about:'I deliver software projects for banks and help engineers move into project management.',
- openToWork:false,hiring:false,photo:'',premium:false,influencer:false,location:loc('Mumbai','Maharashtra'),verified:true,registeredAt:'2016-08-02T00:00:00Z',
- topSkills:'Project management • Agile',connectionsCount:500,followerCount:880,currentPosition:[{companyName:'Sample IT Services'}],
- experience:[{position:'Project Manager',location:'Mumbai, Maharashtra, India',employmentType:'Full-time',workplaceType:'Hybrid',companyName:'Sample IT Services',duration:'6 yrs',description:'Lead a team of 14 for a banking client.',skills:['Agile','JIRA'],startDate:D('Jan',2021),endDate:P},
-  {position:'Software Engineer',location:'Pune, Maharashtra, India',employmentType:'Full-time',workplaceType:'On-site',companyName:'Sample Tech Solutions',duration:'3 yrs 6 mos',description:'Java developer, then team lead.',skills:['Java'],startDate:D('Jul',2017),endDate:D('Dec',2020)},
-  {position:'Summer Intern',employmentType:'Internship',workplaceType:'On-site',companyName:'Sample Tech Solutions',duration:'2 mos',startDate:D('May',2016),endDate:D('Jun',2016)}],
- education:[{schoolName:'Sample College of Engineering, Pune',degree:'B.E.',fieldOfStudy:'Information Technology',startDate:D('Aug',2013),endDate:D('May',2017),period:'Aug 2013 - May 2017'}],
- certifications:[{title:'PMP',issuedAt:'Issued Feb 2022',issuedBy:'PMI'},{title:'Certified ScrumMaster',issuedAt:'Issued Jun 2020',issuedBy:'Scrum Alliance'}],
- projects:[],volunteering:[],receivedRecommendations:[],skills:sk([{name:'Project management',endorsements:'21 endorsements'},'Agile','Stakeholder management','JIRA','Java']),
- courses:[{title:'Leading Teams',associatedWith:'Associated with Sample IT Services'}],publications:[],patents:[],honorsAndAwards:[],
- languages:[{name:'English',proficiency:'Full professional proficiency'},{name:'Marathi',proficiency:'Native or bilingual proficiency'}]},
-3:{id:'sample-3',publicIdentifier:'priya-shah-sample',linkedinUrl:'https://www.linkedin.com/in/priya-shah-sample',firstName:'Priya',lastName:'Shah',
- headline:'Data Analyst | SQL · Power BI · Python',about:'I turn sales data into dashboards that teams actually use. Learning data engineering next.',
- openToWork:true,hiring:false,photo:'',premium:false,influencer:false,location:loc('Mumbai','Maharashtra'),verified:false,registeredAt:'2019-07-20T00:00:00Z',
- topSkills:'SQL • Power BI',connectionsCount:412,followerCount:430,currentPosition:[{companyName:'Sample E-commerce Pvt Ltd'}],
- experience:[{position:'Data Analyst',location:'Mumbai, Maharashtra, India',employmentType:'Full-time',workplaceType:'Hybrid',companyName:'Sample E-commerce Pvt Ltd',duration:'2 yrs 5 mos',description:'Build weekly sales dashboards in Power BI for 6 teams.',skills:['Power BI','SQL'],startDate:D('Aug',2024),endDate:P},
-  {position:'Junior Analyst',location:'Thane, Maharashtra, India',employmentType:'Full-time',workplaceType:'On-site',companyName:'Sample Retail Analytics',duration:'1 yr 1 mo',description:'Cleaned store data and wrote SQL reports.',skills:['SQL','Excel'],startDate:D('Jul',2023),endDate:D('Jul',2024)},
-  {position:'Data Intern',employmentType:'Internship',workplaceType:'Remote',companyName:'Sample Startup',duration:'6 mos',startDate:D('Jan',2023),endDate:D('Jun',2023)}],
- education:[{schoolName:'Sample Engineering College, Thane',degree:'B.E.',fieldOfStudy:'Computer Engineering',startDate:D('Aug',2019),endDate:D('May',2023),period:'Aug 2019 - May 2023'}],
- certifications:[{title:'Microsoft Power BI Data Analyst (PL-300)',issuedAt:'Issued Nov 2024',issuedBy:'Microsoft'}],
- projects:[{title:'Store footfall predictor',description:'Python model to predict weekend footfall.',duration:'Mar 2025 - May 2025'}],volunteering:[],receivedRecommendations:[],
- skills:sk([{name:'SQL',endorsements:'9 endorsements'},{name:'Power BI',endorsements:'6 endorsements'},'Python','Excel','Data visualisation']),
- courses:[],publications:[],patents:[],honorsAndAwards:[],
- languages:[{name:'English',proficiency:'Full professional proficiency'},{name:'Gujarati',proficiency:'Native or bilingual proficiency'},{name:'Hindi',proficiency:'Full professional proficiency'}]},
-4:{id:'sample-4',publicIdentifier:'rohan-more-sample',linkedinUrl:'https://www.linkedin.com/in/rohan-more-sample',firstName:'Rohan',lastName:'More',
- headline:'Final-year Mechanical Engineering student',about:'Final-year student looking for a design or production role. I like CAD and building things.',
- openToWork:true,hiring:false,photo:'',premium:false,influencer:false,location:loc('Mumbai','Maharashtra'),verified:false,registeredAt:'2023-09-01T00:00:00Z',
- topSkills:'AutoCAD • SolidWorks',connectionsCount:180,followerCount:182,currentPosition:[],
- experience:[{position:'Summer Intern',location:'Thane, Maharashtra, India',employmentType:'Internship',workplaceType:'On-site',companyName:'Sample Auto Parts',duration:'2 mos',description:'Helped the design team redo fixture drawings.',skills:['AutoCAD'],startDate:D('May',2026),endDate:D('Jun',2026)}],
- education:[{schoolName:'Sample Engineering College, Mumbai',degree:'B.E.',fieldOfStudy:'Mechanical Engineering',startDate:D('Aug',2023),endDate:D('May',2027),period:'Aug 2023 - May 2027'}],
- certifications:[],projects:[{title:'Go-kart chassis',description:'College team project: designed and welded the chassis.',duration:'Aug 2025 - Feb 2026'}],volunteering:[],receivedRecommendations:[],
- skills:sk(['AutoCAD','SolidWorks','Excel']),courses:[{title:'Machine Design',associatedWith:'Associated with Sample Engineering College, Mumbai'}],publications:[],patents:[],honorsAndAwards:[],
- languages:[{name:'Marathi',proficiency:'Native or bilingual proficiency'},{name:'English',proficiency:'Professional working proficiency'}]}
-};
+/* demo LinkedIn answers live in assets/sample-profiles.json and load only when a member submits a link */
 
 /* ---------- form definition (field keys follow the API) ---------- */
 const TYPES=['Full-time','Part-time','Internship','Contract','Freelance','Self-employed','Apprenticeship'];
@@ -459,18 +404,6 @@ const save=()=>store.set(KEY,st);
 /* member ID: 9 letters and numbers, made once at first log in.
    Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
    server should make the ID and check it isn't already used. */
-const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-/* Demo: the member ID is worked out from the login (WhatsApp number or email), so the same person
-   gets the same ID on every phone and laptop. On the real site the server makes and stores it. */
-const idFrom=seed=>{let h1=0x811c9dc5,h2=0x1b873593,out='';for(let i=0;i<seed.length;i++){const c=seed.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
-  for(let i=0;i<9;i++){h1=Math.imul(h1^(h2>>>13),16777619)>>>0;h2=Math.imul(h2^(h1>>>11),2246822519)>>>0;out+=ID_CHARS[((h1^h2)>>>0)%32]}
-  if(!/[A-Z]/.test(out))out='K'+out.slice(1);if(!/[0-9]/.test(out))out=out.slice(0,8)+'7';return out};
-const loginSeed=()=>{let v='';try{v=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}v=String(v).trim().toLowerCase();
-  if(!v)return'';if(v.includes('@'))return'mail:'+v;const dg=v.replace(/\D/g,'');return dg?'wa:'+dg.slice(-10):''};
-const newId=()=>{let id;do{const r=crypto.getRandomValues(new Uint32Array(9));id=[...r].map(x=>ID_CHARS[x%32]).join('')}while(!/[A-Z]/.test(id)||!/[0-9]/.test(id));return id};
-const memberId=acct=>{const k='tec-id-'+acct;const seed=acct==='me'?loginSeed():'sample-member-rank-'+acct;let id=null;
-  if(seed)id=idFrom(seed);else{try{id=localStorage.getItem(k)}catch(e){}if(!id||!/^[A-Z0-9]{9}$/.test(id))id=newId()}
-  try{localStorage.setItem(k,id)}catch(e){}return id};
 const MID=memberId(isDemo?demoRank:'me');
 let view=0,filled=false;
 let raw={},rows={},skills=[],rank=4,years=0;
@@ -641,7 +574,7 @@ const draw=()=>{
   const H=$('s'+view);H.classList.add('here');H.setAttribute('aria-current','step');if(!H.classList.contains('ok'))H.classList.add('now');
   $('c0body').innerHTML=st.paid
    ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">₹1,000 paid · membership for 1 year · receipt TEC-'+MID+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn b sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+(first()+1)+' →')+'</button></div>'
-   :'<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">₹1,000 <span style="font:600 16px Inter,sans-serif">a year</span></p><button type="button" class="btn b" id="payBtn">Pay ₹1,000 →</button></div>';
+   :'<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">₹1,000 <span style="font:600 16px var(--f)">a year</span></p><button type="button" class="btn b" id="payBtn">Pay ₹1,000 →</button></div>';
   [0,1,2,3].forEach(k=>$('c'+k).style.display=view===k?'block':'none');
   if(view===1&&st.approved&&!filled){const sv=store.get(PKEY);if(sv&&sv.profile){saved=sv;fill(JSON.parse(JSON.stringify(sv.profile)),'','edit')}}
   if(view===2){saved=saved||store.get(PKEY);drawStep2()}
@@ -692,12 +625,9 @@ $('mid').textContent=MID;
 $('midCopy').addEventListener('click',e=>copy(MID,e.currentTarget));
 if(isDemo)$('hello').textContent='Hi '+DEMO_NAMES[demoRank]+', let’s set up your membership';
 /* profile completion: the same 11 checks as the dashboard */
-const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
-  if(!pf||!pf.profile)return 0;const P=pf.profile,pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{};
-  const c=[!!pf.photo,!!P.headline,!!P.about,!!(P.experience||[]).length,!!(P.education||[]).length,(P.skills||[]).length>=3,!!loc.postalCode,!!(pre.role&&pre.locations),!!(pre.email&&pre.whatsapp),!!pre.resume,!!P.linkedinUrl];
-  return Math.round(c.filter(Boolean).length/c.length*100)};
-const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
-const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
+
+
+
 const ACCT0=isDemo?String(demoRank):'me';
 /* a fully set-up member with a 100% profile goes straight to the dashboard, unless they opened a step to edit it */
 if(!qs.has('step')&&setupDone(ACCT0)&&profilePct(ACCT0)===100){location.replace(dashFor(ACCT0))}
@@ -718,7 +648,7 @@ const fetchProfile=async url=>{
     if(!r.ok)throw new Error('api '+r.status);const j=await r.json();const p=Array.isArray(j)?j[0]:j;if(!p||(!p.firstName&&!p.publicIdentifier))throw new Error('empty');return p}
   await new Promise(r=>setTimeout(r,2400));
   if(/\/in\/(error|fail)/i.test(url))throw new Error('sample error');
-  return JSON.parse(JSON.stringify(SAMPLE[isDemo?demoRank:3]))};
+  const res=await fetch('assets/sample-profiles.json');if(!res.ok)throw new Error('sample data '+res.status);return (await res.json())[isDemo?demoRank:3]};
 const steps=[...$('load').children];
 const runLoad=()=>{steps.forEach(s=>s.className='');let i=0;steps[0].classList.add('on');
   return setInterval(()=>{if(i<steps.length){steps[i].classList.add('done');i++;if(steps[i])steps[i].classList.add('on')}},800)};
@@ -796,33 +726,5 @@ $('ok').addEventListener('change',()=>{$('e-ok').textContent=''});
 }
 </script>
 
-<!-- WhatsApp help button -->
-<style>
-/* WhatsApp help button */
-.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
-.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
-.wa a:hover{transform:translate(-2px,-2px)}
-.wa svg{width:32px;height:32px}
-.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
-.wa .tip.on{opacity:1;transform:none;pointer-events:auto}
-.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
-@keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
-@media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
-@media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
-</style>
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
-<a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
-<script>
-{/* support WhatsApp number (country code + number, digits only) */
-const SUPPORT_WA='917666555854';
-const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
-g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
-const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
-const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
-if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
-g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
-
-{const o=document.getElementById('mOut');if(o)o.addEventListener('click',()=>{try{localStorage.removeItem('tec-login-id')}catch(e){}location.href='login.html'})}
-</script>
 </body>
 </html>

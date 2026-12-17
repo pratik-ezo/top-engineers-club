@@ -9,11 +9,13 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; each account gets a 9-character member ID at first login; real login by WhatsApp or email code comes later. An Admin panel button below the card opens the club team’s admin page. Bright yellow, blue and coral sticker style matching the main site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
 <style>
 :root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,Arial,sans-serif;display:flex;flex-direction:column}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);display:flex;flex-direction:column}
 h1,h2{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 p{margin:0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:2.5px solid var(--ink)}
@@ -23,13 +25,13 @@ p{margin:0}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 20px 40px;position:relative;overflow:hidden}
 .blob{position:absolute;border-radius:50%;z-index:-1}
 .card{width:min(560px,100%);background:#fff;border:2.5px solid #16181F;border-radius:26px;box-shadow:8px 8px 0 #16181F;padding:clamp(22px,4vw,34px)}
-.tag{display:inline-block;font:700 13px Inter,sans-serif;background:#16181F;color:#fff;border-radius:999px;padding:5px 12px}
+.tag{display:inline-block;font:700 13px var(--f);background:#16181F;color:#fff;border-radius:999px;padding:5px 12px}
 h1{font-size:clamp(32px,5vw,44px);margin:14px 0 8px}
 .mute{color:var(--mute)}
 label{font-size:14px;font-weight:700;display:block;margin:20px 0 6px}
 .row{display:flex;gap:10px}
-input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;font:700 16px Inter,sans-serif;border:2.5px solid #16181F;cursor:pointer;color:#fff;background:var(--blue);box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+input{flex:1;font:16px var(--f);min-height:52px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;font:700 16px var(--f);border:2.5px solid #16181F;cursor:pointer;color:#fff;background:var(--blue);box-shadow:4px 4px 0 #16181F;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
 .msg{display:none;background:var(--soft);border:2px dashed #16181F;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
 .or{display:flex;align-items:center;gap:12px;margin:24px 0 14px;font-size:14px;font-weight:700;color:var(--mute)}
@@ -42,7 +44,7 @@ input{flex:1;font:16px Inter,sans-serif;min-height:52px;padding:0 14px;border-ra
 [hidden]{display:none!important}
 .sent{font-size:14px;color:var(--mute);margin:-2px 0 10px}
 .hint{font-size:14px;color:var(--mute);margin-top:10px}
-.lnk{background:none;border:0;padding:6px 2px;min-height:44px;font:600 14px Inter,sans-serif;color:inherit;text-decoration:underline;cursor:pointer}
+.lnk{background:none;border:0;padding:6px 2px;min-height:44px;font:600 14px var(--f);color:inherit;text-decoration:underline;cursor:pointer}
 .team{margin-top:14px;font-size:14px;color:var(--mute)}
 #code{letter-spacing:.4em;font-weight:700}
 dialog{border:2.5px solid #16181F;border-radius:22px;box-shadow:6px 6px 0 #16181F;padding:24px;max-width:380px;width:calc(100% - 32px);background:#fff;color:#16181F}
@@ -54,10 +56,6 @@ dialog .row{margin-top:14px;align-items:center}
 @media(max-width:460px){.row{flex-direction:column}.demo{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4.
-   Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
-:root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
-.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -109,27 +107,12 @@ dialog .row{margin-top:14px;align-items:center}
 /* member ID: 9 letters and numbers, made once at first log in.
    Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
    server should make the ID and check it isn't already used. */
-const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-/* Demo: the member ID is worked out from the login (WhatsApp number or email), so the same person
-   gets the same ID on every phone and laptop. On the real site the server makes and stores it. */
-const idFrom=seed=>{let h1=0x811c9dc5,h2=0x1b873593,out='';for(let i=0;i<seed.length;i++){const c=seed.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
-  for(let i=0;i<9;i++){h1=Math.imul(h1^(h2>>>13),16777619)>>>0;h2=Math.imul(h2^(h1>>>11),2246822519)>>>0;out+=ID_CHARS[((h1^h2)>>>0)%32]}
-  if(!/[A-Z]/.test(out))out='K'+out.slice(1);if(!/[0-9]/.test(out))out=out.slice(0,8)+'7';return out};
-const loginSeed=()=>{let v='';try{v=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}v=String(v).trim().toLowerCase();
-  if(!v)return'';if(v.includes('@'))return'mail:'+v;const dg=v.replace(/\D/g,'');return dg?'wa:'+dg.slice(-10):''};
-const newId=()=>{let id;do{const r=crypto.getRandomValues(new Uint32Array(9));id=[...r].map(x=>ID_CHARS[x%32]).join('')}while(!/[A-Z]/.test(id)||!/[0-9]/.test(id));return id};
-const memberId=acct=>{const k='tec-id-'+acct;const seed=acct==='me'?loginSeed():'sample-member-rank-'+acct;let id=null;
-  if(seed)id=idFrom(seed);else{try{id=localStorage.getItem(k)}catch(e){}if(!id||!/^[A-Z0-9]{9}$/.test(id))id=newId()}
-  try{localStorage.setItem(k,id)}catch(e){}return id};
 const f=document.getElementById('lf'),m=document.getElementById('msg');
 /* first log in gives the account its member ID */
 /* profile completion: the same 11 checks as the dashboard */
-const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
-  if(!pf||!pf.profile)return 0;const P=pf.profile,pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{};
-  const c=[!!pf.photo,!!P.headline,!!P.about,!!(P.experience||[]).length,!!(P.education||[]).length,(P.skills||[]).length>=3,!!loc.postalCode,!!(pre.role&&pre.locations),!!(pre.email&&pre.whatsapp),!!pre.resume,!!P.linkedinUrl];
-  return Math.round(c.filter(Boolean).length/c.length*100)};
-const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
-const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
+
+
+
 document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',e=>{const k=new URL(x.href).searchParams.get('rank');memberId(k);
   if(setupDone(k)&&profilePct(k)===100){e.preventDefault();location.href=dashFor(k)}}));
 const $=id=>document.getElementById(id),cf=$('cf'),cm=$('cmsg');
@@ -160,31 +143,5 @@ $('tf').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim
 }
 </script>
 
-<!-- WhatsApp help button -->
-<style>
-/* WhatsApp help button */
-.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
-.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
-.wa a:hover{transform:translate(-2px,-2px)}
-.wa svg{width:32px;height:32px}
-.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
-.wa .tip.on{opacity:1;transform:none;pointer-events:auto}
-.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
-@keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
-@media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
-@media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
-</style>
-<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p>
-<a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
-<script>
-{/* support WhatsApp number (country code + number, digits only) */
-const SUPPORT_WA='917666555854';
-const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
-g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
-const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
-const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
-if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
-g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
-</script>
 </body>
 </html>
