@@ -11,43 +11,46 @@ const INK='#16181F';
 let bi=0;const bob=s=>'<g class="fb" style="animation-delay:'+(-((bi++)%7)*.6).toFixed(1)+'s">'+s+'</g>';
 
 /* ---------- hero: the four-rank network (right) and the lonely engineer (left) ---------- */
-function clubNet(W){
- const wide=W>=470,R=wide?25:17,lw=wide?112:50,gap=wide?86:66,top=R+16;
- const ys={1:top,2:top+gap,3:top+gap*2,4:top+gap*3},H=ys[4]+R+14;
+function clubNet(W,Hc){
+ Hc=Hc||340;const wide=W>=470,lw=wide?Math.min(130,W*.2):(W>=300?56:48),n4=wide?6:5;
+ const R=Math.max(14,Math.min(44,(Hc-30)/9.4,(W-lw-12)/(n4*2.3))),f=R/25;
+ const top=R+14,gap=(Hc-2*(R+14))/3,ys={1:top,2:top+gap,3:top+gap*2,4:top+gap*3},H=Hc;
  const x0=lw+R+6,x1=W-R-8,counts=wide?{1:3,2:4,3:5,4:6}:{1:2,2:3,3:4,4:5};
  const pos={};
  [1,2,3,4].forEach(k=>{const n=counts[k],full=counts[4],shrink=(full-n)/full*(x1-x0)/2*.9;pos[k]=[];
   for(let i=0;i<n;i++)pos[k].push([x0+shrink+(n===1?(x1-x0)/2-shrink:i*((x1-x0)-2*shrink)/(n-1)),ys[k]])});
  let L='';
- [[1,2],[2,3],[3,4]].forEach(([u,d])=>pos[d].forEach(p=>{pos[u].map(q=>[q,Math.hypot(q[0]-p[0],q[1]-p[1])]).sort((a,b)=>a[1]-b[1]).slice(0,2).forEach(([q])=>L+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>')}));
+ [[1,2],[2,3],[3,4]].forEach(([u,d])=>pos[d].forEach(p=>{pos[u].map(q=>[q,Math.hypot(q[0]-p[0],q[1]-p[1])]).sort((a,b)=>a[1]-b[1]).slice(0,2).forEach(([q])=>L+='<line class="lnk0" x1="'+q[0]+'" y1="'+q[1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>')}));
  const yi=Math.floor(counts[3]/2),you=pos[3][yi];
  const near=(k,n)=>pos[k].map(q=>[q,Math.abs(q[0]-you[0])]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>a[0]);
- const hw=wide?5:4;let Hl='';
- near(2,2).concat(near(1,1)).forEach(q=>Hl+='<line x1="'+you[0]+'" y1="'+you[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#FFC233" stroke-width="'+hw+'" stroke-linecap="round"/>');
- near(4,3).forEach(q=>Hl+='<line x1="'+you[0]+'" y1="'+you[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#35C78E" stroke-width="'+hw+'" stroke-linecap="round"/>');
+ const hw=Math.max(3.5,R/6);let Hl='';
+ const hl=(q,col)=>'<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+you[0]+'" y2="'+you[1]+'" stroke="'+col+'" stroke-width="'+hw+'" stroke-linecap="round"/><line class="flow" x1="'+q[0]+'" y1="'+q[1]+'" x2="'+you[0]+'" y2="'+you[1]+'" stroke="#fff" stroke-width="'+(hw*.55).toFixed(1)+'" stroke-linecap="round"/>';
+ near(2,2).concat(near(1,1)).forEach(q=>Hl+=hl(q,'#FFC233'));
+ near(4,3).forEach(q=>Hl+=hl(q,'#35C78E'));
  let N='',c=0;
  [1,2,3,4].forEach(k=>pos[k].forEach((p,i)=>{if(k===3&&i===yi)return;N+=bob(face(p[0],p[1],R,k,c++))}));
- const yr=R*1.38,tw=wide?52:44;
- N+='<circle cx="'+you[0]+'" cy="'+you[1]+'" r="'+(yr+9)+'" fill="#fff" opacity=".22"/>'+bob(face(you[0],you[1],yr,3,0))
-  +'<rect x="'+(you[0]-tw/2)+'" y="'+(you[1]+yr-6)+'" width="'+tw+'" height="'+(wide?24:20)+'" rx="12" fill="#FFC233" stroke="'+INK+'" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+yr+(wide?11:9))+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="'+(wide?13:11)+'" fill="'+INK+'">You</text>';
+ const yr=R*1.38,tw=Math.max(40,52*f);
+ N+='<circle class="ring" cx="'+you[0]+'" cy="'+you[1]+'" r="'+(yr+6)+'" fill="#fff" opacity=".5"/><circle class="ring r2" cx="'+you[0]+'" cy="'+you[1]+'" r="'+(yr+6)+'" fill="#fff" opacity=".5"/><circle cx="'+you[0]+'" cy="'+you[1]+'" r="'+(yr+9)+'" fill="#fff" opacity=".22"/>'+bob(face(you[0],you[1],yr,3,0))
+  +'<rect x="'+(you[0]-tw/2)+'" y="'+(you[1]+yr-6)+'" width="'+tw+'" height="'+(22*Math.max(.9,f))+'" rx="12" fill="#FFC233" stroke="'+INK+'" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+yr+9*Math.max(.9,f)+4)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="'+(13*Math.max(.9,f))+'" fill="'+INK+'">You</text>';
  let Tx='';
  [1,2,3,4].forEach(k=>{const y=ys[k];
-  if(wide)Tx+='<text x="6" y="'+(y-1)+'" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#fff">Rank '+k+'</text><text x="6" y="'+(y+16)+'" font-family="system-ui,sans-serif" font-size="13" fill="#fff" opacity=".85">'+RN[k]+'</text>';
+  if(lw>=100)Tx+='<text x="6" y="'+(y-1)+'" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="'+Math.min(17,Math.max(14,15*f))+'" fill="#fff">Rank '+k+'</text><text x="6" y="'+(y+16)+'" font-family="system-ui,sans-serif" font-size="'+Math.min(13,Math.max(12,12.5*f))+'" fill="#fff" opacity=".85">'+RN[k]+'</text>';
   else Tx+='<text x="2" y="'+(y+4)+'" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="12.5" fill="#fff">Rank '+k+'</text>'});
  return {h:H,svg:'<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="A network of four ranks of engineers. Each member is linked to seniors above and juniors below.">'+L+Hl+N+Tx+'</svg>'};
 }
-function alone(W){
- const wide=W>=300,H=wide?290:230,R=wide?46:38,cx=W/2,cy=H/2,sp=Math.min(W*.36,wide?138:105),qr=wide?16:13;
- let a='';
- [[-.62,-.42],[0,-.6],[.62,-.42],[-.72,.05],[.72,.05],[-.5,.5],[.5,.5]].forEach(([dx,dy])=>{const x=cx+dx*sp,y=cy+dy*sp;
-  a+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#C9CCD4" stroke-width="2" stroke-dasharray="3 8"/><circle cx="'+x+'" cy="'+y+'" r="'+qr+'" fill="#F3F3F3" stroke="#C9CCD4" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#B0B3BC">?</text>'});
- return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="One engineer on their own, with no one to ask.">'+GREY+a+face(cx,cy,R,3,0,{grey:true,sad:true})+'</svg>';
+function alone(W,Hc){
+ Hc=Hc||260;const R=Math.max(26,Math.min(Hc*.17,W*.13,64)),cx=W/2,cy=Hc/2,spx=W*.38,spy=Hc*.36,qr=Math.max(12,R*.36);
+ let a='',i=0;
+ [[-.62,-.9],[0,-1],[.62,-.9],[-1,.05],[1,.05],[-.62,.95],[.62,.95]].forEach(([dx,dy])=>{const x=cx+dx*spx,y=cy+dy*spy;
+  a+='<line class="out" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#B9BCC6" stroke-width="2.5"/><g class="qb" style="animation-delay:'+(-(i++)*.45).toFixed(2)+'s"><circle cx="'+x+'" cy="'+y+'" r="'+qr+'" fill="#F3F3F3" stroke="#B9BCC6" stroke-width="2.5"/><text x="'+x+'" y="'+(y+qr*.36)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="'+(qr*1.05)+'" fill="#9A9DA8">?</text></g>'});
+ return '<svg viewBox="0 0 '+W+' '+Hc+'" width="'+W+'" height="'+Hc+'" role="img" aria-label="One engineer on their own, with no one to ask.">'+GREY+a+'<g class="sway">'+face(cx,cy,R,3,0,{grey:true,sad:true})+'</g></svg>';
 }
 function drawHero(){
  const an=$('heroAlone'),nt=$('heroNet');if(!an||!nt)return;
- const wa=Math.round(an.getBoundingClientRect().width),wn=Math.round(nt.getBoundingClientRect().width);
- if(wa>60&&wa!==an._w){an._w=wa;an.innerHTML=alone(wa)}
- if(wn>120&&wn!==nt._w){nt._w=wn;bi=0;nt.innerHTML=clubNet(wn).svg}
+ const r=e=>{const b=e.getBoundingClientRect();return[Math.round(b.width),Math.round(b.height)]};
+ const [wa,ha]=r(an),[wn,hn]=r(nt);
+ if(wa>60&&ha>40&&(wa!==an._w||ha!==an._h)){an._w=wa;an._h=ha;an.innerHTML=alone(wa,ha)}
+ if(wn>120&&hn>90&&(wn!==nt._w||hn!==nt._h)){nt._w=wn;nt._h=hn;bi=0;nt.innerHTML=clubNet(wn,hn).svg}
 }
 
 /* ---------- why join: one card per rank. Left = the pain, right = who in the network helps ---------- */
@@ -97,7 +100,12 @@ function whyTabs(){const t=$('wtabs');if(!t)return;
  document.querySelectorAll('.whyN .wc').forEach((c,i)=>c.classList.toggle('on',[4,3,2,1][i]===wk));
  const jn=$('whyJoin');if(jn)jn.hidden=false}
 function whyEvents(){const t=$('wtabs');if(!t)return;
- t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wk=+b.dataset.k;whyTabs();fit()});
+ /* the ranks change by themselves every 2 seconds, until someone taps a rank button */
+ let auto=true,vis=false;const sec=document.getElementById('why'),order=[4,3,2,1];
+ const stop=()=>{auto=false};
+ if('IntersectionObserver' in window&&sec)new IntersectionObserver(es=>es.forEach(en=>{vis=en.isIntersecting})).observe(sec);else vis=true;
+ setInterval(()=>{if(!auto||!vis||document.hidden)return;wk=order[(order.indexOf(wk)+1)%4];whyTabs();fit()},2000);
+ t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();wk=+b.dataset.k;whyTabs();fit()});
  const g=$('wtog');if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('wgrid').dataset.half=b.dataset.h;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit()})}
 
 /* ---------- seminar card: a few member faces ---------- */
