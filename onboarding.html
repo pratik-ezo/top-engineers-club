@@ -185,7 +185,6 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <button type="button" data-go="2"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#camera"/></svg> Photo, rank and preferences</button>
 <a href="dashboard.html" id="mDash"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> My dashboard</a>
 <button type="button" id="mOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button>
-<a href="login.html">↩️ Log out</a>
 </div></div>
 </div></div>
 
@@ -623,6 +622,7 @@ const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
 mb.addEventListener('click',e=>{e.stopPropagation();setMenu(menu.hidden)});
 document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#avMenu'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}});
+$('mOut').addEventListener('click',()=>{if(!isDemo)signOut();location.href='login.html'});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.disabled){setMenu(false);go(+g.dataset.go)}});
 
 $('mid').textContent=MID;

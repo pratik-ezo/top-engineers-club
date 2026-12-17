@@ -78,9 +78,10 @@ dialog .row{margin-top:14px;align-items:center}
 <div class="blob" style="width:360px;height:360px;background:var(--blue-soft);left:-120px;top:-60px"></div>
 <div class="blob" style="width:300px;height:300px;background:var(--blue-soft);right:-90px;bottom:-80px"></div>
 <div class="card">
-<span class="tag">For members</span>
+<span class="tag" id="tg">For members</span>
 <h1 id="lh">Welcome back</h1>
 <p class="mute" id="ls">Log in to your Top Engineers Club account.</p>
+<p class="hint" id="xAlready" hidden style="margin:10px 0 0">Already have an account? <a href="login.html" style="color:inherit;font-weight:700">Log in</a></p>
 <button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Google</button>
 <p class="or2"><span>or</span></p>
 <div class="tabs" role="tablist" aria-label="How to log in">
@@ -105,7 +106,8 @@ dialog .row{margin-top:14px;align-items:center}
 </form>
 <div id="waBox" role="tabpanel" aria-labelledby="tWa" hidden>
 <form id="lf" novalidate>
-<label for="id">WhatsApp number or email</label>
+<div id="xName" hidden><label for="xn" style="margin-top:0">Your name</label><input id="xn" autocomplete="name" placeholder="For example Rohan Patil" style="width:100%"></div>
+<label for="id" id="idL">WhatsApp number or email</label>
 <div class="row"><input id="id" autocomplete="username" placeholder="+91 or name@email.com"><button class="btn" type="submit">Send code →</button></div>
 <p class="msg" id="msg" role="status"></p>
 </form>
@@ -125,13 +127,13 @@ dialog .row{margin-top:14px;align-items:center}
 <p class="msg" id="gmsg" role="status"></p>
 <div class="row"><button class="btn" type="submit">Continue</button><button class="lnk" type="button" id="gX">Cancel</button></div>
 </form></dialog>
-<p class="or">OR PREVIEW AS A SAMPLE MEMBER (ALREADY PAID)</p>
+<div id="sampleBox"><p class="or">OR PREVIEW AS A SAMPLE MEMBER (ALREADY PAID)</p>
 <div class="demo">
 <a href="onboarding.html?rank=4" style="background:var(--r4)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
 <a href="onboarding.html?rank=3" style="background:var(--r3)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
 <a href="onboarding.html?rank=2" style="background:var(--r2)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
 <a href="onboarding.html?rank=1" style="background:var(--r1)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
-</div>
+</div></div>
 <p class="note">Demo website: real login opens once applications start. The sample members and their data are examples, to show how the dashboard works.</p>
 </div>
 <p class="team"><button type="button" class="lnk" id="teamBtn">Club team? Admin login</button></p>
@@ -156,9 +158,18 @@ document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',e=>{c
   if(setupDone(k)&&profilePct(k)===100){e.preventDefault();location.href=dashFor(k)}}));
 /* after any way of logging in: remember who, give the member ID, open setup or the dashboard */
 const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
-  memberId('me');const ready=setupDone('me')&&profilePct('me')===100;
-  say(el,ready?'Welcome back! Opening your dashboard…':newAcct?'Account created. Opening setup…':'Logged in. Opening setup as a new member…');
-  setTimeout(()=>{location.href=ready?dashFor('me'):'onboarding.html'},800)};
+  memberId('me');const ready=setupDone('me')&&profilePct('me')===100,paid=hasPaid('me');
+  /* not paid yet: they are a free Explorer (the page asks for a WhatsApp number if there isn't one) */
+  if(!paid){let nm='';try{nm=localStorage.getItem('tec-login-name')||'';localStorage.removeItem('tec-login-name')}catch(e){}
+    const ex=exGet()||{name:'',phone:'',since:new Date().toISOString().slice(0,10)};if(nm)ex.name=nm;const ph=phoneOf(loginId);if(ph)ex.phone=ph;exSave(ex)}
+  say(el,ready?'Welcome back! Opening your dashboard…':paid?'Welcome back! Opening your setup…':newAcct||XMODE?'You’re in. Opening your Explorer page…':'Logged in. Opening your page…');
+  setTimeout(()=>{location.href=ready?dashFor('me'):paid?'onboarding.html':'explorer.html'},800)};/* Explorer sign-up (?explorer=1): name + WhatsApp number, no payment */
+const XMODE=new URLSearchParams(location.search).has('explorer');
+if(XMODE){$('tg').textContent='Free · Explorer';$('lh').textContent='Join free as an Explorer';
+  $('ls').textContent='Add your WhatsApp number to see events, preview jobs and find your rank. No payment needed.';
+  ['gBtn'].forEach(i=>$(i).hidden=true);document.querySelector('.or2').hidden=true;document.querySelector('.tabs').hidden=true;
+  $('ef').hidden=true;$('waBox').hidden=false;$('xName').hidden=false;$('idL').textContent='WhatsApp number';$('id').placeholder='10-digit mobile number';
+  $('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 /* tabs */
 const tabs=[[$('tEm'),$('ef')],[$('tWa'),$('waBox')]];
@@ -168,7 +179,7 @@ const ACC='tec-accounts';const accts=()=>{try{return JSON.parse(localStorage.get
 let signup=false,tries=0,waitTill=0;
 const mode=on=>{signup=on;$('suOnly').hidden=!on;$('eGo').textContent=on?'Create my account →':'Log in →';$('fpw').hidden=on;
   $('swTxt').textContent=on?'Already a member?':'New here?';$('sw').textContent=on?'Log in instead':'Create an account';
-  $('lh').textContent=on?'Create your account':'Welcome back';$('ls').textContent=on?'Join Top Engineers Club. You’ll pay and set up your profile next.':'Log in to your Top Engineers Club account.';
+  $('lh').textContent=on?'Create your account':'Welcome back';$('ls').textContent=on?'You start free as an Explorer. You can become a member any time.':'Log in to your Top Engineers Club account.';
   $('pw').setAttribute('autocomplete',on?'new-password':'current-password');say($('emsg'),'')};
 $('sw').addEventListener('click',()=>{mode(!signup);$('em').focus()});
 $('eye').addEventListener('click',()=>{const s=$('pw').type==='password';$('pw').type=$('pw2').type=s?'text':'password';$('eye').textContent=s?'Hide':'Show';$('eye').setAttribute('aria-pressed',s)});
@@ -204,6 +215,9 @@ $('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('gEm').value.
 /* ---------- WhatsApp or email code ---------- */
 f.addEventListener('submit',e=>{e.preventDefault();const v=$('id').value.trim();
   const dg=v.replace(/[\s()-]/g,'').replace(/^\+?91/,'');
+  if(XMODE){const nm=$('xn').value.trim();if(nm.length<2){say(m,'Type your name first.');$('xn').focus();return}
+    if(!/^[6-9]\d{9}$/.test(dg)){say(m,'Enter a 10-digit Indian mobile number.');return}
+    try{localStorage.setItem('tec-login-name',nm)}catch(e){}}
   if(!v){say(m,'Enter your WhatsApp number or email.');return}
   if(!(v.includes('@')?okEmail(v):/^[6-9]\d{9}$/.test(dg))){say(m,'Enter a 10-digit Indian mobile number or a full email address.');return}
   try{localStorage.setItem('tec-login-pending',JSON.stringify(v))}catch(e){}

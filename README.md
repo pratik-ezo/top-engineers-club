@@ -65,3 +65,15 @@ happens when a profile can't be read: the member is asked to fill in the form by
 The profile form covers the actor's fields: basics, about, location, open to work, hiring, LinkedIn stats,
 experience, education, skills, certifications, languages, projects, honors and awards, courses,
 publications, volunteering and patents. `moreProfiles` (other people) is not kept.
+
+## Free Explorer tier
+
+- **Join free:** `login.html?explorer=1` asks for a name and a WhatsApp number (demo code 123456) and opens `explorer.html`.
+- **Email or Google login without a phone number:** opens `explorer.html` with the content locked until a WhatsApp number is added and checked.
+- **What Explorers get:** pick a rank, see event dates, register for open talks (`open:true` in `assets/events-data.js`), preview 3 jobs, join the AI tools waiting list. Meetups, applying for jobs, courses, referrals and the wallet are for paid members.
+- **Becoming a member:** the Explorer page links to `onboarding.html`. Anyone who has paid, or finished setup, skips the Explorer page.
+- **Shared code:** `exGet`/`exSave`, `hasPaid`, `signOut`, `quizRankGet`/`quizRankSet` and `RANK_INFO` are in `assets/site.js`.
+
+## Legal pages
+
+`legal.html` has the privacy policy, terms of use and code of conduct (a draft for Nanda to confirm; it lists the open points).

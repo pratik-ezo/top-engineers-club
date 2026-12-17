@@ -709,7 +709,7 @@ const show=(v,first)=>{if(!VIEWS.includes(v))v='home';
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1),true);
 /* log out: forget the demo login on this browser */
-document.getElementById('mOut').addEventListener('click',()=>{try{localStorage.removeItem('tec-login-id')}catch(e){}location.href='login.html'});
+document.getElementById('mOut').addEventListener('click',()=>{signOut();location.href='login.html'});
 }
 </script>
 

@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
+<script src="assets/events-data.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFF8EC,#14161F);--card:light-dark(#FFFFFF,#1E2230);--ink:light-dark(#16181F,#F3F1EA);--mute:light-dark(#4B4F5C,#B9BDC9);--line:light-dark(#16181F,#F3F1EA);--blue:#2457D6;--blue-soft:#E3EBFF;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E;--navy:#16181F;--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E}
 /* colour rule: --r1..--r4 (coral, yellow, lilac, green) only ever mean Rank 1..4. Buttons and decoration use blue, white and ink. */
@@ -65,9 +66,9 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#top"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Main" id="nav"><a href="#ranks">The ranks</a><a href="#find">Find your rank</a><a href="#inside">Benefits</a><a href="#members">Members</a><a href="#events">Events</a><a href="#faq">FAQ</a><a href="login.html" class="mlog">Member log in</a></nav>
+<nav aria-label="Main" id="nav"><a href="#ranks">The ranks</a><a href="#find">Find your rank</a><a href="#inside">Benefits</a><a href="#members">Members</a><a href="#events">Events</a><a href="#apply">Pricing</a><a href="#faq">FAQ</a><a href="login.html" class="mlog">Member log in</a></nav>
 <a class="lg" href="login.html">Log in</a>
-<a class="btn b" href="#apply"><span class="long">Apply to join</span><span class="short">Join</span></a>
+<a class="btn b" href="login.html?explorer=1"><span class="long">Join free</span><span class="short">Join</span></a>
 <button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
 </div></header>
 
@@ -111,7 +112,8 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 <span class="tag">Verified engineers · Started by Nanda’s Engineering Classes</span>
 <h1>In the AI era, your network is your net worth.</h1>
 <p class="lead mute">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. Join verified engineers, from students to experts: learn from seniors, help juniors and, as you grow, get paid for it.</p>
-<div class="cta"><a class="btn b" href="#apply">Apply to join <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><a class="btn findbtn" href="#find"><svg class="i spark" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg>Find your rank <svg class="i arr" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg><span class="sec60">5 sec quiz</span></a></div>
+<div class="cta"><a class="btn b" href="login.html?explorer=1">Join free as an Explorer <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><a class="btn findbtn" href="#find"><svg class="i spark" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg>Find your rank <svg class="i arr" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg><span class="sec60">5 sec quiz</span></a></div>
+<p class="mute" style="margin-top:14px;font-size:15px">Free to start. Full membership is <span data-rupee="FEE">₹1,000</span> a year, with a refund in the first 7 days.</p>
 </div>
 <div class="stage box" aria-label="Animation: members on four ranks, with sparks of help travelling between ranks" role="img">
 <svg id="net" viewBox="0 0 600 600" aria-hidden="true"></svg>
@@ -123,6 +125,39 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 
 <style>
 @media(max-width:860px){</style>
+<style>
+.trust{background:#fff;border-block:2.5px solid #16181F}
+.trust ul{list-style:none;margin:0 auto;padding:14px 0;width:min(1180px,100% - 40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}
+.trust li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;line-height:1.3}
+.trust .ti{width:40px;height:40px;border-radius:12px;background:var(--blue-soft);border:2px solid #16181F;display:grid;place-items:center;flex:none;color:var(--blue)}
+@media(max-width:860px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.trust ul{grid-template-columns:minmax(0,1fr)}}
+.who{padding:clamp(34px,6vw,64px) 0}
+.who .wrap{display:flex;flex-direction:column;gap:18px}
+.who h2{font-size:clamp(28px,4vw,42px)}
+.wt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.wt{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.wt{grid-template-columns:minmax(0,1fr)}}
+.wt button{border:2.5px solid #16181F;border-radius:20px;box-shadow:4px 4px 0 #16181F;padding:16px;text-align:left;font:inherit;color:#16181F;cursor:pointer;min-height:112px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,box-shadow .15s}
+.wt button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
+.wt b{font:700 19px 'Space Grotesk',sans-serif}.wt span{font-size:15px}.wt em{font-style:normal;font-size:13px;font-weight:700;margin-top:auto}
+.wt button[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:3px}
+.wres{background:var(--blue-soft);border:2.5px solid #16181F;border-radius:18px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+</style>
+<section class="trust" aria-label="Why trust us"><ul>
+<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span>20 years of Nanda’s Engineering Classes</li>
+<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span>2,000+ former students</li>
+<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg></span>Every member verified on LinkedIn</li>
+<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>Full refund in the first 7 days</li>
+</ul></section>
+<section class="who" id="who" aria-labelledby="whoH"><div class="wrap">
+<div><h2 id="whoH">Who are you?</h2><p class="mute">Pick one. We’ll show you your rank, the events and the jobs for you.</p></div>
+<div class="wt" id="wt">
+<button type="button" data-k="4" style="background:var(--r4)" aria-pressed="false"><b>Student or fresher</b><span>Studying, or less than 1 year of work</span><em>Rank 4</em></button>
+<button type="button" data-k="3" style="background:var(--r3)" aria-pressed="false"><b>Early in my career</b><span>1 to 4 years of work</span><em>Rank 3</em></button>
+<button type="button" data-k="2" style="background:var(--r2)" aria-pressed="false"><b>Experienced engineer</b><span>5 or more years of work</span><em>Rank 2</em></button>
+<button type="button" data-k="1" style="background:var(--r1)" aria-pressed="false"><b>Expert or consultant</b><span>Industry expert, business owner</span><em>Rank 1</em></button>
+</div>
+<div class="wres" id="wres" role="status" hidden></div>
+</div></section>
 <section class="sec find" id="find"><div class="wrap">
 <div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">5-second quiz</span><h2>Where do you <span class="hl">really</span> stand?</h2><p class="mute">Every engineer fits one of these 4 ranks. Answer 2 or 3 easy questions to find yours. You’ll see <b>who will help you</b> and <b>who you can help (and earn from)</b>.</p>
 </div>
@@ -232,6 +267,7 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 }
 @media(min-width:901px){
  .evgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vh,20px)!important}
+ .evc{grid-template-columns:minmax(0,1fr)!important}.evc .dt{justify-self:start;width:70px}
  .evc{padding:clamp(12px,1.8vh,20px)!important;grid-template-columns:clamp(56px,7vh,76px) minmax(0,1fr)!important;gap:12px!important}
  .dt b{font-size:clamp(22px,3.2vh,30px)!important}
  .refs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vh,20px)!important;margin-top:clamp(14px,2.6vh,46px)!important}
@@ -270,6 +306,24 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 .chip{display:inline-block;font-size:13px;font-weight:700;border:2px solid #16181F;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
 .mcard .btn{min-height:44px;font-size:14px;margin-top:auto;box-shadow:3px 3px 0 #16181F}
 </style>
+<style>
+.aib .box{background:var(--blue-soft);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+@media(max-width:860px){.aib .box{grid-template-columns:minmax(0,1fr)}}
+.aib h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 8px}
+.aib ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.aib li{background:#fff;border:2.5px solid #16181F;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.aib li b{display:block;font-size:16px}
+.aib .cs{display:inline-block;font:700 13px var(--f);background:#fff;border:2px solid #16181F;border-radius:999px;padding:3px 12px}
+.say{padding:clamp(34px,6vw,64px) 0}.say .head{margin-bottom:22px}
+.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.qc{padding:22px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.qc p{font-size:17px}.qc small{color:var(--mute);font-weight:600}
+</style>
+<section class="sec aib" id="ai"><div class="wrap"><div class="box">
+<div><span class="cs">Coming soon</span><h2>AI tools for your career</h2><p class="mute">Built for engineers, and free for Explorers when they launch. Join free and we’ll tell you when they’re ready.</p><p style="margin-top:14px"><a class="btn b" href="login.html?explorer=1">Join free to get notified <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></p></div>
+<ul><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#file"/></svg><span><b>Resume check</b>Get fixes for your rank and your field.</span></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><span><b>Career roadmap</b>The skills and steps to reach the next rank.</span></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><span><b>Mock interview</b>Practise and get feedback before the real one.</span></li></ul>
+</div></div></section>
+
 <section class="sec mem fit" id="members"><div class="wrap">
 <div class="head"><span class="tag" style="align-self:flex-start">Members</span><h2>Meet seniors one rank above you</h2><p class="mute">Each member shows how they can help: guidance, job referrals, interview practice or a quick chat. Ask, and we’ll introduce you.</p></div>
 <div class="frow"><div class="filt" id="filt" role="group" aria-label="Filter by rank"></div><p class="note" style="color:#3A3D47">Example profiles. Real members appear here when the club opens.</p></div>
@@ -283,6 +337,11 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 .dt{background:var(--blue);color:#fff;border:2.5px solid #16181F;border-radius:16px;text-align:center;padding:8px 4px;align-self:start}
 .dt b{display:block;font:700 30px/1 'Space Grotesk',sans-serif}.dt span{font-size:13px;font-weight:700}
 .evc h3{font-size:18px}.evc p{font-size:15px;color:#4B4F5C}
+.evc .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.evc .chip{margin:0;font-size:12px;padding:2px 9px;background:#fff}.evc .chip.free{background:#D8F5E8}.evc .chip.mem{background:#EEF2FF}
+.evc .btn{min-height:42px;font-size:14px;padding:0 16px;box-shadow:3px 3px 0 #16181F;margin-top:4px}
+.past{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center;color:#C6CAD6;font-size:14px}.past b{color:#fff}
+.past span.pc{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:6px 12px;color:#fff}
+.rh{margin:36px 0 0;font:700 22px "Space Grotesk",sans-serif;color:#fff}.rh+.refs{margin-top:14px}
 .refs{margin-top:46px;display:flex;flex-direction:column;gap:12px}
 .rrow{background:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 .rrow b{font:700 18px 'Space Grotesk',sans-serif}.rrow p{font-size:15px;color:#4B4F5C}
@@ -290,8 +349,10 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 <section class="sec ev fit" id="events"><div class="wrap">
 <div class="head"><span class="tag" style="align-self:flex-start">Events and referrals</span><h2>Meet people. Get job referrals.</h2><p class="mute">Each rank has its own meetups, plus open talks by Rank 1 experts. Seniors share job openings and refer members.</p></div>
 <div class="evgrid" id="evgrid"></div>
+<div class="past" id="past"></div>
+<h3 class="rh">Job openings from members</h3>
 <div class="refs" id="refs"></div>
-<p class="note" style="color:#C6CAD6">Example events and jobs. Members see the full list after they join.</p>
+<p class="note" style="color:#C6CAD6">Example events and jobs. Explorers (free) see open talks and a job preview. Members see everything.</p>
 </div></section>
 
 <style>
@@ -322,15 +383,26 @@ details{background:var(--card);border:2.5px solid var(--line);border-radius:18px
 summary{cursor:pointer;min-height:62px;display:flex;align-items:center;font:700 18px 'Space Grotesk',sans-serif}
 details p{padding-bottom:20px;color:var(--mute)}
 </style>
+<section class="say" id="voices" aria-labelledby="sayH"><div class="wrap">
+<div class="head"><span class="tag" style="align-self:flex-start">Member stories</span><h2 id="sayH">What members say</h2></div>
+<div class="qg">
+<figure class="box qc" style="margin:0"><p>“I asked a senior one rank above me three questions about my first job. He answered all of them and then referred me.”</p><figcaption><small>Sample quote · a Rank 4 member</small></figcaption></figure>
+<figure class="box qc" style="margin:0"><p>“Teaching a weekend SQL class paid for my club fee for the next three years.”</p><figcaption><small>Sample quote · a Rank 3 member</small></figcaption></figure>
+<figure class="box qc" style="margin:0"><p>“I knew every person in the room was real. That changed the kind of help I got.”</p><figcaption><small>Sample quote · a Rank 2 member</small></figcaption></figure>
+</div>
+<p class="note">Sample words, to show the layout. Real members’ stories replace these after the first meetup.</p>
+</div></section>
+
 <section class="sec fit" id="faq"><div class="wrap">
 <div class="head"><span class="tag" style="align-self:flex-start">Questions</span><h2>Common questions</h2></div>
 <div class="faq">
 <details open><summary>Who can apply?</summary><p>Any engineer: students, freshers, working engineers and experts. You don’t need to be a Nanda’s student.</p></details>
+<details><summary>What is an Explorer?</summary><p>An Explorer is a free account. Add your WhatsApp number and you can find your rank, register for open talks, preview jobs and get the AI tools when they launch. To meet seniors, join your rank group and apply for jobs, become a member for <span data-rupee="FEE">₹1,000</span> a year.</p></details>
 <details><summary>Why do I have to apply?</summary><p>So every member is real. Seniors help more when they know who they are talking to.</p></details>
 <details><summary>How is my rank decided?</summary><p>By how many years you have worked, verified from your LinkedIn profile. Less than 1 year: Rank 4. 1 to 4 years: Rank 3. 5 years or more: Rank 2. Rank 1 is for industry experts and consultants.</p></details>
 <details><summary>How do I connect with a senior?</summary><p>Pick a member one rank above you and ask to connect. If they say yes, we connect you on WhatsApp or a call.</p></details>
 <details><summary>Can I earn as a member?</summary><p>Yes. From Rank 3 up, you can teach paid classes to juniors. You can also get your company’s referral bonus when someone you refer gets hired.</p></details>
-<details><summary>Is my data safe?</summary><p>We use your details only to verify you and introduce you to members. We never sell your data. Your WhatsApp number is shared with another member only when you both agree to connect.</p></details>
+<details><summary>Is my data safe?</summary><p>We use your details only to verify you and introduce you to members. We never sell your data. Your WhatsApp number is shared with another member only when you both agree to connect. Read our <a href="legal.html#privacy">privacy policy</a>.</p></details>
 <details><summary>Can I get a refund?</summary><p>Yes. If you change your mind within 7 days of paying, we refund the full ₹1,000. Just message us on WhatsApp.</p></details>
 <details><summary>How do referrals work?</summary><p>Every member gets a referral code. When a friend joins with your code, they get <span data-rupee="REF_DISCOUNT">₹100</span> off their first year and you get <span data-rupee="REF_REWARD">₹200</span> in your club wallet. Use the wallet for advanced courses and renewals, or withdraw it to UPI.</p></details>
 </div>
@@ -355,7 +427,8 @@ label,.lb{font-size:14px;font-weight:700}
 .done b{font:700 20px 'Space Grotesk',sans-serif}
 </style>
 <section class="sec apply fit" id="apply"><div class="wrap">
-<div><span class="tag" style="background:#fff;color:#16181F">Apply to join</span><h2 style="margin:16px 0 14px">Join the club</h2><p style="color:#DCE4FA">It takes 2 minutes. We verify your profile, give you your rank and call you to say welcome.</p>
+<div><span class="tag" style="background:#fff;color:#16181F">Membership</span><h2 style="margin:16px 0 14px">Join the club</h2><p style="color:#DCE4FA">It takes 2 minutes. We verify your profile, give you your rank and call you to say welcome.</p>
+<div class="box fee xplr"><p style="font:700 20px 'Space Grotesk',sans-serif;margin:0">Not ready to pay? Start free.</p><p class="pm">Join as an Explorer with just your WhatsApp number. Find your rank, see events and preview jobs.</p><p style="margin-top:12px"><a class="btn y" href="login.html?explorer=1">Join free as an Explorer</a></p></div>
 <div class="box fee"><p class="amt">₹1,000 <span>a year</span></p><p class="pm">That’s about ₹83 a month, the same for every rank. You get:</p><ul class="incl"><li>4 meetups a year</li><li>2 free 1-to-1 sessions with a senior</li><li>5 courses with certificates</li><li>Your rank’s WhatsApp group</li><li>Introductions and job referrals</li></ul><p class="pm">Advanced courses are ₹500 each.</p><p class="pm refnote">Have a friend’s referral code? You get <span data-rupee="REF_DISCOUNT">₹100</span> off your first year.</p></div>
 <p class="hand">Your network is your net worth.</p></div>
 <form class="box fm" id="jf" novalidate>
@@ -386,8 +459,8 @@ footer{background:var(--navy);color:#fff;padding:56px 0 28px;overflow:hidden}
  .fit.began{min-height:0;padding:clamp(28px,6vh,90px) 0!important}
  .began h2{font-size:clamp(30px,min(3.6vw,5.4vh),52px)}
 }
-footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
-@media(max-width:860px){footer .fgrid{grid-template-columns:1fr 1fr}}@media(max-width:480px){footer .fgrid{grid-template-columns:1fr}}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:28px}
+@media(max-width:980px){footer .fgrid{grid-template-columns:1fr 1fr 1fr}footer .fgrid>div:first-child{grid-column:1/-1}}@media(max-width:600px){footer .fgrid{grid-template-columns:1fr 1fr}}@media(max-width:480px){footer .fgrid{grid-template-columns:1fr}}
 footer h4{font:700 15px var(--f);margin:0 0 10px;color:#fff}
 footer p,footer li{font-size:15px;color:#C6CAD6;line-height:1.6}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -405,10 +478,11 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <footer><div class="wrap"><div class="fgrid">
 <div><p class="fl"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>Top Engineers Club</p><p class="tagl">In the AI era, your network is your net worth.</p><p>An initiative by Nanda’s Engineering Classes. Open to every engineer.</p></div>
 <div><h4>Club</h4><ul><li><a href="#ranks">The ranks</a></li><li><a href="#find">Find your rank</a></li><li><a href="#inside">Benefits</a></li><li><a href="#events">Events</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Members</h4><ul><li><a href="#apply">Apply to join</a></li><li><a href="login.html">Member log in</a></li></ul></div>
+<div><h4>Join</h4><ul><li><a href="login.html?explorer=1">Join free as an Explorer</a></li><li><a href="#apply">Become a member</a></li><li><a href="login.html">Log in</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="legal.html#privacy">Privacy policy</a></li><li><a href="legal.html#terms">Terms of use</a></li><li><a href="legal.html#conduct">Code of conduct</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="https://wa.me/917666555854" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>WhatsApp +91 76665 55854</a></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Mulund West, Mumbai</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Thane West</li></ul></div>
 </div>
-<div class="bot"><span>© 2026 Top Engineers Club · Nanda’s Engineering Classes</span><span>Mulund West · Thane West</span></div></div></footer>
+<div class="bot"><span>© 2026 Top Engineers Club · Nanda’s Engineering Classes · <a href="legal.html#privacy" style="min-height:0;color:#A9AEBB">Privacy</a> · <a href="legal.html#terms" style="min-height:0;color:#A9AEBB">Terms</a></span><span>Mulund West · Thane West</span></div></div></footer>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dlg">
@@ -505,7 +579,7 @@ const firstOf=(g,k)=>({mentor:k===1?'Join a meeting with other Rank 1 experts.':
 const ask=()=>{const st=steps(),i=hist.length,key=st[i];if(!key)return result();const q=Q[key];
   $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+(i?'<button type="button" class="lnk" id="qBack" style="margin-top:12px">← Back</button>':'')+'</div>'};
 const mark=()=>{};
-const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);quizRank=k;
+const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);quizRank=k;quizRankSet(k);pickWho(k);
   $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team verifies every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#F3F0E8"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn b" href="#apply" id="goApply">Apply as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.v){const key=steps()[hist.length];A[key]=b.dataset.v;hist.push(key);if(key==='who'){delete A.yrs;delete A.hire}if(key==='yrs')delete A.hire;ask();return}
@@ -526,11 +600,12 @@ const ins=[['users','Member list','See who is one rank above you and how they ca
 $('ins').innerHTML=ins.map(x=>'<div class="box rv"><span class="ico" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[0]+'"/></svg></span><h3>'+x[1]+'</h3><p class="mute">'+x[2]+'</p></div>').join('');
 
 /* events & refs */
-const ev=[['16','Jan','Rank meetups, Mulund West','Each rank meets in its own group: stories, questions and introductions.'],['24','Jan','Ask an expert: how to become a manager','Online talk by a Rank 1 expert, for Ranks 2 and 3.'],['30','Jan','Interview practice evening','Rank 2 and 3 members take practice interviews for students and freshers.'],['6','Feb','PMP study group kickoff','Online, for Ranks 2 and 3. Seniors share how they cleared it.']];
-$('evgrid').innerHTML=ev.map(e=>'<div class="box evc rv"><div class="dt"><b>'+e[0]+'</b><span>'+e[1]+'</span></div><div><h3>'+e[2]+'</h3><p>'+e[3]+'</p></div></div>').join('');
+const evShow=TEC_EVENTS.filter(e=>e.id!=='e1');
+$('evgrid').innerHTML=evShow.map(e=>{const d=tecDay(e.d);return'<div class="box evc rv"><div class="dt"><b>'+d.n+'</b><span>'+d.m+'</span></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.place)+' · '+esc(e.who)+'</p><div class="chips"><span class="chip '+(e.open?'free':'mem')+'">'+(e.open?'Open talk · free':'Members only')+'</span><span class="chip">'+e.left+' of '+e.seats+' seats left</span></div>'+(e.open?'<a class="btn b" href="login.html?explorer=1">Register free</a>':'<a class="btn" href="#apply">Join to attend</a>')+'</div></div>'}).join('');
+$('past').innerHTML='<b>Past sessions:</b>'+TEC_PAST.map(x=>'<span class="pc">'+esc(x.d)+' · '+esc(x.t)+'</span>').join('')+'<span>Recordings for members.</span>';
 const RC={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 const refs=[['Data analyst','IT company · Pune · Referred by a Rank 2 member',[3,4]],['Graduate engineer trainee','Manufacturing · Thane · Shared by a Rank 1 expert',[4]],['SAP MM associate','Consulting · Mumbai · Referred by a Rank 2 member',[3]]];
-$('refs').innerHTML=refs.map(r=>'<div class="box rrow"><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><span>'+r[2].map(k=>'<span class="chip" style="background:'+RC[k]+'">Rank '+k+'</span>').join('')+'</span><a class="btn" href="#apply" style="min-height:44px;font-size:14px">Join to see details '+'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>').join('');
+$('refs').innerHTML=refs.map(r=>'<div class="box rrow"><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><span>'+r[2].map(k=>'<span class="chip" style="background:'+RC[k]+'">Rank '+k+'</span>').join('')+'</span><a class="btn" href="login.html?explorer=1" style="min-height:44px;font-size:14px">Join free to preview '+'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>').join('');
 
 /* reveal + counter */
 if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target)}}),{threshold:.15});
@@ -548,6 +623,11 @@ $('inf').addEventListener('submit',e=>{e.preventDefault();let ok=true;if(!$('inm
 
 /* application: name, WhatsApp and LinkedIn now; email, experience and goals come in setup after we verify you */
 let quizRank=0;
+/* Who are you: pick a rank, remembered for the Explorer page */
+const pickWho=k=>{document.querySelectorAll('#wt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));const r=RANK_INFO[k],w=$('wres');w.hidden=false;
+  w.innerHTML='<span><b>You look like '+r[0]+'.</b> '+r[1]+'. Join free to see the events and jobs for '+r[0]+'.</span><a class="btn b" href="login.html?explorer=1" style="min-height:46px;font-size:15px">Join free as an Explorer</a>'};
+$('wt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;quizRank=k;quizRankSet(k);pickWho(k)});
+if(quizRankGet())pickWho(quizRankGet());
 /* a friend's referral link (?ref=CODE) fills in the code */
 const showRef=()=>{const c=$('rf').value.trim().toUpperCase(),on=validRef(c);$('refOn').hidden=!on;if(on)$('refOn').textContent='Referral code '+c+' applied: you pay '+rupee(CLUB.FEE-CLUB.REF_DISCOUNT)+' for your first year instead of '+rupee(CLUB.FEE)+'.'};
 {const r=incomingRef();if(r){$('rf').value=r;showRef()}}

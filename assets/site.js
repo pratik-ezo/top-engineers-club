@@ -18,10 +18,11 @@ const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-
   const c=[!!pf.photo,!!P.headline,!!P.about,!!(P.experience||[]).length,!!(P.education||[]).length,(P.skills||[]).length>=3,!!loc.postalCode,!!(pre.role&&pre.locations),!!(pre.email&&pre.whatsapp),!!pre.resume,!!P.linkedinUrl];
   return Math.round(c.filter(Boolean).length/c.length*100)};
 const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
+const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&(st.paid||st.rankDone))}catch(e){return false}};
 const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
 /* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
    switching login puts the previous member's data aside and brings back the new member's data. */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait'];
 const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return'';if(v.includes('@'))return'mail:'+v;const d=v.replace(/\D/g,'');return d?'wa:'+d.slice(-10):''};
 const switchMe=newLogin=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}
   const a=seedOf(old),b=seedOf(newLogin);if(a===b)return;
@@ -29,6 +30,19 @@ const switchMe=newLogin=>{try{let old='';try{old=JSON.parse(localStorage.getItem
   ME_KEYS.forEach(k=>localStorage.removeItem(k));
   const back=JSON.parse(localStorage.getItem('tec-stash-'+b)||'null');if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
 
+/* ---------- free Explorer tier (demo: kept in this browser) ----------
+   An Explorer is someone who added a WhatsApp number but has not paid. A paid member is anyone whose setup is done. */
+const exGet=()=>{try{return JSON.parse(localStorage.getItem('tec-explorer'))||null}catch(e){return null}};
+const exSave=o=>{try{localStorage.setItem('tec-explorer',JSON.stringify(o))}catch(e){}};
+const phoneOf=v=>{v=String(v||'');if(v.includes('@'))return'';const d=v.replace(/\D/g,'').slice(-10);return/^[6-9]\d{9}$/.test(d)?d:''};
+const quizRankGet=()=>{try{const r=+localStorage.getItem('tec-quiz-rank');return r>=1&&r<=4?r:0}catch(e){return 0}};
+const quizRankSet=r=>{try{localStorage.setItem('tec-quiz-rank',String(r))}catch(e){}};
+const RANK_INFO={1:['Rank 1','Industry experts and consultants','#FF6B4A'],2:['Rank 2','5 or more years of work','#FFC233'],3:['Rank 3','1 to 4 years of work','#B9A8FF'],4:['Rank 4','Students, freshers and interns','#35C78E']};
+
+/* log out: keep this member's data aside (as switchMe does) so the same login gets it back */
+const signOut=()=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}const a=seedOf(old);
+  if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});localStorage.setItem('tec-stash-'+a,JSON.stringify(keep))}
+  ME_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tec-login-id');localStorage.removeItem('tec-login-via')}catch(e){}};
 /* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
 /* Rules, all in one place: change the numbers here */
 const CLUB={FEE:1000,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
