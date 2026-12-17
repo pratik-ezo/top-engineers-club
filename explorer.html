@@ -72,6 +72,9 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 .cta{margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:520px){.top{padding:10px 14px}.logo span{display:none}}
+.libox .lihd{display:flex;gap:14px;align-items:flex-start}.libox h2{margin:0 0 4px}.libox form{margin-top:12px}
+.libox .inb{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#0A66C2;color:#fff;font:800 20px Arial,sans-serif;border:2.5px solid #16181F}
+.libox .lnk{background:none;border:0;min-height:44px;font:600 14px var(--f);color:inherit;text-decoration:underline;cursor:pointer}.libox.on{background:#EAF3FC}.libox.on .lnk{padding-left:54px}
 </style>
 </head>
 <body>
@@ -88,6 +91,12 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 </section>
 
 <section class="box" id="picked" hidden style="background:#E9FBF2"></section>
+
+<section class="box libox" id="liBox" aria-labelledby="lih">
+<div class="lihd"><span class="inb" aria-hidden="true">in</span><div><h2 id="lih">Connect your LinkedIn</h2><p class="mute" id="liTxt">We use it to check your rank and fill your profile when you become a member. We never post for you.</p></div></div>
+<form id="liF" novalidate><div class="row"><input id="liIn" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name" aria-label="LinkedIn profile link"><button class="btn" type="submit" style="background:#0A66C2">Connect</button></div><p class="msg" id="limsg" role="status" hidden></p></form>
+<p id="liDone" hidden><button type="button" class="lnk" id="liChg">Change link</button></p>
+</section>
 
 <section class="box gate" id="gate" hidden aria-labelledby="gh">
 <h2 id="gh">Add your WhatsApp number to unlock Explorer</h2>
@@ -176,6 +185,15 @@ let rank=quizRankGet();
 $('hi').textContent='Welcome'+(ex.name?', '+ex.name:'');
 {const r=incomingRef();if(r)$('upRef').textContent='Friend’s code '+r+' saves you '+rupee(CLUB.REF_DISCOUNT)+' more.'}
 
+/* LinkedIn: asked right after login; can be added or changed here */
+const drawLi=()=>{const l=liGet(),on=!!(l&&l.url);$('liF').hidden=on;$('liDone').hidden=!on;$('lih').textContent=on?'LinkedIn connected ✓':'Connect your LinkedIn';
+  $('liTxt').textContent=on?l.url.replace(/^https?:\/\/(www\.)?/,'')+'. We use it to check your rank and fill your profile when you become a member.':'We use it to check your rank and fill your profile when you become a member. We never post for you.';
+  $('liBox').classList.toggle('on',on)};
+$('liF').addEventListener('submit',e=>{e.preventDefault();const v=$('liIn').value.trim();
+  if(!liOk(v)){say($('limsg'),'Paste your profile link. It looks like https://www.linkedin.com/in/your-name');return}
+  liSave({url:/^http/i.test(v)?v:'https://'+v,at:new Date().toISOString().slice(0,10)});say($('limsg'),'');drawLi()});
+$('liChg').addEventListener('click',()=>{const l=liGet();$('liIn').value=l?l.url:'';$('liF').hidden=false;$('liDone').hidden=true;$('liIn').focus()});
+drawLi();
 /* phone gate */
 const unlocked=()=>!!ex.phone;
 const applyLock=()=>{const on=unlocked();$('gate').hidden=on;$('content').classList.toggle('lock',!on);if(on)$('content').removeAttribute('inert');else $('content').setAttribute('inert','')};

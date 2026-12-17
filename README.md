@@ -4,8 +4,16 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 
 ## Login, referrals and wallet (demo)
 
-- **Login:** Continue with Google (demo: asks for the Gmail address only; the live site will use Google's own
-  sign-in), email and password (only a salted SHA-256 hash is stored), or a WhatsApp code (demo code 123456).
+- **Login:** WhatsApp code first (demo code 123456), or Continue with Gmail (demo: asks for the Gmail address
+  only; the live site will use Google's own sign-in). Email and password login was removed.
+- **Stay logged in for 30 days:** each WhatsApp code is a paid WhatsApp message, so a login lasts 30 days on that
+  device (`SESSION_DAYS` in assets/site.js). A new code is needed only after 30 days, after "Log out", or on a new
+  device. Opening the login page while logged in shows "You're still logged in" instead of sending a code.
+  Real site: a secure, httpOnly session cookie with Max-Age 30 days, set by the server.
+- **Connect LinkedIn (step 2 of login):** right after the first login we ask for the LinkedIn profile link
+  (skippable). It is saved per member, shown on the Explorer page (add or change it there), and filled in for
+  setup step 2 so a paying member only taps Submit. "Sign In with LinkedIn" only shares name, email and photo,
+  so the profile link is still needed to read work history.
 - **Referral codes:** every member has a code (TEC + 6 letters and numbers) and an invite link `index.html?ref=CODE`.
 - **Wallet:** earnings, referral rewards, course purchases and UPI withdrawals, with history.
 - **Rules** are in one place, `CLUB` in `assets/site.js`: fee 1,000, friend's discount 100, referral reward 200,

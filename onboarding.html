@@ -738,6 +738,8 @@ R.addEventListener('submit',e=>{e.preventDefault();
   st.approved=true;st.rank=rank;save();
   go(2)});
 $('ok').addEventListener('change',()=>{$('e-ok').textContent=''});
+/* the LinkedIn link they connected right after login: fill it in so they only tap Submit */
+{const l=liGet();if(l&&l.url&&!$('li').value){$('li').value=l.url;const h=document.createElement('p');h.className='hint';h.textContent='✓ This is the LinkedIn you connected when you logged in. Tap Submit, or paste a different link.';$('li').closest('form').appendChild(h)}}
 }
 </script>
 

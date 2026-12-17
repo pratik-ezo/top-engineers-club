@@ -22,7 +22,7 @@ const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'t
 const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
 /* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
    switching login puts the previous member's data aside and brings back the new member's data. */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req','tec-li'];
 const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return'';if(v.includes('@'))return'mail:'+v;const d=v.replace(/\D/g,'');return d?'wa:'+d.slice(-10):''};
 const switchMe=newLogin=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}
   const a=seedOf(old),b=seedOf(newLogin);if(a===b)return;
@@ -42,7 +42,26 @@ const RANK_INFO={1:['Rank 1','Industry experts and consultants','#FF6B4A'],2:['R
 /* log out: keep this member's data aside (as switchMe does) so the same login gets it back */
 const signOut=()=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}const a=seedOf(old);
   if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});localStorage.setItem('tec-stash-'+a,JSON.stringify(keep))}
-  ME_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tec-login-id');localStorage.removeItem('tec-login-via')}catch(e){}};
+  ME_KEYS.forEach(k=>localStorage.removeItem(k));['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
+/* ---------- stay logged in for 30 days ----------
+   COST NOTE: every WhatsApp login code is a paid WhatsApp "authentication" message.
+   So once someone logs in, we keep them logged in on that phone or laptop for 30 days.
+   They only get a new code after 30 days, after they tap "Log out", or on a new device.
+   Demo: the login time is kept in this browser (tec-login-at).
+   Real site: the server sets a secure, httpOnly session cookie that lasts 30 days
+   (Max-Age=2592000) and renews it when the member comes back in the last week. */
+const SESSION_DAYS=30;
+const loginGet=()=>{try{return JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){return''}};
+const loginStamp=()=>{try{localStorage.setItem('tec-login-at',String(Date.now()))}catch(e){}};
+const sessionLeft=()=>{try{const t=+localStorage.getItem('tec-login-at');return t?Math.max(0,Math.ceil((t+SESSION_DAYS*864e5-Date.now())/864e5)):0}catch(e){return 0}};
+(()=>{try{if(!loginGet())return;
+  /* logged in before this rule existed: start their 30 days now */
+  if(!localStorage.getItem('tec-login-at')){loginStamp();return}
+  if(sessionLeft()<=0)signOut()}catch(e){}})();
+/* LinkedIn profile link, asked right after the first login (kept per member) */
+const liGet=()=>{try{return JSON.parse(localStorage.getItem('tec-li'))||null}catch(e){return null}};
+const liSave=o=>{try{localStorage.setItem('tec-li',JSON.stringify(o))}catch(e){}};
+const liOk=v=>/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i.test(String(v||'').trim());
 /* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
 /* Rules, all in one place: change the numbers here */
 const CLUB={FEE:2000,MENTOR:4000,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};

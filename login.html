@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in · Top Engineers Club</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
-<meta name="description" content="Log in to Top Engineers Club with your WhatsApp number or email.">
+<meta name="description" content="Log in to Top Engineers Club with your WhatsApp number or Gmail.">
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; each account gets a 9-character member ID at first login; real login by WhatsApp or email code comes later. An Admin panel button below the card opens the club team’s admin page. Bright yellow, blue and coral sticker style matching the main site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,13 +59,22 @@ dialog .row{margin-top:14px;align-items:center}
 .gbtn{width:100%;margin-top:18px;background:#fff;color:#16181F}
 .gmark{width:26px;height:26px;border-radius:50%;border:2px solid #16181F;display:grid;place-items:center;font:700 15px 'Space Grotesk',sans-serif}
 .or2{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:14px;font-weight:700;color:var(--mute)}.or2::before,.or2::after{content:"";flex:1;border-top:2px dashed #E3DCCD}
-.tabs{display:flex;gap:6px;background:#F3EDE0;border:2px solid #16181F;border-radius:999px;padding:4px;margin-bottom:14px}
-.tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;font:700 14px var(--f);color:#16181F;cursor:pointer}
-.tabs button[aria-selected=true]{background:#16181F;color:#fff}
-#ef label,#gf label{display:block;margin-top:12px}#ef input,#gf input{width:100%;margin-top:6px}
-.pwrow{display:flex;gap:8px;margin-top:6px}.pwrow input{margin-top:0!important;flex:1}
-.eye{min-width:70px;min-height:48px;border:2px solid #16181F;border-radius:14px;background:#fff;font:700 14px var(--f);cursor:pointer;color:#16181F}
-.pwhint{font-size:14px;color:var(--mute);margin-top:6px}.opt{font-weight:400;color:var(--mute)}
+#gf label{display:block;margin-top:12px}#gf input{width:100%;margin-top:6px}
+.cc{flex:1;display:flex;align-items:center;border:2.5px solid #16181F;border-radius:14px;background:#FFF8EC;overflow:hidden}
+.cc span{padding:0 4px 0 14px;font-weight:700}.cc input{border:0;background:none;min-height:47px;padding-left:6px;width:100%}
+.cc:focus-within{outline:3px solid var(--blue);outline-offset:3px}.cc input:focus-visible{outline:none}
+.wa{font-size:18px;line-height:1}
+.keep{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:18px;background:#F3EDE0;border-radius:14px;padding:10px 14px}
+.keep .i{flex:none;margin-top:3px}
+.still{border:2.5px solid #16181F;border-radius:18px;background:#E3EBFF;padding:16px 18px;margin-top:18px}
+.still .row{align-items:center;flex-wrap:wrap}
+.steps2{display:flex;gap:8px;list-style:none;padding:0;margin:16px 0 0;font:700 13px var(--f)}
+.steps2 li{border:2px solid #16181F;border-radius:999px;padding:4px 12px}.steps2 .done{background:#35C78E}.steps2 .now{background:#16181F;color:#fff}
+.whyli{margin-top:16px;border:2px dashed #16181F;border-radius:16px;padding:12px 16px;font-size:15px}
+.whyli ul{margin:6px 0 0;padding-left:20px}.whyli li{margin:3px 0}
+#liF label{margin-top:18px}
+.btn.li{background:#0A66C2}
+.inb{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#fff;color:#0A66C2;font:800 14px Arial,sans-serif}
 .btn.wide{width:100%;margin-top:16px}
 </style>
 </head>
@@ -79,36 +88,20 @@ dialog .row{margin-top:14px;align-items:center}
 <div class="blob" style="width:300px;height:300px;background:var(--blue-soft);right:-90px;bottom:-80px"></div>
 <div class="card">
 <span class="tag" id="tg">For members</span>
-<h1 id="lh">Welcome back</h1>
-<p class="mute" id="ls">Log in to your Top Engineers Club account.</p>
+<h1 id="lh">Log in</h1>
+<p class="mute" id="ls">Use your WhatsApp number. We send you a 6-digit code on WhatsApp.</p>
 <p class="hint" id="xAlready" hidden style="margin:10px 0 0">Already have an account? <a href="login.html" style="color:inherit;font-weight:700">Log in</a></p>
-<button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Google</button>
-<p class="or2"><span>or</span></p>
-<div class="tabs" role="tablist" aria-label="How to log in">
-<button type="button" role="tab" id="tEm" aria-selected="true" aria-controls="ef">Email and password</button>
-<button type="button" role="tab" id="tWa" aria-selected="false" aria-controls="waBox">WhatsApp code</button>
+<div id="stillIn" class="still" hidden>
+<p><b>You’re still logged in</b><br><span id="stWho"></span></p>
+<p class="hint" id="stLeft" style="margin-top:4px"></p>
+<div class="row" style="margin-top:12px"><a class="btn" id="stGo" href="explorer.html">Continue →</a><button type="button" class="lnk" id="stOut">Log in as someone else</button></div>
 </div>
-<form id="ef" novalidate role="tabpanel" aria-labelledby="tEm">
-<label for="em">Email</label>
-<input id="em" type="email" autocomplete="email" placeholder="name@email.com">
-<label for="pw">Password</label>
-<div class="pwrow"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-pressed="false">Show</button></div>
-<div id="suOnly" hidden>
-<p class="pwhint">At least 8 characters, with a letter and a number.</p>
-<label for="pw2">Type the password again</label>
-<input id="pw2" type="password" autocomplete="new-password">
-<label for="rc">Referral code <span class="opt">(optional)</span></label>
-<input id="rc" autocomplete="off" placeholder="For example TEC4K7P2Q" maxlength="9">
-</div>
-<button class="btn wide" type="submit" id="eGo">Log in →</button>
-<p class="msg" id="emsg" role="status"></p>
-<p class="hint"><button type="button" class="lnk" id="fpw">Forgot password?</button> · <span id="swTxt">New here?</span> <button type="button" class="lnk" id="sw">Create an account</button></p>
-</form>
-<div id="waBox" role="tabpanel" aria-labelledby="tWa" hidden>
+<div id="forms">
+<div id="waBox">
 <form id="lf" novalidate>
-<div id="xName" hidden><label for="xn" style="margin-top:0">Your name</label><input id="xn" autocomplete="name" placeholder="For example Rohan Patil" style="width:100%"></div>
-<label for="id" id="idL">WhatsApp number or email</label>
-<div class="row"><input id="id" autocomplete="username" placeholder="+91 or name@email.com"><button class="btn" type="submit">Send code →</button></div>
+<div id="xName" hidden><label for="xn">Your name</label><input id="xn" autocomplete="name" placeholder="For example Rohan Patil" style="width:100%"></div>
+<label for="id" id="idL">WhatsApp number</label>
+<div class="row"><div class="cc"><span aria-hidden="true">+91</span><input id="id" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="16"></div><button class="btn" type="submit"><span class="wa" aria-hidden="true">✆</span>Send code</button></div>
 <p class="msg" id="msg" role="status"></p>
 </form>
 <form id="cf" novalidate hidden>
@@ -116,11 +109,30 @@ dialog .row{margin-top:14px;align-items:center}
 <p class="sent" id="sentTo"></p>
 <div class="row"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><button class="btn" type="submit">Log in →</button></div>
 <p class="msg" id="cmsg" role="status"></p>
-<p class="hint">Demo website: use code <b>123456</b>. <button type="button" class="lnk" id="chg">Change number or email</button> · <button type="button" class="lnk" id="resend">Resend code</button></p>
+<p class="hint">Demo website: use code <b>123456</b>. <button type="button" class="lnk" id="chg">Change number</button> · <button type="button" class="lnk" id="resend">Resend code</button></p>
+</form>
+</div>
+<p class="or2"><span>or</span></p>
+<button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Gmail</button>
+<p class="keep"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg><span>You stay logged in on this device for <b>30 days</b>, so you don’t need a new code each time. On a shared computer, tap “Log out” when you’re done.</span></p>
+</div>
+<div id="liStep" hidden>
+<ol class="steps2" aria-label="Progress"><li class="done">Logged in ✓</li><li class="now">Connect LinkedIn</li></ol>
+<div class="whyli">
+<p><b>Why we ask</b></p>
+<ul><li>We fill your profile from it, so you don’t type it all again.</li><li>We check your rank (years of work) and match you with the right seniors and jobs.</li><li>We only read your public profile. We never post on LinkedIn for you.</li></ul>
+</div>
+<form id="liF" novalidate>
+<label for="liIn">Your LinkedIn profile link</label>
+<input id="liIn" type="url" inputmode="url" autocomplete="url" placeholder="https://www.linkedin.com/in/your-name" style="width:100%">
+<p class="hint" style="margin-top:6px">Find it: open the LinkedIn app → your profile → <b>⋯</b> → <b>Share via</b> → <b>Copy link</b>. <a href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open LinkedIn ↗</a></p>
+<button class="btn wide li" type="submit" id="liGo"><span class="inb" aria-hidden="true">in</span>Connect LinkedIn</button>
+<p class="msg" id="limsg" role="status"></p>
+<p class="hint" style="text-align:center"><button type="button" class="lnk" id="liSkip">Skip for now</button> <span>· you can add it later from your page</span></p>
 </form>
 </div>
 <dialog id="gD" aria-labelledby="gH"><form id="gf" novalidate>
-<h2 id="gH">Continue with Google</h2>
+<h2 id="gH">Continue with Gmail</h2>
 <p class="mute" style="font-size:14px">Demo website: on the live site this button opens Google’s own sign-in window. We never see your Google password.</p>
 <label for="gEm">Your Gmail address</label>
 <input id="gEm" type="email" autocomplete="email" placeholder="name@gmail.com">
@@ -156,74 +168,65 @@ const $=id=>document.getElementById(id),f=$('lf'),m=$('msg'),cf=$('cf'),cm=$('cm
 const say=(el,t)=>{el.style.display=t?'block':'none';el.textContent=t||''};
 document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',e=>{const k=new URL(x.href).searchParams.get('rank');memberId(k);
   if(setupDone(k)&&profilePct(k)===100){e.preventDefault();location.href=dashFor(k)}}));
-/* after any way of logging in: remember who, give the member ID, open setup or the dashboard */
+/* where a logged-in member goes: dashboard (all set), setup (paid), or their free Explorer page */
+const dest=()=>{const ready=setupDone('me')&&profilePct('me')===100;return ready?dashFor('me'):hasPaid('me')?'onboarding.html':'explorer.html'};
+const prettyLogin=v=>{const d=phoneOf(v);return d?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v)};
+/* LinkedIn is asked once, right after login, unless we already have it */
+const needLi=()=>{if(liGet()&&liGet().url)return false;try{const pf=JSON.parse(localStorage.getItem('tec-profile-me'));if(pf&&pf.profile&&pf.profile.linkedinUrl)return false}catch(e){}return !(setupDone('me')&&profilePct('me')===100)};
+let goTo='explorer.html';
+const showLi=()=>{$('forms').hidden=true;$('stillIn').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=true;$('liStep').hidden=false;
+  $('tg').textContent='Step 2 of 2';$('lh').textContent='Connect your LinkedIn';
+  $('ls').textContent='One last step. It takes 20 seconds and makes the club work much better for you.';document.title='Connect LinkedIn · Top Engineers Club';$('liIn').focus()};
+/* after any way of logging in: remember who, start the 30-day session, then LinkedIn, then their page */
 const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
-  memberId('me');const ready=setupDone('me')&&profilePct('me')===100,paid=hasPaid('me');
+  loginStamp();memberId('me');const paid=hasPaid('me');
   /* not paid yet: they are a free Explorer (the page asks for a WhatsApp number if there isn't one) */
   if(!paid){let nm='';try{nm=localStorage.getItem('tec-login-name')||'';localStorage.removeItem('tec-login-name')}catch(e){}
     const ex=exGet()||{name:'',phone:'',since:new Date().toISOString().slice(0,10)};if(nm)ex.name=nm;const ph=phoneOf(loginId);if(ph)ex.phone=ph;exSave(ex)}
-  say(el,ready?'Welcome back! Opening your dashboard…':paid?'Welcome back! Opening your setup…':newAcct||XMODE?'You’re in. Opening your Explorer page…':'Logged in. Opening your page…');
-  setTimeout(()=>{location.href=ready?dashFor('me'):paid?'onboarding.html':'explorer.html'},800)};/* Explorer sign-up (?explorer=1): name + WhatsApp number, no payment */
+  goTo=dest();
+  if(needLi()){say(el,'');showLi();return}
+  say(el,goTo.startsWith('dashboard')?'Welcome back! Opening your dashboard…':paid?'Welcome back! Opening your setup…':newAcct||XMODE?'You’re in. Opening your Explorer page…':'Logged in. Opening your page…');
+  setTimeout(()=>{location.href=goTo},800)};
+/* LinkedIn step. Demo: we keep the link and use it to fill the profile in setup.
+   Real site: "Sign In with LinkedIn" only shares name, email and photo, so we still ask for the
+   profile link and read work history through the LinkedIn profile API used in setup step 2. */
+$('liIn').addEventListener('input',()=>say($('limsg'),''));
+$('liF').addEventListener('submit',e=>{e.preventDefault();const v=$('liIn').value.trim();
+  if(!liOk(v)){say($('limsg'),'Paste your profile link. It looks like https://www.linkedin.com/in/your-name');$('liIn').focus();return}
+  liSave({url:/^http/i.test(v)?v:'https://'+v,at:new Date().toISOString().slice(0,10)});
+  say($('limsg'),'LinkedIn connected ✓ Opening your page…');setTimeout(()=>{location.href=goTo},800)});
+$('liSkip').addEventListener('click',()=>{location.href=goTo});
+/* Explorer sign-up (?explorer=1): name + WhatsApp number, no payment */
 const XMODE=new URLSearchParams(location.search).has('explorer');
-if(XMODE){$('tg').textContent='Free · Explorer';$('lh').textContent='Join free as an Explorer';
-  $('ls').textContent='Add your WhatsApp number to browse and apply for jobs, join the free monthly seminar and find your rank. No payment needed.';
-  ['gBtn'].forEach(i=>$(i).hidden=true);document.querySelector('.or2').hidden=true;document.querySelector('.tabs').hidden=true;
-  $('ef').hidden=true;$('waBox').hidden=false;$('xName').hidden=false;$('idL').textContent='WhatsApp number';$('id').placeholder='10-digit mobile number';
-  $('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
+if(XMODE){$('tg').textContent='Free · Explorer';$('lh').textContent='Join free';
+  $('ls').textContent='Add your name and WhatsApp number to see jobs, join the free monthly seminar and get the WhatsApp channel. No payment needed.';
+  $('xName').hidden=false;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
+/* already logged in on this device (within 30 days): no new WhatsApp code needed */
+{const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;
+  $('stWho').textContent=prettyLogin(who);const d=sessionLeft();$('stLeft').textContent='You stay logged in on this device for '+d+' more day'+(d===1?'':'s')+'.';
+  goTo=dest();$('stGo').href=goTo;
+  $('stGo').addEventListener('click',e=>{if(needLi()){e.preventDefault();showLi()}});
+  $('stOut').addEventListener('click',()=>{signOut();$('stillIn').hidden=true;$('forms').hidden=false;$('id').focus()})}}
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-/* tabs */
-const tabs=[[$('tEm'),$('ef')],[$('tWa'),$('waBox')]];
-tabs.forEach(([t,p])=>t.addEventListener('click',()=>tabs.forEach(([t2,p2])=>{const on=t2===t;t2.setAttribute('aria-selected',on);p2.hidden=!on})));
-/* ---------- email and password (demo: a salted hash is kept in this browser) ---------- */
-const ACC='tec-accounts';const accts=()=>{try{return JSON.parse(localStorage.getItem(ACC))||{}}catch(e){return{}}};
-let signup=false,tries=0,waitTill=0;
-const mode=on=>{signup=on;$('suOnly').hidden=!on;$('eGo').textContent=on?'Create my account →':'Log in →';$('fpw').hidden=on;
-  $('swTxt').textContent=on?'Already a member?':'New here?';$('sw').textContent=on?'Log in instead':'Create an account';
-  $('lh').textContent=on?'Create your account':'Welcome back';$('ls').textContent=on?'You start free as an Explorer. You can become a member any time.':'Log in to your Top Engineers Club account.';
-  $('pw').setAttribute('autocomplete',on?'new-password':'current-password');say($('emsg'),'')};
-$('sw').addEventListener('click',()=>{mode(!signup);$('em').focus()});
-$('eye').addEventListener('click',()=>{const s=$('pw').type==='password';$('pw').type=$('pw2').type=s?'text':'password';$('eye').textContent=s?'Hide':'Show';$('eye').setAttribute('aria-pressed',s)});
-$('fpw').addEventListener('click',()=>{const v=$('em').value.trim().toLowerCase();
-  say($('emsg'),okEmail(v)?'If '+v+' has an account, we’ve emailed a link to set a new password. (Demo: nothing is sent.)':'Type your email above first, then tap “Forgot password?”.')});
-['em','pw','pw2','rc'].forEach(id=>$(id).addEventListener('input',()=>say($('emsg'),'')));
-/* someone who arrived with a friend's link gets the code filled in */
-{const q=new URLSearchParams(location.search),r=incomingRef();if(r)$('rc').value=r;if(q.has('signup')||q.has('ref'))mode(true)}
-$('ef').addEventListener('submit',async e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase(),pw=$('pw').value,el=$('emsg');
-  if(Date.now()<waitTill){say(el,'Too many tries. Wait a minute, then try again.');return}
-  if(!okEmail(em)){say(el,'Enter your full email address.');$('em').focus();return}
-  const A=accts();
-  if(signup){
-    if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){say(el,'Use at least 8 characters, with a letter and a number.');$('pw').focus();return}
-    if(pw!==$('pw2').value){say(el,'The two passwords don’t match.');$('pw2').focus();return}
-    if(A[em]){say(el,'This email already has an account. Log in instead.');mode(false);$('em').value=em;return}
-    const rc=$('rc').value.trim().toUpperCase();if(rc&&!validRef(rc)){say(el,'A referral code looks like TEC followed by 6 letters and numbers.');$('rc').focus();return}
-    const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
-    A[em]={salt,hash:await hashPw(pw,salt),created:new Date().toISOString()};try{localStorage.setItem(ACC,JSON.stringify(A))}catch(x){}
-    switchMe(em);try{localStorage.setItem('tec-login-id',JSON.stringify(em))}catch(x){}
-    if(rc){if(rc===refCode('me')){say(el,'That’s your own code. Ask your friend for theirs, or leave it empty.');delete A[em];localStorage.setItem(ACC,JSON.stringify(A));return}try{localStorage.setItem('tec-ref-in',rc)}catch(x){}}
-    finish(em,'email',el,true);return}
-  const a=A[em];
-  if(!a){say(el,'No account with this email yet. Tap “Create an account”, or log in with Google or a WhatsApp code.');return}
-  if(await hashPw(pw,a.salt)!==a.hash){tries++;if(tries>=5){waitTill=Date.now()+60000;tries=0}say(el,'That password is not right. Try again, or tap “Forgot password?”.');return}
-  finish(em,'email',el,false)});
-/* ---------- Google (demo: the live site uses Google's own sign-in window) ---------- */
+/* ---------- Gmail (demo: the live site uses Google's own sign-in window) ---------- */
 const gD=$('gD');
 $('gBtn').addEventListener('click',()=>{$('gEm').value='';say($('gmsg'),'');try{gD.showModal()}catch(e){gD.setAttribute('open','')}$('gEm').focus()});
 $('gX').addEventListener('click',()=>gD.close());gD.addEventListener('click',e=>{if(e.target===gD)gD.close()});
 $('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('gEm').value.trim().toLowerCase();
-  if(!okEmail(v)){say($('gmsg'),'Enter your full Gmail address.');return}finish(v,'google',$('gmsg'),false)});
-/* ---------- WhatsApp or email code ---------- */
-f.addEventListener('submit',e=>{e.preventDefault();const v=$('id').value.trim();
-  const dg=v.replace(/[\s()-]/g,'').replace(/^\+?91/,'');
+  if(!okEmail(v)){say($('gmsg'),'Enter your full Gmail address.');return}
+  if(XMODE){const nm=$('xn').value.trim();if(nm.length>=2)try{localStorage.setItem('tec-login-name',nm)}catch(x){}}
+  gD.close();finish(v,'google',$('msg'),false)});
+/* ---------- WhatsApp code (the main way to log in) ---------- */
+f.addEventListener('submit',e=>{e.preventDefault();const dg=$('id').value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
   if(XMODE){const nm=$('xn').value.trim();if(nm.length<2){say(m,'Type your name first.');$('xn').focus();return}
-    if(!/^[6-9]\d{9}$/.test(dg)){say(m,'Enter a 10-digit Indian mobile number.');return}
     try{localStorage.setItem('tec-login-name',nm)}catch(e){}}
-  if(!v){say(m,'Enter your WhatsApp number or email.');return}
-  if(!(v.includes('@')?okEmail(v):/^[6-9]\d{9}$/.test(dg))){say(m,'Enter a 10-digit Indian mobile number or a full email address.');return}
-  try{localStorage.setItem('tec-login-pending',JSON.stringify(v))}catch(e){}
+  if(!dg){say(m,'Enter your WhatsApp number.');$('id').focus();return}
+  if(!/^[6-9]\d{9}$/.test(dg)){say(m,'Enter a 10-digit Indian mobile number.');$('id').focus();return}
+  try{localStorage.setItem('tec-login-pending',JSON.stringify(dg))}catch(e){}
   say(m,'');f.hidden=true;cf.hidden=false;
-  $('sentTo').textContent='We sent it to '+(v.includes('@')?v:'+91 '+dg.slice(0,5)+' '+dg.slice(5))+(v.includes('@')?' by email.':' on WhatsApp.');
+  $('sentTo').textContent='We sent it to +91 '+dg.slice(0,5)+' '+dg.slice(5)+' on WhatsApp.';
   $('code').value='';say(cm,'');$('code').focus()});
+$('id').addEventListener('input',()=>say(m,''));
 $('code').addEventListener('input',()=>{$('code').value=$('code').value.replace(/\D/g,'').slice(0,6);say(cm,'')});
 $('chg').addEventListener('click',()=>{cf.hidden=true;f.hidden=false;$('id').focus()});
 $('resend').addEventListener('click',()=>{say(cm,'New code sent (demo: it is still 123456).')});
