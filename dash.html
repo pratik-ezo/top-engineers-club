@@ -195,6 +195,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .rv{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+.chan{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}.chan .i{width:18px;height:18px;flex:none}.chan span{flex:1}.lnk2{background:#fff;color:#16181F;border:2px solid #16181F;border-radius:999px;font:700 13px var(--f);min-height:36px;padding:0 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -236,6 +237,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <h2 id="grpT"></h2>
 <p class="mute" id="grpS">Jobs, tips and events from members at your rank.</p>
 <button type="button" class="btn" id="grpBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Open WhatsApp group</button>
+<p class="chan" id="chanRow"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg><span><b>Club WhatsApp channel</b> · for everyone</span><button type="button" class="lnk2" id="chanBtn">Open</button></p>
 <ul class="sidel" id="sideList" aria-label="Your membership at a glance"></ul>
 </div>
 </section>
@@ -402,7 +404,8 @@ document.getElementById('okX').addEventListener('click',()=>okD.close());
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
 const avatar=(ini,col)=>'<span class="av" style="background:'+col+'">'+esc(ini)+'</span>';
 
-if(FREE){const ex=exGet();if(ex&&ex.name){me.name=ex.name;me.ini=ex.name[0].toUpperCase()}}
+/* a real account without a filled profile yet shows the name it joined with, never the sample name */
+if(new URLSearchParams(location.search).get('me')){let pn='';try{pn=(JSON.parse(localStorage.getItem('tec-profile-me'))||{}).name||''}catch(e){}const ex=exGet();if(!pn&&ex&&ex.name){me.name=ex.name;me.ini=ex.name[0].toUpperCase()}}
 /* header + welcome */
 $('hAv').textContent=me.ini;$('avBtn').style.background=COL[r];
 if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent='';$('hAv').appendChild(im)}
@@ -429,12 +432,20 @@ const START=isMe&&pfAll.profile&&pfAll.profile.club&&pfAll.profile.club.approved
 const nx=new Date(START);nx.setFullYear(nx.getFullYear()+1);
 $('renew').textContent='Renews on '+nx.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'. We’ll remind you on WhatsApp.';
 $('grpT').textContent='Your Rank '+r+' WhatsApp group';
-if(FREE){document.querySelector('.status').innerHTML='<span class="dot"></span>Free plan';$('renew').textContent='Upgrade for ₹1,000 to unlock member features.'}
-$('grpBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
+/* WhatsApp: the club channel is for everyone (free and paid); each rank's group is for paid members */
+$('chanBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
+if(FREE){document.querySelector('.status').innerHTML='<span class="dot"></span>Free plan';$('renew').textContent='Upgrade for ₹1,000 to unlock member features.';
+ $('grpT').textContent='Club WhatsApp channel';$('grpS').textContent='Jobs, tips and seminar news for every engineer. Free for everyone.';
+ const gb=$('grpBtn');gb.id='chanMain';gb.innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Open WhatsApp channel';gb.addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
+ const row=$('chanRow');row.innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg><span><b>Your Rank '+r+' WhatsApp group</b> · for paid members</span><button type="button" class="lnk2" data-member>Unlock</button>'}
+if($('grpBtn'))$('grpBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
 
 /* stats */
 {const W0=wallet(ACCT),yr=String(new Date().getFullYear()),earned=W0.tx.filter(t=>t.dir==='in'&&t.date.startsWith(yr)).reduce((a,t)=>a+t.amt,0);
- me.stats=me.stats.map(s=>s[1]==='Earned'?[rupee(earned),'Earned','in '+yr+', paid to your wallet']:s)}
+ me.stats=me.stats.map(s=>s[1]==='Earned'?[rupee(earned),'Earned','in '+yr+', paid to your wallet']:s);
+ /* a real account shows its own numbers; the sample numbers are only for the team's sample members */
+ if(isMe){let saved=0;try{saved=(JSON.parse(localStorage.getItem('tec-applied-me'))||[]).length}catch(e){}
+  me.stats=me.stats.map(s=>s[1]==='Earned'||s[0]==='—'?s:/^Jobs/.test(s[1])?[String(saved),'Jobs applied','so far']:['0',s[1],'so far'])}}
 $('stats').innerHTML=me.stats.map((s,i)=>'<div class="box stat rv" style="animation-delay:'+(i*.06)+'s"><b>'+s[0]+'</b><span>'+s[1]+'</span><small>'+s[2]+'</small></div>').join('');
 
 /* learn */
@@ -569,6 +580,7 @@ $('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=
 {const P=pfAll.profile,pre=pfAll.prefs||{};let checks;
  if(P){const loc=(P.location&&P.location.parsed)||{};
   checks=[['Photo',!!pfAll.photo],['Headline',!!P.headline],['About you',!!P.about],['Work experience',!!(P.experience||[]).length],['Education',!!(P.education||[]).length],['3+ skills',(P.skills||[]).length>=3],['Pincode',!!loc.postalCode],['Career preferences',!!(pre.role&&pre.locations)],['Email and WhatsApp',!!(pre.email&&pre.whatsapp)],['Resume',!!pre.resume],['LinkedIn link',!!P.linkedinUrl]]}
+ else if(isMe){const l=liGet();checks=[['Photo',false],['Headline',false],['About you',false],['Work experience',false],['Education',false],['3+ skills',false],['Pincode',false],['Career preferences',false],['Email and WhatsApp',false],['Resume',false],['LinkedIn link',!!(l&&l.url)]]}
  else checks=[['Photo',false],['Headline',true],['About you',false],['Work experience',true],['Education',true],['3+ skills',true],['Pincode',true],['Career preferences',true],['Email and WhatsApp',true],['Resume',false],['LinkedIn link',true]];
  const ok=checks.filter(c=>c[1]).length,pct=Math.round(ok/checks.length*100),miss=checks.filter(c=>!c[1]).map(c=>c[0]);
  $('compPct').textContent=pct+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('compFill').style.width=pct+'%'}));
@@ -710,7 +722,8 @@ const show=(v,first)=>{if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   links.forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=(v==='home'?'My dashboard':v.charAt(0).toUpperCase()+v.slice(1))+' · Top Engineers Club';
-  if(!first)scrollTo(0,0)};
+  /* always start at the top: the browser would otherwise jump to the section's anchor and hide the cards above it */
+  scrollTo(0,0);if(first){addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),60)}};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1),true);
 /* log out: forget the demo login on this browser */

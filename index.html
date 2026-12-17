@@ -49,6 +49,7 @@ p{margin:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 .means{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .means li{display:inline-flex;align-items:center;gap:8px;border:2.5px solid #16181F;border-radius:999px;background:#fff;padding:7px 14px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 #16181F}
+@media(max-width:600px){header .tbar .tb-nav{display:none!important}}
 </style>
 <link rel="stylesheet" href="assets/fit.css">
 </head>
@@ -77,8 +78,7 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 <header><div class="wrap">
 <a class="logo" href="#top"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
 <nav aria-label="Main" id="nav"><a href="login.html" class="mlog">Member log in</a></nav>
-<a class="lg" href="login.html">Log in</a>
-<a class="btn b press nohand" href="login.html?explorer=1"><span class="long">Join free</span><span class="short">Join</span></a>
+<div class="tbar" role="navigation" aria-label="Site" data-cur="home" data-b="btn b nohand"></div>
 <button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
 </div></header>
 
@@ -349,7 +349,7 @@ label,.lb{font-size:14px;font-weight:700}
 <div class="wtabs" id="wtabs" role="tablist" aria-label="Choose your rank"></div>
 <div class="wtog" id="wtog" role="group" aria-label="Show"><button type="button" data-h="p" aria-pressed="true">The pain</button><button type="button" data-h="h" aria-pressed="false">In the network</button></div>
 <div class="wgrid" id="wgrid" data-half="p"></div>
-<div class="jn"><a class="btn b big press" href="login.html?explorer=1">Join our network for free<svg class="i tapi" aria-hidden="true"><use href="assets/icons.svg#tap"/></svg></a></div>
+<div class="jn"><a class="btn b big" href="login.html?explorer=1">Join our network for free<svg class="i tapi" aria-hidden="true"><use href="assets/icons.svg#tap"/></svg></a></div>
 </div></section>
 
 <section class="freeN" id="free" aria-labelledby="frH"><div class="wrap">
@@ -364,7 +364,8 @@ label,.lb{font-size:14px;font-weight:700}
 <article class="fc"><div class="pv" aria-hidden="true"><div class="vid"><span class="live">LIVE ONLINE</span><span class="pl"><svg class="i" style="width:22px;height:22px;fill:#16181F"><use href="assets/icons.svg#play"/></svg></span></div><div class="fr"><span id="semFaces"></span><small>Ask your questions</small></div></div>
 <div class="tx"><span class="pill">FREE</span><h3>Online seminar</h3><p>Learn from seniors and experts, live online. Ask your questions.</p></div></article>
 </div>
-<div class="jn"><a class="btn b big press" href="login.html?explorer=1">Join free<svg class="i tapi" aria-hidden="true"><use href="assets/icons.svg#tap"/></svg></a></div>
+<p class="aistrip"><span class="cs">Coming soon</span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg><b>AI career tools</b><span class="ait">Resume check · Career roadmap · Mock interview</span><span class="aif">Free for every club member.</span></p>
+<div class="jn"><a class="btn b big" href="login.html?explorer=1">Join free<svg class="i tapi" aria-hidden="true"><use href="assets/icons.svg#tap"/></svg></a></div>
 </div></section>
 
 <section class="sec find" id="find"><div class="wrap">
@@ -373,7 +374,7 @@ label,.lb{font-size:14px;font-weight:700}
 <div class="box quizbox rv" id="quiz" aria-live="polite"></div>
 </div></section>
 <section class="sec lv" id="ranks"><div class="wrap">
-<div class="head"><span class="tag" style="background:var(--blue);align-self:flex-start">How ranks work</span><h2>4 ranks. Each one helps the next.</h2><p class="mute">Ranks put you with people at your stage and one step ahead. They decide your group and your discount. You can skip them and just join free.</p></div>
+<div class="head"><span class="tag" style="background:var(--blue);align-self:flex-start">How ranks work</span><h2>4 ranks. Each one helps the next.</h2><p class="mute">Ranks put you with people at your stage and one step ahead. They decide your group and your discount. Not sure of your rank? Join free. We’ll confirm it from LinkedIn.</p></div>
 <div class="stairs" id="stairs">
 <svg id="sticks" aria-hidden="true"></svg>
 <div class="box step s4 rv"><div class="top"><span class="n">4</span><p class="who">Students, freshers, interns</p></div><p class="lab"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Learn</p><ul><li>Career guidance from Rank 3 seniors</li><li>Interview practice and CV checks</li><li>Job and internship openings</li></ul><p class="lab earnl"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn</p><ul><li>Starts at Rank 3, after your first job</li></ul></div>
@@ -382,10 +383,6 @@ label,.lb{font-size:14px;font-weight:700}
 <div class="box step s1 rv"><div class="top"><span class="n">1</span><p class="who">Industry experts, consultants</p></div><p class="lab"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Get</p><ul><li>Verified engineers you can hire</li><li>Get known among senior engineers</li></ul><p class="lab earnl"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn</p><ul><li>Paid talks</li><li>Consulting work</li></ul></div>
 </div>
 </div></section>
-<section class="sec aib" id="ai"><div class="wrap"><div class="box">
-<div><span class="cs">Coming soon</span><h2>AI tools for your career</h2><p class="mute">Built for engineers, and free for Explorers when they launch. Join free and we’ll tell you when they’re ready.</p><p style="margin-top:14px"><a class="btn b" href="login.html?explorer=1">Join free to get notified <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></p></div>
-<ul><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#file"/></svg><span><b>Resume check</b>Get fixes for your rank and your field.</span></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><span><b>Career roadmap</b>The skills and steps to reach the next rank.</span></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><span><b>Mock interview</b>Practise and get feedback before the real one.</span></li></ul>
-</div></div></section>
 <section class="rowsS" id="members" aria-labelledby="rwH"><div class="wrap">
 <div class="shead"><h2 id="rwH">Inside <em>the club</em></h2><p>Members, stories, seminars, jobs and ways to earn. Tap any card to see more.</p></div></div>
 <div class="rowsHost" id="rowsA"></div>
@@ -396,7 +393,7 @@ label,.lb{font-size:14px;font-weight:700}
 </section>
 <section class="faqN" id="faq" aria-labelledby="fqH"><div class="wrap faqW">
 <div class="faqL">
-<h2 id="fqH">FAQ’s</h2>
+<h2 id="fqH">FAQs</h2>
 <p class="fqs">Quick answers before you join.</p>
 <div class="fchips" id="fchips" role="group" aria-label="Filter questions"><button type="button" data-c="*" aria-pressed="true">All</button><button type="button" data-c="j" aria-pressed="false">Joining</button><button type="button" data-c="p" aria-pressed="false">Plans and money</button><button type="button" data-c="t" aria-pressed="false">Trust</button></div>
 <div class="fask"><span class="fq-ic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#chat"/></svg></span><div><b>Still have a question?</b><span>Ask us on WhatsApp. We reply in a few hours.</span></div><a class="btn b" href="https://wa.me/917666555854?text=Hi%2C%20I%20have%20a%20question%20about%20Top%20Engineers%20Club." target="_blank" rel="noopener">Ask on WhatsApp</a></div>
@@ -417,7 +414,7 @@ label,.lb{font-size:14px;font-weight:700}
 <span class="tag" style="background:#fff;color:#16181F">Ready?</span>
 <h2 id="fnH">Join the community. It’s free.</h2>
 <p>Add your WhatsApp number. The job portal, the seminars and the channel open right away.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn y press onblue" href="login.html?explorer=1">Join free<svg class="i tapi" aria-hidden="true"><use href="assets/icons.svg#tap"/></svg></a><a class="btn" href="plans.html">See plans</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn y onblue" href="login.html?explorer=1">Join free<svg class="i tapi" aria-hidden="true"><use href="assets/icons.svg#tap"/></svg></a><a class="btn" href="plans.html">See plans</a></div>
 <p class="note" style="color:#C6D3F7;font-size:14px">In the AI era, your network is your net worth.</p>
 </div></section>
 <section class="trust" aria-label="Why trust us"><ul>
@@ -454,7 +451,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <footer><div class="wrap"><div class="fgrid">
 <div><p class="fl"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>Top Engineers Club</p><p class="tagl">In the AI era, your network is your net worth.</p><p>An initiative by Nanda’s Engineering Classes. Open to every engineer.</p></div>
 <div><h4>Club</h4><ul><li><a href="#ranks">The ranks</a></li><li><a href="#find">Find your rank</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Join</h4><ul><li><a href="login.html?explorer=1">Join free as an Explorer</a></li><li><a href="plans.html">Plans and pricing</a></li><li><a href="login.html">Log in</a></li></ul></div>
+<div><h4>Join</h4><ul><li><a href="login.html?explorer=1">Join free</a></li><li><a href="plans.html">Plans and pricing</a></li><li><a href="login.html">Log in</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="legal.html#privacy">Privacy policy</a></li><li><a href="legal.html#terms">Terms of use</a></li><li><a href="legal.html#conduct">Code of conduct</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="https://wa.me/917666555854" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>WhatsApp +91 76665 55854</a></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Mulund West, Mumbai</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Thane West</li></ul></div>
 </div>
@@ -479,7 +476,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* stick figures joining hands across the staircase */
 const stairs=$('stairs'),sk=$('sticks');
 const stairUp=()=>{const cs=[...stairs.querySelectorAll('.step')];cs.forEach(c=>c.style.minHeight=innerWidth<=900?'':'0px');if(innerWidth<=900)return;
-  const H=Math.max(...cs.map(c=>c.offsetHeight)),d=Math.max(22,Math.min(44,innerHeight*.042));cs.forEach((c,i)=>c.style.minHeight=(H+i*d)+'px')};
+  const H=Math.max(...cs.map(c=>c.offsetHeight)),d=Math.max(22,Math.min(44,innerHeight*.042));cs.forEach(c=>c.style.minHeight=H+'px')};
 const drawSticks=()=>{stairUp();if(innerWidth<=900){sk.innerHTML='';return}
   const cards=[...stairs.querySelectorAll('.step')],cols=['#FFC233','#B9A8FF','#35C78E','#FF6B4A'];
   /* DOM order: s4,s3,s2,s1 -> colours green, lilac, yellow, coral */
@@ -500,7 +497,11 @@ const drawSticks=()=>{stairUp();if(innerWidth<=900){sk.innerHTML='';return}
     out+=fig(ux,uy,cc[i+1],m,[ux+18,uy-16],-6);
     out+='<circle class="hand" cx="'+m[0]+'" cy="'+m[1]+'" r="6" fill="#fff"/>'
       +'<g class="spk" fill="#fff"><path d="M'+m[0]+' '+(m[1]-26)+'l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>';}
-  sk.innerHTML=out};
+  sk.innerHTML=out;
+  /* keep the figures clear of the intro text above them */
+  stairs.style.removeProperty('margin-top');
+  try{const hd=stairs.parentNode.querySelector('.head'),bb=sk.getBBox(),top=stairs.getBoundingClientRect().top+bb.y,gap=hd.getBoundingClientRect().bottom+14-top;
+   if(gap>0)stairs.style.setProperty('margin-top',(parseFloat(getComputedStyle(stairs).marginTop)+gap)+'px','important')}catch(e){}};
 drawSticks();addEventListener('resize',drawSticks);if(document.fonts)document.fonts.ready.then(drawSticks);
 
 /* mobile menu */

@@ -118,7 +118,7 @@ html,body{min-height:100svh}
 <body>
 <header class="top">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<div class="tr"><a class="t" href="index.html">Home</a><a class="t" id="me" href="login.html">Log in</a></div>
+<div class="tbar" role="navigation" aria-label="Site" data-cur="plans"></div>
 </header>
 <main class="wrap pp">
 <section aria-labelledby="h1" class="pph">
@@ -144,11 +144,10 @@ if(!ref&&incomingRef())ref=incomingRef();
 if(plan==='mentor'&&rank&&!mentorOk(rank))plan='member';
 const save=()=>pickSet({plan,rank,ref});
 const R=n=>rupee(n);
-if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashFor('me'):'onboarding.html#setup'):'onboarding.html'}
 const ic=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const li=(n,t)=>'<li>'+ic(n)+'<span>'+t+'</span></li>';
 /* plans: fixed yearly prices; every button goes to the free join page */
-$('goDash').href=login?'onboarding.html#home':'login.html';
+$('goDash').href=login?'onboarding.html#home':'login.html';$('goDash').textContent=login?'Go to dashboard':'Log in';
 const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
   const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
   const price=n=>'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>';
@@ -158,10 +157,10 @@ const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
      paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="onboarding.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',
      li('briefcase','Job portal and alerts')+li('mic','Free online seminar')+li('chat','WhatsApp channel')+li('target','Find your rank')+li('sparkle','AI career tools when they launch'))
   +card('Member','A senior to guide you',price(PLANS.member.base),
-     paid?'<span class="btn cur">'+(cur==='member'?'Your plan':'Included')+'</span>':go('member','blue','Get discount'),
+     paid?'<span class="btn cur">'+(cur==='member'?'Your plan':'Included')+'</span>':go('member','blue','Ask for Discount'),
      '<li class="h">Everything in Free, plus</li>'+li('users','Your rank’s WhatsApp group')+li('pin','4 meetups a year')+li('handshake','Introductions and job referrals')+li('compass','2 free 1-to-1 sessions')+li('cert','5 courses with certificates')+li('rupee','Referral code and club wallet'),true)
   +card('Mentor','Teach and earn',price(PLANS.mentor.base),
-     paid?'<span class="btn cur">'+(cur==='mentor'?'Your plan':'Member can upgrade below')+'</span>':go('mentor','dark','Get discount'),
+     paid?'<span class="btn cur">'+(cur==='mentor'?'Your plan':'Member can upgrade below')+'</span>':go('mentor','dark','Ask for Discount'),
      '<li class="h">Everything in Member, plus</li>'+li('medal','Mentor badge and mentor list')+li('rupee','Teach paid classes and 1-to-1 sessions')+li('mic','Speaker slots at seminars')+li('star','Priority introductions'))};
 $('plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;plan=b.dataset.plan==='free'?'member':b.dataset.plan;save()});
 /* billing view for people who have paid */

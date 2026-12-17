@@ -110,8 +110,10 @@ const SUPPORT_WA='917666555854';
 const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
 g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
 const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
-const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
-if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
+/* the "Need any help?" note shows once per visit, for 5 seconds, above the button.
+   Not on phones: there it would cover buttons, and the green WhatsApp button speaks for itself. */
+const show=()=>{if(hidden||innerWidth<700)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000);hidden=true;try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}};
+if(!hidden)setTimeout(show,3000);
 g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
 });
 
@@ -123,8 +125,11 @@ g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on'
 const demoOn=()=>{try{return localStorage.getItem('tec-demo')==='1'}catch(e){return false}};
 const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('rank'),sample=!q.get('me')&&r>=1&&r<=4;
   const go=u=>{document.documentElement.style.visibility='hidden';location.replace(u)};
-  if(sample){if(!demoOn())go('login.html?team=1');return}
-  if(!loginGet()){go('login.html');return}
+  if(sample&&!demoOn()){go('login.html?team=1');return}
+  if(!sample&&!loginGet()){go('login.html');return}
+  /* the dashboard and setup live inside the member page (onboarding.html); opened on their own, go there */
+  if(self===top&&(page==='dash'||page==='setup')){go('onboarding.html'+(sample?'?rank='+r:'')+'#'+(page==='setup'?'setup':(location.hash.slice(1)||'home')));return}
+  if(sample)return;
   /* free and paid members see the same pages; only some buttons are for paid members (see MEMBER_ONLY) */
   if(page==='setup')return;
   if(!q.get('me'))go(page+'.html?me=1'+(page==='dash'?'#home':''))};
@@ -137,5 +142,20 @@ const isFree=()=>{const q=new URLSearchParams(location.search),r=+q.get('rank');
 try{if(self!==top&&/\/(dash|jobs|courses)\.html$/.test(location.pathname)&&isFree()){
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(MEMBER_ONLY);if(!t)return;e.preventDefault();e.stopImmediatePropagation();parent.postMessage({tecUpgrade:1},'*')},true)}}catch(e){}
 
-/* when a page is shown inside the member page (onboarding.html), hide its own header */
-try{if(self!==top){const st=document.createElement('style');st.textContent='body>header,header.top,body>.top,body>footer,.back{display:none!important}';document.head.appendChild(st);document.documentElement.classList.add('emb')}}catch(e){}
+/* when a page is shown inside the member page (onboarding.html), hide its own header and its own
+   WhatsApp button: the member page around it already shows one, so there is always exactly one. */
+try{if(self!==top){const st=document.createElement('style');st.textContent='body>header,header.top,body>.top,body>footer,.back,.wa{display:none!important}';document.head.appendChild(st);document.documentElement.classList.add('emb')}}catch(e){}
+
+/* ---------- one top bar for every page ----------
+   Put <nav class="tbar" data-cur="home|plans|legal|login|member"></nav> in a page's header.
+   Not logged in: Home · Plans · Log in · [Join free].  Logged in: Home · Plans · [My dashboard].
+   The link for the page you are on is left out. On phones only the buttons show. */
+const drawTopBar=()=>document.querySelectorAll('.tbar').forEach(el=>{
+  const cur=el.dataset.cur||'',L=el.dataset.l||'tb-l',Bc=el.dataset.b||'tb-b',q=new URLSearchParams(location.search),rk=+q.get('rank');
+  const li=!!loginGet(),sample=rk>=1&&rk<=4&&demoOn(),join=cur==='login'&&q.get('explorer');
+  const a=(h,t,c,k)=>k===cur?'':'<a class="'+c+'" href="'+h+'">'+t+'</a>';
+  const dash='<a class="'+Bc+'" href="onboarding.html'+(sample&&!li?'?rank='+rk:'')+'#home">My dashboard</a>';
+  if(cur==='member'){el.innerHTML=dash;return}
+  el.innerHTML=a('index.html','Home',L+(cur==='login'?'':' tb-nav'),'home')+a('plans.html','Plans',L+' tb-nav','plans')
+   +(li?dash:(join?'<a class="'+L+'" href="login.html">Log in</a>':a('login.html','Log in',L,'login')+(cur==='login'?'':'<a class="'+Bc+'" href="login.html?explorer=1"><span class="tb-lg">Join free</span><span class="tb-sh">Join</span></a>')))});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',drawTopBar);else drawTopBar();

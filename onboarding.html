@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My club · Top Engineers Club</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='8' rx='2' fill='%23FF6B4A'/%3E%3Crect x='18' y='25' width='28' height='8' rx='2' fill='%23FFC233'/%3E%3Crect x='12' y='37' width='40' height='8' rx='2' fill='%2335C78E'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
@@ -39,15 +39,23 @@ body{background:var(--bg,#FFF8EC);color:#16181F;font-family:var(--f,system-ui,sa
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .bar{display:none}
 iframe{flex:1;width:100%;border:0;background:var(--bg,#FFF8EC);min-height:0}
+/* phone: a top bar with the page name and a Menu button that opens the full menu */
+.mtop{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mbtn{display:none}
 @media(max-width:860px){
  .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
- .sb{flex-direction:row;align-items:center;border-right:0;border-bottom:2.5px solid #16181F;padding:8px 10px;overflow:hidden;gap:6px}
- .logo{padding:0;font-size:0;flex:none}.logo i{width:40px;height:40px}.who,.sp{display:none}
- .nv{flex-direction:row;overflow-x:auto;gap:4px;flex:1;scrollbar-width:none}.nv::-webkit-scrollbar{display:none}
- .nv a,.nv button{flex:none;min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}
- .nv a .i,.nv button .i{width:20px;height:20px}
- .nv a.on{box-shadow:2px 2px 0 #16181F}
- .sb>.nv:last-child{flex:none;overflow:visible}.sb>.nv:last-child a{display:none}.sb>.nv:last-child button{font-size:0;padding:0 10px;gap:0}.sb>.nv:first-of-type{min-width:0}
+ .sb{position:relative;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:2.5px solid #16181F;padding:8px 12px;overflow:visible;gap:8px;z-index:30}
+ .logo{padding:0;font-size:0;flex:none}.logo i{width:40px;height:40px}.sp{display:none}
+ .mtop{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+ .mtop h1{margin:0;font:700 18px 'Space Grotesk',sans-serif;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2.5px solid #16181F;border-radius:999px;background:#fff;font:700 15px var(--f,system-ui);color:#16181F;box-shadow:2px 2px 0 #16181F;cursor:pointer}
+ .mbtn .i{width:20px;height:20px}
+ .who,.sb>.nv{display:none}
+ .sb.open .who{display:flex;flex-basis:100%;margin:6px 0 0}
+ .sb.open>.nv{display:flex;flex-basis:100%;flex-direction:column;gap:4px}
+ .sb.open{box-shadow:0 10px 0 rgba(22,24,31,.12)}
+ .sb.open>.nv:last-child{border-top:2px dashed #CFC8B8;padding-top:8px;margin-bottom:6px}
+ .nv a,.nv button{min-height:48px;font-size:16px}
 }
 </style>
 </head>
@@ -55,6 +63,7 @@ iframe{flex:1;width:100%;border:0;background:var(--bg,#FFF8EC);min-height:0}
 <div class="app">
 <aside class="sb">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>Top Engineers Club</a>
+<div class="mtop"><h1 id="curT">Home</h1><button type="button" class="mbtn" id="mBtn" aria-expanded="false" aria-controls="nv"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>Menu</button></div>
 <div class="who"><span class="dot" id="dot">E</span><div><b id="wn">Engineer</b><span id="wt">Free member</span></div></div>
 <nav class="nv" id="nv" aria-label="My club"></nav>
 <div class="sp"></div>
@@ -88,7 +97,11 @@ const show=()=>{let v=location.hash.slice(1);if(!ITEMS.some(i=>i[0]===v))v=ITEMS
  const it=ITEMS.find(i=>i[0]===v),page=it[3].split('#')[0];
  if(cur===page){try{fr.contentWindow.location.hash=it[3].split('#')[1]||''}catch(e){fr.src=it[3]}}
  else{fr.src=it[3]}
- cur=page;document.title=it[1]+' · Top Engineers Club'};
+ cur=page;document.title=it[1]+' · Top Engineers Club';document.getElementById('curT').textContent=it[1];setMenu(false)};
+const sbEl=document.querySelector('.sb'),mBtn=document.getElementById('mBtn');
+const setMenu=o=>{sbEl.classList.toggle('open',o);mBtn.setAttribute('aria-expanded',o);mBtn.innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+(o?'x':'menu')+'"/></svg>'+(o?'Close':'Menu')};
+mBtn.addEventListener('click',()=>setMenu(!sbEl.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 addEventListener('hashchange',show);show();
 const askUpgrade=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 addEventListener('message',e=>{if(e.data&&e.data.tecUpgrade)askUpgrade()});

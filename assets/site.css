@@ -7,13 +7,25 @@
 .i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* WhatsApp help button */
-.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
 .wa a:hover{transform:translate(-2px,-2px)}
 .wa svg{width:32px;height:32px}
-.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px var(--f);display:flex;align-items:center;gap:4px;opacity:0;transform:translateX(12px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
+.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;white-space:nowrap;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px var(--f);display:flex;align-items:center;gap:4px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
 .wa .tip.on{opacity:1;transform:none;pointer-events:auto}
 .wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
 @keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
 @media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
 @media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
+
+.wa .tip:not(.on){visibility:hidden;position:absolute;bottom:72px;right:0}
+.wa .tip.on{position:absolute;bottom:72px;right:0}
+
+/* shared top bar (see drawTopBar in site.js) */
+.tbar{display:flex;align-items:center;gap:4px;margin-left:auto}
+.tb-l{color:#16181F;font:700 15px var(--f,system-ui);min-height:44px;display:inline-flex;align-items:center;padding:0 10px;text-decoration:none;white-space:nowrap}.tb-l:hover{text-decoration:underline;text-underline-offset:4px}
+.tb-b{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 18px;border-radius:999px;border:2.5px solid #16181F;background:#2457D6;color:#fff;font:700 15px var(--f,system-ui);box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap}
+.tb-b:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #16181F}
+.tb-sh{display:none}
+@media(max-width:600px){.tbar .tb-nav{display:none}}
+@media(max-width:400px){.tb-lg{display:none}.tb-sh{display:inline}.tb-b{padding:0 14px}}
