@@ -18,6 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/faces.js" defer></script>
+<script src="assets/home.js" defer></script>
 <script src="assets/site.js"></script>
 <script src="assets/events-data.js"></script>
 <style>
@@ -76,60 +79,20 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 <button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
 </div></header>
 
-<style>
-.hero{padding:clamp(24px,4vh,48px) 0 clamp(32px,5vh,64px);position:relative;overflow:hidden}
-@media(min-width:961px){.hero{min-height:calc(100vh - 75px);display:flex;align-items:center}.hero .wrap{width:100%}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
-@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(40px,min(5.4vw,8.2vh),78px);margin:clamp(10px,2vh,18px) 0 clamp(10px,2vh,18px)}
-.hero .lead{font-size:clamp(16px,2.2vh,19px);max-width:560px}
-.cta{margin-top:clamp(16px,3vh,30px)!important}.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.findbtn{position:relative;background:#fff;overflow:visible;animation:wig 3.2s ease-in-out infinite}
-.findbtn::before{content:"";position:absolute;inset:-3px;border-radius:999px;border:3px solid var(--blue);animation:ring 1.6s ease-out infinite;pointer-events:none}
-.findbtn::after{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(110deg,transparent 30%,rgba(36,87,214,.14) 48%,transparent 66%) no-repeat;background-size:250% 100%;animation:shine 2.6s ease-in-out infinite;pointer-events:none}
-.findbtn .arr{display:inline-block;animation:nudge 1s ease-in-out infinite}
-.findbtn .spark{display:inline-block;animation:twinkle 1.4s ease-in-out infinite}
-.findbtn .sec60{position:absolute;top:-16px;right:-14px;background:#16181F;color:#fff;border:2px solid #16181F;border-radius:999px;font-size:13px;padding:2px 8px;transform:rotate(8deg);box-shadow:2px 2px 0 #16181F}
-.findbtn:hover{animation-play-state:paused}
-@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25,1.6)}}
-@keyframes shine{0%,40%{background-position:120% 0}100%{background-position:-120% 0}}
-@keyframes nudge{50%{transform:translateX(5px)}}
-@keyframes twinkle{50%{transform:scale(1.3) rotate(15deg)}}
-@keyframes wig{0%,84%,100%{transform:none}87%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}93%{transform:rotate(-2deg)}96%{transform:rotate(1deg)}}
-.howc{display:flex;flex-direction:column;align-items:flex-end}.howh{width:100%;margin:0 22px 0 auto;max-width:600px}.howh h2{font:700 clamp(22px,2.6vw,30px) 'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}.howh p{margin:8px 0 0;font-size:16px;color:var(--mute)}
-@media(max-width:960px){.howc{align-items:center}.howh{margin:0 auto}}
-.stage{position:relative;background:var(--blue);aspect-ratio:1/1;overflow:visible;margin:56px 22px 24px auto;width:100%}
-@media(max-width:960px){.stage{max-width:520px;margin:56px auto 24px}}
-@media(min-width:961px){.stage{width:min(100%,calc(100vh - 340px));min-width:380px}}
-.stage>svg{position:absolute;inset:0;width:100%;height:100%}
-.float{position:absolute;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:4px 4px 0 #16181F;padding:10px 14px;font:700 14px var(--f);color:#16181F;display:flex;gap:10px;align-items:center;animation:bob 4s ease-in-out infinite}
-.float small{display:block;font-weight:400;color:#4B4F5C;font-size:13px}
-.float b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #16181F;background:var(--blue-soft);color:var(--blue)}
-.f1{right:28px;top:-24px}.f2{right:-24px;top:21%;animation-delay:-1.3s}.f3{left:-24px;bottom:-24px;animation-delay:-2.6s}
-@media(max-width:560px){.float{display:none}}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.blob{position:absolute;border-radius:50%;z-index:-1}
-</style>
-<section class="hero" id="top">
-<div class="blob" style="width:340px;height:340px;background:var(--blue-soft);left:-120px;top:40px"></div>
-<div class="blob" style="width:260px;height:260px;background:var(--blue-soft);right:-80px;bottom:-60px"></div>
-<div class="wrap">
-<div>
-<h1>In the AI era, your network is your net worth.</h1>
-<p class="lead mute">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. Join a free community of verified engineers: a job portal, a free online seminar to grow your network and a WhatsApp channel to update yourself in market.</p>
-<ul class="means" aria-label="What Top Engineers Club means"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Get jobs</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Grow your network</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg>Upskill</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg>Earn side income</li></ul>
-<div class="cta"><a class="btn b" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><a class="btn" href="#story">Why join?</a></div>
+<section class="hero hero2" id="top"><div class="wrap">
+<h1>In the AI era, your <em>network</em> is your net worth.</h1>
+<p class="lead">One engineer. Two ways to build a career. Which one gets the job first?</p>
+<div class="cmp">
+<div class="cmp-a"><h2>Without a network</h2><p class="sub">You apply alone and learn alone</p>
+<div class="art"><div id="heroAlone"></div></div>
+<ul class="xs"><li>No one to guide you</li><li>No one to recommend you for a job</li><li>Your CV waits in a big pile</li></ul></div>
+<div class="cmp-b"><a class="knob" href="login.html?explorer=1" aria-label="Join free">JOIN<br>→</a><h2>With Top Engineers Club</h2><p class="sub">Seniors pull you up. You help juniors grow.</p>
+<div class="art"><div id="heroNet"></div></div>
+<ul class="tiles2"><li class="tl">A senior to guide you</li><li class="tl">Job referrals from members</li><li class="tl">Teach juniors and earn</li><li class="tl">Real, verified engineers</li></ul></div>
+</div>
+<div class="hjoin"><a class="btn b big" href="login.html?explorer=1">Join our network for free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+<ul class="bens" aria-label="What you get"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#bell"/></svg>Get job alerts</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Grow your network</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg>Upskill yourself</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg>Earn side income</li></ul></div>
 <p class="refbar" id="refOn" hidden></p>
-</div>
-<div class="howc">
-<div class="howh"><h2>How our community works</h2><p>Every member sits on a rank. Each rank helps the one below it: seniors guide, juniors grow, and jobs, referrals and classes flow down the ladder.</p></div>
-<div class="stage box" aria-label="Animation: members on four ranks, with sparks of help travelling between ranks" role="img">
-<svg id="net" viewBox="0 0 600 600" aria-hidden="true"></svg>
-<div class="float f1"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></b><span>A senior said yes<small>Rank 3 member got a Rank 2 guide</small></span></div>
-<div class="float f2"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg></b><span>Class booked<small>Weekend SQL class by a Rank 3</small></span></div>
-<div class="float f3"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg></b><span>New job referral<small>Data analyst job</small></span></div>
-</div>
-</div>
 </div></section>
 
 <style>
@@ -370,27 +333,6 @@ label,.lb{font-size:14px;font-weight:700}
 <li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg></span>Every member verified on LinkedIn</li>
 </ul></section>
 <style>
-.story{padding:clamp(40px,7vw,84px) 0}
-.story .wrap{display:flex;flex-direction:column;gap:28px}
-.story h2{font-size:clamp(30px,4.4vw,50px);max-width:18ch}
-.sto{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:w}
-.sto li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:700px){.sto li{grid-template-columns:minmax(0,1fr);gap:8px}}
-.sto .q{display:inline-flex;align-items:center;justify-content:center;font:700 20px 'Space Grotesk',sans-serif;border:2.5px solid #16181F;border-radius:999px;padding:8px 18px;box-shadow:3px 3px 0 #16181F;justify-self:start;min-width:120px}
-.sto li:nth-child(1) .q{background:var(--r1)}.sto li:nth-child(2) .q{background:var(--r2)}.sto li:nth-child(3) .q{background:var(--r3)}.sto li:nth-child(4) .q{background:var(--r4)}.sto li:nth-child(5) .q{background:var(--blue-soft)}
-.sto .box{padding:20px 24px;background:#fff}.sto h3{font-size:22px;margin:0 0 6px}.sto p{color:var(--mute)}
-.sto .nums{margin-top:14px}.sto .nums .box{padding:12px;box-shadow:3px 3px 0 #16181F}.sto .nums b{font-size:30px}
-.freeS{background:var(--blue);color:#fff;padding:clamp(40px,7vw,84px) 0}
-.freeS .wrap{display:flex;flex-direction:column;gap:26px}
-.freeS h2{font-size:clamp(30px,4.4vw,50px)}.freeS .lead2{color:#DCE4FA;font-size:19px;max-width:620px;margin-top:10px}
-.fr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-@media(max-width:900px){.fr3{grid-template-columns:minmax(0,1fr)}}
-.fr3 .box{background:#fff;color:#16181F;display:flex;flex-direction:column;gap:10px;padding:24px}
-.fr3 .box p{color:#4B4F5C;font-size:16px}.fr3 h3{font-size:22px}
-.fr3 .ico2{width:48px;height:48px;border-radius:14px;background:var(--blue-soft);border:2.5px solid #16181F;display:grid;place-items:center;color:var(--blue);font-size:22px}
-.sm12{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:14px}
-.sm12 li{list-style:disc;margin-left:16px}
-.fcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.fcta .mute{color:#DCE4FA}
 .plansS{padding:clamp(40px,7vw,84px) 0}.plansS .wrap{display:flex;flex-direction:column;gap:24px}
 .plansS h2{font-size:clamp(28px,4vw,44px)}
 .pl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
@@ -406,26 +348,25 @@ label,.lb{font-size:14px;font-weight:700}
 .final .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
 .final h2{font-size:clamp(32px,5vw,56px);max-width:16ch}.final p{color:#DCE4FA;font-size:19px;max-width:560px}
 </style>
-<section class="story" id="story" aria-labelledby="stH"><div class="wrap">
-<div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">Why join</span><h2 id="stH" style="margin-top:14px">The best jobs go to people who know someone.</h2><p class="mute" style="margin-top:12px;font-size:19px;max-width:640px">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. People do. Here’s the story in five answers.</p></div>
-<ol class="sto">
-<li><span class="q">Why</span><div class="box rv"><h3>Because nobody gets far alone</h3><p>Most engineers don’t know a senior who will take their call. So good people miss good jobs, and good advice never reaches them.</p></div></li>
-<li><span class="q">What</span><div class="box rv"><h3>A free community of verified engineers</h3><p>Students, freshers, working engineers and experts, all checked, all there to help each other. You get a job portal, a free seminar and a WhatsApp channel.</p></div></li>
-<li><span class="q">Who</span><div class="box rv"><h3>Started by Nanda’s Engineering Classes</h3><p>20 years of teaching engineers. Those students are now in jobs, leading teams and hiring. The community is open to every engineer, not only Nanda’s students.</p>
-<div class="nums"><div class="box"><b>20</b><span>years teaching</span></div><div class="box"><b class="cnt" data-to="2000" data-suf="+">2,000+</b><span>former students</span></div><div class="box"><b>2</b><span>centres: Mulund West and Thane West</span></div></div></div></li>
-<li><span class="q">When and where</span><div class="box rv"><h3>All year, online and in person</h3><p>A free online seminar. A WhatsApp channel any time. Meetups in Mulund West and Thane West.</p></div></li>
-<li><span class="q">How</span><div class="box rv"><h3>Join in 30 seconds, free</h3><p>Add your WhatsApp number. No card, no long form. Pay only if you later want a senior to guide you.</p><p style="margin-top:14px"><a class="btn b" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></p></div></li>
-</ol>
+<section class="whyN" id="why" aria-labelledby="stH"><div class="wrap">
+<div class="shead"><h2 id="stH">Why join <em>Top Engineers Club</em>?</h2><p>Find your rank. See the problem. See how the network helps.</p></div>
+<div class="wgrid" id="wgrid"></div>
+<div class="jn"><a class="btn b big" href="login.html?explorer=1">Join our network for free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>
 </div></section>
 
-<section class="freeS" id="free" aria-labelledby="frH"><div class="wrap">
-<div><span class="tag" style="background:#fff;color:#16181F">Free for every engineer</span><h2 id="frH" style="margin-top:14px">Join free. Here’s what you get.</h2><p class="lead2">No card. No end date. Joining costs ₹0.</p></div>
-<div class="fr3">
-<article class="box rv"><span class="ico2" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#briefcase"/></svg></span><h3>Job portal</h3><p>See every opening that members share, matched to your rank. Apply with one tap.</p><ul class="sm12" style="grid-template-columns:minmax(0,1fr)"><li><b style="width:auto">Graduate Engineer Trainee</b> · Thane</li><li><b style="width:auto">Data Analyst Intern</b> · Pune</li><li><b style="width:auto">Senior Data Analyst</b> · Mumbai</li></ul><p style="font-size:13px">Example openings.</p></article>
-<article class="box rv"><span class="ico2" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#calendar"/></svg></span><h3>A free online seminar</h3><p>Learn from seniors in industry, and meet people who can open doors.</p><ul class="sm12" id="sm12"></ul><p style="font-size:13px" id="smNote"></p></article>
-<article class="box rv"><span class="ico2" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#chat"/></svg></span><h3>WhatsApp channel</h3><p>Job alerts, seminar links and career tips, straight on your phone.</p><ul class="sm12" style="grid-template-columns:minmax(0,1fr)"><li>New job openings as they are shared</li><li>Seminar link the day before</li><li>Short career tips from seniors</li></ul><p style="margin-top:auto"><a class="btn" href="https://wa.me/917666555854?text=Hi%2C%20please%20add%20me%20to%20the%20Top%20Engineers%20Club%20WhatsApp%20channel." target="_blank" rel="noopener">Ask to join the channel</a></p></article>
+<section class="freeN" id="free" aria-labelledby="frH"><div class="wrap">
+<div class="shead"><h2 id="frH">Free for every <em>engineer</em></h2><p>Four things you get the day you join. All free.</p></div>
+<div class="fcards">
+<article class="fc"><div class="pv" aria-hidden="true"><div class="nt"><span class="nb"><svg class="i"><use href="assets/icons.svg#bell"/></svg></span><div><b>New job for you</b><small>Apply with one link</small></div><span class="ab">Apply →</span></div><div class="nt f1"><span class="nb"></span><div><i class="bar w70"></i><i class="bar w40"></i></div></div><div class="nt f2"><span class="nb"></span><div><i class="bar w60"></i><i class="bar w30"></i></div></div></div>
+<div class="tx"><span class="pill">FREE</span><h3>Job alert portal</h3><p>See new engineering jobs and get alerts. Apply with one link.</p></div></article>
+<article class="fc"><div class="pv" aria-hidden="true"><div class="bub in"><small>Top Engineers Club</small>A senior shared a new opening</div><div class="bub in">New seminar topic is out</div><div class="bub out">Thanks, I applied!</div></div>
+<div class="tx"><span class="pill">FREE</span><h3>Community WhatsApp channel</h3><p>Stay updated on jobs, skills and the market, shared by the club.</p></div></article>
+<article class="fc"><div class="pv" aria-hidden="true"><div class="crs"><small>COURSE</small><b>Skills companies ask for</b><div class="trk"><i></i></div><div class="ls"><span class="d"><svg class="i" style="width:12px;height:12px;stroke:#fff"><use href="assets/icons.svg#check"/></svg></span><i class="bar w60"></i></div><div class="ls"><span></span><i class="bar w50"></i></div><div class="ls"><span></span><i class="bar w70"></i></div></div></div>
+<div class="tx"><span class="pill">FREE</span><h3>Industry standard course</h3><p>Learn the skills companies ask for, at your own speed.</p></div></article>
+<article class="fc"><div class="pv" aria-hidden="true"><div class="vid"><span class="live">LIVE ONLINE</span><span class="pl"><svg class="i" style="width:22px;height:22px;fill:#16181F"><use href="assets/icons.svg#play"/></svg></span></div><div class="fr"><span id="semFaces"></span><small>Ask your questions</small></div></div>
+<div class="tx"><span class="pill">FREE</span><h3>Online seminar</h3><p>Learn from seniors and experts, live online. Ask your questions.</p></div></article>
 </div>
-<div class="fcta"><a class="btn y" href="login.html?explorer=1">Join free in 30 seconds <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><span class="mute">AI career tools will be free too, when they launch.</span></div>
+<div class="jn"><a class="btn b big" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>
 </div></section>
 
 <section class="sec ev fit" id="events"><div class="wrap">
@@ -559,31 +500,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* animated hero network */
-const svg=$('net'),NS='http://www.w3.org/2000/svg';
-const tiers=[{y:125,c:'#FF6B4A',n:2,w:180},{y:250,c:'#FFC233',n:3,w:290},{y:375,c:'#B9A8FF',n:4,w:390},{y:495,c:'#35C78E',n:5,w:480}];
-const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const gL=el('g',{}),gB=el('g',{}),gS=el('g',{}),gN=el('g',{});
-tiers.forEach((t,i)=>{gB.appendChild(el('rect',{x:300-t.w/2,y:t.y-34,width:t.w,height:68,rx:34,fill:'rgba(255,255,255,.12)',stroke:'rgba(255,255,255,.35)','stroke-width':2,'stroke-dasharray':'6 8'}));
-  const lab=el('text',{x:300-t.w/2+22,y:t.y-42,fill:'#fff','font-family':'Space Grotesk,sans-serif','font-weight':700,'font-size':15});lab.textContent='Rank '+(i+1);gB.appendChild(lab)});
-const skins=['#7A4E2A','#3B2A1E','#A8693A','#5A3A24','#8C5A34'];
-const N=[];tiers.forEach((t,i)=>{for(let j=0;j<t.n;j++){const x=300+(j-(t.n-1)/2)*(t.w/(t.n+.2));const g=el('g',{});
-  g.appendChild(el('circle',{r:22,fill:t.c,stroke:'#16181F','stroke-width':3}));g.appendChild(el('circle',{r:8,cy:-4,fill:skins[(i+j)%5]}));g.appendChild(el('path',{d:'M-11 13a11 9 0 0 1 22 0z',fill:'#16181F'}));
-  gN.appendChild(g);N.push({lv:i,x,y:t.y,g,ph:Math.random()*6})}});
-/* each member links up to the nearest senior one rank above: one clear line each */
-const links=[];N.forEach(a=>{if(!a.lv)return;let b=null;N.forEach(c=>{if(c.lv===a.lv-1&&(!b||Math.abs(c.x-a.x)<Math.abs(b.x-a.x)))b=c});const l=el('line',{stroke:'rgba(255,255,255,.55)','stroke-width':3,'stroke-linecap':'round'});gL.appendChild(l);links.push({a,b,l})});
-svg.append(gB,gL,gS,gN);
-const sparks=[];for(let i=0;i<5;i++){const c=el('circle',{r:6,fill:'#fff',stroke:'#16181F','stroke-width':2});gS.appendChild(c);sparks.push({c,k:(i*5)%links.length,t:i/5,up:i%2===0})}
-const frame=ms=>{const t=ms/1000;
-  N.forEach(n=>{n.cx=n.x+Math.sin(t*.8+n.ph)*6;n.cy=n.y+Math.cos(t*1.1+n.ph)*5;n.g.setAttribute('transform','translate('+n.cx.toFixed(1)+' '+n.cy.toFixed(1)+')')});
-  links.forEach(L=>{L.l.setAttribute('x1',L.a.cx);L.l.setAttribute('y1',L.a.cy);L.l.setAttribute('x2',L.b.cx);L.l.setAttribute('y2',L.b.cy)});
-  sparks.forEach((s,i)=>{const L=links[(s.k+Math.floor(t/2.4+i*.37))%links.length];const p=((t/2.4+s.t)%1);const q=s.up?p:1-p;
-    s.c.setAttribute('cx',(L.a.cx+(L.b.cx-L.a.cx)*q).toFixed(1));s.c.setAttribute('cy',(L.a.cy+(L.b.cy-L.a.cy)*q).toFixed(1));s.c.setAttribute('opacity',Math.sin(p*Math.PI).toFixed(2))});
-  if(!RM&&heroOn)requestAnimationFrame(frame)};
-/* pause the network drawing when the hero is scrolled away */
-let heroOn=true;new IntersectionObserver(es=>{const was=heroOn;heroOn=es[0].isIntersecting;if(heroOn&&!was&&!RM)requestAnimationFrame(frame)}).observe(svg);
-requestAnimationFrame(frame);
-
 /* stick figures joining hands across the staircase */
 const stairs=$('stairs'),sk=$('sticks');
 const stairUp=()=>{const cs=[...stairs.querySelectorAll('.step')];cs.forEach(c=>c.style.minHeight=innerWidth<=900?'':'0px');if(innerWidth<=900)return;
@@ -685,8 +601,6 @@ const pickWho=()=>{};
 /* a friend's referral link (?ref=CODE) is kept and used at billing */
 {const r=incomingRef();if(r){const e=$('refOn');e.hidden=false;e.textContent='Friend’s code '+r+' saved. You get '+rupee(CLUB.REF_DISCOUNT)+' off when you pick a paid plan.'}}
 ['inm','iwhy'].forEach(id=>$(id).addEventListener('input',()=>{$('e-'+id).textContent=''}));
-/* free seminar: example topics, no dates promised */
-$('sm12').innerHTML=TEC_SEMINARS.slice(0,6).map(x=>'<li>'+esc(x[1])+'</li>').join('');$('smNote').textContent=TEC_SEMINAR_NOTE;
 /* CSS animations run only in sections on screen */
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('off',!en.isIntersecting)));document.querySelectorAll('section,.hero').forEach(x=>so.observe(x))}
 }

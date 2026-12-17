@@ -26,6 +26,8 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 - `site.css`: colour rules (one colour per rank), icon style, WhatsApp help button
 - `site.js`: member ID, setup and profile progress helpers, WhatsApp help button (support number `SUPPORT_WA`)
 - `icons.svg`: the icon set used on every page
+- `faces.js`: the illustrated member faces by rank (Rank 4 student, Rank 3 working engineer, Rank 2 experienced professional, Rank 1 retired expert)
+- `home.css`, `home.js`: the home page pictures: the before-and-after hero, the four "Why join" rank cards and the seminar faces. Example art only, no member data
 - `jobs-data.js`: example jobs shared by the dashboard and the Jobs page
 - `sample-profiles.json`: demo LinkedIn answers, loaded only when a member submits a link
 - `og-image.png`: the preview picture WhatsApp and LinkedIn show for the site link
