@@ -42,6 +42,8 @@ p{margin:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .off *,.off *::before,.off *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.means{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.means li{display:inline-flex;align-items:center;gap:8px;border:2.5px solid #16181F;border-radius:999px;background:#fff;padding:7px 14px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 #16181F}
 </style>
 </head>
 <body>
@@ -66,7 +68,7 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#top"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Main" id="nav"><a href="#story">Why join</a><a href="#free">What you get</a><a href="#events">Seminars</a><a href="#plans">Plans</a><a href="#ranks">Ranks</a><a href="#faq">FAQ</a><a href="login.html" class="mlog">Member log in</a></nav>
+<nav aria-label="Main" id="nav"><a href="plans.html">Plans</a><a href="login.html" class="mlog">Member log in</a></nav>
 <a class="lg" href="login.html">Log in</a>
 <a class="btn b" href="login.html?explorer=1"><span class="long">Join free</span><span class="short">Join</span></a>
 <button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
@@ -111,9 +113,9 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 <div>
 <span class="tag">Free to join · Started by Nanda’s Engineering Classes</span>
 <h1>In the AI era, your network is your net worth.</h1>
-<p class="lead mute">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. Join a free community of verified engineers: a job portal, a free online seminar every month and a WhatsApp channel.</p>
+<p class="lead mute">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. Join a free community of verified engineers: a job portal, a free online seminar to grow your network and a WhatsApp channel to update yourself in market.</p>
+<ul class="means" aria-label="What Top Engineers Club means"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Get jobs</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Grow your network</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg>Upskill</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg>Earn side income</li></ul>
 <div class="cta"><a class="btn b" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><a class="btn" href="#story">Why join?</a></div>
-<p class="mute" style="margin-top:14px;font-size:15px">No card needed. Paid plans start at <span data-rupee="LOWEST">₹1,000</span> a year after your rank discount, with a 7-day refund.</p>
 <p class="refbar" id="refOn" hidden></p>
 </div>
 <div class="stage box" aria-label="Animation: members on four ranks, with sparks of help travelling between ranks" role="img">
@@ -360,7 +362,6 @@ label,.lb{font-size:14px;font-weight:700}
 <li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span>20 years of Nanda’s Engineering Classes</li>
 <li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span>2,000+ former students</li>
 <li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg></span>Every member verified on LinkedIn</li>
-<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>Full refund in the first 7 days</li>
 </ul></section>
 <style>
 .story{padding:clamp(40px,7vw,84px) 0}
@@ -438,17 +439,7 @@ label,.lb{font-size:14px;font-weight:700}
 <div class="box rv"><h3>Upgrade if you want</h3><p class="mute">Member: seniors, referrals and courses. Mentor: teach and earn.</p></div>
 </div>
 </div></section>
-<section class="plansS" id="plans" aria-labelledby="plH"><div class="wrap">
-<div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">Plans</span><h2 id="plH" style="margin-top:14px">Start free. Upgrade when you want more.</h2><p class="mute" style="margin-top:10px;font-size:18px;max-width:640px">Check your rank and get up to <b>₹1,000 off</b> the Member and Mentor plans. Juniors get the bigger discount.</p></div>
-<div class="wt" id="wt">
-<button type="button" data-k="4" style="background:var(--r4)" aria-pressed="false"><b>Student or fresher</b><span>Studying, or under 1 year of work</span><em>Rank 4 · ₹1,000 off</em></button>
-<button type="button" data-k="3" style="background:var(--r3)" aria-pressed="false"><b>Early in my career</b><span>1 to 4 years of work</span><em>Rank 3 · ₹750 off</em></button>
-<button type="button" data-k="2" style="background:var(--r2)" aria-pressed="false"><b>Experienced engineer</b><span>5 or more years of work</span><em>Rank 2 · ₹500 off</em></button>
-<button type="button" data-k="1" style="background:var(--r1)" aria-pressed="false"><b>Expert or consultant</b><span>Industry expert, business owner</span><em>Rank 1 · ₹250 off</em></button>
-</div>
-<div class="pl3" id="pl3"></div>
-<p><a class="btn" href="plans.html">Compare plans and billing <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a> <span class="mute" style="margin-left:8px;font-size:15px">Full refund in the first 7 days.</span></p>
-</div></section>
+
 
 <section class="sec find" id="find"><div class="wrap">
 <div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">5-second quiz</span><h2>Not sure of your rank? <span class="hl">Find out.</span></h2><p class="mute">Answer 2 or 3 easy questions. Your rank sets your WhatsApp group and your discount on paid plans. You don’t need it to join free.</p>
@@ -493,7 +484,7 @@ label,.lb{font-size:14px;font-weight:700}
 <details open><summary>Is joining really free?</summary><p>Yes. Free members get the job portal, a free online seminar every month and the WhatsApp channel. There is no card and no end date.</p></details>
 <details><summary>Who can join?</summary><p>Any engineer: students, freshers, working engineers and experts. You don’t need to be a Nanda’s student.</p></details>
 <details><summary>Why would I pay for Member?</summary><p>Member gives you a senior to ask. You get your rank’s WhatsApp group, 4 meetups a year, introductions and job referrals, 2 free 1-to-1 sessions and 5 courses with certificates.</p></details>
-<details><summary>How much is it, and how does the rank discount work?</summary><p>Member is ₹2,000 a year and Mentor is ₹4,000 a year. Your rank takes money off: Rank 4 ₹1,000, Rank 3 ₹750, Rank 2 ₹500 and Rank 1 ₹250. So Member costs between ₹1,000 and ₹1,750.</p></details>
+<details><summary>How much do paid plans cost?</summary><p>Joining is free. The paid plans (Member and Mentor) and your rank discount are on the <a href="plans.html" style="color:var(--blue);font-weight:700">Plans page</a>.</p></details>
 <details><summary>How is my rank decided?</summary><p>By how many years you have worked, verified from your LinkedIn profile. Less than 1 year: Rank 4. 1 to 4 years: Rank 3. 5 years or more: Rank 2. Rank 1 is for industry experts and consultants. If your verified rank is different from the one you picked, we refund or collect the difference.</p></details>
 <details><summary>What is the Mentor plan?</summary><p>For Rank 3, 2 and 1, after our team approves you. Mentors can teach paid classes and give paid 1-to-1 sessions, and the money goes to their club wallet. They also get speaker slots at seminars.</p></details>
 <details><summary>Is my data safe?</summary><p>We use your details only to verify you and introduce you to members. We never sell your data. Your WhatsApp number is shared with another member only when you both agree to connect. Read our <a href="legal.html#privacy">privacy policy</a>.</p></details>
@@ -639,7 +630,7 @@ const ask=()=>{const st=steps(),i=hist.length,key=st[i];if(!key)return result();
   $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+(i?'<button type="button" class="lnk" id="qBack" style="margin-top:12px">← Back</button>':'')+'</div>'};
 const mark=()=>{};
 const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);quizRank=k;quizRankSet(k);pickWho(k);
-  $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team verifies every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#F3F0E8"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn b" href="#plans" id="goApply">See my price as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
+  $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team verifies every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#F3F0E8"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn b" href="plans.html" id="goApply">See my price as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.v){const key=steps()[hist.length];A[key]=b.dataset.v;hist.push(key);if(key==='who'){delete A.yrs;delete A.hire}if(key==='yrs')delete A.hire;ask();return}
   if(b.id==='qBack'){delete A[hist.pop()];mark(0);ask();return}
@@ -682,21 +673,14 @@ $('inf').addEventListener('submit',e=>{e.preventDefault();let ok=true;if(!$('inm
 
 /* application: name, WhatsApp and LinkedIn now; email, experience and goals come in setup after we verify you */
 let quizRank=0;
-/* Who are you: pick a rank, remembered for the Explorer page */
-const pickWho=k=>{document.querySelectorAll('#wt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));drawPl()};
-$('wt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;quizRank=k;quizRankSet(k);pickWho(k)});
+/* rank from the quiz is remembered; prices are shown only on the Plans page */
+const pickWho=()=>{};
 
 /* a friend's referral link (?ref=CODE) is kept and used at billing */
 {const r=incomingRef();if(r){const e=$('refOn');e.hidden=false;e.textContent='Friend’s code '+r+' saved. You get '+rupee(CLUB.REF_DISCOUNT)+' off when you pick a paid plan.'}}
 ['inm','iwhy'].forEach(id=>$(id).addEventListener('input',()=>{$('e-'+id).textContent=''}));
 /* free seminars, every month */
 $('sm12').innerHTML=TEC_SEMINARS.map(x=>'<li><b>'+x[0]+'</b>'+esc(x[1])+'</li>').join('');$('smNote').textContent=TEC_SEMINAR_NOTE;
-/* plan cards for the rank picked above */
-const drawPl=()=>{const k=quizRankGet(),pr=p=>{const pp=planPrice(p,k,0);if(p==='mentor'&&k&&!mentorOk(k))return'<p class="pr">'+rupee(PLANS[p].base)+' <small>a year</small></p><p class="off">Opens at Rank 3</p>';return k?'<p class="pr"><s>'+rupee(pp.base)+'</s>'+rupee(pp.base-pp.rank)+' <small>a year</small></p><p class="off">'+RANK_INFO[k][0]+' discount: '+rupee(pp.rank)+' off</p>':'<p class="pr">'+rupee(PLANS[p].base)+' <small>a year</small></p><p class="off">Up to '+rupee(1000)+' off. Pick your rank.</p>'},mOk=!k||mentorOk(k);
-  $('pl3').innerHTML='<article class="box pc"><h3>Free</h3><p class="pr">₹0 <small>always</small></p><p class="off">For every engineer</p><ul><li>Job portal: see every opening and apply</li><li>A free online seminar every month</li><li>Our WhatsApp channel</li><li>Find your rank</li><li>AI career tools when they launch</li></ul><a class="btn" href="login.html?explorer=1">Join free</a></article>'
-  +'<article class="box pc"><span class="badge">Most popular</span><h3>Member</h3>'+pr('member')+'<ul><li class="h">Everything in Free, plus</li><li>Your rank’s WhatsApp group</li><li>4 meetups a year</li><li>Introductions and job referrals</li><li>2 free 1-to-1 sessions with a senior</li><li>5 courses with certificates</li><li>Referral code and club wallet</li></ul><a class="btn b" href="plans.html?plan=member">See Member plan</a></article>'
-  +'<article class="box pc"><h3>Mentor</h3>'+pr('mentor')+'<ul><li class="h">Everything in Member, plus</li><li>Mentor badge and mentor list</li><li>Teach paid classes and 1-to-1 sessions, earnings to your wallet</li><li>Speaker slots at seminars</li><li>For Rank 3, 2 and 1, after approval</li></ul>'+(mOk?'<a class="btn y" href="plans.html?plan=mentor">See Mentor plan</a>':'<button class="btn y" disabled style="opacity:.55;cursor:not-allowed">For Rank 3, 2 and 1</button>')+'</article>'};
-if(quizRankGet())pickWho(quizRankGet());else drawPl();
 /* CSS animations run only in sections on screen */
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('off',!en.isIntersecting)));document.querySelectorAll('section,.hero').forEach(x=>so.observe(x))}
 }
