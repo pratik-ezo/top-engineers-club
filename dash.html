@@ -380,7 +380,9 @@ const CLASSES={1:[['Masterclass: leading a plant team','10 Jan · Online','12 se
 
 let r=+new URLSearchParams(location.search).get('rank');
 if(!(r>=1&&r<=4)){try{r=+localStorage.getItem('tec-rank')}catch(e){}}
-if(!(r>=1&&r<=4))r=3;
+const FREE=isFree();
+if(FREE){const qr=quizRankGet();if(qr)r=qr}
+if(!(r>=1&&r<=4))r=FREE?4:3;
 try{localStorage.setItem('tec-rank',r)}catch(e){}
 const me=ME[r],up=r-1,down=r+1;
 /* member ID: 9 letters and numbers, made once at first log in.
@@ -400,6 +402,7 @@ document.getElementById('okX').addEventListener('click',()=>okD.close());
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
 const avatar=(ini,col)=>'<span class="av" style="background:'+col+'">'+esc(ini)+'</span>';
 
+if(FREE){const ex=exGet();if(ex&&ex.name){me.name=ex.name;me.ini=ex.name[0].toUpperCase()}}
 /* header + welcome */
 $('hAv').textContent=me.ini;$('avBtn').style.background=COL[r];
 if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent='';$('hAv').appendChild(im)}
@@ -426,6 +429,7 @@ const START=isMe&&pfAll.profile&&pfAll.profile.club&&pfAll.profile.club.approved
 const nx=new Date(START);nx.setFullYear(nx.getFullYear()+1);
 $('renew').textContent='Renews on '+nx.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'. We’ll remind you on WhatsApp.';
 $('grpT').textContent='Your Rank '+r+' WhatsApp group';
+if(FREE){document.querySelector('.status').innerHTML='<span class="dot"></span>Free plan';$('renew').textContent='Upgrade for ₹1,000 to unlock member features.'}
 $('grpBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
 
 /* stats */

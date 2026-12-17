@@ -159,7 +159,7 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 <div id="stillIn" class="still" hidden>
 <p><b>You’re still logged in</b><br><span id="stWho"></span></p>
 <p class="hint" id="stLeft" style="margin-top:4px"></p>
-<div class="row" style="margin-top:12px"><a class="btn" id="stGo" href="explorer.html">Continue →</a><button type="button" class="lnk" id="stOut">Log in as someone else</button></div>
+<div class="row" style="margin-top:12px"><a class="btn" id="stGo" href="onboarding.html">Continue →</a><button type="button" class="lnk" id="stOut">Log in as someone else</button></div>
 </div>
 <div id="forms">
 <div id="gBox"><button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Google</button><p class="or2"><span>or</span></p></div>
@@ -230,15 +230,15 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 <p style="margin-top:12px"><a class="btn" href="admin.html">Open admin panel</a></p>
 <div id="sampleBox" hidden><p class="or">PREVIEW AS A SAMPLE MEMBER</p>
 <div class="demo">
-<a href="explorer.html?rank=4#setup" style="background:var(--r4)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
-<a href="explorer.html?rank=3#setup" style="background:var(--r3)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
-<a href="explorer.html?rank=2#setup" style="background:var(--r2)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
-<a href="explorer.html?rank=1#setup" style="background:var(--r1)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
+<a href="onboarding.html?rank=4#setup" style="background:var(--r4)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
+<a href="onboarding.html?rank=3#setup" style="background:var(--r3)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
+<a href="onboarding.html?rank=2#setup" style="background:var(--r2)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
+<a href="onboarding.html?rank=1#setup" style="background:var(--r1)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
 </div>
 <p class="or" style="margin-top:16px">PREVIEW AS A FREE (UNPAID) MEMBER</p>
 <div class="demo">
-<a href="explorer.html#home" data-free="4" style="background:var(--r4)"><b>Free · Rank 4</b><span>Rohan · not paid yet</span></a>
-<a href="explorer.html#home" data-free="2" style="background:var(--r2)"><b>Free · Rank 2</b><span>Anita · not paid yet</span></a>
+<a href="onboarding.html#home" data-free="4" style="background:var(--r4)"><b>Free · Rank 4</b><span>Rohan · not paid yet</span></a>
+<a href="onboarding.html#home" data-free="2" style="background:var(--r2)"><b>Free · Rank 2</b><span>Anita · not paid yet</span></a>
 </div></div>
 <p class="hint"><button type="button" class="lnk" id="teamEnd">End team access on this device</button></p>
 </div>
@@ -266,11 +266,11 @@ const say=(el,t)=>{el.style.display=t?'block':'none';el.textContent=t||''};
 document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',e=>{const k=new URL(x.href).searchParams.get('rank');memberId(k);
   if(setupDone(k)&&profilePct(k)===100){e.preventDefault();location.href=dashFor(k)}}));
 /* where a logged-in member goes: dashboard (all set), setup (paid), or their free Explorer page */
-const dest=()=>{const ready=setupDone('me');return ready?dashFor('me'):hasPaid('me')?'explorer.html#setup':'explorer.html'};
+const dest=()=>{const ready=setupDone('me');return ready?dashFor('me'):hasPaid('me')?'onboarding.html#setup':'onboarding.html'};
 const prettyLogin=v=>{const d=phoneOf(v);return d?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v)};
 /* LinkedIn is asked once, right after login, unless we already have it */
 const needLi=()=>{if(liGet()&&liGet().url)return false;try{const pf=JSON.parse(localStorage.getItem('tec-profile-me'));if(pf&&pf.profile&&pf.profile.linkedinUrl)return false}catch(e){}return !(setupDone('me')&&profilePct('me')===100)};
-let goTo='explorer.html';
+let goTo='onboarding.html';
 const showLi=()=>{$('forms').hidden=true;$('stillIn').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=true;$('liStep').hidden=false;
   $('tg').textContent='Step 2 of 2';$('lh').textContent='Connect LinkedIn';
   $('ls').textContent='Last step. 20 seconds.';document.title='Connect LinkedIn · Top Engineers Club';$('liIn').focus()};
@@ -367,7 +367,7 @@ document.querySelectorAll('[data-free]').forEach(a=>a.addEventListener('click',e
   switchMe(id);try{localStorage.setItem('tec-login-id',JSON.stringify(id));localStorage.setItem('tec-login-via','code');
    localStorage.removeItem('tec-onboard');localStorage.setItem('tec-quiz-rank',r);
    exSave({name:nm,phone:id,since:new Date().toISOString().slice(0,10)});liSave({url:'https://www.linkedin.com/in/sample-'+nm.toLowerCase(),at:new Date().toISOString().slice(0,10)})}catch(x){}
-  loginStamp();location.href='explorer.html#home'}));
+  loginStamp();location.href='onboarding.html#home'}));
 $('teamEnd').addEventListener('click',()=>{try{localStorage.removeItem('tec-demo')}catch(x){}teamView();$('pass').value='';$('pass').focus()});
 teamView();
 /* a sample page opened without team access comes here with ?team=1 */

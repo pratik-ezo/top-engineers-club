@@ -19,7 +19,7 @@ const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-
   return Math.round(c.filter(Boolean).length/c.length*100)};
 const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
 const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&(st.paid||st.rankDone))}catch(e){return false}};
-const dashFor=acct=>'explorer.html'+(acct==='me'?'':'?rank='+acct)+'#home';
+const dashFor=acct=>'onboarding.html'+(acct==='me'?'':'?rank='+acct)+'#home';
 /* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
    switching login puts the previous member's data aside and brings back the new member's data. */
 const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req','tec-li'];
@@ -116,8 +116,7 @@ g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on'
 });
 
 /* ---------- member pages are only for people who have joined ----------
-   dashboard, jobs and courses: logged in AND paid AND setup done.
-     not logged in -> login page; free (not paid) -> Explorer page; paid but setup not done -> setup.
+   dashboard, jobs, courses and setup: logged in. Free and paid members see the same pages.
    onboarding (setup): logged in (they pay there).
    ?rank=N sample members: only for the club team, after the team passcode on the login page.
    Real site: the server checks this before sending the page. */
@@ -126,10 +125,17 @@ const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('r
   const go=u=>{document.documentElement.style.visibility='hidden';location.replace(u)};
   if(sample){if(!demoOn())go('login.html?team=1');return}
   if(!loginGet()){go('login.html');return}
+  /* free and paid members see the same pages; only some buttons are for paid members (see MEMBER_ONLY) */
   if(page==='setup')return;
-  if(!hasPaid('me')){go('explorer.html');return}
-  if(!setupDone('me')){go('explorer.html#setup');return}
   if(!q.get('me'))go(page+'.html?me=1'+(page==='dash'?'#home':''))};
+/* ---------- member-only buttons ----------
+   A free member who clicks one of these sees the "Upgrade for ₹1,000" popup (shown by onboarding.html).
+   Change this list to decide what is for members. Add data-member to any button to lock it too. */
+const UPGRADE_PRICE=1000;
+const MEMBER_ONLY='[data-member],#grpBtn,#bookBtn,#offerBtn,#wOut,#rsvp,#wSpend,#coursesShort,#mSend,#mLog,#shareLink';
+const isFree=()=>{const q=new URLSearchParams(location.search),r=+q.get('rank');return !(!q.get('me')&&r>=1&&r<=4)&&!hasPaid('me')};
+try{if(self!==top&&/\/(dash|jobs|courses)\.html$/.test(location.pathname)&&isFree()){
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(MEMBER_ONLY);if(!t)return;e.preventDefault();e.stopImmediatePropagation();parent.postMessage({tecUpgrade:1},'*')},true)}}catch(e){}
 
-/* when a page is shown inside the member page (explorer.html), hide its own header */
+/* when a page is shown inside the member page (onboarding.html), hide its own header */
 try{if(self!==top){const st=document.createElement('style');st.textContent='body>header,header.top,body>.top,body>footer,.back{display:none!important}';document.head.appendChild(st);document.documentElement.classList.add('emb')}}catch(e){}

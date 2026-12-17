@@ -144,18 +144,18 @@ if(!ref&&incomingRef())ref=incomingRef();
 if(plan==='mentor'&&rank&&!mentorOk(rank))plan='member';
 const save=()=>pickSet({plan,rank,ref});
 const R=n=>rupee(n);
-if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashFor('me'):'explorer.html#setup'):'explorer.html'}
+if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashFor('me'):'onboarding.html#setup'):'onboarding.html'}
 const ic=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const li=(n,t)=>'<li>'+ic(n)+'<span>'+t+'</span></li>';
 /* plans: fixed yearly prices; every button goes to the free join page */
-$('goDash').href=login?'explorer.html#home':'login.html';
+$('goDash').href=login?'onboarding.html#home':'login.html';
 const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
   const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
   const price=n=>'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>';
-  const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?'explorer.html#setup':'login.html?explorer=1')+'" data-plan="'+p+'">'+label+'</a>';
+  const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?'onboarding.html#setup':'login.html?explorer=1')+'" data-plan="'+p+'">'+label+'</a>';
   $('plans').innerHTML=
    card('Free','Try the club',price(0),
-     paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="explorer.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',
+     paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="onboarding.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',
      li('briefcase','Job portal and alerts')+li('mic','Free online seminar')+li('chat','WhatsApp channel')+li('target','Find your rank')+li('sparkle','AI career tools when they launch'))
   +card('Member','A senior to guide you',price(PLANS.member.base),
      paid?'<span class="btn cur">'+(cur==='member'?'Your plan':'Included')+'</span>':go('member','blue','Get discount'),
