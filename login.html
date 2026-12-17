@@ -234,6 +234,11 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 <a href="explorer.html?rank=3#setup" style="background:var(--r3)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
 <a href="explorer.html?rank=2#setup" style="background:var(--r2)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
 <a href="explorer.html?rank=1#setup" style="background:var(--r1)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
+</div>
+<p class="or" style="margin-top:16px">PREVIEW AS A FREE (UNPAID) MEMBER</p>
+<div class="demo">
+<a href="explorer.html#home" data-free="4" style="background:var(--r4)"><b>Free · Rank 4</b><span>Rohan · not paid yet</span></a>
+<a href="explorer.html#home" data-free="2" style="background:var(--r2)"><b>Free · Rank 2</b><span>Anita · not paid yet</span></a>
 </div></div>
 <p class="hint"><button type="button" class="lnk" id="teamEnd">End team access on this device</button></p>
 </div>
@@ -357,6 +362,12 @@ $('teamBtn').addEventListener('click',()=>{$('pass').value='';say($('tmsg'),'');
 $('teamX').addEventListener('click',()=>td.close());td.addEventListener('click',e=>{if(e.target===td)td.close()});
 const teamView=()=>{const on=demoOn();$('teamIn').hidden=on;$('teamOk').hidden=!on;$('sampleBox').hidden=!on};
 $('tf').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim()==='2026'){try{localStorage.setItem('tec-demo','1')}catch(x){}teamView()}else say($('tmsg'),'Wrong passcode.')});
+document.querySelectorAll('[data-free]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  const r=a.dataset.free,id='900000000'+r,nm=r==='4'?'Rohan':'Anita';
+  switchMe(id);try{localStorage.setItem('tec-login-id',JSON.stringify(id));localStorage.setItem('tec-login-via','code');
+   localStorage.removeItem('tec-onboard');localStorage.setItem('tec-quiz-rank',r);
+   exSave({name:nm,phone:id,since:new Date().toISOString().slice(0,10)});liSave({url:'https://www.linkedin.com/in/sample-'+nm.toLowerCase(),at:new Date().toISOString().slice(0,10)})}catch(x){}
+  loginStamp();location.href='explorer.html#home'}));
 $('teamEnd').addEventListener('click',()=>{try{localStorage.removeItem('tec-demo')}catch(x){}teamView();$('pass').value='';$('pass').focus()});
 teamView();
 /* a sample page opened without team access comes here with ?team=1 */
