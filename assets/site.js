@@ -19,7 +19,7 @@ const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-
   return Math.round(c.filter(Boolean).length/c.length*100)};
 const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
 const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&(st.paid||st.rankDone))}catch(e){return false}};
-const dashFor=acct=>'onboarding.html'+(acct==='me'?'':'?rank='+acct)+'#home';
+const dashFor=acct=>'onboarding.html'+(acct==='me'?'?me=1':'?rank='+acct)+'#home';
 /* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
    switching login puts the previous member's data aside and brings back the new member's data. */
 const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req','tec-li'];
@@ -127,28 +127,23 @@ const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('r
   const go=u=>{document.documentElement.style.visibility='hidden';location.replace(u)};
   if(sample&&!demoOn()){go('login.html?team=1');return}
   if(!sample&&!loginGet()){go('login.html');return}
-  /* the dashboard and setup live inside the member page (onboarding.html); opened on their own, go there */
-  if(self===top&&(page==='dash'||page==='setup')){go('onboarding.html'+(sample?'?rank='+r:'')+'#'+(page==='setup'?'setup':(location.hash.slice(1)||'home')));return}
   if(sample)return;
   /* free and paid members see the same pages; only some buttons are for paid members (see MEMBER_ONLY) */
   if(page==='setup')return;
-  if(!q.get('me'))go(page+'.html?me=1'+(page==='dash'?'#home':''))};
+  if(!q.get('me'))go(page+'.html?me=1'+(page==='onboarding'?(location.hash||'#home'):''))};
 /* ---------- member-only buttons ----------
    A free member who clicks one of these sees the "Upgrade for ₹1,000" popup (shown by onboarding.html).
    Change this list to decide what is for members. Add data-member to any button to lock it too. */
 const UPGRADE_PRICE=1000;
 const MEMBER_ONLY='[data-member],#grpBtn,#bookBtn,#offerBtn,#wOut,#rsvp,#wSpend,#coursesShort,#mSend,#mLog,#shareLink';
 const isFree=()=>{const q=new URLSearchParams(location.search),r=+q.get('rank');return !(!q.get('me')&&r>=1&&r<=4)&&!hasPaid('me')};
-try{if(self!==top&&/\/(dash|jobs|courses)\.html$/.test(location.pathname)&&isFree()){
-  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(MEMBER_ONLY);if(!t)return;e.preventDefault();e.stopImmediatePropagation();parent.postMessage({tecUpgrade:1},'*')},true);
+try{if(/\/(onboarding|jobs|courses)\.html$/.test(location.pathname)&&isFree()){
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(MEMBER_ONLY);if(!t)return;e.preventDefault();e.stopImmediatePropagation();if(window.tecAskUpgrade)window.tecAskUpgrade()},true);
   /* a small lock after each member-only button, so free members know before they click */
   const lk="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2.5'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E\")";
   const st=document.createElement('style');st.textContent=MEMBER_ONLY.split(',').filter(s=>s!=='[data-member]').map(s=>s+'::after').join(',')+'{content:"";display:inline-block;flex:none;width:15px;height:15px;margin-left:7px;vertical-align:-2px;background:currentColor;-webkit-mask:'+lk+' center/contain no-repeat;mask:'+lk+' center/contain no-repeat}';
   document.head.appendChild(st)}}catch(e){}
 
-/* when a page is shown inside the member page (onboarding.html), hide its own header and its own
-   WhatsApp button: the member page around it already shows one, so there is always exactly one. */
-try{if(self!==top){const st=document.createElement('style');st.textContent='body>header,header.top,body>.top,body>footer,.back,.wa{display:none!important}';document.head.appendChild(st);document.documentElement.classList.add('emb')}}catch(e){}
 
 /* ---------- one top bar for every page ----------
    Put <nav class="tbar" data-cur="home|plans|legal|login|member"></nav> in a page's header.

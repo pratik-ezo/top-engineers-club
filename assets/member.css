@@ -1,0 +1,45 @@
+/* Member area menu (assets/member.js). Used by onboarding.html, setup.html, jobs.html and courses.html.
+   Laptop: a fixed menu on the left. Phone: a bar at the top with the page name and a Menu button. */
+body.mshell{padding-left:248px}
+body.mshell>header,body.mshell header.top,body.mshell>.top,body.mshell .back,body.mshell>footer{display:none!important}
+.msb{position:fixed;left:0;top:0;bottom:0;width:248px;box-sizing:border-box;z-index:40;background:#fff;border-right:2.5px solid #16181F;display:flex;flex-direction:column;padding:16px 14px;gap:8px;overflow-y:auto;color:#16181F;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ms-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#16181F;font:700 18px/1.2 'Space Grotesk',sans-serif;padding:4px 6px 12px}
+.ms-logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#16181F;flex:none}
+.ms-who{display:flex;align-items:center;gap:10px;padding:10px;border:2.5px solid #16181F;border-radius:16px;background:#F3F7FF;margin-bottom:6px}
+.ms-who b{display:block;font:700 15px 'Space Grotesk',sans-serif}.ms-who span{font-size:13px;color:#4B4F5C}
+.ms-who .ms-dot{color:#fff;font-size:16px}
+.ms-dot{width:36px;height:36px;border-radius:50%;background:#2457D6;color:#fff;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;flex:none;border:2.5px solid #16181F}
+.ms-nv{display:flex;flex-direction:column;gap:4px;position:static}
+.ms-nv a{justify-content:flex-start}
+.ms-nv a,.ms-nv button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;color:#16181F;text-decoration:none;font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:none;border:2.5px solid transparent;cursor:pointer;text-align:left;box-sizing:border-box;width:100%}
+.ms-nv a:hover,.ms-nv button:hover{background:#F3EEE2}
+.ms-nv a.on{background:#E3EBFF;border-color:#16181F;box-shadow:3px 3px 0 #16181F}
+.ms-nv a.up{background:#FFC233;border-color:#16181F}
+.ms-nv .i{width:22px;height:22px;flex:none}
+.ms-nv .out{color:#4B4F5C}
+.ms-sp{flex:1}
+.ms-top{display:none}
+/* upgrade popup for free members */
+#msUp{border:2.5px solid #16181F;border-radius:22px;box-shadow:6px 6px 0 #16181F;padding:0;width:min(400px,92vw);background:#fff;color:#16181F}
+#msUp::backdrop{background:rgba(22,24,31,.55)}
+.ms-upb{padding:26px 24px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ms-upb h2{font:700 26px 'Space Grotesk',sans-serif;margin:0}.ms-upb p{margin:0;font-size:17px;line-height:1.4}
+.ms-lk{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#FFC233;border:2.5px solid #16181F}.ms-lk .i{width:24px;height:24px}
+.ms-upl{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}.ms-upl li{display:flex;gap:8px;align-items:flex-start}.ms-upl li::before{content:"✓";font-weight:700;color:#0E8A55}
+.ms-upb .ms-go{width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2.5px solid #16181F;background:#2457D6;color:#fff;font:700 17px system-ui,sans-serif;text-decoration:none;box-shadow:4px 4px 0 #16181F;box-sizing:border-box}
+.ms-upb .ms-x{align-self:center;background:none;border:0;font:600 15px system-ui,sans-serif;color:#4B4F5C;text-decoration:underline;cursor:pointer;min-height:44px}
+@media(max-width:860px){
+ body.mshell{padding-left:0}
+ .msb{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:2.5px solid #16181F;padding:8px 12px;overflow:visible;max-height:100svh}
+ .msb.open{overflow-y:auto;box-shadow:0 10px 0 rgba(22,24,31,.12)}
+ .ms-logo{padding:0;font-size:0;flex:none}.ms-logo i{width:40px;height:40px}.ms-sp{display:none}
+ .ms-top{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+ .ms-top b{font:700 18px 'Space Grotesk',sans-serif;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ms-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2.5px solid #16181F;border-radius:999px;background:#fff;font:700 15px system-ui,sans-serif;color:#16181F;box-shadow:2px 2px 0 #16181F;cursor:pointer}
+ .ms-btn .i{width:20px;height:20px}
+ .ms-who,.msb>.ms-nv{display:none}
+ .msb.open .ms-who{display:flex;flex-basis:100%;margin:6px 0 0}
+ .msb.open>.ms-nv{display:flex;flex-basis:100%}
+ .msb.open>.ms-nv:last-child{border-top:2px dashed #CFC8B8;padding-top:8px;margin-bottom:6px}
+ .ms-nv a,.ms-nv button{min-height:48px}
+}
