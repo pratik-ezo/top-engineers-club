@@ -323,6 +323,8 @@ details p{padding-bottom:20px;color:var(--mute)}
 <details><summary>How is my rank decided?</summary><p>By how many years you have worked, verified from your LinkedIn profile. Less than 1 year: Rank 4. 1 to 4 years: Rank 3. 5 years or more: Rank 2. Rank 1 is for industry experts and consultants.</p></details>
 <details><summary>How do I connect with a senior?</summary><p>Pick a member one rank above you and ask to connect. If they say yes, we connect you on WhatsApp or a call.</p></details>
 <details><summary>Can I earn as a member?</summary><p>Yes. From Rank 3 up, you can teach paid classes to juniors. You can also get your company’s referral bonus when someone you refer gets hired.</p></details>
+<details><summary>Is my data safe?</summary><p>We use your details only to verify you and introduce you to members. We never sell your data. Your WhatsApp number is shared with another member only when you both agree to connect.</p></details>
+<details><summary>Can I get a refund?</summary><p>Yes. If you change your mind within 7 days of paying, we refund the full ₹1,000. Just message us on WhatsApp.</p></details>
 </div>
 </div></section>
 
@@ -336,8 +338,8 @@ details p{padding-bottom:20px;color:var(--mute)}
 .hand{font:700 36px/1.1 Caveat,cursive;color:#fff;margin-top:26px}
 .fm{background:#fff;color:#16181F;padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:560px){.fm{grid-template-columns:minmax(0,1fr)}}
-.f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
-label,.lb{font-size:14px;font-weight:700}.my{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f{display:flex;flex-direction:column;gap:6px}.f.w,.fm .w{grid-column:1/-1}.fmh{font-weight:600;font-size:15px}.opt{font-weight:400;color:var(--mute)}.qr{font-size:15px;background:var(--blue-soft);border:2px dashed #16181F;border-radius:12px;padding:8px 12px}
+label,.lb{font-size:14px;font-weight:700}
 .fm input,.fm select,.dlg input,.dlg textarea{font:16px Inter,sans-serif;min-height:50px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
 .dlg textarea{padding:10px 14px;min-height:90px;resize:vertical}
 .err{color:#C0261B;font-size:14px;font-weight:600;min-height:1em}
@@ -349,13 +351,11 @@ label,.lb{font-size:14px;font-weight:700}.my{display:grid;grid-template-columns:
 <div class="box fee"><p class="amt">₹1,000 <span>a year</span></p><p class="pm">That’s about ₹83 a month, the same for every rank. You get:</p><ul class="incl"><li>4 meetups a year</li><li>2 free 1-to-1 sessions with a senior</li><li>5 courses with certificates</li><li>Your rank’s WhatsApp group</li><li>Introductions and job referrals</li></ul><p class="pm">Advanced courses are ₹500 each.</p></div>
 <p class="hand">Your network is your net worth.</p></div>
 <form class="box fm" id="jf" novalidate>
+<p class="fmh w">Three things now. The rest comes after we verify you.</p>
 <div class="f w"><label for="nm">Full name</label><input id="nm" autocomplete="name"><span class="err" id="e-nm"></span></div>
-<div class="f"><label for="ph">WhatsApp number</label><input id="ph" type="tel" inputmode="tel" placeholder="+91" autocomplete="tel"><span class="err" id="e-ph"></span></div>
-<div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><span class="err" id="e-em"></span></div>
-<div class="f"><label for="st">Where are you now?</label><select id="st"><option value="study">Student or fresher</option><option value="work" selected>Working engineer</option><option value="exp">Industry expert or consultant</option></select></div>
-<div class="f" id="fjRow"><span class="lb" id="fjL">When did your first full-time job start?</span><div class="my"><select id="fj" aria-labelledby="fjL" aria-label="Month"><option value="">Month</option><option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option><option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option><option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select><select id="fjY" aria-label="Year"><option value="">Year</option></select></div><span class="err" id="e-fj"></span></div>
-<div class="f"><label for="li">LinkedIn profile link</label><input id="li" type="url" placeholder="linkedin.com/in/your-name"><span class="err" id="e-li"></span></div>
-<div class="f"><label for="goal">What do you need most?</label><select id="goal"><option>A senior to guide me</option><option>A job referral</option><option>Help with a certification</option><option>To teach and earn</option><option>To hire engineers</option></select></div>
+<div class="f w"><label for="ph">WhatsApp number</label><input id="ph" type="tel" inputmode="tel" placeholder="+91" autocomplete="tel"><span class="err" id="e-ph"></span></div>
+<div class="f w"><label for="li">LinkedIn profile link <span class="opt">(students can skip)</span></label><input id="li" type="url" placeholder="linkedin.com/in/your-name"><span class="err" id="e-li"></span></div>
+<p class="qr w" id="qr" hidden></p>
 <div class="f w"><button class="btn b" type="submit">Submit my application <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button></div>
 <div class="done" id="done" role="status"></div>
 </form>
@@ -493,13 +493,13 @@ const firstOf=(g,k)=>({mentor:k===1?'Join a meeting with other Rank 1 experts.':
 const ask=()=>{const st=steps(),i=hist.length,key=st[i];if(!key)return result();const q=Q[key];
   $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+(i?'<button type="button" class="lnk" id="qBack" style="margin-top:12px">← Back</button>':'')+'</div>'};
 const mark=()=>{};
-const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);
+const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);quizRank=k;
   $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team verifies every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#F3F0E8"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn b" href="#apply" id="goApply">Apply as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.v){const key=steps()[hist.length];A[key]=b.dataset.v;hist.push(key);if(key==='who'){delete A.yrs;delete A.hire}if(key==='yrs')delete A.hire;ask();return}
   if(b.id==='qBack'){delete A[hist.pop()];mark(0);ask();return}
   if(b.id==='qAgain'){A={};hist=[];mark(0);ask();return}
-  if(b.id==='goApply'){$('st').value=pickedSt;$('st').dispatchEvent(new Event('change'))}});
+  if(b.id==='goApply'){const q=$('qr');q.hidden=false;q.textContent='Your quiz result: Rank '+quizRank+'. We confirm it from your LinkedIn.'}});
 ask();
 
 /* members */
@@ -534,20 +534,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-intro]');i
 $('dlgX').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('inf').addEventListener('submit',e=>{e.preventDefault();let ok=true;if(!$('inm').value.trim()){$('e-inm').textContent='Enter your name';ok=false}if($('iwhy').value.trim().length<10){$('e-iwhy').textContent='Tell them a little more';ok=false}if(!ok)return;const p=$('inDone');p.style.display='block';p.textContent='Requests open when the club launches. Then the member gets your request, and if they say yes, we connect you.'});
 
-/* application */
-const lvl=(m,y)=>m==='exp'?1:m==='study'?4:y<1?4:y<5?3:2;
-{const y=new Date().getFullYear();$('fjY').insertAdjacentHTML('beforeend',Array.from({length:45},(_,i)=>'<option>'+(y-i)+'</option>').join(''));$('fjY').addEventListener('input',()=>{$('e-fj').textContent=''})}
-const fjVal=()=>$('fj').value&&$('fjY').value?$('fjY').value+'-'+$('fj').value:'';
-const st=$('st');const syncFj=()=>{$('fjRow').style.display=st.value==='work'?'flex':'none'};st.addEventListener('change',syncFj);syncFj();
-['nm','ph','em','fj','li','inm','iwhy'].forEach(id=>$(id).addEventListener('input',()=>{$('e-'+id).textContent=''}));
+/* application: name, WhatsApp and LinkedIn now; email, experience and goals come in setup after we verify you */
+let quizRank=0;
+['nm','ph','li','inm','iwhy'].forEach(id=>$(id).addEventListener('input',()=>{$('e-'+id).textContent=''}));
 $('jf').addEventListener('submit',ev=>{ev.preventDefault();let ok=true;const bad=(id,m)=>{$('e-'+id).textContent=m;ok=false};
   if(!$('nm').value.trim())bad('nm','Enter your name');
-  if($('ph').value.replace(/\D/g,'').length<10)bad('ph','Enter a 10-digit WhatsApp number');
-  if(!/^\S+@\S+\.\S+$/.test($('em').value))bad('em','Enter a valid email');
-  let y=0;if(st.value==='work'){if(!fjVal())bad('fj','Pick the month and year your first full-time job started');else{const[yy,mm]=fjVal().split('-').map(Number);const n=new Date();y=(n.getFullYear()-yy)+(n.getMonth()+1-mm)/12;if(y<0)bad('fj','That date is in the future')}}
-  if(st.value!=='study'&&!/linkedin\.com\//i.test($('li').value))bad('li','Add your LinkedIn profile link');
-  if(!ok)return;const k=lvl(st.value,y),l=LV[k],nm=esc($('nm').value.trim().split(' ')[0]);
-  const b=$('done');b.style.display='block';b.innerHTML='<b>'+nm+', you’d apply for '+l.n+' · '+l.d+'</b><p style="margin-top:10px;font-size:14px">Applications open soon. Your details were not sent anywhere yet.</p>'});
+  if(!/^[6-9]\d{9}$/.test($('ph').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'')))bad('ph','Enter a 10-digit Indian WhatsApp number');
+  const li=$('li').value.trim();if(li&&!/linkedin\.com\/in\//i.test(li))bad('li','Paste a link like linkedin.com/in/your-name');
+  if(!li&&quizRank&&quizRank<4)bad('li','Add your LinkedIn profile link. We use it to verify your work experience.');
+  if(!ok)return;const nm=esc($('nm').value.trim().split(' ')[0]);
+  const b=$('done');b.style.display='block';b.innerHTML='<b>Thanks, '+nm+'! Here’s what happens next:</b><ol style="margin:8px 0 0;padding-left:20px;font-size:15px;display:grid;gap:4px"><li>We verify your LinkedIn profile and give you your rank'+(quizRank?' (your quiz says Rank '+quizRank+')':'')+'.</li><li>We send the ₹1,000 payment link on WhatsApp.</li><li>After paying, you finish your profile and join your rank’s group.</li></ol><p style="margin-top:10px;font-size:14px">Applications open soon. Your details were not sent anywhere yet.</p>'});
 }
 </script>
 

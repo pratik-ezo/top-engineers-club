@@ -185,6 +185,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <button type="button" data-go="1"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Edit my profile</button>
 <button type="button" data-go="2"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#camera"/></svg> Photo, rank and preferences</button>
 <a href="dashboard.html" id="mDash"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> My dashboard</a>
+<button type="button" id="mOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button>
 <a href="login.html">↩️ Log out</a>
 </div></div>
 </div></div>
@@ -820,6 +821,8 @@ const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-
 const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
 if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
 g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
+
+{const o=document.getElementById('mOut');if(o)o.addEventListener('click',()=>{try{localStorage.removeItem('tec-login-id')}catch(e){}location.href='login.html'})}
 </script>
 </body>
 </html>

@@ -33,6 +33,9 @@ main{padding:28px 0 90px}
 .tag{display:inline-block;font:700 13px Inter,sans-serif;border:2px solid #16181F;border-radius:999px;padding:3px 12px;background:#16181F;color:#fff}
 .filters{margin-top:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ftog{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 15px Inter,sans-serif;color:#16181F;cursor:pointer}
+.ftog .fn:not(:empty){background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
+@media(max-width:700px){.frow #q{flex:1 1 0}.ftog{display:inline-flex}.filters:not(.open) .mf{display:none}}
 .frow input[type=search],.frow select{font:15px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F}
 .frow input[type=search]{flex:1;min-width:220px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -97,6 +100,10 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
    Main buttons are blue, secondary buttons white; decoration uses blue, white and ink. */
 :root{--r1:#FF6B4A;--r2:#FFC233;--r3:#B9A8FF;--r4:#35C78E;--blue-soft:#E3EBFF;--soft:#EEF2FF;--done:#ECE8DF}
 .i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.okdlg{width:min(460px,92vw)}.okin{padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.okic{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;border:2.5px solid #16181F}
+.okin h2{font-size:26px}.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.claimok{display:flex;gap:10px;align-items:center;background:var(--blue-soft);border:2px solid #16181F;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
 </style>
 </head>
 <body>
@@ -111,18 +118,20 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 <button type="button" class="btn b" id="shareBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share a job</button>
 </div>
 
-<section class="box filters" aria-label="Filter jobs">
+<section class="box filters" id="filters" aria-label="Filter jobs">
 <div class="frow"><input type="search" id="q" placeholder="Search job title, company or skill" aria-label="Search jobs">
-<select id="fType" aria-label="Job type"><option value="">All job types</option><option>Full-time</option><option>Internship</option><option>Contract</option><option>Part-time</option></select>
-<select id="fLoc" aria-label="Location"><option value="">All locations</option></select>
-<label class="tog"><input type="checkbox" id="fRef"> With referral only</label></div>
-<div class="chips" role="group" aria-label="For rank" id="fRank"><span class="lab">For:</span></div>
+<button type="button" class="ftog" id="fTog" aria-expanded="false" aria-controls="fType fLoc fRef fRank"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg> Filters <span class="fn" id="fN"></span></button>
+<select id="fType" class="mf" aria-label="Job type"><option value="">All job types</option><option>Full-time</option><option>Internship</option><option>Contract</option><option>Part-time</option></select>
+<select id="fLoc" class="mf" aria-label="Location"><option value="">All locations</option></select>
+<label class="tog mf"><input type="checkbox" id="fRef"> With referral only</label></div>
+<div class="chips mf" role="group" aria-label="For rank" id="fRank"><span class="lab">For:</span></div>
 </section>
 <p class="count" id="count" aria-live="polite"></p>
 <div class="grid" id="list"></div>
 <p style="font-size:13px;color:var(--mute);text-align:center;margin-top:28px">Demo: these jobs are examples. Jobs you share in this browser are marked “shared by you”.</p>
 </div></main>
 
+<dialog id="okD" aria-labelledby="okT" class="okdlg"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><h2 id="okT"></h2><p id="okM"></p><ul id="okL"></ul><button type="button" class="btn b" id="okX">Done</button></div></dialog>
 <dialog id="share" aria-labelledby="sT"><div class="dlg">
 <button type="button" class="x" id="sX" aria-label="Close">×</button>
 <h2 id="sT" style="font-size:24px">Share a job</h2>
@@ -158,6 +167,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const okD=document.getElementById('okD');
+const done=(t,m,list)=>{document.getElementById('okT').textContent=t;document.getElementById('okM').textContent=m;document.getElementById('okL').innerHTML=(list||[]).map(x=>'<li>'+x+'</li>').join('');try{okD.showModal()}catch(e){okD.setAttribute('open','')}document.getElementById('okX').focus()};
+document.getElementById('okX').addEventListener('click',()=>okD.close());
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800)};
 const COL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 
@@ -189,6 +201,7 @@ const fillLocs=()=>{const v=$('fLoc').value;$('fLoc').innerHTML='<option value="
 fillLocs();
 const since=iso=>{const d=Math.round((Date.now()-new Date(iso))/864e5);return d<=0?'today':d===1?'yesterday':d+' days ago'};
 const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('fType').value,l=$('fLoc').value,ref=$('fRef').checked;
+  {const n=(t?1:0)+(l?1:0)+(ref?1:0)+(fr?1:0);$('fN').textContent=n?String(n):'';$('fTog').setAttribute('aria-label','Filters, '+n+' on')}
   const L=all().filter(j=>(!fr||j.ranks.includes(+fr))&&(!t||j.type===t)&&(!l||j.loc===l)&&(!ref||j.ref)&&(!q||[j.title,j.company,j.desc,j.loc].join(' ').toLowerCase().includes(q)))
    .sort((a,b)=>new Date(b.at)-new Date(a.at));
   $('count').textContent=L.length+' job'+(L.length===1?'':'s')+(fr?' for Rank '+fr:' for all ranks')+(L.length?'':'. Try another filter.');
@@ -244,9 +257,11 @@ $('sf').addEventListener('submit',e=>{e.preventDefault();
     by:ME,byRank:r,acct:ACCT,at:new Date().toISOString(),link,file,desc:$('jD').value.trim()};
   if(!put('tec-jobs',[job].concat(shared()))){if(job.file&&job.file.thumb){delete job.file.thumb;put('tec-jobs',[job].concat(shared()))}}
   S.close();fillLocs();if(fr&&!ranks.includes(+fr)){fr='';$('fRank').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===''))}
-  draw();window.scrollTo({top:$('count').offsetTop-90,behavior:'smooth'});toast('Thanks! Your job is now on the board.')});
+  draw();window.scrollTo({top:$('count').offsetTop-90,behavior:'smooth'});done('Job shared','“'+job.title+'” is now on the board for '+job.ranks.map(k=>'Rank '+k).join(', ')+'.',['Members see it in Jobs for you'].concat(job.ref?['They can ask you for a referral']:[]).concat(['You can remove it any time']))});
 if(qs.get('share'))openShare();
 }
+
+{const t=document.getElementById('fTog');t.addEventListener('click',()=>{const o=document.getElementById('filters').classList.toggle('open');t.setAttribute('aria-expanded',o)})}
 </script>
 </body>
 </html>
