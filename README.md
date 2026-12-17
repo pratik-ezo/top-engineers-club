@@ -77,3 +77,11 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
 ## Legal pages
 
 `legal.html` has the privacy policy, terms of use and code of conduct (a draft for Nanda to confirm; it lists the open points).
+
+## Plans and billing (`plans.html`)
+
+- **Free** ₹0 (job portal with apply links, a free online seminar every month, WhatsApp channel, rank check). **Member** ₹2,000 a year. **Mentor** ₹4,000 a year, for Rank 3, 2 and 1 after approval.
+- **Rank discount** (`RANK_DISC` in `assets/site.js`): Rank 4 ₹1,000, Rank 3 ₹750, Rank 2 ₹500, Rank 1 ₹250. A friend's referral code takes another ₹100 off. Prices come from `planPrice(plan, rank, ref)`.
+- **Flow:** the visitor picks a rank and a plan on `plans.html` (saved as `tec-plan-pick`), joins free, then pays in `onboarding.html` step 1. The plan, amount and date are saved with the member's setup (`st.plan`, `st.paidAmt`, `st.paidOn`).
+- **Billing view:** paid members see their plan, amount, receipt and renewal date on `plans.html`, and can ask to upgrade Member to Mentor (+₹2,000).
+- Seminar topics and sample events are in `assets/events-data.js`.

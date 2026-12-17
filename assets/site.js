@@ -22,7 +22,7 @@ const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'t
 const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
 /* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
    switching login puts the previous member's data aside and brings back the new member's data. */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req'];
 const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return'';if(v.includes('@'))return'mail:'+v;const d=v.replace(/\D/g,'');return d?'wa:'+d.slice(-10):''};
 const switchMe=newLogin=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}
   const a=seedOf(old),b=seedOf(newLogin);if(a===b)return;
@@ -45,7 +45,16 @@ const signOut=()=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-l
   ME_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('tec-login-id');localStorage.removeItem('tec-login-via')}catch(e){}};
 /* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
 /* Rules, all in one place: change the numbers here */
-const CLUB={FEE:1000,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
+const CLUB={FEE:2000,MENTOR:4000,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
+/* Plans: Free is Rs 0. Member and Mentor are yearly. The rank discount is bigger for juniors (up to Rs 1,000). */
+const PLANS={member:{name:'Member',base:CLUB.FEE},mentor:{name:'Mentor',base:CLUB.MENTOR}};
+const RANK_DISC={4:1000,3:750,2:500,1:250};
+const mentorOk=r=>r>=1&&r<=3;
+/* price = plan price - rank discount - friend's code discount. rank 0 means not picked yet: no rank discount */
+const planPrice=(plan,rank,ref)=>{const base=PLANS[plan].base,rk=RANK_DISC[rank]||0,rf=ref?CLUB.REF_DISCOUNT:0;return{base,rank:rk,ref:rf,total:base-rk-rf}};
+/* the plan a visitor picked on the plans page (kept before and after login) */
+const pickGet=()=>{try{const o=JSON.parse(localStorage.getItem('tec-plan-pick'));return o&&PLANS[o.plan]?o:null}catch(e){return null}};
+const pickSet=o=>{try{localStorage.setItem('tec-plan-pick',JSON.stringify(o))}catch(e){}};
 const rupee=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 /* each member's referral code is worked out from their member ID, so it never changes */
 const refCode=acct=>'TEC'+idFrom('ref:'+memberId(acct)).slice(0,6);
@@ -75,7 +84,7 @@ const hashPw=async(pw,salt)=>{const b=await crypto.subtle.digest('SHA-256',new T
 
 /* ---------- WhatsApp help button ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
-document.querySelectorAll('[data-rupee]').forEach(e=>{e.textContent=rupee(e.dataset.rupee==='FIRST_YEAR'?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB[e.dataset.rupee])});
+document.querySelectorAll('[data-rupee]').forEach(e=>{e.textContent=rupee(e.dataset.rupee==='FIRST_YEAR'?CLUB.FEE-CLUB.REF_DISCOUNT:e.dataset.rupee==='LOWEST'?CLUB.FEE-RANK_DISC[4]:CLUB[e.dataset.rupee])});
 document.body.insertAdjacentHTML('beforeend','<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p><a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>');
 {/* support WhatsApp number (country code + number, digits only) */
 const SUPPORT_WA='917666555854';

@@ -197,7 +197,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div>
 
 <ol class="steps" aria-label="Setup steps">
-<li><button type="button" class="st" id="s0" data-go="0"><span class="n">1</span><span><b>Payment</b><small id="s0t">₹1,000 a year</small></span><span class="edit">Receipt</span></button></li>
+<li><button type="button" class="st" id="s0" data-go="0"><span class="n">1</span><span><b>Payment</b><small id="s0t">Pay for your plan</small></span><span class="edit">Receipt</span></button></li>
 <li><button type="button" class="st" id="s1" data-go="1"><span class="n">2</span><span><b>Complete profile</b><small id="s1t">From your LinkedIn</small></span><span class="edit">Edit</span></button></li>
 <li><button type="button" class="st" id="s2" data-go="2"><span class="n">3</span><span><b>Photo and rank</b><small id="s2t">Check your rank</small></span><span class="edit">Edit</span></button></li>
 <li><button type="button" class="st" id="s3" data-go="3"><span class="n">4</span><span><b>Start</b><small>Open your dashboard</small></span></button></li>
@@ -342,7 +342,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <dialog id="pay" aria-labelledby="payT"><div class="dlg">
 <button type="button" class="x" id="payX" aria-label="Close">×</button>
-<h3 id="payT" style="font-size:22px">Pay ₹1,000</h3>
+<h3 id="payT" style="font-size:22px">Pay</h3>
 <p>On the real website, this opens a secure payment page (UPI, card or net banking).</p>
 <p class="mute" style="font-size:14px">Demo website: no money is taken. Tap below to continue as if you had paid.</p>
 <button type="button" class="btn b" id="payOk">Continue as paid (demo)</button>
@@ -562,6 +562,8 @@ $('backEdit').addEventListener('click',()=>go(1));
 
 /* ---------- stepper ---------- */
 const can=k=>k===0||(k===1&&st.paid)||(k===2&&st.approved)||(k===3&&st.rankDone);
+const payCalc=()=>{if(!st.ref){const pk=pickGet();if(pk&&pk.ref&&validRef(pk.ref)&&pk.ref!==refCode(isDemo?String(demoRank):'me')){st.ref=pk.ref;save()}}
+  const pk=pickGet()||{};let plan=pk.plan||'member';const rk=isDemo?demoRank:(quizRankGet()||0);if(plan==='mentor'&&!mentorOk(rk))plan='member';return{plan,rk,pp:planPrice(plan,rk,st.ref?1:0)}};
 const first=()=>!st.paid?0:!st.approved?1:!st.rankDone?2:3;
 const go=k=>{if(!can(k))return;view=k;draw();const c=$('c'+k);c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 const draw=()=>{
@@ -573,9 +575,12 @@ const draw=()=>{
   if(st.rankDone)s3.classList.add(view===3?'ok':'now');
   const H=$('s'+view);H.classList.add('here');H.setAttribute('aria-current','step');if(!H.classList.contains('ok'))H.classList.add('now');
   $('c0body').innerHTML=st.paid
-   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">'+rupee(st.paidAmt||CLUB.FEE)+' paid'+(st.ref?' (referral code '+esc(st.ref)+')':'')+' · membership for 1 year · receipt TEC-'+MID+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn b sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+(first()+1)+' →')+'</button></div>'
-   :(()=>{const amt=st.ref?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB.FEE;
-     return '<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">'+(st.ref?'<s class="was">'+rupee(CLUB.FEE)+'</s> ':'')+rupee(amt)+' <span style="font:600 16px var(--f)">'+(st.ref?'first year':'a year')+'</span></p><button type="button" class="btn b" id="payBtn">Pay '+rupee(amt)+' →</button></div>'
+   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">'+rupee(st.paidAmt||planPrice('member',isDemo?demoRank:0,0).total)+' paid'+(st.ref?' (referral code '+esc(st.ref)+')':'')+' · '+PLANS[st.plan||'member'].name+' plan for 1 year · receipt TEC-'+MID+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn b sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+(first()+1)+' →')+'</button></div>'
+   :(()=>{const c=payCalc(),pp=c.pp,pl=PLANS[c.plan].name;
+     const row=(x,y,g)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1.5px solid #E3DCCD"><span>'+x+'</span><b'+(g?' style="color:#0E8A55"':'')+'>'+y+'</b></div>';
+     return '<p class="mute">Pay for your yearly plan to unlock your profile and dashboard.</p><div style="margin-top:14px;border:2.5px solid #16181F;border-radius:16px;padding:14px 16px;background:#fff"><p style="font-weight:700;margin-bottom:6px">'+pl+' plan · 1 year <a href="plans.html" style="font-weight:400;font-size:14px;color:var(--blue)">Change plan</a></p>'
+       +row('Plan price',rupee(pp.base))+(c.rk?row('Rank '+c.rk+' discount','−'+rupee(pp.rank),1):row('Rank discount','<a href="plans.html" style="color:var(--blue)">Pick your rank</a>'))+(st.ref?row('Friend’s code','−'+rupee(pp.ref),1):'')
+       +'<p class="amt" style="margin:10px 0">'+rupee(pp.total)+' <span style="font:600 16px var(--f)">today</span></p><button type="button" class="btn b" id="payBtn">Pay '+rupee(pp.total)+' →</button>'+(c.plan==='mentor'?'<p class="mute" style="font-size:14px;margin-top:8px">Our team approves your mentor badge after you pay.</p>':'')+'<p class="mute" style="font-size:14px;margin-top:8px">We confirm your rank from LinkedIn in the next step. If it is different, we refund or collect the difference.</p></div>'
      +'<div class="refbox">'+(st.ref?'<p><b>Referral code '+esc(st.ref)+' applied.</b> You save '+rupee(CLUB.REF_DISCOUNT)+' and your friend gets '+rupee(CLUB.REF_REWARD)+' in their wallet. <button type="button" class="lnk" id="refRm">Remove</button></p>'
        :'<label for="refIn">Have a friend’s referral code? <span class="opt">(optional)</span></label><div class="refrow"><input id="refIn" maxlength="9" autocomplete="off" placeholder="For example TEC4K7P2Q" value="'+esc(incomingRef())+'"><button type="button" class="btn sm" id="refApply">Apply</button></div><p class="err" id="refErr"></p>')+'</div>'})();
   [0,1,2,3].forEach(k=>$('c'+k).style.display=view===k?'block':'none');
@@ -642,14 +647,14 @@ draw();
 /* step 0 */
 const pay=$('pay');
 document.addEventListener('click',e=>{const id=e.target.id;
-  if(id==='payBtn'){const amt=st.ref?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB.FEE;$('payT').textContent='Pay '+rupee(amt);try{pay.showModal()}catch(x){pay.setAttribute('open','')}}
+  if(id==='payBtn'){$('payT').textContent='Pay '+rupee(payCalc().pp.total);try{pay.showModal()}catch(x){pay.setAttribute('open','')}}
   if(id==='refApply'){const c=$('refIn').value.trim().toUpperCase();
     if(!validRef(c)){$('refErr').textContent='A referral code looks like TEC followed by 6 letters and numbers.';return}
     if(c===refCode(isDemo?String(demoRank):'me')){$('refErr').textContent='That’s your own code. Ask your friend for theirs.';return}
     st.ref=c;save();draw()}
-  if(id==='refRm'){delete st.ref;save();draw()}});
+  if(id==='refRm'){delete st.ref;const pk=pickGet();if(pk&&pk.ref){pk.ref='';pickSet(pk)}save();draw()}});
 $('payX').addEventListener('click',()=>pay.close());
-$('payOk').addEventListener('click',()=>{st.paid=true;st.paidAmt=st.ref?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB.FEE;save();pay.close();go(1);$('li').focus()});
+$('payOk').addEventListener('click',()=>{const c=payCalc();st.paid=true;st.plan=c.plan;st.paidAmt=c.pp.total;st.paidRank=c.rk;st.paidOn=new Date().toISOString().slice(0,10);save();pay.close();go(1);$('li').focus()});
 
 /* step 1: fetch */
 const LI=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{2,100}\/?(\?.*)?$/i;

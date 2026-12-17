@@ -77,19 +77,21 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 <body>
 <header class="top">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<div class="tr"><a class="btn sm" href="onboarding.html" id="upTop">Become a member</a><button type="button" class="btn sm w" id="out"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button></div>
+<div class="tr"><a class="btn sm" href="plans.html" id="upTop">See plans</a><button type="button" class="btn sm w" id="out"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button></div>
 </header>
 <main class="wrap">
 
 <section class="box hello" aria-labelledby="hi">
-<div><span class="tag">Free · Explorer</span><h1 id="hi">Welcome</h1>
-<p>You’re a free Explorer. Find your rank, see what’s coming up and preview the jobs. Become a member when you want to meet seniors, join the rank group and apply for jobs.</p></div>
-<div class="up"><b data-rupee="FEE">₹1,000</b><span style="font-weight:700">a year for members</span><small id="upRef">Refund within 7 days if you change your mind.</small><a class="btn sm" href="onboarding.html" id="upBtn">Become a member</a></div>
+<div><span class="tag">Free plan</span><h1 id="hi">Welcome</h1>
+<p>You’re on the Free plan. Browse and apply for jobs, join the free monthly seminar, and open the WhatsApp channel. Upgrade when you want a senior to guide you.</p></div>
+<div class="up"><b><span style="font-size:18px;font-weight:600">from </span><span data-rupee="LOWEST">₹1,000</span></b><span style="font-weight:700">a year for Member, after your rank discount</span><small id="upRef">Full refund in the first 7 days.</small><a class="btn sm" href="plans.html" id="upBtn">See plans</a></div>
 </section>
+
+<section class="box" id="picked" hidden style="background:#E9FBF2"></section>
 
 <section class="box gate" id="gate" hidden aria-labelledby="gh">
 <h2 id="gh">Add your WhatsApp number to unlock Explorer</h2>
-<p class="mute">It’s free. We use the number to send you event links and to keep the club to real people.</p>
+<p class="mute">It’s free. We use the number to send you seminar links and to keep the club to real people.</p>
 <form id="pf" novalidate>
 <label for="ph">WhatsApp number</label>
 <div class="row"><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"><button class="btn" type="submit">Send code</button></div>
@@ -113,7 +115,7 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 
 <section class="sec" aria-labelledby="eh">
 <h2 id="eh">Coming up</h2>
-<p class="mute">Open talks are free for Explorers. Meetups and practice evenings are for members.</p>
+<p class="mute">Open talks are free. Meetups and practice evenings are for Member and Mentor plans.</p>
 <div class="grid" id="evs"></div>
 <p class="msg" id="emsg" role="status" hidden></p>
 <p class="mute" style="font-size:14px;margin-top:10px">Example events. Real dates are shared when the club opens.</p>
@@ -121,9 +123,21 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 
 <section class="sec" aria-labelledby="jh">
 <h2 id="jh">Jobs for your rank</h2>
-<p class="mute" id="jsub">A preview of what members see. Members see every opening, apply and ask seniors for referrals.</p>
+<p class="mute" id="jsub">Every opening members share.</p>
 <div class="grid" id="jobs"></div>
 <p class="mute" style="font-size:14px;margin-top:10px">Example jobs.</p>
+</section>
+
+<section class="sec" aria-labelledby="sh">
+<h2 id="sh">A free online seminar every month</h2>
+<p class="mute">12 seminars a year by seniors from industry. We send the link on WhatsApp the day before.</p>
+<div class="grid" id="sem"></div>
+<p class="mute" style="font-size:14px;margin-top:10px" id="semNote"></p>
+</section>
+
+<section class="box sec" aria-labelledby="wh" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div><h2 id="wh">WhatsApp channel</h2><p class="mute" style="margin:6px 0 0">Job alerts, seminar links and career tips, straight on your phone.</p></div>
+<a class="btn" target="_blank" rel="noopener" href="https://wa.me/917666555854?text=Hi%2C%20please%20add%20me%20to%20the%20Top%20Engineers%20Club%20WhatsApp%20channel.">Ask to join the channel</a>
 </section>
 
 <section class="box soon sec" aria-labelledby="ah">
@@ -137,10 +151,10 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 </section>
 
 <section class="box sec" aria-labelledby="ch">
-<h2 id="ch">Explorer and member</h2>
-<p class="mute">Start free. Pay only when you want the full club.</p>
-<table><thead><tr><th scope="col">What you get</th><th scope="col" class="c">Explorer<br>Free</th><th scope="col" class="c">Member<br><span data-rupee="FEE">₹1,000</span> a year</th></tr></thead><tbody id="cmp"></tbody></table>
-<div class="cta"><a class="btn" href="onboarding.html" id="upBtn2">Become a member <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><span class="mute" style="font-size:15px">Full refund within 7 days.</span></div>
+<h2 id="ch">Free and paid plans</h2>
+<p class="mute">Start free. Pay only when you want a senior to guide you. <a href="plans.html" style="color:var(--blue);font-weight:700">Compare all plans</a></p>
+<table><thead><tr><th scope="col">What you get</th><th scope="col" class="c">Free<br>₹0</th><th scope="col" class="c">Member<br>from <span data-rupee="LOWEST">₹1,000</span> a year</th></tr></thead><tbody id="cmp"></tbody></table>
+<div class="cta"><a class="btn" href="plans.html" id="upBtn2">See plans and my price <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><span class="mute" style="font-size:15px">Check your rank for up to ₹1,000 off. Full refund within 7 days.</span></div>
 </section>
 </div>
 </main>
@@ -160,7 +174,7 @@ const lockSvg='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#loc
 let rank=quizRankGet();
 
 $('hi').textContent='Welcome'+(ex.name?', '+ex.name:'');
-{const r=incomingRef();if(r)$('upRef').textContent='Referral code '+r+' saves you '+rupee(CLUB.REF_DISCOUNT)+' on your first year.'}
+{const r=incomingRef();if(r)$('upRef').textContent='Friend’s code '+r+' saves you '+rupee(CLUB.REF_DISCOUNT)+' more.'}
 
 /* phone gate */
 const unlocked=()=>!!ex.phone;
@@ -188,10 +202,17 @@ $('evs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
   if(going.includes(id)){going=going.filter(x=>x!==id);say($('emsg'),'Seat cancelled.')}else{going.push(id);say($('emsg'),'Seat saved for “'+ev.t+'”. We’ll send the link on WhatsApp the day before.')}
   lsSet('tec-xevents',going);drawEv()});
 
-/* jobs preview: 3 jobs, no Apply, no links */
-const drawJobs=()=>{const all=TEC_SAMPLE_JOBS.filter(j=>!rank||j.ranks.includes(rank)),show=all.slice(0,3);
-  $('jsub').textContent='A preview of what members see'+(rank?' at '+RANK_INFO[rank][0]:'')+'. Members see all '+all.length+' openings, apply, and ask seniors for referrals.';
-  $('jobs').innerHTML=show.map(j=>'<article class="card"><h3>'+esc(j.title)+'</h3><p class="sub">'+esc(j.company)+' · '+esc(j.loc)+'</p><div class="chips"><span class="chip">'+esc(j.type)+'</span>'+(j.ref?'<span class="chip mem">Referral available</span>':'')+'</div><a class="lk" href="#ch">'+lockSvg+' Members apply and see details</a></article>').join('')};
+/* jobs: free members see every opening and apply by the company's link */
+const WA='https://wa.me/917666555854?text=';
+const drawJobs=()=>{const all=TEC_SAMPLE_JOBS.filter(j=>!rank||j.ranks.includes(rank));
+  $('jsub').textContent=all.length+' openings'+(rank?' for '+RANK_INFO[rank][0]:'')+'. Apply with one tap. Referrals from seniors are part of the Member plan.';
+  $('jobs').innerHTML=all.map(j=>'<article class="card"><h3>'+esc(j.title)+'</h3><p class="sub">'+esc(j.company)+' · '+esc(j.loc)+'</p><div class="chips"><span class="chip">'+esc(j.type)+'</span>'+(j.ref?'<span class="chip mem">Referral: Member plan</span>':'')+'</div><p class="sub">'+esc(j.desc)+'</p>'
+   +(j.link?'<a class="btn sm" href="'+esc(j.link)+'" target="_blank" rel="noopener">Apply</a>':'<a class="btn sm" href="'+WA+encodeURIComponent('Hi, I want to apply for '+j.title+' ('+j.company+').')+'" target="_blank" rel="noopener">Ask on WhatsApp</a>')+'</article>').join('')};
+/* seminars */
+$('sem').innerHTML=TEC_SEMINARS.map(x=>'<article class="card"><div class="ev"><div class="dt"><b style="font-size:20px">'+x[0]+'</b><span>2027</span></div><div><h3 style="font-size:16px">'+esc(x[1])+'</h3><p class="sub">Online · free</p></div></div></article>').join('');$('semNote').textContent=TEC_SEMINAR_NOTE;
+/* a plan picked on the plans page: carry on to payment */
+{const pk=pickGet();if(pk){const pp=planPrice(pk.plan,pk.rank||quizRankGet()||0,validRef(pk.ref)?1:0);$('picked').hidden=false;
+  $('picked').innerHTML='<h2 style="font-size:24px">You picked the '+PLANS[pk.plan].name+' plan</h2><p class="mute" style="margin:6px 0 14px">'+rupee(pp.total)+' for one year'+(pp.rank?' after your Rank '+(pk.rank||quizRankGet())+' discount':'')+'. Demo website: no money is taken.</p><p><a class="btn" href="onboarding.html">Continue to payment</a> <a class="btn sm w" href="plans.html" style="margin-left:6px">Change plan</a></p>'}}
 
 /* AI tools: waiting list */
 let wait=lsGet('tec-ai-wait',false);
@@ -200,7 +221,7 @@ $('aiBtn').addEventListener('click',()=>{wait=!wait;lsSet('tec-ai-wait',wait);dr
 
 /* comparison */
 const Y='<span class="yes">✓</span>',N='<span class="no">–</span>';
-$('cmp').innerHTML=[['Find your rank',Y,Y],['See event dates and speakers',Y,Y],['Open talks',Y,Y],['Preview of jobs',Y+' 3 jobs',Y+' All jobs'],['Apply for jobs and ask for referrals',N,Y],['Rank WhatsApp group',N,Y],['4 meetups a year',N,Y],['Ask seniors to connect',N,Y],['2 free 1-to-1 sessions',N,Y],['5 courses with certificates',N,Y],['Referral code and club wallet',N,Y],['AI career tools, when they launch',Y,Y]]
+$('cmp').innerHTML=[['Job portal: see every opening and apply',Y,Y],['A free online seminar every month',Y,Y],['WhatsApp channel',Y,Y],['Find your rank',Y,Y],['AI career tools when they launch',Y,Y],['Your rank’s WhatsApp group',N,Y],['4 meetups a year',N,Y],['Introductions and job referrals from seniors',N,Y],['2 free 1-to-1 sessions',N,Y],['5 courses with certificates',N,Y],['Referral code and club wallet',N,Y]]
  .map(r=>'<tr><th scope="row" style="font-weight:600">'+r[0]+'</th><td class="c">'+r[1]+'</td><td class="c">'+r[2]+'</td></tr>').join('');
 
 $('out').addEventListener('click',()=>{signOut();location.href='login.html'});

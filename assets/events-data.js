@@ -11,3 +11,7 @@ var TEC_PAST=[
  {d:'Oct 2026',t:'SQL for beginners: a live class by a Rank 3 member'},
  {d:'Sep 2026',t:'Resume clinic: students and freshers'}];
 var tecDay=s=>{const d=new Date(s+'T00:00:00');return{n:d.getDate(),m:d.toLocaleString('en-US',{month:'short'})}};
+
+/* One free online seminar a month for Explorers (free members) and members. Topics are examples. */
+var TEC_SEMINARS=[['Jan','Hiring engineers in 2027: what companies want'],['Feb','Your first 90 days in a job'],['Mar','SQL and Excel: the skills that open doors'],['Apr','How to get a referral'],['May','Project management basics'],['Jun','Moving from engineering to management'],['Jul','Using AI tools at work'],['Aug','Interview practice: live'],['Sep','Certifications worth doing'],['Oct','Building a profile that gets noticed'],['Nov','Freelancing and consulting'],['Dec','Planning your next year']];
+var TEC_SEMINAR_NOTE='Example topics. The real list is shared when the club opens.';

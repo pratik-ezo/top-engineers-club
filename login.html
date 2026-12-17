@@ -166,7 +166,7 @@ const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setIt
   setTimeout(()=>{location.href=ready?dashFor('me'):paid?'onboarding.html':'explorer.html'},800)};/* Explorer sign-up (?explorer=1): name + WhatsApp number, no payment */
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free · Explorer';$('lh').textContent='Join free as an Explorer';
-  $('ls').textContent='Add your WhatsApp number to see events, preview jobs and find your rank. No payment needed.';
+  $('ls').textContent='Add your WhatsApp number to browse and apply for jobs, join the free monthly seminar and find your rank. No payment needed.';
   ['gBtn'].forEach(i=>$(i).hidden=true);document.querySelector('.or2').hidden=true;document.querySelector('.tabs').hidden=true;
   $('ef').hidden=true;$('waBox').hidden=false;$('xName').hidden=false;$('idL').textContent='WhatsApp number';$('id').placeholder='10-digit mobile number';
   $('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}

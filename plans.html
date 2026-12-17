@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans and billing · Top Engineers Club</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
+<meta name="description" content="Join Top Engineers Club free, or pick the Member or Mentor plan. Check your rank and get up to ₹1,000 off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+:root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}.mute{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:2.5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:20}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px 'Space Grotesk',sans-serif;min-height:44px}
+.logo i{width:38px;height:38px;border-radius:12px;background:#16181F;display:grid;place-items:center}
+.tr{display:flex;gap:10px;align-items:center}.tr a.t{color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;padding:0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px var(--f);border:2.5px solid #16181F;cursor:pointer;color:#fff;background:var(--blue);box-shadow:4px 4px 0 #16181F;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
+.btn.w{background:#fff;color:#16181F}.btn.y{background:#FFC233;color:#16181F}.btn.sm{min-height:44px;padding:0 16px;font-size:15px;box-shadow:3px 3px 0 #16181F}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 #16181F}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto;padding:30px 0 96px;display:flex;flex-direction:column;gap:42px}
+.box{background:#fff;border:2.5px solid #16181F;border-radius:22px;box-shadow:6px 6px 0 #16181F;padding:clamp(18px,3vw,28px)}
+.tag{display:inline-block;font:700 13px var(--f);background:#16181F;color:#fff;border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(32px,5vw,52px);margin:12px 0 10px}
+.sec>h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:6px}.sec>.mute{margin-bottom:16px}
+.rk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.rk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rk4 button{border:2.5px solid #16181F;border-radius:18px;padding:14px;text-align:left;font:inherit;color:#16181F;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:3px 3px 0 #16181F;min-height:104px;transition:transform .15s}
+.rk4 button:hover{transform:translate(-2px,-2px)}.rk4 b{font:700 20px 'Space Grotesk',sans-serif}.rk4 span{font-size:14px}.rk4 em{font-style:normal;font-size:13px;font-weight:700;margin-top:auto}
+.rk4 button[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:3px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{display:flex;flex-direction:column;gap:12px;position:relative}
+.plan.on{outline:4px solid var(--blue);outline-offset:4px}
+.plan h3{font-size:24px}.plan .pr{font:700 40px/1 'Space Grotesk',sans-serif}.plan .pr s{font-size:20px;color:var(--mute);margin-right:6px}.plan .pr small{font:600 15px var(--f);color:var(--mute)}
+.plan .off{font-size:14px;font-weight:700;background:#E3EBFF;border-radius:10px;padding:6px 10px;align-self:flex-start}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;flex:1}
+.plan li{display:flex;gap:8px;align-items:flex-start}.plan li::before{content:"✓";font-weight:700;color:#0E8A55;flex:none}
+.plan li.h{font-weight:700}.plan li.h::before{content:""}
+.badge{position:absolute;top:-14px;right:18px;background:#FFC233;border:2.5px solid #16181F;border-radius:999px;font:700 13px var(--f);padding:3px 12px}
+.bill{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){.bill{grid-template-columns:minmax(0,1fr)}}
+.ln{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:2px solid #E3DCCD;font-size:16px}
+.ln.tot{border-bottom:0;font:700 24px 'Space Grotesk',sans-serif;padding-top:14px}
+.ln .neg{color:#0E8A55;font-weight:700}
+label{font-size:14px;font-weight:700;display:block;margin:14px 0 6px}
+input{font:16px var(--f);min-height:48px;padding:0 14px;border-radius:14px;border:2.5px solid #16181F;background:#FFF8EC;color:#16181F;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:150px}
+.msg{background:#EEF2FF;border:2px dashed #16181F;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:10px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 10px;text-align:left;border-bottom:2px solid #E3DCCD;vertical-align:top}
+th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:17%}.yes{color:#0E8A55;font-weight:700}.no{color:#8A8F9C}
+.tw{overflow-x:auto}
+details{border:2.5px solid #16181F;border-radius:16px;background:#fff;padding:0 18px;margin-bottom:10px}
+summary{min-height:56px;display:flex;align-items:center;cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+details p{padding:0 0 16px;color:var(--mute)}
+.paid{background:#E9FBF2}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:520px){.top{padding:10px 14px}.logo span{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
+<div class="tr"><a class="t" href="index.html">Home</a><a class="t" id="me" href="login.html">Log in</a></div>
+</header>
+<main class="wrap">
+
+<section aria-labelledby="h1">
+<span class="tag">Plans and billing</span>
+<h1 id="h1">Join free. Upgrade only if you want more.</h1>
+<p class="mute" style="max-width:640px;font-size:19px">Joining the community costs nothing. Member and Mentor plans are for engineers who want seniors to guide them. Check your rank and get up to <b>₹1,000 off</b>.</p>
+</section>
+
+<section class="box paid" id="mine" hidden aria-labelledby="mineH"></section>
+
+<section class="sec" aria-labelledby="s1">
+<h2 id="s1">1. Check your rank</h2>
+<p class="mute">Your rank sets your discount. Juniors get the bigger discount. We confirm your rank from your LinkedIn profile after you join. <a href="index.html#find" style="color:var(--blue);font-weight:700">Not sure? Take the 5 second quiz.</a></p>
+<div class="rk4" id="rk4"></div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+<h2 id="s2">2. Pick a plan</h2>
+<p class="mute" id="s2sub">Prices are for one year.</p>
+<div class="plans" id="plans"></div>
+</section>
+
+<section class="sec" id="billSec" aria-labelledby="s3" hidden>
+<h2 id="s3">3. Your bill</h2>
+<div class="box bill">
+<div>
+<div id="lines"></div>
+<p class="note">We confirm your rank from LinkedIn after you pay. If it is different from the rank you picked, we refund or collect the difference. Full refund in the first 7 days.</p>
+</div>
+<div>
+<label for="rc">Friend’s referral code <span style="font-weight:400;color:var(--mute)">(optional)</span></label>
+<div class="row"><input id="rc" maxlength="9" autocomplete="off" placeholder="For example TEC4K7P2Q"><button type="button" class="btn sm w" id="rcGo">Apply</button></div>
+<p class="msg" id="rcMsg" role="status" hidden></p>
+<p style="margin-top:20px"><a class="btn" id="go" href="login.html?explorer=1">Continue</a></p>
+<p class="note" id="goNote"></p>
+</div>
+</div>
+</section>
+
+<section class="box sec" aria-labelledby="s4">
+<h2 id="s4">Compare the plans</h2>
+<div class="tw"><table><thead><tr><th scope="col">What you get</th><th scope="col" class="c">Free</th><th scope="col" class="c">Member</th><th scope="col" class="c">Mentor</th></tr></thead><tbody id="cmp"></tbody></table></div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+<h2 id="s5">Questions</h2>
+<details><summary>Is joining really free?</summary><p>Yes. The Free plan has no card and no end date. You get the job portal, a free online seminar every month and the WhatsApp channel.</p></details>
+<details><summary>How does the rank discount work?</summary><p>Rank 4 gets ₹1,000 off, Rank 3 gets ₹750, Rank 2 gets ₹500 and Rank 1 gets ₹250. It applies to the Member and Mentor plans. Pick your rank above to see your price.</p></details>
+<details><summary>What if my rank turns out different?</summary><p>We check your rank from your LinkedIn profile after you pay. If it is different, we refund or collect the difference in discount.</p></details>
+<details><summary>Who can be a Mentor?</summary><p>Members at Rank 3, 2 and 1, after our team approves them. Mentors can teach paid classes and give paid 1-to-1 sessions, and the money goes to their club wallet.</p></details>
+<details><summary>Can I get a refund?</summary><p>Yes. If you change your mind within 7 days of paying, we refund the full amount. Message us on WhatsApp.</p></details>
+<details><summary>Can I upgrade from Member to Mentor later?</summary><p>Yes. You pay the difference, which is ₹2,000, once our team approves you as a mentor.</p></details>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let login='';try{login=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}
+const paid=!!login&&hasPaid('me');
+const ST=(()=>{try{return JSON.parse(localStorage.getItem('tec-onboard'))||{}}catch(e){return{}}})();
+const qp=new URLSearchParams(location.search);
+let rank=quizRankGet(),plan=(pickGet()||{}).plan||'member',ref=(pickGet()||{}).ref||'';
+if(qp.get('plan')&&PLANS[qp.get('plan')])plan=qp.get('plan');
+if(!ref&&incomingRef())ref=incomingRef();
+if(plan==='mentor'&&rank&&!mentorOk(rank))plan='member';
+const save=()=>pickSet({plan,rank,ref});
+const R=n=>rupee(n);
+
+if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashFor('me'):'onboarding.html'):'explorer.html'}
+
+/* 1. rank */
+const drawRank=()=>{$('rk4').innerHTML=[4,3,2,1].map(k=>{const r=RANK_INFO[k];return'<button type="button" data-k="'+k+'" aria-pressed="'+(rank===k)+'" style="background:'+r[2]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><em>'+R(RANK_DISC[k])+' off</em></button>'}).join('')};
+$('rk4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rank=+b.dataset.k;quizRankSet(rank);if(plan==='mentor'&&!mentorOk(rank))plan='member';save();drawAll()});
+
+/* 2. plans */
+const priceBlock=p=>{const pp=planPrice(p,rank,0);
+  if(p==='mentor'&&rank&&!mentorOk(rank))return'<p class="pr">'+R(PLANS[p].base)+' <small>a year</small></p><p class="off">Opens at Rank 3</p>';
+  if(!rank)return'<p class="pr">'+R(PLANS[p].base)+' <small>a year</small></p><p class="off">Up to '+R(1000)+' off. Pick your rank above.</p>';
+  return'<p class="pr"><s>'+R(pp.base)+'</s>'+R(pp.base-pp.rank)+' <small>a year</small></p><p class="off">'+RANK_INFO[rank][0]+' discount: '+R(pp.rank)+' off</p>'};
+const drawPlans=()=>{const mOk=!rank||mentorOk(rank),cur=paid?(ST.plan||'member'):'free';
+  const card=(id,head,body,btn,extra)=>'<article class="box plan'+(plan===id&&id!=='free'&&!paid?' on':'')+'">'+(extra||'')+'<h3>'+head+'</h3>'+body+btn+'</article>';
+  $('plans').innerHTML=
+   card('free','Free','<p class="pr">₹0 <small>always</small></p><p class="off">For every engineer</p><ul><li>Job portal: see every opening and apply</li><li>A free online seminar every month</li><li>Our WhatsApp channel</li><li>Find your rank</li><li>AI career tools when they launch</li></ul>',
+     paid?'<button class="btn w" disabled>Included</button>':login?'<a class="btn w" href="explorer.html">Your plan · open my page</a>':'<a class="btn w" href="login.html?explorer=1">Join free</a>')
+  +card('member','Member',priceBlock('member')+'<ul><li class="h">Everything in Free, plus</li><li>Your rank’s WhatsApp group</li><li>4 meetups a year</li><li>Introductions and job referrals from seniors</li><li>2 free 1-to-1 sessions with a senior</li><li>5 courses with certificates</li><li>Your referral code and club wallet</li></ul>',
+     paid?'<button class="btn" disabled>'+(cur==='member'?'Your plan':'Included')+'</button>':'<button type="button" class="btn" data-plan="member">'+(plan==='member'?'Selected · see bill':'Choose Member')+'</button>','<span class="badge">Most popular</span>')
+  +card('mentor','Mentor',priceBlock('mentor')+'<ul><li class="h">Everything in Member, plus</li><li>Mentor badge and a place in the mentor list</li><li>Teach paid classes and give paid 1-to-1 sessions. Earnings go to your wallet</li><li>Speaker slots at club seminars</li><li>Priority introductions with Rank 1 and 2</li><li>For Rank 3, 2 and 1, after our team approves you</li></ul>',
+     paid?'<button class="btn" disabled>'+(cur==='mentor'?'Your plan':'See below to upgrade')+'</button>':mOk?'<button type="button" class="btn y" data-plan="mentor">'+(plan==='mentor'?'Selected · see bill':'Choose Mentor')+'</button>':'<button class="btn y" disabled>For Rank 3, 2 and 1</button>')};
+$('plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;plan=b.dataset.plan;save();drawAll();$('billSec').scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* 3. bill */
+const drawBill=()=>{$('billSec').hidden=paid;if(paid)return;const pp=planPrice(plan,rank,validRef(ref)?1:0);
+  $('lines').innerHTML='<div class="ln"><span>'+PLANS[plan].name+' plan · 1 year</span><b>'+R(pp.base)+'</b></div>'
+   +'<div class="ln"><span>'+(rank?RANK_INFO[rank][0]+' discount':'Rank discount')+'</span>'+(rank?'<b class="neg">−'+R(pp.rank)+'</b>':'<span class="mute">Pick your rank above</span>')+'</div>'
+   +'<div class="ln"><span>Friend’s code'+(validRef(ref)?' '+esc(ref):'')+'</span>'+(validRef(ref)?'<b class="neg">−'+R(pp.ref)+'</b>':'<span class="mute">None</span>')+'</div>'
+   +'<div class="ln tot"><span>Total today</span><span>'+R(pp.total)+'</span></div>';
+  $('rc').value=validRef(ref)?ref:'';
+  const go=$('go'),note=$('goNote');
+  if(login){go.href='onboarding.html';go.textContent='Continue to payment · '+R(pp.total);note.textContent='You pay on the next page. Demo website: no money is taken.'}
+  else{go.href='login.html?explorer=1';go.textContent='Join free to continue';note.textContent='Add your WhatsApp number first. It’s free. We keep your plan and price for the next step.'}
+  go.onclick=()=>{save()}};
+$('rcGo').addEventListener('click',()=>{const c=$('rc').value.trim().toUpperCase(),m=$('rcMsg');m.hidden=false;
+  if(!c){ref='';save();m.hidden=true;drawBill();return}
+  if(!validRef(c)){m.textContent='A referral code looks like TEC followed by 6 letters and numbers.';return}
+  if(login&&c===refCode('me')){m.textContent='That’s your own code. Ask your friend for theirs.';return}
+  ref=c;try{localStorage.setItem('tec-ref-in',c)}catch(e){}save();m.textContent='Code '+c+' applied. You save '+R(CLUB.REF_DISCOUNT)+' and your friend gets '+R(CLUB.REF_REWARD)+' in their wallet.';drawBill()});
+
+/* billing view for people who have paid */
+const drawMine=()=>{const m=$('mine');m.hidden=!paid;if(!paid)return;
+  const pl=ST.plan||'member',amt=ST.paidAmt||planPrice('member',ST.rank||rank,0).total,on=ST.paidOn||'',until=on?new Date(new Date(on).setFullYear(new Date(on).getFullYear()+1)).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'one year after you paid';
+  const rk=ST.rank||rank,canUp=pl==='member'&&mentorOk(rk),req=(()=>{try{return JSON.parse(localStorage.getItem('tec-plan-req'))}catch(e){return null}})();
+  m.innerHTML='<span class="tag">Your billing</span><h2 style="margin:12px 0 10px;font-size:28px">'+PLANS[pl].name+' plan</h2>'
+   +'<div class="ln"><span>Paid</span><b>'+R(amt)+'</b></div><div class="ln"><span>Receipt</span><b>TEC-'+esc(memberId('me'))+'</b></div><div class="ln"><span>Valid until</span><b>'+esc(until)+'</b></div>'
+   +(canUp?'<p style="margin-top:14px">Want to teach and earn? Upgrade to <b>Mentor</b> for '+R(CLUB.MENTOR-CLUB.FEE)+' more, after our team approves you.</p><p style="margin-top:12px">'+(req?'<b>Request sent.</b> We’ll approve you and send the payment link on WhatsApp.':'<button type="button" class="btn y" id="upReq">Apply to be a Mentor</button>')+'</p>':'')
+   +'<p class="note">Questions about a payment? <a href="https://wa.me/917666555854" style="color:var(--blue);font-weight:700">Message us on WhatsApp</a>.</p>';
+  const u=$('upReq');if(u)u.addEventListener('click',()=>{try{localStorage.setItem('tec-plan-req',JSON.stringify({plan:'mentor',on:new Date().toISOString().slice(0,10)}))}catch(e){}drawMine()})};
+
+/* compare table */
+const Y='<span class="yes">✓</span>',N='<span class="no">–</span>';
+$('cmp').innerHTML=[['Price a year','₹0','₹2,000<br><small>₹1,000 to ₹1,750 with your rank discount</small>','₹4,000<br><small>₹3,250 to ₹3,750 with your rank discount</small>'],
+ ['Job portal: see every opening and apply',Y,Y,Y],['Free online seminar every month',Y,Y,Y],['WhatsApp channel',Y,Y,Y],['Find your rank',Y,Y,Y],['AI career tools when they launch',Y,Y,Y],
+ ['Your rank’s WhatsApp group',N,Y,Y],['4 meetups a year',N,Y,Y],['Introductions and job referrals from seniors',N,Y,Y],['2 free 1-to-1 sessions',N,Y,Y],['5 courses with certificates',N,Y,Y],['Referral code and club wallet',N,Y,Y],
+ ['Mentor badge and mentor list',N,N,Y],['Teach paid classes and 1-to-1 sessions',N,N,Y],['Speaker slots at seminars',N,N,Y],['Priority introductions',N,N,Y]]
+ .map(r=>'<tr><th scope="row" style="font-weight:600">'+r[0]+'</th><td class="c">'+r[1]+'</td><td class="c">'+r[2]+'</td><td class="c">'+r[3]+'</td></tr>').join('');
+
+const drawAll=()=>{drawRank();drawPlans();drawBill();drawMine()};
+drawAll();
+}
+</script>
+</body>
+</html>
