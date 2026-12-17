@@ -243,7 +243,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div>
 </section>
 
-<p class="sample">Sample dashboard. The member, people, events, jobs and earnings shown are made up, to show how it will work. Buttons don’t send anything yet.</p>
+<p class="sample">Demo dashboard: the member, people, events, jobs and earnings are examples. Buttons don’t send anything yet.</p>
 </div></main>
 
 <dialog id="dlg" aria-labelledby="dT"><div class="dlg">
@@ -385,7 +385,7 @@ $('lList').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');i
 let classes=(CLASSES[r]||[]).slice();
 const drawEarn=()=>{
   if(r===4){$('eT').textContent='Earn by helping juniors';$('eS').textContent='Unlocks at Rank 3.';$('offerBtn').hidden=true;
-    $('eBody').innerHTML='<div class="lock"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Earning starts at Rank 3</b><p>After 1 year of full-time work, you can teach paid classes and give paid one-on-one guidance to students.</p><p class="mute" style="font-size:14px">For now: connect with Rank 3 seniors, practise interviews and apply for jobs below.</p></div>';return}
+    $('eBody').innerHTML='<div class="lock"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Earning starts at Rank 3</b><p>After 1 year of full-time work, you can teach paid classes and give paid 1-to-1 guidance to students.</p><p class="mute" style="font-size:14px">For now: connect with Rank 3 seniors, practise interviews and apply for jobs below.</p></div>';return}
   $('eT').textContent=r===1?'Help Rank 2 and earn':'Help Rank '+down+' and earn';
   $('eS').textContent='Requests from juniors one rank below you.';
   const req=REQUESTS[r].filter(q=>!q.done);

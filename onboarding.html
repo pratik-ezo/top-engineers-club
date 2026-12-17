@@ -191,7 +191,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <main><div class="wrap">
 <div class="intro">
-<span class="tag">Welcome to the club</span>
+<span class="tag" id="helloTag">Get started</span>
 <h1 id="hello">Let’s set up your membership</h1>
 <p class="mid"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg> Your member ID <b id="mid"></b><button type="button" id="midCopy" aria-label="Copy member ID">Copy</button></p>
 <p class="mute">Four quick steps. Then your dashboard opens. You can tap a finished step to go back and change it.</p>
@@ -345,8 +345,8 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <button type="button" class="x" id="payX" aria-label="Close">×</button>
 <h3 id="payT" style="font-size:22px">Pay ₹1,000</h3>
 <p>On the real website, this opens a secure payment page (UPI, card or net banking).</p>
-<p class="mute" style="font-size:14px">This is a sample website, so no money is taken. Tap below to continue as if you had paid.</p>
-<button type="button" class="btn b" id="payOk">Continue as paid (sample)</button>
+<p class="mute" style="font-size:14px">Demo website: no money is taken. Tap below to continue as if you had paid.</p>
+<button type="button" class="btn b" id="payOk">Continue as paid (demo)</button>
 </div></dialog>
 
 <script>
@@ -700,7 +700,7 @@ const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
 const ACCT0=isDemo?String(demoRank):'me';
 /* a fully set-up member with a 100% profile goes straight to the dashboard, unless they opened a step to edit it */
 if(!qs.has('step')&&setupDone(ACCT0)&&profilePct(ACCT0)===100){location.replace(dashFor(ACCT0))}
-{const want=+qs.get('step');view=qs.has('step')&&can(want)?want:first();if(qs.has('step'))$('hello').textContent='Your details'}
+{const want=+qs.get('step');view=qs.has('step')&&can(want)?want:first();if(qs.has('step')){$('hello').textContent='Your details';$('helloTag').textContent='Your profile'}}
 if(st.approved)saved=store.get(PKEY);
 draw();
 
