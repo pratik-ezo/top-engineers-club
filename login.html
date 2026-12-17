@@ -110,6 +110,14 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
  .pane{padding:18px 20px 28px}
 }
 @media(prefers-reduced-motion:reduce){.lb,.lfl,.lrg{animation:none}}
+
+.mtabs{display:flex;background:#EFE8D8;border-radius:999px;padding:4px;gap:2px;margin:6px 0 4px}
+.mtabs button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font:700 15px var(--f);color:var(--ink);cursor:pointer}
+.mtabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pwrap{position:relative}.pwrap input{width:100%;padding-right:76px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font:700 14px var(--f);color:var(--blue);cursor:pointer;min-height:40px;padding:0 10px}
+.opt{font-weight:400;color:var(--mute)}
+#pf label{margin-top:14px}#pf input{width:100%}
 </style>
 </head>
 <body>
@@ -136,11 +144,13 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 </div>
 <div id="forms">
 <div id="gBox"><button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Google</button><p class="or2"><span>or</span></p></div>
+<div class="mtabs" id="mtabs" role="group" aria-label="How to log in"><button type="button" data-m="wa" aria-pressed="true">WhatsApp code</button><button type="button" data-m="pw" aria-pressed="false">Password</button></div>
 <div id="waBox">
 <form id="lf" novalidate>
 <div id="xName" hidden><label for="xn">Your name</label><input id="xn" autocomplete="name" placeholder="Your name" style="width:100%"></div>
 <label for="id" id="idL">WhatsApp number</label>
 <div class="row"><div class="cc"><span aria-hidden="true">+91</span><input id="id" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="WhatsApp number" maxlength="16"></div><button class="btn" type="submit"><span class="wa" aria-hidden="true">✆</span>Send code</button></div>
+<div id="xPw" hidden><label for="xp">Password <span class="opt">(optional)</span></label><input id="xp" type="password" autocomplete="new-password" placeholder="8+ characters" style="width:100%"><p class="hint" style="margin-top:6px">Lets you log in later without a code.</p></div>
 <p class="msg" id="msg" role="status"></p>
 </form>
 <form id="cf" novalidate hidden>
@@ -152,6 +162,15 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 </form>
 </div>
 
+<form id="pf" novalidate hidden>
+<label for="pu">Email or WhatsApp number</label>
+<input id="pu" autocomplete="username" placeholder="name@gmail.com or 10-digit number" style="width:100%">
+<label for="pp">Password</label>
+<div class="pwrap"><input id="pp" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="eye" id="pe" aria-label="Show password" aria-pressed="false">Show</button></div>
+<button class="btn wide" type="submit">Log in</button>
+<p class="msg" id="pmsg" role="status"></p>
+<p class="hint" style="text-align:center"><button type="button" class="lnk" id="pforgot">Forgot password? Use a WhatsApp code</button></p>
+</form>
 </div>
 <div id="liStep" hidden>
 <ol class="steps2" aria-label="Progress"><li class="done">Logged in ✓</li><li class="now">Connect LinkedIn</li></ol>
@@ -254,7 +273,7 @@ $('liSkip').addEventListener('click',()=>{location.href=goTo});
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
   $('ls').textContent='Free for every engineer. No card needed.';
-  $('xName').hidden=false;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
+  $('xName').hidden=false;$('xPw').hidden=false;$('mtabs').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
 /* already logged in on this device (within 30 days): no new WhatsApp code needed */
 {const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;
   $('stWho').textContent=prettyLogin(who);const d=sessionLeft();$('stLeft').textContent='You stay logged in on this device for '+d+' more day'+(d===1?'':'s')+'.';
@@ -275,20 +294,44 @@ f.addEventListener('submit',e=>{e.preventDefault();const dg=$('id').value.replac
   if(XMODE){const nm=$('xn').value.trim();if(nm.length<2){say(m,'Type your name first.');$('xn').focus();return}
     try{localStorage.setItem('tec-login-name',nm)}catch(e){}}
   if(!dg){say(m,'Enter your WhatsApp number.');$('id').focus();return}
+  pendingPw='';if(XMODE&&$('xp').value){if($('xp').value.length<8){say(m,'Use 8 or more characters for the password.');$('xp').focus();return}pendingPw=$('xp').value}
   if(!/^[6-9]\d{9}$/.test(dg)){say(m,'Enter a 10-digit Indian mobile number.');$('id').focus();return}
   try{localStorage.setItem('tec-login-pending',JSON.stringify(dg))}catch(e){}
-  say(m,'');f.hidden=true;cf.hidden=false;$('gBox').hidden=true;
+  say(m,'');f.hidden=true;cf.hidden=false;$('gBox').hidden=true;$('mtabs').hidden=true;
   $('sentTo').textContent='We sent it to +91 '+dg.slice(0,5)+' '+dg.slice(5)+' on WhatsApp.';
   $('code').value='';say(cm,'');$('code').focus()});
 $('id').addEventListener('input',()=>say(m,''));
 $('code').addEventListener('input',()=>{$('code').value=$('code').value.replace(/\D/g,'').slice(0,6);say(cm,'')});
-$('chg').addEventListener('click',()=>{cf.hidden=true;f.hidden=false;$('gBox').hidden=false;$('id').focus()});
+$('chg').addEventListener('click',()=>{cf.hidden=true;f.hidden=false;$('gBox').hidden=false;$('mtabs').hidden=XMODE;$('id').focus()});
 $('resend').addEventListener('click',()=>{say(cm,'New code sent (demo: it is still 123456).')});
-cf.addEventListener('submit',e=>{e.preventDefault();const c=$('code').value;
+cf.addEventListener('submit',async e=>{e.preventDefault();const c=$('code').value;
   if(c.length!==6){say(cm,'Enter all 6 digits.');return}
   if(c!=='123456'){say(cm,'That code is not right. Check the message and try again.');return}
   let v='';try{v=JSON.parse(localStorage.getItem('tec-login-pending'))}catch(x){}
+  if(pendingPw&&v){await saveCred(String(v),pendingPw);pendingPw=''}
   finish(v,'whatsapp',cm,false)});
+
+/* ---------- password (demo) ----------
+   Demo only: a salted SHA-256 of the password is kept in this browser. The real site must keep
+   passwords on a server with a slow hash (bcrypt or argon2), rate-limit tries and offer a reset by WhatsApp code. */
+const credGet=()=>{try{return JSON.parse(localStorage.getItem('tec-cred'))||{}}catch(e){return{}}};
+const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const normId=v=>{v=String(v||'').trim();if(v.includes('@'))return v.toLowerCase();return v.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'')};
+const saveCred=async(id,pw)=>{const salt=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');const c=credGet();c[id]={s:salt,h:await sha(salt+':'+pw)};try{localStorage.setItem('tec-cred',JSON.stringify(c))}catch(e){}};
+let pendingPw='';
+const setMode=k=>{document.querySelectorAll('#mtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));$('waBox').hidden=k!=='wa';$('pf').hidden=k!=='pw';say(m,'');say($('pmsg'),'');if(k==='pw')$('pu').focus()};
+$('mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('pforgot').addEventListener('click',()=>{setMode('wa');$('id').focus()});
+$('pe').addEventListener('click',()=>{const on=$('pp').type==='password';$('pp').type=on?'text':'password';$('pe').textContent=on?'Hide':'Show';$('pe').setAttribute('aria-pressed',on)});
+$('pf').addEventListener('input',()=>say($('pmsg'),''));
+$('pf').addEventListener('submit',async e=>{e.preventDefault();const id=normId($('pu').value),pw=$('pp').value,pm=$('pmsg');
+  if(!id){say(pm,'Enter your email or WhatsApp number.');$('pu').focus();return}
+  if(!id.includes('@')&&!/^[6-9]\d{9}$/.test(id)){say(pm,'Use your email, or a 10-digit mobile number.');$('pu').focus();return}
+  if(!pw){say(pm,'Enter your password.');$('pp').focus();return}
+  const c=credGet()[id];
+  if(!c){say(pm,'No password is set for this account. Use a WhatsApp code, or join free and create one.');return}
+  if(await sha(c.s+':'+pw)!==c.h){say(pm,'Wrong password. Try again, or use a WhatsApp code.');$('pp').select();return}
+  finish(id,'password',pm,false)});
 /* admin: small team link with a demo passcode */
 const td=$('teamD');
 $('teamBtn').addEventListener('click',()=>{$('pass').value='';say($('tmsg'),'');teamView();try{td.showModal()}catch(e){td.setAttribute('open','')}if(!demoOn())$('pass').focus()});
