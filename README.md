@@ -93,3 +93,12 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
 - **Flow:** the visitor picks a rank and a plan on `plans.html` (saved as `tec-plan-pick`), joins free, then pays in `onboarding.html` step 1. The plan, amount and date are saved with the member's setup (`st.plan`, `st.paidAmt`, `st.paidOn`).
 - **Billing view:** paid members see their plan, amount, receipt and renewal date on `plans.html`, and can ask to upgrade Member to Mentor (+₹2,000).
 - Seminar topics and sample events are in `assets/events-data.js`.
+
+## Who can open which page (demo)
+
+- Dashboard, Jobs and Courses: only members who are logged in, have paid and finished setup.
+  Not logged in → login page. Free member → Explorer page. Paid but setup not done → setup.
+- Setup (onboarding): logged in.
+- Sample members (`?rank=1..4`) and the admin panel: club team only, after the team passcode
+  (Team login on the login page). "End team access on this device" turns it off.
+- Real site: the server must do these checks; the browser checks here are for the demo only.

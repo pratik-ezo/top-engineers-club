@@ -114,3 +114,19 @@ const show=()=>{if(hidden)return;tip.classList.add('on');setTimeout(()=>tip.clas
 if(!hidden){setTimeout(show,2500);setInterval(show,25000)}
 g('waClose').addEventListener('click',()=>{hidden=true;tip.classList.remove('on');try{sessionStorage.setItem('tec-wa-hide','1')}catch(e){}})}
 });
+
+/* ---------- member pages are only for people who have joined ----------
+   dashboard, jobs and courses: logged in AND paid AND setup done.
+     not logged in -> login page; free (not paid) -> Explorer page; paid but setup not done -> setup.
+   onboarding (setup): logged in (they pay there).
+   ?rank=N sample members: only for the club team, after the team passcode on the login page.
+   Real site: the server checks this before sending the page. */
+const demoOn=()=>{try{return localStorage.getItem('tec-demo')==='1'}catch(e){return false}};
+const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('rank'),sample=!q.get('me')&&r>=1&&r<=4;
+  const go=u=>{document.documentElement.style.visibility='hidden';location.replace(u)};
+  if(sample){if(!demoOn())go('login.html?team=1');return}
+  if(!loginGet()){go('login.html');return}
+  if(page==='onboarding')return;
+  if(!hasPaid('me')){go('explorer.html');return}
+  if(!setupDone('me')){go('onboarding.html');return}
+  if(!q.get('me'))go(page+'.html?me=1'+(page==='dashboard'?'#home':''))};

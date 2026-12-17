@@ -139,24 +139,32 @@ dialog .row{margin-top:14px;align-items:center}
 <p class="msg" id="gmsg" role="status"></p>
 <div class="row"><button class="btn" type="submit">Continue</button><button class="lnk" type="button" id="gX">Cancel</button></div>
 </form></dialog>
-<div id="sampleBox"><p class="or">OR PREVIEW AS A SAMPLE MEMBER (ALREADY PAID)</p>
+
+<p class="note">Demo website: real login opens once applications start. Use code 123456.</p>
+</div>
+<p class="team"><button type="button" class="lnk" id="teamBtn">Club team? Team login</button></p>
+<dialog id="teamD" aria-labelledby="teamH"><form id="tf" novalidate>
+<h2 id="teamH">Team login</h2>
+<p class="mute" style="font-size:14px">For Nanda’s club team only.</p>
+<div id="teamIn">
+<label for="pass">Team passcode</label>
+<input id="pass" type="password" autocomplete="current-password">
+<p class="msg" id="tmsg" role="status"></p>
+<p class="hint">Demo website: passcode <b>2026</b>. The real site will use a proper team login on a server.</p>
+<div class="row"><button class="btn" type="submit">Continue</button><button class="lnk" type="button" id="teamX">Cancel</button></div>
+</div>
+<div id="teamOk" hidden>
+<p class="hint">Team access on this device. Visitors can’t see these pages.</p>
+<p style="margin-top:12px"><a class="btn" href="admin.html">Open admin panel</a></p>
+<div id="sampleBox" hidden><p class="or">PREVIEW AS A SAMPLE MEMBER</p>
 <div class="demo">
 <a href="onboarding.html?rank=4" style="background:var(--r4)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
 <a href="onboarding.html?rank=3" style="background:var(--r3)"><b>Rank 3</b><span>Priya · data analyst, 3 years</span></a>
 <a href="onboarding.html?rank=2" style="background:var(--r2)"><b>Rank 2</b><span>Anita · project manager, 9 years</span></a>
 <a href="onboarding.html?rank=1" style="background:var(--r1)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
 </div></div>
-<p class="note">Demo website: real login opens once applications start. The sample members and their data are examples, to show how the dashboard works.</p>
+<p class="hint"><button type="button" class="lnk" id="teamEnd">End team access on this device</button></p>
 </div>
-<p class="team"><button type="button" class="lnk" id="teamBtn">Club team? Admin login</button></p>
-<dialog id="teamD" aria-labelledby="teamH"><form id="tf" novalidate>
-<h2 id="teamH">Admin login</h2>
-<p class="mute" style="font-size:14px">For Nanda’s club team only.</p>
-<label for="pass">Team passcode</label>
-<input id="pass" type="password" autocomplete="current-password">
-<p class="msg" id="tmsg" role="status"></p>
-<p class="hint">Demo website: passcode <b>2026</b>. The real site will use a proper team login on a server.</p>
-<div class="row"><button class="btn" type="submit">Open admin panel</button><button class="lnk" type="button" id="teamX">Cancel</button></div>
 </form></dialog>
 </main>
 <script>
@@ -237,9 +245,14 @@ cf.addEventListener('submit',e=>{e.preventDefault();const c=$('code').value;
   finish(v,'whatsapp',cm,false)});
 /* admin: small team link with a demo passcode */
 const td=$('teamD');
-$('teamBtn').addEventListener('click',()=>{$('pass').value='';say($('tmsg'),'');try{td.showModal()}catch(e){td.setAttribute('open','')}$('pass').focus()});
+$('teamBtn').addEventListener('click',()=>{$('pass').value='';say($('tmsg'),'');teamView();try{td.showModal()}catch(e){td.setAttribute('open','')}if(!demoOn())$('pass').focus()});
 $('teamX').addEventListener('click',()=>td.close());td.addEventListener('click',e=>{if(e.target===td)td.close()});
-$('tf').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim()==='2026'){location.href='admin.html'}else say($('tmsg'),'Wrong passcode.')});
+const teamView=()=>{const on=demoOn();$('teamIn').hidden=on;$('teamOk').hidden=!on;$('sampleBox').hidden=!on};
+$('tf').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim()==='2026'){try{localStorage.setItem('tec-demo','1')}catch(x){}teamView()}else say($('tmsg'),'Wrong passcode.')});
+$('teamEnd').addEventListener('click',()=>{try{localStorage.removeItem('tec-demo')}catch(x){}teamView();$('pass').value='';$('pass').focus()});
+teamView();
+/* a sample page opened without team access comes here with ?team=1 */
+if(new URLSearchParams(location.search).has('team')){try{td.showModal()}catch(e){td.setAttribute('open','')}}
 }
 </script>
 
