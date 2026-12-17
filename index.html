@@ -369,25 +369,6 @@ label,.lb{font-size:14px;font-weight:700}
 <div class="jn"><a class="btn b big" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>
 </div></section>
 
-<section class="sec ev fit" id="events"><div class="wrap">
-<div class="head"><span class="tag" style="align-self:flex-start">Seminars and events</span><h2>Free seminars. Real people. Real jobs.</h2><p class="mute">A free online seminar, open to everyone. Rank meetups are for members. Seniors share job openings here.</p></div>
-<div class="evgrid" id="evgrid"></div>
-<div class="past" id="past"></div>
-<h3 class="rh">Job portal: openings shared by members</h3>
-<div class="refs" id="refs"></div>
-<p class="note" style="color:#C6CAD6">Example events and jobs. Open talks and the job portal are free. Rank meetups and referrals are for members.</p>
-</div></section>
-<section class="sec fit" id="how"><div class="wrap">
-<div class="head"><span class="tag" style="align-self:flex-start">How it works</span><h2>Four easy steps</h2><p class="mute">You can stop at step 2 and never pay.</p></div>
-<div class="road">
-<div class="box rv"><h3>Join free</h3><p class="mute">Add your name and WhatsApp number. It takes 30 seconds.</p></div>
-<div class="box rv"><h3>Use the community</h3><p class="mute">Browse jobs, join the free seminar and open the WhatsApp channel.</p></div>
-<div class="box rv"><h3>Check your rank</h3><p class="mute">Your rank gives you up to ₹1,000 off a paid plan.</p></div>
-<div class="box rv"><h3>Upgrade if you want</h3><p class="mute">Member: seniors, referrals and courses. Mentor: teach and earn.</p></div>
-</div>
-</div></section>
-
-
 <section class="sec find" id="find"><div class="wrap">
 <div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">5-second quiz</span><h2>Not sure of your rank? <span class="hl">Find out.</span></h2><p class="mute">Answer 2 or 3 easy questions. Your rank sets your WhatsApp group and your discount on paid plans. You don’t need it to join free.</p>
 </div>
@@ -474,7 +455,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </style>
 <footer><div class="wrap"><div class="fgrid">
 <div><p class="fl"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>Top Engineers Club</p><p class="tagl">In the AI era, your network is your net worth.</p><p>An initiative by Nanda’s Engineering Classes. Open to every engineer.</p></div>
-<div><h4>Club</h4><ul><li><a href="#ranks">The ranks</a></li><li><a href="#find">Find your rank</a></li><li><a href="#inside">Benefits</a></li><li><a href="#events">Events</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Club</h4><ul><li><a href="#ranks">The ranks</a></li><li><a href="#find">Find your rank</a></li><li><a href="#inside">Benefits</a></li><li><a href="#faq">FAQ</a></li></ul></div>
 <div><h4>Join</h4><ul><li><a href="login.html?explorer=1">Join free as an Explorer</a></li><li><a href="plans.html">Plans and pricing</a></li><li><a href="login.html">Log in</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="legal.html#privacy">Privacy policy</a></li><li><a href="legal.html#terms">Terms of use</a></li><li><a href="legal.html#conduct">Code of conduct</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="https://wa.me/917666555854" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>WhatsApp +91 76665 55854</a></li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Mulund West, Mumbai</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Thane West</li></ul></div>
@@ -552,7 +533,7 @@ const ask=()=>{const st=steps(),i=hist.length,key=st[i];if(!key)return result();
   $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+(i?'<button type="button" class="lnk" id="qBack" style="margin-top:12px">← Back</button>':'')+'</div>'};
 const mark=()=>{};
 const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);quizRank=k;quizRankSet(k);pickWho(k);
-  $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team verifies every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#F3F0E8"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn b" href="plans.html" id="goApply">See my price as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
+  $('quiz').innerHTML='<div class="pop res"><p style="font-weight:700"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> This is your rank</p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team verifies every Rank 1 application.':'')+'</p><div class="two"><div style="background:#EAF0FF"><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div style="background:#F3F0E8"><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p class="first"><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn b" href="login.html?explorer=1" id="goApply">Join free as '+l.n+' →</a><button type="button" class="lnk" id="qAgain">Start again</button></div></div>'};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.v){const key=steps()[hist.length];A[key]=b.dataset.v;hist.push(key);if(key==='who'){delete A.yrs;delete A.hire}if(key==='yrs')delete A.hire;ask();return}
   if(b.id==='qBack'){delete A[hist.pop()];mark(0);ask();return}
@@ -570,14 +551,6 @@ $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 /* inside */
 const ins=[['users','Member list','See who is one rank above you and how they can help.'],['handshake','Introductions','Ask for a guide or a job referral. We connect you.'],['chat','WhatsApp groups','One group for each rank: jobs, tips and events.'],['compass','2 free 1-to-1 sessions','Two one-hour sessions a year with a senior from the rank above.'],['briefcase','Job referrals','Seniors share job openings and refer members.'],['cert','5 courses with certificates','Excel, SQL, Power BI, AI tools and project management, free. Advanced courses ₹500 each.'],['rupee','Teach and earn','From Rank 3 up, teach juniors and get paid.'],['pin','4 meetups a year','One every 3 months with your rank, online and in person.']];
 $('ins').innerHTML=ins.map(x=>'<div class="box rv"><span class="ico" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[0]+'"/></svg></span><h3>'+x[1]+'</h3><p class="mute">'+x[2]+'</p></div>').join('');
-
-/* events & refs */
-const evShow=TEC_EVENTS.filter(e=>e.id!=='e1');
-$('evgrid').innerHTML=evShow.map(e=>{const d=tecDay(e.d);return'<div class="box evc rv"><div class="dt"><b>'+d.n+'</b><span>'+d.m+'</span></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.place)+' · '+esc(e.who)+'</p><div class="chips"><span class="chip '+(e.open?'free':'mem')+'">'+(e.open?'Open talk · free':'Members only')+'</span><span class="chip">'+e.left+' of '+e.seats+' seats left</span></div>'+(e.open?'<a class="btn b" href="login.html?explorer=1">Register free</a>':'<a class="btn" href="plans.html">Join to attend</a>')+'</div></div>'}).join('');
-$('past').innerHTML='<b>Past sessions:</b>'+TEC_PAST.map(x=>'<span class="pc">'+esc(x.d)+' · '+esc(x.t)+'</span>').join('')+'<span>Recordings for members.</span>';
-const RC={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
-const refs=[['Data analyst','IT company · Pune · Referred by a Rank 2 member',[3,4]],['Graduate engineer trainee','Manufacturing · Thane · Shared by a Rank 1 expert',[4]],['SAP MM associate','Consulting · Mumbai · Referred by a Rank 2 member',[3]]];
-$('refs').innerHTML=refs.map(r=>'<div class="box rrow"><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><span>'+r[2].map(k=>'<span class="chip" style="background:'+RC[k]+'">Rank '+k+'</span>').join('')+'</span><a class="btn" href="login.html?explorer=1" style="min-height:44px;font-size:14px">Join free to apply '+'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>').join('');
 
 /* reveal + counter */
 if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target)}}),{threshold:.15});
