@@ -106,15 +106,11 @@ details p{padding:0 0 16px;color:var(--mute)}
 <main class="wrap pp">
 <section aria-labelledby="h1" class="pph">
 <h1 id="h1">Pick your plan</h1>
-<p class="mute">Joining is free. Upgrade when you want a senior to guide you.</p>
-<div class="rkbar" role="group" aria-label="Your rank"><span>Your rank</span><div id="rk4"></div><a href="index.html#find">Not sure?</a></div>
+<p class="mute">Joining is free. Join first, then get your rank discount.</p>
 </section>
 <section class="box paid" id="mine" hidden aria-labelledby="mineH"></section>
 <section class="pcs" id="plans" aria-label="Plans"></section>
-<details class="refd" id="refd"><summary>Have a friend’s code?</summary>
-<div class="row"><input id="rc" maxlength="9" autocomplete="off" placeholder="TEC4K7P2Q" aria-label="Friend’s referral code"><button type="button" class="btn sm w" id="rcGo">Apply</button></div>
-<p class="msg" id="rcMsg" role="status" hidden></p></details>
-<p class="fine">Prices are for one year. We check your rank on LinkedIn after you join. Full refund in the first 7 days.</p>
+<p class="fine">Prices are for one year. Your rank discount shows after you join. Full refund in the first 7 days.</p>
 </main>
 <script>
 {
@@ -133,34 +129,22 @@ const R=n=>rupee(n);
 if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashFor('me'):'onboarding.html'):'explorer.html'}
 const ic=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const li=(n,t)=>'<li>'+ic(n)+'<span>'+t+'</span></li>';
-/* rank picker */
-const drawRank=()=>{$('rk4').innerHTML=[4,3,2,1].map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(rank===k)+'">'+k+'</button>').join('')};
-$('rk4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rank=rank===+b.dataset.k?0:+b.dataset.k;quizRankSet(rank);if(plan==='mentor'&&rank&&!mentorOk(rank))plan='member';save();drawAll()});
-/* plans */
-const price=p=>{const pp=planPrice(p,rank,validRef(ref)?1:0),off=pp.rank+pp.ref;
-  if(p==='mentor'&&rank&&!mentorOk(rank))return'<p class="pr"><b>'+R(PLANS[p].base)+'</b> <small>/ year</small></p><p class="off">Opens at Rank 3</p>';
-  if(!rank)return'<p class="pr"><b>'+R(PLANS[p].base)+'</b> <small>/ year</small></p><p class="off">Pick your rank for up to '+R(1000)+' off</p>';
-  return'<p class="pr"><s>'+R(pp.base)+'</s> <b>'+R(pp.total)+'</b> <small>/ year</small></p><p class="off">Rank '+rank+' discount: '+R(off)+' off</p>'};
-const drawPlans=()=>{const mOk=!rank||mentorOk(rank),cur=paid?(ST.plan||'member'):'free';
-  const card=(id,name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
-  const go=(p,cls,label)=>login?'<a class="btn '+cls+'" href="onboarding.html" data-plan="'+p+'">'+label+'</a>':'<a class="btn '+cls+'" href="login.html?explorer=1" data-plan="'+p+'">'+label+'</a>';
+/* plans: fixed yearly prices; every button goes to the free join page */
+const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
+  const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
+  const price=n=>'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>';
+  const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?'onboarding.html':'login.html?explorer=1')+'" data-plan="'+p+'">'+label+'</a>';
   $('plans').innerHTML=
-   card('free','Free','Try the club','<p class="pr"><b>₹0</b> <small>/ forever</small></p><p class="off">For every engineer</p>',
-     paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="explorer.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1">Join free</a>',
+   card('Free','Try the club',price(0),
+     paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="explorer.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',
      li('briefcase','Job portal and alerts')+li('mic','Free online seminar')+li('chat','WhatsApp channel')+li('target','Find your rank')+li('sparkle','AI career tools when they launch'))
-  +card('member','Member','A senior to guide you',price('member'),
-     paid?'<span class="btn cur">'+(cur==='member'?'Your plan':'Included')+'</span>':go('member','blue','Choose Member'),
+  +card('Member','A senior to guide you',price(PLANS.member.base),
+     paid?'<span class="btn cur">'+(cur==='member'?'Your plan':'Included')+'</span>':go('member','blue','Get discount'),
      '<li class="h">Everything in Free, plus</li>'+li('users','Your rank’s WhatsApp group')+li('pin','4 meetups a year')+li('handshake','Introductions and job referrals')+li('compass','2 free 1-to-1 sessions')+li('cert','5 courses with certificates')+li('rupee','Referral code and club wallet'),true)
-  +card('mentor','Mentor','Teach and earn',price('mentor'),
-     paid?'<span class="btn cur">'+(cur==='mentor'?'Your plan':'Member can upgrade below')+'</span>':mOk?go('mentor','dark','Choose Mentor'):'<span class="btn cur">For Rank 3, 2 and 1</span>',
+  +card('Mentor','Teach and earn',price(PLANS.mentor.base),
+     paid?'<span class="btn cur">'+(cur==='mentor'?'Your plan':'Member can upgrade below')+'</span>':go('mentor','dark','Get discount'),
      '<li class="h">Everything in Member, plus</li>'+li('medal','Mentor badge and mentor list')+li('rupee','Teach paid classes and 1-to-1 sessions')+li('mic','Speaker slots at seminars')+li('star','Priority introductions'))};
-$('plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;plan=b.dataset.plan;save()});
-/* friend's code */
-$('rcGo').addEventListener('click',()=>{const c=$('rc').value.trim().toUpperCase(),m=$('rcMsg');m.hidden=false;
-  if(!c){ref='';save();m.hidden=true;drawAll();return}
-  if(!validRef(c)){m.textContent='A code looks like TEC followed by 6 letters and numbers.';return}
-  if(login&&c===refCode('me')){m.textContent='That’s your own code. Ask your friend for theirs.';return}
-  ref=c;try{localStorage.setItem('tec-ref-in',c)}catch(e){}save();drawAll();$('rcMsg').hidden=false;$('rcMsg').textContent='Code '+c+' applied. You save '+R(CLUB.REF_DISCOUNT)+'.'});
+$('plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;plan=b.dataset.plan==='free'?'member':b.dataset.plan;save()});
 /* billing view for people who have paid */
 const drawMine=()=>{const m=$('mine');m.hidden=!paid;if(!paid)return;
   const pl=ST.plan||'member',amt=ST.paidAmt||planPrice('member',ST.rank||rank,0).total,on=ST.paidOn||'',until=on?new Date(new Date(on).setFullYear(new Date(on).getFullYear()+1)).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'one year after you paid';
@@ -170,7 +154,7 @@ const drawMine=()=>{const m=$('mine');m.hidden=!paid;if(!paid)return;
    +(canUp?'<p style="margin-top:14px">Want to teach and earn? Upgrade to <b>Mentor</b> for '+R(CLUB.MENTOR-CLUB.FEE)+' more, after our team approves you.</p><p style="margin-top:12px">'+(req?'<b>Request sent.</b> We’ll send the payment link on WhatsApp.':'<button type="button" class="btn y" id="upReq">Apply to be a Mentor</button>')+'</p>':'')
    +'<p class="note">Payment question? <a href="https://wa.me/917666555854" style="color:var(--blue);font-weight:700">WhatsApp us</a>.</p>';
   const u=$('upReq');if(u)u.addEventListener('click',()=>{try{localStorage.setItem('tec-plan-req',JSON.stringify({plan:'mentor',on:new Date().toISOString().slice(0,10)}))}catch(e){}drawMine()})};
-const drawAll=()=>{drawRank();drawPlans();drawMine();if(validRef(ref)){$('rc').value=ref}};
+const drawAll=()=>{drawPlans();drawMine()};
 drawAll();
 }
 </script>

@@ -273,7 +273,7 @@ $('liSkip').addEventListener('click',()=>{location.href=goTo});
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
   $('ls').textContent='Free for every engineer. No card needed.';
-  $('xName').hidden=false;$('xPw').hidden=false;$('mtabs').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
+  $('xName').hidden=false;$('xPw').hidden=false;{const sb=f.querySelector('button[type=submit]');sb.classList.add('wide');$('xPw').after(sb)}$('mtabs').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
 /* already logged in on this device (within 30 days): no new WhatsApp code needed */
 {const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;
   $('stWho').textContent=prettyLogin(who);const d=sessionLeft();$('stLeft').textContent='You stay logged in on this device for '+d+' more day'+(d===1?'':'s')+'.';
