@@ -19,8 +19,49 @@ const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-
   return Math.round(c.filter(Boolean).length/c.length*100)};
 const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
 const dashFor=acct=>'dashboard.html?'+(acct==='me'?'me=1':'rank='+acct)+'#home';
+/* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
+   switching login puts the previous member's data aside and brings back the new member's data. */
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank'];
+const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return'';if(v.includes('@'))return'mail:'+v;const d=v.replace(/\D/g,'');return d?'wa:'+d.slice(-10):''};
+const switchMe=newLogin=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}
+  const a=seedOf(old),b=seedOf(newLogin);if(a===b)return;
+  if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});localStorage.setItem('tec-stash-'+a,JSON.stringify(keep))}
+  ME_KEYS.forEach(k=>localStorage.removeItem(k));
+  const back=JSON.parse(localStorage.getItem('tec-stash-'+b)||'null');if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
+
+/* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
+/* Rules, all in one place: change the numbers here */
+const CLUB={FEE:1000,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
+const rupee=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+/* each member's referral code is worked out from their member ID, so it never changes */
+const refCode=acct=>'TEC'+idFrom('ref:'+memberId(acct)).slice(0,6);
+const validRef=c=>/^TEC[A-Z0-9]{6}$/.test(String(c||'').trim().toUpperCase());
+/* the code a visitor arrived with (site link ?ref=CODE) */
+const incomingRef=()=>{try{return localStorage.getItem('tec-ref-in')||''}catch(e){return''}};
+(()=>{try{const c=new URLSearchParams(location.search).get('ref');if(c&&validRef(c))localStorage.setItem('tec-ref-in',c.trim().toUpperCase())}catch(e){}})();
+/* sample wallet history and friends for the demo members */
+const WALLET_SEED={
+ 1:{tx:[['2026-10-05','in',6000,'Paid talk: Hiring in manufacturing'],['2026-10-28','out',8000,'Withdrawn to UPI'],['2026-11-09','in',200,'Referral reward: Suresh Nair joined'],['2026-12-06','in',6000,'Paid talk: From engineer to plant head']],
+    friends:[['Suresh Nair','2026-11-02','joined'],['Meena Joshi','2026-12-10','applied']]},
+ 2:{tx:[['2026-09-14','in',4800,'PMP prep class: 4 students'],['2026-10-12','in',4800,'PMP prep class: 4 students'],['2026-10-20','in',200,'Referral reward: Rahul Desai joined'],['2026-11-01','out',6000,'Withdrawn to UPI'],['2026-11-18','in',1500,'Paid 1-to-1 session: Priya Shah'],['2026-12-02','in',200,'Referral reward: Neha Kulkarni joined']],
+    friends:[['Rahul Desai','2026-10-15','joined'],['Neha Kulkarni','2026-11-28','joined'],['Amit Shinde','2026-12-12','applied']]},
+ 3:{tx:[['2026-10-25','in',200,'Referral reward: Karan Mehta joined'],['2026-11-15','out',500,'Bought: Advanced SQL'],['2026-12-07','in',2400,'SQL class: 4 students']],
+    friends:[['Karan Mehta','2026-10-21','joined'],['Sneha Patil','2026-12-09','applied']]},
+ 4:{tx:[['2026-11-30','in',200,'Referral reward: Om Gawde joined']],
+    friends:[['Om Gawde','2026-11-25','joined'],['Riya Sawant','2026-12-11','applied'],['Aditya More','2026-12-14','applied']]}};
+const wallet=acct=>{const k='tec-wallet-'+acct;let w=null;try{w=JSON.parse(localStorage.getItem(k))}catch(e){}
+  if(!w){const sd=WALLET_SEED[acct]||{tx:[],friends:[]};w={tx:sd.tx.map((t,i)=>({id:'s'+i,date:t[0],dir:t[1],amt:t[2],label:t[3],status:'done'})),friends:sd.friends.map(f=>({name:f[0],date:f[1],status:f[2]}))};
+    try{localStorage.setItem(k,JSON.stringify(w))}catch(e){}}
+  return w};
+const walletSave=(acct,w)=>{try{localStorage.setItem('tec-wallet-'+acct,JSON.stringify(w))}catch(e){}};
+const walletBalance=w=>w.tx.reduce((s,t)=>s+(t.dir==='in'?t.amt:t.status==='failed'?0:-t.amt),0);
+const walletAdd=(acct,dir,amt,label,status)=>{const w=wallet(acct);w.tx.push({id:'t'+Date.now().toString(36),date:new Date().toISOString().slice(0,10),dir,amt,label,status:status||'done'});walletSave(acct,w);return w};
+/* passwords for the email login: only a salted hash is stored, never the password itself */
+const hashPw=async(pw,salt)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+
 /* ---------- WhatsApp help button ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
+document.querySelectorAll('[data-rupee]').forEach(e=>{e.textContent=rupee(e.dataset.rupee==='FIRST_YEAR'?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB[e.dataset.rupee])});
 document.body.insertAdjacentHTML('beforeend','<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p><a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>');
 {/* support WhatsApp number (country code + number, digits only) */
 const SUPPORT_WA='917666555854';

@@ -172,6 +172,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .pop{animation:pop .4s cubic-bezier(.3,1.5,.6,1)}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+.refbox{margin-top:16px;padding:14px;border:2px dashed #16181F;border-radius:14px;background:var(--soft)}.refbox label{font-weight:700;font-size:15px}.refrow{display:flex;gap:8px;margin-top:8px}.refrow input{flex:1;min-height:44px;border:2px solid #16181F;border-radius:12px;padding:0 12px;font:16px var(--f);text-transform:uppercase}.was{color:var(--mute);font-size:.6em}
 </style>
 </head>
 <body>
@@ -573,8 +574,11 @@ const draw=()=>{
   if(st.rankDone)s3.classList.add(view===3?'ok':'now');
   const H=$('s'+view);H.classList.add('here');H.setAttribute('aria-current','step');if(!H.classList.contains('ok'))H.classList.add('now');
   $('c0body').innerHTML=st.paid
-   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">₹1,000 paid · membership for 1 year · receipt TEC-'+MID+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn b sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+(first()+1)+' →')+'</button></div>'
-   :'<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">₹1,000 <span style="font:600 16px var(--f)">a year</span></p><button type="button" class="btn b" id="payBtn">Pay ₹1,000 →</button></div>';
+   ?'<div class="paid"><span class="tick">✓</span><div><p><b>Payment done</b></p><p class="mute" style="font-size:14px">'+rupee(st.paidAmt||CLUB.FEE)+' paid'+(st.ref?' (referral code '+esc(st.ref)+')':'')+' · membership for 1 year · receipt TEC-'+MID+(isDemo?' · sample member':'')+'</p></div><button type="button" class="btn b sm" data-go="'+first()+'" style="margin-left:auto">'+(first()===3?'Back to finish →':'Continue to step '+(first()+1)+' →')+'</button></div>'
+   :(()=>{const amt=st.ref?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB.FEE;
+     return '<p class="mute">Pay the yearly membership to unlock your profile and dashboard.</p><div class="paid" style="margin-top:14px"><p class="amt">'+(st.ref?'<s class="was">'+rupee(CLUB.FEE)+'</s> ':'')+rupee(amt)+' <span style="font:600 16px var(--f)">'+(st.ref?'first year':'a year')+'</span></p><button type="button" class="btn b" id="payBtn">Pay '+rupee(amt)+' →</button></div>'
+     +'<div class="refbox">'+(st.ref?'<p><b>Referral code '+esc(st.ref)+' applied.</b> You save '+rupee(CLUB.REF_DISCOUNT)+' and your friend gets '+rupee(CLUB.REF_REWARD)+' in their wallet. <button type="button" class="lnk" id="refRm">Remove</button></p>'
+       :'<label for="refIn">Have a friend’s referral code? <span class="opt">(optional)</span></label><div class="refrow"><input id="refIn" maxlength="9" autocomplete="off" placeholder="For example TEC4K7P2Q" value="'+esc(incomingRef())+'"><button type="button" class="btn sm" id="refApply">Apply</button></div><p class="err" id="refErr"></p>')+'</div>'})();
   [0,1,2,3].forEach(k=>$('c'+k).style.display=view===k?'block':'none');
   if(view===1&&st.approved&&!filled){const sv=store.get(PKEY);if(sv&&sv.profile){saved=sv;fill(JSON.parse(JSON.stringify(sv.profile)),'','edit')}}
   if(view===2){saved=saved||store.get(PKEY);drawStep2()}
@@ -637,9 +641,15 @@ draw();
 
 /* step 0 */
 const pay=$('pay');
-document.addEventListener('click',e=>{if(e.target.id==='payBtn'){try{pay.showModal()}catch(x){pay.setAttribute('open','')}}});
+document.addEventListener('click',e=>{const id=e.target.id;
+  if(id==='payBtn'){const amt=st.ref?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB.FEE;$('payT').textContent='Pay '+rupee(amt);try{pay.showModal()}catch(x){pay.setAttribute('open','')}}
+  if(id==='refApply'){const c=$('refIn').value.trim().toUpperCase();
+    if(!validRef(c)){$('refErr').textContent='A referral code looks like TEC followed by 6 letters and numbers.';return}
+    if(c===refCode(isDemo?String(demoRank):'me')){$('refErr').textContent='That’s your own code. Ask your friend for theirs.';return}
+    st.ref=c;save();draw()}
+  if(id==='refRm'){delete st.ref;save();draw()}});
 $('payX').addEventListener('click',()=>pay.close());
-$('payOk').addEventListener('click',()=>{st.paid=true;save();pay.close();go(1);$('li').focus()});
+$('payOk').addEventListener('click',()=>{st.paid=true;st.paidAmt=st.ref?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB.FEE;save();pay.close();go(1);$('li').focus()});
 
 /* step 1: fetch */
 const LI=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{2,100}\/?(\?.*)?$/i;

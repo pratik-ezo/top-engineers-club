@@ -97,6 +97,21 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .okin{padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .okic{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;border:2.5px solid #16181F}
 .okin h2{font-size:26px}.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.wtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}@media(max-width:900px){.wtop{grid-template-columns:minmax(0,1fr)}}
+.wbal{padding:24px;background:var(--blue);color:#fff;display:flex;flex-direction:column;gap:8px}
+.wbal .k{font:700 13px var(--f);text-transform:uppercase;letter-spacing:.05em;color:#DCE4FA}.wbal .big{font:700 52px/1 'Space Grotesk',sans-serif}.wbal .wsub{color:#DCE4FA;font-size:15px}
+.wbal .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.wbal .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.wuse{margin:10px 0 0;padding:12px 0 0 18px;border-top:1.5px solid rgba(255,255,255,.35);display:grid;gap:4px;font-size:15px}
+.refcode{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #16181F;border-radius:16px;padding:10px 12px;background:var(--soft)}
+.refcode small{display:block;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.refcode b{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:.06em}
+.rlink{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips2{display:flex;gap:6px;flex-wrap:wrap}.chips2 button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #16181F;background:#fff;font:700 14px var(--f);cursor:pointer;color:#16181F}.chips2 button[aria-pressed=true]{background:#16181F;color:#fff}
+.amt-in{font:700 17px 'Space Grotesk',sans-serif;color:#1C7A4E;margin-left:auto;white-space:nowrap}.amt-out{font:700 17px 'Space Grotesk',sans-serif;margin-left:auto;white-space:nowrap}
+.wic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;border:2px solid #16181F;background:var(--blue-soft);color:var(--blue);font-size:20px}
+.st-chip{font:700 13px var(--f);border:2px solid #16181F;border-radius:999px;padding:1px 9px;margin-left:6px;background:#fff}
+#wF{display:flex;flex-direction:column;gap:8px}#wF input{min-height:48px;border:2.5px solid #16181F;border-radius:14px;padding:0 14px;font:16px var(--f)}
+@media(max-width:560px){#rList .item>span:last-child{width:100%;margin-left:52px;text-align:left}}
+@media(max-width:440px){nav a{font-size:13px;padding:8px 0}}
 .sidel{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1.5px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:12px}
 .sidel li{display:flex;gap:12px;align-items:center}.sidel .si{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px;flex:none}
 .sidel b{display:block;font-size:15px}.sidel small{display:block;color:#DCE4FA;font-size:14px}
@@ -184,7 +199,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <body>
 <header><div class="wrap">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#events">Events</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a></nav>
+<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#events">Events</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a><a href="#wallet">Wallet</a></nav>
 <div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="hAv"></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"></p>
@@ -244,7 +259,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </section>
 
 <section id="earn" class="learn" data-view="earn" aria-labelledby="earnH">
-<div class="ph"><div><h2 id="earnH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn: help juniors and grow</h2><p class="mute" id="earnS">Teach, mentor and earn the Mentor badge.</p></div></div>
+<div class="ph"><div><h2 id="earnH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn: help juniors and grow</h2><p class="mute" id="earnS">Teach, mentor and earn the Mentor badge. Everything you earn goes to your <a href="#wallet">wallet</a>.</p></div></div>
 <div class="two">
 <div class="box panel">
 <div class="ph"><div><h2 id="eT"></h2><p class="mute" id="eS"></p></div><button type="button" class="btn b sm" id="offerBtn">+ Offer a class</button></div>
@@ -255,6 +270,31 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="box panel" id="shareJobs" style="margin-top:22px">
 <div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share a job</h2><p class="mute">Know an opening? Share it with members: add the details and drop a link, a photo or a document. If you can refer people, say so.</p></div><a class="btn b sm" id="shareLink" href="jobs.html?share=1">+ Share a job</a></div>
 <ul class="list" id="myJobs"></ul>
+</div>
+</section>
+
+<section id="wallet" class="learn" data-view="wallet" aria-labelledby="walletH">
+<div class="ph"><div><h2 id="walletH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Wallet</h2><p class="mute">Money you earn in the club: classes, paid sessions, talks and referral rewards.</p></div></div>
+<div class="wtop">
+<div class="box wbal">
+<p class="k">Wallet balance</p>
+<p class="big" id="wBal"></p>
+<p class="wsub" id="wSub"></p>
+<div class="acts"><button type="button" class="btn" id="wOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg> Withdraw to UPI</button><a class="btn ghost" id="wSpend" href="courses.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Spend on courses</a></div>
+<ul class="wuse"><li>Pay for advanced courses (₹500 each)</li><li>Pay your yearly renewal</li><li>Withdraw to any UPI ID, from <span data-rupee="WITHDRAW_MIN">₹500</span></li></ul>
+</div>
+<div class="box panel" id="refCard">
+<div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg> Invite friends</h2><p class="mute">Your friend gets <span data-rupee="REF_DISCOUNT">₹100</span> off their first year. You get <span data-rupee="REF_REWARD">₹200</span> in your wallet when they join.</p></div></div>
+<div class="refcode"><div><small>Your referral code</small><b id="rCode"></b></div><button type="button" class="btn sm" id="rCopy">Copy code</button></div>
+<div class="refcode"><div style="min-width:0"><small>Your invite link</small><span class="rlink" id="rLink"></span></div><button type="button" class="btn sm" id="rCopyL">Copy link</button></div>
+<a class="btn b" id="rWa" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Share on WhatsApp</a>
+<h3 style="font-size:17px;margin-top:4px">Friends you invited</h3>
+<ul class="list" id="rList"></ul>
+</div>
+</div>
+<div class="box panel" style="margin-top:22px">
+<div class="ph"><div><h2>History</h2><p class="mute" id="wHistS"></p></div><div class="chips2" role="group" aria-label="Show"><button type="button" data-wf="" aria-pressed="true">All</button><button type="button" data-wf="in" aria-pressed="false">Money in</button><button type="button" data-wf="out" aria-pressed="false">Money out</button></div></div>
+<ul class="list" id="wTx"></ul>
 </div>
 </section>
 
@@ -274,6 +314,14 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div></dialog>
 
 <dialog id="okD" aria-labelledby="okT"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><h2 id="okT"></h2><p id="okM"></p><ul id="okL"></ul><button type="button" class="btn b" id="okX">Done</button></div></dialog>
+<dialog id="wD" aria-labelledby="wT"><form class="dlg" id="wF" novalidate>
+<h2 id="wT">Withdraw to UPI</h2>
+<p class="mute" id="wAvail"></p>
+<label for="wUpi">UPI ID</label><input id="wUpi" autocomplete="off" placeholder="yourname@okbank"><span class="err" id="e-wUpi"></span>
+<label for="wAmt">Amount (₹)</label><input id="wAmt" inputmode="numeric" placeholder="For example 1000"><span class="err" id="e-wAmt"></span>
+<p class="mute" style="font-size:14px">Demo website: no money moves. On the live site the club sends it to your UPI ID within 2 working days.</p>
+<div class="acts"><button type="submit" class="btn b">Request withdrawal</button><button type="button" class="btn" id="wX">Cancel</button></div>
+</form></dialog>
 <dialog id="book" aria-labelledby="bT"><div class="dlg">
 <button type="button" class="x" id="bX" aria-label="Close">×</button>
 <h3 id="bT">Book a free 1-to-1 session</h3>
@@ -380,6 +428,8 @@ $('grpT').textContent='Your Rank '+r+' WhatsApp group';
 $('grpBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
 
 /* stats */
+{const W0=wallet(ACCT),yr=String(new Date().getFullYear()),earned=W0.tx.filter(t=>t.dir==='in'&&t.date.startsWith(yr)).reduce((a,t)=>a+t.amt,0);
+ me.stats=me.stats.map(s=>s[1]==='Earned'?[rupee(earned),'Earned','in '+yr+', paid to your wallet']:s)}
 $('stats').innerHTML=me.stats.map((s,i)=>'<div class="box stat rv" style="animation-delay:'+(i*.06)+'s"><b>'+s[0]+'</b><span>'+s[1]+'</span><small>'+s[2]+'</small></div>').join('');
 
 /* learn */
@@ -572,7 +622,7 @@ const EV_ALL=[{d:new Date(2027,0,23),t:'Expert panel: hiring engineers in 2027',
  {d:new Date(2027,1,7),t:'Campus to first job: Q&A',p:'Mulund West · 11 am',ranks:[4]}];
 const EVGO='tec-events-'+ACCT;let evGo=[];try{evGo=JSON.parse(localStorage.getItem(EVGO))||[]}catch(e){}
 const drawSide=()=>{const up=MEET.find(m=>m.d>=today),left=Math.max(0,2-L.sessions.length),ready=L.completed.filter(c=>!L.claimed.includes(c)).length;
-  $('sideList').innerHTML=[['calendar','Next meetup',up?fmt(up.d)+' · '+up.place:'All 4 done this year'],['users','Free 1-to-1 sessions',left+' of 2 left'],['cert','Certificates',ready?ready+' ready to claim':L.claimed.length+' claimed']]
+  $('sideList').innerHTML=[['calendar','Next meetup',up?fmt(up.d)+' · '+up.place:'All 4 done this year'],['users','Free 1-to-1 sessions',left+' of 2 left'],['cert','Certificates',ready?ready+' ready to claim':L.claimed.length+' claimed'],['rupee','Wallet',rupee(walletBalance(wallet(ACCT)))+' balance']]
    .map(x=>'<li><span class="si"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+x[0]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join('')};
 const C2={excel:'Excel for engineers',sql:'SQL basics',powerbi:'Power BI dashboards',ai:'AI tools for engineers',pm:'Project management basics'};
 const drawNext=()=>{const up=MEET.find(m=>m.d>=today),left=Math.max(0,2-L.sessions.length),ready=L.completed.filter(c=>!L.claimed.includes(c)),cp=(self.COMP||{pct:100,miss:[]});
@@ -582,6 +632,7 @@ const drawNext=()=>{const up=MEET.find(m=>m.d>=today),left=Math.max(0,2-L.sessio
   if(left&&!L.sessions.some(s=>!s.done))all.push({ic:'users',t:'Book your free 1-to-1 session',m:'You have '+left+' free hour'+(left>1?'s':'')+' with a senior this year.',b:'Book a session',act:'book'});
   if(up&&!L.rsvp)all.push({ic:'calendar',t:'Save your seat for Meetup '+(MEET.indexOf(up)+1),m:fmt(up.d)+' · '+up.place+' · 6 pm, with your rank.',b:'I’m going',act:'rsvp'});
   if(ready.length)all.push({ic:'cert',t:'Claim your '+C2[ready[0]]+' certificate',m:'You finished the course. Your certificate is ready.',b:'Claim certificate',href:cl});
+  if(!wallet(ACCT).friends.length)all.push({ic:'users',t:'Invite a friend',m:'They get '+rupee(CLUB.REF_DISCOUNT)+' off their first year. You get '+rupee(CLUB.REF_REWARD)+' in your wallet.',b:'Invite friends',href:'#wallet'});
   all.push({ic:'briefcase',t:'See jobs for your rank',m:tecJobsFor(r,ACCT).length+' openings shared by members.',b:'See jobs',href:'#jobs'});
   const n=all[0],nx=all[1];
   $('nextStep').innerHTML='<span class="ns-ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n.ic+'"/></svg></span><div class="ns-tx"><p class="k">Your next step</p><h2>'+esc(n.t)+'</h2><p>'+esc(n.m)+'</p>'+(nx?'<p class="then">Then: '+esc(nx.t.charAt(0).toLowerCase()+nx.t.slice(1))+'</p>':'')+'</div>'
@@ -617,8 +668,39 @@ $('bf').addEventListener('submit',e=>{e.preventDefault();let ok=true;const d=$('
   const who=L.sessions[L.sessions.length-1].who;done('Session requested','Your request has gone to the senior you picked ('+who+').',['They confirm the time with you on WhatsApp','We remind you one day before','This uses 1 of your 2 free sessions'])});
 drawOffers();
 
-/* ---------- one view at a time: Home, Learn, Events, Jobs, Earn ---------- */
-const links=[...document.querySelectorAll('nav a')],VIEWS=['home','learn','events','jobs','earn'];
+/* ---------- wallet and referrals ---------- */
+{let wf='';const W=()=>wallet(ACCT);
+ const code=refCode(ACCT),link=new URL('index.html?ref='+code,location.href).href;
+ $('rCode').textContent=code;$('rLink').textContent=link;
+ $('rWa').href='https://wa.me/?text='+encodeURIComponent('Join me in Top Engineers Club: verified engineers helping each other grow. In the AI era, your network is your net worth. Use my code '+code+' to get '+rupee(CLUB.REF_DISCOUNT)+' off your first year: '+link);
+ const cp=async(t,b)=>{let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}const o=b.textContent;b.textContent=ok?'Copied ✓':'Select it';setTimeout(()=>b.textContent=o,1500)};
+ $('rCopy').addEventListener('click',e=>cp(code,e.currentTarget));$('rCopyL').addEventListener('click',e=>cp(link,e.currentTarget));
+ const drawW=()=>{const w=W(),bal=walletBalance(w),yr=String(new Date().getFullYear());
+  const inY=w.tx.filter(t=>t.dir==='in'&&t.date.startsWith(yr)).reduce((a,t)=>a+t.amt,0),outY=w.tx.filter(t=>t.dir==='out'&&t.status!=='failed'&&t.date.startsWith(yr)).reduce((a,t)=>a+t.amt,0);
+  $('wBal').textContent=rupee(bal);$('wSub').textContent='In '+yr+': '+rupee(inY)+' in · '+rupee(outY)+' out';
+  $('wSpend').href='courses.html?'+(isMe?'me=1':'rank='+r);
+  const tx=w.tx.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(t=>!wf||t.dir===wf);
+  $('wTx').innerHTML=tx.map(t=>{const ic=t.dir==='in'?(/Referral/.test(t.label)?'users':'rupee'):(/UPI/.test(t.label)?'arrow':'cap');
+    return '<li class="item"><span class="wic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+ic+'"/></svg></span><div class="tx"><b>'+esc(t.label)+(t.status==='pending'?'<span class="st-chip">Pending</span>':'')+'</b><span>'+fmt(new Date(t.date+'T12:00'))+'</span></div><span class="'+(t.dir==='in'?'amt-in':'amt-out')+'">'+(t.dir==='in'?'+':'−')+rupee(t.amt)+'</span></li>'}).join('')||'<li class="empty">Nothing here yet. Teach a class, give a paid session or invite a friend to start earning.</li>';
+  $('wHistS').textContent=w.tx.length+' transaction'+(w.tx.length===1?'':'s');
+  const fr=w.friends.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  $('rList').innerHTML=fr.map(f=>'<li class="item"><span class="wic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"/></svg></span><div class="tx"><b>'+esc(f.name)+'</b><span>Invited · '+fmt(new Date(f.date+'T12:00'))+'</span></div><span class="'+(f.status==='joined'?'amt-in':'amt-out')+'" style="font-size:15px">'+(f.status==='joined'?'Joined · +'+rupee(CLUB.REF_REWARD):'Applied · waiting to pay')+'</span></li>').join('')||'<li class="empty">No one yet. Share your code to invite engineers you know.</li>'};
+ drawW();
+ document.querySelectorAll('[data-wf]').forEach(b=>b.addEventListener('click',()=>{wf=b.dataset.wf;document.querySelectorAll('[data-wf]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawW()}));
+ const wD=$('wD');
+ $('wOut').addEventListener('click',()=>{const bal=walletBalance(W());$('wAvail').textContent='Available: '+rupee(bal)+'. You can withdraw from '+rupee(CLUB.WITHDRAW_MIN)+'.';$('wUpi').value='';$('wAmt').value='';$('e-wUpi').textContent='';$('e-wAmt').textContent='';try{wD.showModal()}catch(e){wD.setAttribute('open','')}$('wUpi').focus()});
+ $('wX').addEventListener('click',()=>wD.close());
+ $('wF').addEventListener('submit',e=>{e.preventDefault();const upi=$('wUpi').value.trim(),amt=+$('wAmt').value.replace(/[^\d]/g,''),bal=walletBalance(W());let ok=true;
+  $('e-wUpi').textContent='';$('e-wAmt').textContent='';
+  if(!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(upi)){$('e-wUpi').textContent='Enter a UPI ID like yourname@okbank';ok=false}
+  if(!amt||amt<CLUB.WITHDRAW_MIN){$('e-wAmt').textContent='The smallest withdrawal is '+rupee(CLUB.WITHDRAW_MIN);ok=false}
+  else if(amt>bal){$('e-wAmt').textContent='You have '+rupee(bal)+' in your wallet';ok=false}
+  if(!ok)return;walletAdd(ACCT,'out',amt,'Withdrawn to UPI '+upi,'pending');wD.close();drawW();drawSide();
+  done('Withdrawal requested',rupee(amt)+' is on its way to '+upi+'.',['It reaches your UPI within 2 working days','You get a WhatsApp message when it’s sent','Demo website: no money moves'])});
+}
+
+/* ---------- one view at a time: Home, Learn, Events, Jobs, Earn, Wallet ---------- */
+const links=[...document.querySelectorAll('nav a')],VIEWS=['home','learn','events','jobs','earn','wallet'];
 const show=(v,first)=>{if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   links.forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

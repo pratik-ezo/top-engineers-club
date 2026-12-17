@@ -332,6 +332,7 @@ details p{padding-bottom:20px;color:var(--mute)}
 <details><summary>Can I earn as a member?</summary><p>Yes. From Rank 3 up, you can teach paid classes to juniors. You can also get your company’s referral bonus when someone you refer gets hired.</p></details>
 <details><summary>Is my data safe?</summary><p>We use your details only to verify you and introduce you to members. We never sell your data. Your WhatsApp number is shared with another member only when you both agree to connect.</p></details>
 <details><summary>Can I get a refund?</summary><p>Yes. If you change your mind within 7 days of paying, we refund the full ₹1,000. Just message us on WhatsApp.</p></details>
+<details><summary>How do referrals work?</summary><p>Every member gets a referral code. When a friend joins with your code, they get <span data-rupee="REF_DISCOUNT">₹100</span> off their first year and you get <span data-rupee="REF_REWARD">₹200</span> in your club wallet. Use the wallet for advanced courses and renewals, or withdraw it to UPI.</p></details>
 </div>
 </div></section>
 
@@ -339,7 +340,7 @@ details p{padding-bottom:20px;color:var(--mute)}
 .apply{background:var(--blue);color:#fff}
 .apply .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
 @media(max-width:900px){.apply .wrap{grid-template-columns:minmax(0,1fr)}}
-.fee{background:#fff;padding:22px;margin-top:22px}.fee .pm{font-size:15px;margin-top:6px}.fee .incl{margin:8px 0 0;padding-left:20px;font-size:15px;font-weight:600;display:grid;gap:2px}
+.fee{background:#fff;padding:22px;margin-top:22px}.fee .pm{font-size:15px;margin-top:6px}.fee .refnote{background:var(--blue-soft);border-radius:10px;padding:6px 10px;font-weight:600}.fee .incl{margin:8px 0 0;padding-left:20px;font-size:15px;font-weight:600;display:grid;gap:2px}
 .fee .amt{font:700 52px/1 'Space Grotesk',sans-serif}.fee .amt span{font:600 17px var(--f)}
 .fee p{font-size:15px;margin-top:8px}
 .hand{font:italic 700 32px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#fff;margin-top:26px}
@@ -355,13 +356,15 @@ label,.lb{font-size:14px;font-weight:700}
 </style>
 <section class="sec apply fit" id="apply"><div class="wrap">
 <div><span class="tag" style="background:#fff;color:#16181F">Apply to join</span><h2 style="margin:16px 0 14px">Join the club</h2><p style="color:#DCE4FA">It takes 2 minutes. We verify your profile, give you your rank and call you to say welcome.</p>
-<div class="box fee"><p class="amt">₹1,000 <span>a year</span></p><p class="pm">That’s about ₹83 a month, the same for every rank. You get:</p><ul class="incl"><li>4 meetups a year</li><li>2 free 1-to-1 sessions with a senior</li><li>5 courses with certificates</li><li>Your rank’s WhatsApp group</li><li>Introductions and job referrals</li></ul><p class="pm">Advanced courses are ₹500 each.</p></div>
+<div class="box fee"><p class="amt">₹1,000 <span>a year</span></p><p class="pm">That’s about ₹83 a month, the same for every rank. You get:</p><ul class="incl"><li>4 meetups a year</li><li>2 free 1-to-1 sessions with a senior</li><li>5 courses with certificates</li><li>Your rank’s WhatsApp group</li><li>Introductions and job referrals</li></ul><p class="pm">Advanced courses are ₹500 each.</p><p class="pm refnote">Have a friend’s referral code? You get <span data-rupee="REF_DISCOUNT">₹100</span> off your first year.</p></div>
 <p class="hand">Your network is your net worth.</p></div>
 <form class="box fm" id="jf" novalidate>
 <p class="fmh w">Three things now. The rest comes after we verify you.</p>
 <div class="f w"><label for="nm">Full name</label><input id="nm" autocomplete="name"><span class="err" id="e-nm"></span></div>
 <div class="f w"><label for="ph">WhatsApp number</label><input id="ph" type="tel" inputmode="tel" placeholder="+91" autocomplete="tel"><span class="err" id="e-ph"></span></div>
 <div class="f w"><label for="li">LinkedIn profile link <span class="opt">(students can skip)</span></label><input id="li" type="url" placeholder="linkedin.com/in/your-name"><span class="err" id="e-li"></span></div>
+<div class="f w"><label for="rf">Referral code <span class="opt">(optional)</span></label><input id="rf" autocomplete="off" maxlength="9" placeholder="For example TEC4K7P2Q"><span class="err" id="e-rf"></span></div>
+<p class="qr w" id="refOn" hidden></p>
 <p class="qr w" id="qr" hidden></p>
 <div class="f w"><button class="btn b" type="submit">Submit my application <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button></div>
 <div class="done" id="done" role="status"></div>
@@ -545,14 +548,19 @@ $('inf').addEventListener('submit',e=>{e.preventDefault();let ok=true;if(!$('inm
 
 /* application: name, WhatsApp and LinkedIn now; email, experience and goals come in setup after we verify you */
 let quizRank=0;
+/* a friend's referral link (?ref=CODE) fills in the code */
+const showRef=()=>{const c=$('rf').value.trim().toUpperCase(),on=validRef(c);$('refOn').hidden=!on;if(on)$('refOn').textContent='Referral code '+c+' applied: you pay '+rupee(CLUB.FEE-CLUB.REF_DISCOUNT)+' for your first year instead of '+rupee(CLUB.FEE)+'.'};
+{const r=incomingRef();if(r){$('rf').value=r;showRef()}}
+$('rf').addEventListener('input',()=>{$('e-rf').textContent='';showRef()});
 ['nm','ph','li','inm','iwhy'].forEach(id=>$(id).addEventListener('input',()=>{$('e-'+id).textContent=''}));
 $('jf').addEventListener('submit',ev=>{ev.preventDefault();let ok=true;const bad=(id,m)=>{$('e-'+id).textContent=m;ok=false};
   if(!$('nm').value.trim())bad('nm','Enter your name');
   if(!/^[6-9]\d{9}$/.test($('ph').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'')))bad('ph','Enter a 10-digit Indian WhatsApp number');
   const li=$('li').value.trim();if(li&&!/linkedin\.com\/in\//i.test(li))bad('li','Paste a link like linkedin.com/in/your-name');
   if(!li&&quizRank&&quizRank<4)bad('li','Add your LinkedIn profile link. We use it to verify your work experience.');
-  if(!ok)return;const nm=esc($('nm').value.trim().split(' ')[0]);
-  const b=$('done');b.style.display='block';b.innerHTML='<b>Thanks, '+nm+'! Here’s what happens next:</b><ol style="margin:8px 0 0;padding-left:20px;font-size:15px;display:grid;gap:4px"><li>We verify your LinkedIn profile and give you your rank'+(quizRank?' (your quiz says Rank '+quizRank+')':'')+'.</li><li>We send the ₹1,000 payment link on WhatsApp.</li><li>After paying, you finish your profile and join your rank’s group.</li></ol><p style="margin-top:10px;font-size:14px">Applications open soon. Your details were not sent anywhere yet.</p>'});
+  const rc=$('rf').value.trim().toUpperCase();if(rc&&!validRef(rc))bad('rf','A referral code looks like TEC followed by 6 letters and numbers');
+  if(!ok)return;if(rc)try{localStorage.setItem('tec-ref-in',rc)}catch(e){}const nm=esc($('nm').value.trim().split(' ')[0]);
+  const b=$('done');b.style.display='block';b.innerHTML='<b>Thanks, '+nm+'! Here’s what happens next:</b><ol style="margin:8px 0 0;padding-left:20px;font-size:15px;display:grid;gap:4px"><li>We verify your LinkedIn profile and give you your rank'+(quizRank?' (your quiz says Rank '+quizRank+')':'')+'.</li><li>We send the '+rupee(rc?CLUB.FEE-CLUB.REF_DISCOUNT:CLUB.FEE)+' payment link on WhatsApp'+(rc?' (referral code '+esc(rc)+' applied)':'')+'.</li><li>After paying, you finish your profile and join your rank’s group.</li></ol><p style="margin-top:10px;font-size:14px">Applications open soon. Your details were not sent anywhere yet.</p>'});
 /* CSS animations run only in sections on screen */
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('off',!en.isIntersecting)));document.querySelectorAll('section,.hero').forEach(x=>so.observe(x))}
 }

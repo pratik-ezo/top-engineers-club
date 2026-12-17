@@ -2,6 +2,17 @@
 
 An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.io/top-engineers-club/
 
+## Login, referrals and wallet (demo)
+
+- **Login:** Continue with Google (demo: asks for the Gmail address only; the live site will use Google's own
+  sign-in), email and password (only a salted SHA-256 hash is stored), or a WhatsApp code (demo code 123456).
+- **Referral codes:** every member has a code (TEC + 6 letters and numbers) and an invite link `index.html?ref=CODE`.
+- **Wallet:** earnings, referral rewards, course purchases and UPI withdrawals, with history.
+- **Rules** are in one place, `CLUB` in `assets/site.js`: fee 1,000, friend's discount 100, referral reward 200,
+  smallest withdrawal 500 (all in rupees).
+- Everything is kept in the browser for now. When real members join, a small backend must take over logins,
+  referral checks, wallet balances and payouts.
+
 ## Shared files (assets/)
 
 - `site.css`: colour rules (one colour per rank), icon style, WhatsApp help button

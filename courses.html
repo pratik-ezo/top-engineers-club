@@ -78,6 +78,7 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 .okin h2{font-size:26px}.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
 @media print{.claimok{display:none!important}}
 .claimok{display:flex;gap:10px;align-items:center;background:var(--blue-soft);border:2px solid #16181F;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
+.payopts{display:grid;gap:8px}.po{display:flex;gap:12px;align-items:center;border:2px solid #16181F;border-radius:14px;padding:10px 12px;cursor:pointer;background:#fff}.po:has(input:checked){background:var(--blue-soft)}.po:has(input:disabled){opacity:.55;cursor:not-allowed}.po input{width:20px;height:20px;accent-color:var(--blue)}.po b{display:block}.po small{display:block;font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -117,8 +118,12 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 <button type="button" class="x" id="buyX" aria-label="Close">×</button>
 <h3 id="buyT" style="font-size:22px">Buy course · ₹500</h3>
 <p id="buyS"></p>
-<p style="font-size:14px;color:var(--mute)">On the real website, this opens a secure payment page (UPI, card or net banking). This is a sample, so no money is taken.</p>
-<div class="acts" style="margin-top:0"><button type="button" class="btn b" id="buyOk">Continue as bought (sample)</button></div>
+<div class="payopts" role="radiogroup" aria-label="How to pay">
+<label class="po"><input type="radio" name="pm" value="wallet" id="pmW"><span><b>Pay from my wallet</b><small id="pmWs"></small></span></label>
+<label class="po"><input type="radio" name="pm" value="upi" id="pmU"><span><b>UPI, card or net banking</b><small>Opens a secure payment page on the live site</small></span></label>
+</div>
+<p style="font-size:14px;color:var(--mute)">Demo website: no money is taken.</p>
+<div class="acts" style="margin-top:0"><button type="button" class="btn b" id="buyOk">Pay ₹500</button></div>
 </div></dialog>
 
 <dialog id="certDlg" aria-labelledby="cK"><div class="dlg">
@@ -191,10 +196,14 @@ const show=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 let cur=null;
 document.addEventListener('click',e=>{const w=e.target.closest('[data-watch]'),b=e.target.closest('[data-buy]'),c=e.target.closest('[data-cert]');
   if(w){cur=byId(w.dataset.watch);$('vT').textContent=cur.t;$('vD').textContent=cur.d+' · '+cur.min+' minutes.';const done=L.completed.includes(cur.id);$('vDone').hidden=done;show($('vid'))}
-  if(b){cur=byId(b.dataset.buy);$('buyS').innerHTML='<b>'+esc(cur.t)+'</b>, the advanced version of '+esc(byId(cur.of).t)+'. Includes a certificate.';show($('buy'))}
+  if(b){cur=byId(b.dataset.buy);$('buyS').innerHTML='<b>'+esc(cur.t)+'</b>, the advanced version of '+esc(byId(cur.of).t)+'. Includes a certificate.';
+    const bal=walletBalance(wallet(ACCT)),can=bal>=500;$('pmW').disabled=!can;$('pmWs').textContent='Balance '+rupee(bal)+(can?'':' · not enough for this course');$(can?'pmW':'pmU').checked=true;show($('buy'))}
   if(c){cur=byId(c.dataset.cert);openCert(cur)}});
 $('vDone').addEventListener('click',()=>{if(!L.completed.includes(cur.id))L.completed.push(cur.id);save();$('vid').close();draw();toast('Course completed! You can claim your certificate now.')});
-$('buyOk').addEventListener('click',()=>{if(!L.bought.includes(cur.id))L.bought.push(cur.id);save();$('buy').close();draw();done('Course unlocked','“'+cur.t+'” is yours to keep.',['It’s now open under Advanced courses','Watch at your own pace, as many times as you like','Finish it to claim your certificate','Demo: no money was taken'])});
+$('buyOk').addEventListener('click',()=>{const viaW=$('pmW').checked;if(viaW&&walletBalance(wallet(ACCT))<500)return;
+  if(viaW)walletAdd(ACCT,'out',500,'Bought: '+cur.t);
+  if(!L.bought.includes(cur.id))L.bought.push(cur.id);save();$('buy').close();draw();
+  done('Course unlocked','“'+cur.t+'” is yours to keep.',['It’s now open under Advanced courses',viaW?'₹500 was paid from your wallet. Balance now '+rupee(walletBalance(wallet(ACCT))):'Paid by UPI, card or net banking (demo: no money taken)','Finish it to claim your certificate'])});
 const certNo=id=>'TEC-'+(MID||'MEMBER').slice(0,5)+'-'+id.replace(/[^a-z]/g,'').slice(0,4).toUpperCase();
 const openCert=c=>{let fresh=false;if(!L.claimed.includes(c.id)){L.claimed.push(c.id);L['claimedAt_'+c.id]=new Date().toISOString();save();draw();fresh=true}
   $('cOk').hidden=!fresh;
