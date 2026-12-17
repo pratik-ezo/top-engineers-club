@@ -34,6 +34,7 @@ body{background:var(--bg,#FFF8EC);color:#16181F;font-family:var(--f,system-ui,sa
 .upb h2{font:700 26px 'Space Grotesk',sans-serif;margin:0}.upb p{margin:0;font-size:17px;line-height:1.4}
 .upb .lk{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#FFC233;border:2.5px solid #16181F}.upb .lk .i{width:24px;height:24px}
 .upb .btn{width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2.5px solid #16181F;background:#2457D6;color:#fff;font:700 17px var(--f,system-ui);text-decoration:none;box-shadow:4px 4px 0 #16181F}
+.upl{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}.upl li{display:flex;gap:8px;align-items:flex-start}.upl li::before{content:"✓";font-weight:700;color:#0E8A55}
 .upb .lnk{align-self:center;background:none;border:0;font:600 15px var(--f,system-ui);color:#4B4F5C;text-decoration:underline;cursor:pointer;min-height:44px}
 .nv .out{color:#4B4F5C}
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -73,7 +74,8 @@ iframe{flex:1;width:100%;border:0;background:var(--bg,#FFF8EC);min-height:0}
 </div>
 <dialog id="upDlg" aria-labelledby="upT"><div class="upb"><span class="lk"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg></span>
 <h2 id="upT">Member feature</h2>
-<p>Upgrade for <b>₹1,000</b> to unlock this and every member feature.</p>
+<p>Upgrade for <b>₹1,000</b> to unlock this and every member feature:</p>
+<ul class="upl"><li>Your rank’s WhatsApp group</li><li>4 meetups a year and 2 free 1-to-1 sessions</li><li>5 courses with certificates</li></ul>
 <a class="btn" id="upGo" href="#setup">Upgrade for ₹1,000</a>
 <button type="button" class="lnk" id="upX">Not now</button></div></dialog>
 <script>
@@ -95,8 +97,8 @@ let cur='';
 const show=()=>{let v=location.hash.slice(1);if(!ITEMS.some(i=>i[0]===v))v=ITEMS[0][0];
  nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  const it=ITEMS.find(i=>i[0]===v),page=it[3].split('#')[0];
- if(cur===page){try{fr.contentWindow.location.hash=it[3].split('#')[1]||''}catch(e){fr.src=it[3]}}
- else{fr.src=it[3]}
+ /* replace() so the inner page does not add its own Back step: one menu click = one Back step */
+ try{fr.contentWindow.location.replace(it[3])}catch(e){fr.src=it[3]}
  cur=page;document.title=it[1]+' · Top Engineers Club';document.getElementById('curT').textContent=it[1];setMenu(false)};
 const sbEl=document.querySelector('.sb'),mBtn=document.getElementById('mBtn');
 const setMenu=o=>{sbEl.classList.toggle('open',o);mBtn.setAttribute('aria-expanded',o);mBtn.innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+(o?'x':'menu')+'"/></svg>'+(o?'Close':'Menu')};

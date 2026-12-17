@@ -262,3 +262,23 @@ header .btn.press::before{inset:-2px}
 .aistrip .cs{background:#16181F;color:#fff;border-radius:999px;padding:3px 10px;font:700 12.5px var(--f);text-transform:uppercase;letter-spacing:.04em}
 .aistrip .i{width:20px;height:20px;color:#2457D6}.aistrip b{font:700 16px 'Space Grotesk',sans-serif}.aistrip .ait{color:#16181F}.aistrip .aif{color:#4B4F5C}
 @media(max-width:699px){.aistrip{font-size:14px;padding:8px 12px;gap:4px 8px}.aistrip .ait{flex-basis:100%}}
+
+/* 34 a look inside: the first card opened, shown in full */
+.peek{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:2.5px solid #16181F;border-radius:18px;padding:16px;background:#fff;box-shadow:3px 3px 0 #16181F;max-width:320px;margin:4px auto 6px;color:#16181F;font-size:15px}
+.peek .av2{width:76px;height:76px}.peek .nm,.peek b{font:700 18px/1.25 'Space Grotesk',sans-serif}.peek .sb{display:block;color:#4B4F5C;font-size:14px}
+.peek .rkp{display:inline-block;font:700 13px var(--f);border:2px solid #16181F;border-radius:999px;padding:2px 10px}
+.peek .qm{font:700 40px/0.6 'Space Grotesk',sans-serif;color:#2457D6}.peek .qt{font-size:16px;line-height:1.45}.peek .by{display:flex;align-items:center;gap:8px;text-align:left}.peek .by .av2{width:40px;height:40px}
+.peek .rdt,.peek .eic{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;border:2.5px solid #16181F;background:#FFC233}.peek .eic{background:#E3EBFF}.peek .eic .i{width:26px;height:26px}
+/* 35 hold a moving row still while touching it */
+.mr-v.hold .mr-tr{animation-play-state:paused}
+
+/* 30 header links land below the sticky header */
+section[id]{scroll-margin-top:74px}
+@media(max-width:900px){header .tbar .tb-nav{display:none!important}}
+/* 36 phones: every tap target at least 44px tall */
+@media(max-width:700px){
+ .wtog button,#fchips button,.mr-all{min-height:44px}
+ footer li a{display:inline-flex;align-items:center;min-height:44px}
+ footer p a,footer span a,.fask a,.fq p a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:700px){footer .bot a{display:inline-flex;align-items:center;min-height:44px}}

@@ -140,7 +140,11 @@ const UPGRADE_PRICE=1000;
 const MEMBER_ONLY='[data-member],#grpBtn,#bookBtn,#offerBtn,#wOut,#rsvp,#wSpend,#coursesShort,#mSend,#mLog,#shareLink';
 const isFree=()=>{const q=new URLSearchParams(location.search),r=+q.get('rank');return !(!q.get('me')&&r>=1&&r<=4)&&!hasPaid('me')};
 try{if(self!==top&&/\/(dash|jobs|courses)\.html$/.test(location.pathname)&&isFree()){
-  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(MEMBER_ONLY);if(!t)return;e.preventDefault();e.stopImmediatePropagation();parent.postMessage({tecUpgrade:1},'*')},true)}}catch(e){}
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(MEMBER_ONLY);if(!t)return;e.preventDefault();e.stopImmediatePropagation();parent.postMessage({tecUpgrade:1},'*')},true);
+  /* a small lock after each member-only button, so free members know before they click */
+  const lk="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2.5'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E\")";
+  const st=document.createElement('style');st.textContent=MEMBER_ONLY.split(',').filter(s=>s!=='[data-member]').map(s=>s+'::after').join(',')+'{content:"";display:inline-block;flex:none;width:15px;height:15px;margin-left:7px;vertical-align:-2px;background:currentColor;-webkit-mask:'+lk+' center/contain no-repeat;mask:'+lk+' center/contain no-repeat}';
+  document.head.appendChild(st)}}catch(e){}
 
 /* when a page is shown inside the member page (onboarding.html), hide its own header and its own
    WhatsApp button: the member page around it already shows one, so there is always exactly one. */
@@ -156,6 +160,7 @@ const drawTopBar=()=>document.querySelectorAll('.tbar').forEach(el=>{
   const a=(h,t,c,k)=>k===cur?'':'<a class="'+c+'" href="'+h+'">'+t+'</a>';
   const dash='<a class="'+Bc+'" href="onboarding.html'+(sample&&!li?'?rank='+rk:'')+'#home">My dashboard</a>';
   if(cur==='member'){el.innerHTML=dash;return}
-  el.innerHTML=a('index.html','Home',L+(cur==='login'?'':' tb-nav'),'home')+a('plans.html','Plans',L+' tb-nav','plans')
+  const sec=cur==='home'?'<a class="'+L+' tb-nav" href="#why">Why join</a>':'';
+  el.innerHTML=a('index.html','Home',L+(cur==='login'?'':' tb-nav'),'home')+sec+a('plans.html','Plans',L+' tb-nav','plans')+(cur==='home'?'<a class="'+L+' tb-nav" href="#faq">FAQs</a>':'')
    +(li?dash:(join?'<a class="'+L+'" href="login.html">Log in</a>':a('login.html','Log in',L,'login')+(cur==='login'?'':'<a class="'+Bc+'" href="login.html?explorer=1"><span class="tb-lg">Join free</span><span class="tb-sh">Join</span></a>')))});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',drawTopBar);else drawTopBar();

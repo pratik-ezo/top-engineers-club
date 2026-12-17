@@ -31,6 +31,18 @@ document.querySelectorAll('.mr-tr').forEach(t=>{const c=t.cloneNode(true);c.quer
 
 /* members-only popup */
 const dlg=$('lockDlg');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lock]');if(!b)return;$('lockWhy').textContent=b.dataset.lock;try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}});
+/* the first card a visitor opens is shown in full ("a look inside"); after that, cards show the members-only note */
+let peeked=false;try{peeked=sessionStorage.getItem('tec-peek')==='1'}catch(e){}
+const setDlg=(t,note,href,label)=>{$('lockT').textContent=t;$('lockNote').textContent=note;$('lockGo').href=href;$('lockGoT').textContent=label};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lock]');if(!b)return;
+ if(b.classList.contains('mc')&&!peeked){peeked=true;try{sessionStorage.setItem('tec-peek','1')}catch(err){}
+  const pv=document.createElement('div');pv.className='peek';pv.innerHTML=b.innerHTML;pv.querySelectorAll('.act').forEach(x=>x.remove());
+  $('lockWhy').textContent='';$('lockWhy').appendChild(pv);setDlg('A look inside','Join free to see more like this. Some parts are for paid members.','login.html?explorer=1','Join free')}
+ else{$('lockWhy').textContent=b.dataset.lock;setDlg('Members only','This part of the club is open to paid members.','plans.html','Explore paid plans')}
+ dlg.querySelector('.lkic').hidden=dlg.querySelector('.peek')!==null&&$('lockT').textContent==='A look inside';
+ try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}});
+/* touch a moving row to hold it still while you read; it starts again a few seconds after you let go */
+document.querySelectorAll('.mr-v').forEach(v=>{let t;v.addEventListener('touchstart',()=>{clearTimeout(t);v.classList.add('hold')},{passive:true});
+ v.addEventListener('touchend',()=>{clearTimeout(t);t=setTimeout(()=>v.classList.remove('hold'),3000)},{passive:true})});
 $('lockX').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 })();
