@@ -22,9 +22,9 @@ const rows=[
  ['rEar','rupee','EARNING OPPORTUNITIES','Ways members earn in the club',earn.map(x=>card('<span class="eic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[3]+'"/></svg></span><b class="nm">'+esc(x[0])+'</b><span class="sb">'+esc(x[1])+'</span><span class="sb rs2">'+esc(x[2])+'</span><span class="act">How it works</span>','Members can start earning.')),'t-ear']
 ];
 
-const host=$('rowsHost');if(!host)return;
-host.innerHTML=rows.map(r=>'<div class="mrow '+r[5]+'"><div class="mr-h"><span class="mr-pill"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+r[1]+'"/></svg>'+r[2]+'</span><span class="mr-t">'+r[3]+'</span><button type="button" class="mr-all" data-lock="Members can see everything in this list.">See all <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button></div>'
- +'<div class="mr-v" id="'+r[0]+'" tabindex="-1"><div class="mr-tr">'+r[4].join('')+'</div></div></div>').join('');
+const HOST={rMem:'rowsA',rSto:'rowsA',rSem:'rowsB',rJob:'rowsB',rEar:'rowsC'};
+rows.forEach(r=>{const host=$(HOST[r[0]]);if(host)host.insertAdjacentHTML('beforeend','<div class="mrow '+r[5]+'"><div class="mr-h"><span class="mr-pill"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+r[1]+'"/></svg>'+r[2]+'</span><span class="mr-t">'+r[3]+'</span><button type="button" class="mr-all" data-lock="Members can see everything in this list.">See all <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button></div>'
+ +'<div class="mr-v" id="'+r[0]+'" tabindex="-1"><div class="mr-tr">'+r[4].join('')+'</div></div></div>')});
 /* repeat each row once so it loops without a gap; the copy is hidden from screen readers and the tab key */
 document.querySelectorAll('.mr-tr').forEach(t=>{const c=t.cloneNode(true);c.querySelectorAll('button').forEach(b=>{b.tabIndex=-1});c.setAttribute('aria-hidden','true');c.classList.add('dup');t.parentNode.appendChild(c);
  t.parentNode.style.setProperty('--n',t.children.length)});

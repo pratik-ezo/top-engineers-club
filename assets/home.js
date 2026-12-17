@@ -88,8 +88,17 @@ function help(k){const w=WHY[k],C=[163,222],R=40,hx=[84,242],hy=[66,346];
 function whyCard(k){const w=WHY[k];
  return '<article class="wc" style="--rc:'+RC[k]+';--tint:'+TINT[k]+'" aria-label="Rank '+k+': '+w.name+'"><div class="wh"><b>Rank '+k+'</b><span>'+w.name+' <i>·</i> '+w.who+'</span></div>'
   +'<div class="wb"><div class="hf hfp"><div class="fitin">'+pain(k)+'</div></div><div class="wd"></div><div class="hf hfh"><div class="fitin">'+help(k)+'</div></div></div></article>'}
-function fit(){document.querySelectorAll('.whyN .hf').forEach(h=>{const w=h.clientWidth;if(!w)return;const s=Math.min(1,w/W),f=h.firstChild;
+function fit(){const ph=innerWidth<700,maxH=Math.max(260,innerHeight-(ph?430:440));
+ document.querySelectorAll('.whyN .hf').forEach(h=>{const w=h.clientWidth;if(!w)return;const s=Math.max(.5,Math.min(1.12,w/W,maxH/H)),f=h.firstChild;
  f.style.transform='scale('+s+')';f.style.left=Math.max(0,(w-W*s)/2)+'px';h.style.height=Math.round(H*s)+'px'})}
+let wk=4;
+function whyTabs(){const t=$('wtabs');if(!t)return;
+ t.innerHTML=[4,3,2,1].map(k=>'<button type="button" role="tab" data-k="'+k+'" aria-selected="'+(k===wk)+'" style="--rc:'+RC[k]+'"><b>Rank '+k+'</b><span>'+({4:'Students',3:'Working',2:'Seniors',1:'Experts'})[k]+'</span></button>').join('');
+ document.querySelectorAll('.whyN .wc').forEach((c,i)=>c.classList.toggle('on',[4,3,2,1][i]===wk));
+ const jn=$('whyJoin');if(jn)jn.hidden=false}
+function whyEvents(){const t=$('wtabs');if(!t)return;
+ t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wk=+b.dataset.k;whyTabs();fit()});
+ const g=$('wtog');if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('wgrid').dataset.half=b.dataset.h;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit()})}
 
 /* ---------- seminar card: a few member faces ---------- */
 function semFaces(){const e=$('semFaces');if(!e)return;
@@ -97,7 +106,7 @@ function semFaces(){const e=$('semFaces');if(!e)return;
 
 function init(){
  const g=$('wgrid');if(g)g.innerHTML=[4,3,2,1].map(whyCard).join('');
- semFaces();drawHero();fit();
+ whyTabs();whyEvents();semFaces();drawHero();fit();
  let t;const re=()=>{clearTimeout(t);t=setTimeout(()=>{drawHero();fit()},80)};
  if('ResizeObserver' in window){const ro=new ResizeObserver(re);['heroAlone','heroNet'].forEach(id=>{const e=$(id);if(e)ro.observe(e)});const wg=$('wgrid');if(wg)ro.observe(wg)}
  addEventListener('resize',re);

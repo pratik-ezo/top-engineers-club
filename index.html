@@ -50,6 +50,7 @@ p{margin:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .means{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .means li{display:inline-flex;align-items:center;gap:8px;border:2.5px solid #16181F;border-radius:999px;background:#fff;padding:7px 14px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 #16181F}
 </style>
+<link rel="stylesheet" href="assets/fit.css">
 </head>
 <body>
 
@@ -97,8 +98,6 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 <p class="refbar" id="refOn" hidden></p>
 </div></section>
 
-<style>
-@media(max-width:860px){</style>
 <style>
 .trust{background:#fff;border-block:2.5px solid #16181F}
 .trust ul{list-style:none;margin:0 auto;padding:14px 0;width:min(1180px,100% - 40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}
@@ -329,11 +328,6 @@ label,.lb{font-size:14px;font-weight:700}
 </style>
 
 
-<section class="trust" aria-label="Why trust us"><ul>
-<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span>20 years of Nanda’s Engineering Classes</li>
-<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span>2,000+ former students</li>
-<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg></span>Every member verified on LinkedIn</li>
-</ul></section>
 <style>
 .plansS{padding:clamp(40px,7vw,84px) 0}.plansS .wrap{display:flex;flex-direction:column;gap:24px}
 .plansS h2{font-size:clamp(28px,4vw,44px)}
@@ -352,7 +346,9 @@ label,.lb{font-size:14px;font-weight:700}
 </style>
 <section class="whyN" id="why" aria-labelledby="stH"><div class="wrap">
 <div class="shead"><h2 id="stH">Why join <em>Top Engineers Club</em>?</h2><p>Find your rank. See the problem. See how the network helps.</p></div>
-<div class="wgrid" id="wgrid"></div>
+<div class="wtabs" id="wtabs" role="tablist" aria-label="Choose your rank"></div>
+<div class="wtog" id="wtog" role="group" aria-label="Show"><button type="button" data-h="p" aria-pressed="true">The pain</button><button type="button" data-h="h" aria-pressed="false">In the network</button></div>
+<div class="wgrid" id="wgrid" data-half="p"></div>
 <div class="jn"><a class="btn b big" href="login.html?explorer=1">Join our network for free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>
 </div></section>
 
@@ -392,21 +388,29 @@ label,.lb{font-size:14px;font-weight:700}
 </div></div></section>
 <section class="rowsS" id="members" aria-labelledby="rwH"><div class="wrap">
 <div class="shead"><h2 id="rwH">Inside <em>the club</em></h2><p>Members, stories, seminars, jobs and ways to earn. Tap any card to see more.</p></div></div>
-<div id="rowsHost"></div>
+<div class="rowsHost" id="rowsA"></div>
+</section>
+<section class="rowsS" id="openings" aria-label="Seminars and jobs"><div class="rowsHost" id="rowsB"></div></section>
+<section class="rowsS" id="earn" aria-label="Earning opportunities"><div class="rowsHost" id="rowsC"></div>
 <div class="wrap"><p class="note" style="margin-top:6px">Example members, quotes, seminars and jobs, to show how the club will look. Real ones appear after launch.</p></div>
 </section>
-<section class="sec fit" id="faq"><div class="wrap">
-<div class="head"><h2>FAQ’s</h2></div>
-<div class="faq">
-<details open><summary>Is joining really free?</summary><p>Yes. Free members get the job portal, a free online seminar and the WhatsApp channel. There is no card and no end date.</p></details>
-<details><summary>Who can join?</summary><p>Any engineer: students, freshers, working engineers and experts. You don’t need to be a Nanda’s student.</p></details>
-<details><summary>Why would I pay for Member?</summary><p>Member gives you a senior to ask. You get your rank’s WhatsApp group, 4 meetups a year, introductions and job referrals, 2 free 1-to-1 sessions and 5 courses with certificates.</p></details>
-<details><summary>How much do paid plans cost?</summary><p>Joining is free. The paid plans (Member and Mentor) and your rank discount are on the <a href="plans.html" style="color:var(--blue);font-weight:700">Plans page</a>.</p></details>
-<details><summary>How is my rank decided?</summary><p>By how many years you have worked, verified from your LinkedIn profile. Less than 1 year: Rank 4. 1 to 4 years: Rank 3. 5 years or more: Rank 2. Rank 1 is for industry experts and consultants. If your verified rank is different from the one you picked, we refund or collect the difference.</p></details>
-<details><summary>What is the Mentor plan?</summary><p>For Rank 3, 2 and 1, after our team approves you. Mentors can teach paid classes and give paid 1-to-1 sessions, and the money goes to their club wallet. They also get speaker slots at seminars.</p></details>
-<details><summary>Is my data safe?</summary><p>We use your details only to verify you and introduce you to members. We never sell your data. Your WhatsApp number is shared with another member only when you both agree to connect. Read our <a href="legal.html#privacy">privacy policy</a>.</p></details>
-<details><summary>Can I get a refund?</summary><p>Yes. If you change your mind within 7 days of paying, we refund the full amount. Just message us on WhatsApp.</p></details>
-<details><summary>How do referrals work?</summary><p>Members get a referral code. When a friend joins a paid plan with your code, they get <span data-rupee="REF_DISCOUNT">₹100</span> off and you get <span data-rupee="REF_REWARD">₹200</span> in your club wallet. Use the wallet for advanced courses or withdraw it to UPI.</p></details>
+<section class="faqN" id="faq" aria-labelledby="fqH"><div class="wrap faqW">
+<div class="faqL">
+<h2 id="fqH">FAQ’s</h2>
+<p class="fqs">Quick answers before you join.</p>
+<div class="fchips" id="fchips" role="group" aria-label="Filter questions"><button type="button" data-c="*" aria-pressed="true">All</button><button type="button" data-c="j" aria-pressed="false">Joining</button><button type="button" data-c="p" aria-pressed="false">Plans and money</button><button type="button" data-c="t" aria-pressed="false">Trust</button></div>
+<div class="fask"><span class="fq-ic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#chat"/></svg></span><div><b>Still have a question?</b><span>Ask us on WhatsApp. We reply in a few hours.</span></div><a class="btn b" href="https://wa.me/917666555854?text=Hi%2C%20I%20have%20a%20question%20about%20Top%20Engineers%20Club." target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+</div>
+<div class="fqlist" id="fqlist">
+<details class="fq" name="faq" data-c="j" id="fq1" open><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#star"/></svg></span><span class="ft">Is joining really free?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>Yes. Free members get the job portal, a free online seminar and the WhatsApp channel. There is no card and no end date.</p></div></details>
+<details class="fq" name="faq" data-c="j"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span><span class="ft">Who can join?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>Any engineer: students, freshers, working engineers and experts. You don’t need to be a Nanda’s student.</p></div></details>
+<details class="fq" name="faq" data-c="j"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#target"/></svg></span><span class="ft">How is my rank decided?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>By how many years you have worked, verified from your LinkedIn profile. Less than 1 year: Rank 4. 1 to 4 years: Rank 3. 5 years or more: Rank 2. Rank 1 is for industry experts and consultants. If your verified rank is different from the one you picked, we refund or collect the difference.</p></div></details>
+<details class="fq" name="faq" data-c="p"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg></span><span class="ft">Why would I pay for Member?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>Member gives you a senior to ask. You get your rank’s WhatsApp group, 4 meetups a year, introductions and job referrals, 2 free 1-to-1 sessions and 5 courses with certificates.</p></div></details>
+<details class="fq" name="faq" data-c="p"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg></span><span class="ft">How much do paid plans cost?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>Joining is free. The paid plans (Member and Mentor) and your rank discount are on the <a href="plans.html" style="color:var(--blue);font-weight:700">Plans page</a>.</p></div></details>
+<details class="fq" name="faq" data-c="p"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mic"/></svg></span><span class="ft">What is the Mentor plan?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>For Rank 3, 2 and 1, after our team approves you. Mentors can teach paid classes and give paid 1-to-1 sessions, and the money goes to their club wallet. They also get speaker slots at seminars.</p></div></details>
+<details class="fq" name="faq" data-c="p"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></span><span class="ft">How do referrals work?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>Members get a referral code. When a friend joins a paid plan with your code, they get <span data-rupee="REF_DISCOUNT">₹100</span> off and you get <span data-rupee="REF_REWARD">₹200</span> in your club wallet. Use the wallet for advanced courses or withdraw it to UPI.</p></div></details>
+<details class="fq" name="faq" data-c="t"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg></span><span class="ft">Is my data safe?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>We use your details only to verify you and introduce you to members. We never sell your data. Your WhatsApp number is shared with another member only when you both agree to connect. Read our <a href="legal.html#privacy">privacy policy</a>.</p></div></details>
+<details class="fq" name="faq" data-c="t"><summary><span class="fi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg></span><span class="ft">Can I get a refund?</span><span class="fx" aria-hidden="true"></span></summary><div class="fa"><p>Yes. If you change your mind within 7 days of paying, we refund the full amount. Just message us on WhatsApp.</p></div></details>
 </div>
 </div></section>
 <section class="final" id="join" aria-labelledby="fnH"><div class="wrap">
@@ -416,6 +420,11 @@ label,.lb{font-size:14px;font-weight:700}
 <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn y" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><a class="btn" href="plans.html">See plans</a></div>
 <p class="note" style="color:#C6D3F7;font-size:14px">In the AI era, your network is your net worth.</p>
 </div></section>
+<section class="trust" aria-label="Why trust us"><ul>
+<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span>20 years of Nanda’s Engineering Classes</li>
+<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span>2,000+ former students</li>
+<li><span class="ti"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg></span>Every member verified on LinkedIn</li>
+</ul></section>
 
 <div class="endscreen">
 
@@ -536,6 +545,9 @@ if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>
 const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||RM)return;co.unobserve(en.target);const e=en.target,to=+e.dataset.to,suf=e.dataset.suf||'',t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900);e.textContent=Math.round(to/2+to/2*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.5});
 document.querySelectorAll('.cnt').forEach(e=>co.observe(e));
 
+/* faq filter */
+if(innerWidth<900){const f=document.getElementById('fq1');if(f)f.open=false}
+document.getElementById('fchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;document.querySelectorAll('#fchips button').forEach(x=>x.setAttribute('aria-pressed',x===b));let first=null;document.querySelectorAll('#fqlist .fq').forEach(f=>{const on=c==='*'||f.dataset.c===c;f.hidden=!on;if(on&&!first)first=f;if(!on)f.open=false});if(first&&!document.querySelector('#fqlist .fq[open]:not([hidden])'))first.open=true});
 /* application: name, WhatsApp and LinkedIn now; email, experience and goals come in setup after we verify you */
 let quizRank=0;
 /* rank from the quiz is remembered; prices are shown only on the Plans page */
