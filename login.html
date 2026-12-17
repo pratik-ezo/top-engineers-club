@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
+<script src="assets/faces.js" defer></script>
 <style>
 :root{color-scheme:light;--bg:#FFF8EC;--ink:#16181F;--mute:#4B4F5C;--blue:#2457D6;--sun:#FFC233;--coral:#FF6B4A;--lilac:#B9A8FF;--mint:#35C78E}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -76,20 +77,57 @@ dialog .row{margin-top:14px;align-items:center}
 .btn.li{background:#0A66C2}
 .inb{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#fff;color:#0A66C2;font:800 14px Arial,sans-serif}
 .btn.wide{width:100%;margin-top:16px}
+
+/* ===== simple split layout ===== */
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;align-items:stretch;justify-content:stretch;overflow:visible}
+.side{background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,28px);padding:clamp(24px,4vw,56px);border-right:2.5px solid var(--ink)}
+.sh{font-size:clamp(28px,3.4vw,46px);line-height:1.05}.sh em{font-style:normal;color:var(--sun)}
+.side .art{flex:1;min-height:200px;max-height:440px;position:relative}
+.side .art svg{position:absolute;inset:0;width:100%;height:100%}
+.sp{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sp li{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;font:700 14px var(--f)}
+.sp li::before{content:"✓ ";color:#0E8A55}
+.pane{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:clamp(20px,4vw,48px) 20px}
+.card{box-shadow:none;border:0;padding:0;width:min(440px,100%);background:none}
+.tag{background:var(--sun);color:var(--ink);border:2px solid var(--ink)}
+h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
+#gBox{margin-top:18px}.gbtn{margin-top:0;min-height:54px}
+.or2{margin:14px 0 4px}
+.card label{margin:14px 0 6px}
+.ft{font-size:14px;color:var(--mute)}
+.whyt{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-weight:600}
+.whyt li::before{content:"✓ ";color:#0E8A55;font-weight:700}
+.top{border-bottom:2.5px solid var(--ink)}
+@keyframes lb{50%{transform:translateY(-6px)}}.lb{animation:lb 2.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes lf{to{stroke-dashoffset:16}}.lfl{stroke-dasharray:3 13;animation:lf 1.1s linear infinite}
+@keyframes lr{from{transform:scale(.85);opacity:.55}to{transform:scale(1.7);opacity:0}}.lrg{transform-box:fill-box;transform-origin:center;animation:lr 2.2s ease-out infinite}
+.back .sm{display:none}
+@media(max-width:520px){.back .lg{display:none}.back .sm{display:inline}.logo{font-size:17px}.top{padding:8px 16px}.side{padding:12px 20px}.pane{padding:14px 20px 24px}h1{margin-top:8px}}
+@media(max-width:860px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .side{border-right:0;border-bottom:2.5px solid var(--ink);padding:16px 20px;gap:8px}
+ .sh{font-size:22px}.side .art{min-height:130px;max-height:150px}.sp{display:none}
+ .pane{padding:18px 20px 28px}
+}
+@media(prefers-reduced-motion:reduce){.lb,.lfl,.lrg{animation:none}}
 </style>
 </head>
 <body>
 <div class="top">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<a class="back" href="index.html">← Back to website</a>
+<a class="back" href="index.html">← <span class="lg">Back to website</span><span class="sm">Back</span></a>
 </div>
 <main>
-<div class="blob" style="width:360px;height:360px;background:var(--blue-soft);left:-120px;top:-60px"></div>
-<div class="blob" style="width:300px;height:300px;background:var(--blue-soft);right:-90px;bottom:-80px"></div>
+<aside class="side" aria-hidden="true">
+<h2 class="sh">Your network is your <em>net worth.</em></h2>
+<div class="art" id="lart"></div>
+<ul class="sp"><li>Job alerts</li><li>Seniors to guide you</li><li>Teach and earn</li></ul>
+</aside>
+<div class="pane">
 <div class="card">
-<span class="tag" id="tg">For members</span>
+<span class="tag" id="tg">Welcome back</span>
 <h1 id="lh">Log in</h1>
-<p class="mute" id="ls">Use your WhatsApp number. We send you a 6-digit code on WhatsApp.</p>
+<p class="mute" id="ls">We send a code on WhatsApp.</p>
 <p class="hint" id="xAlready" hidden style="margin:10px 0 0">Already have an account? <a href="login.html" style="color:inherit;font-weight:700">Log in</a></p>
 <div id="stillIn" class="still" hidden>
 <p><b>You’re still logged in</b><br><span id="stWho"></span></p>
@@ -97,11 +135,12 @@ dialog .row{margin-top:14px;align-items:center}
 <div class="row" style="margin-top:12px"><a class="btn" id="stGo" href="explorer.html">Continue →</a><button type="button" class="lnk" id="stOut">Log in as someone else</button></div>
 </div>
 <div id="forms">
+<div id="gBox"><button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Google</button><p class="or2"><span>or</span></p></div>
 <div id="waBox">
 <form id="lf" novalidate>
-<div id="xName" hidden><label for="xn">Your name</label><input id="xn" autocomplete="name" placeholder="For example Rohan Patil" style="width:100%"></div>
+<div id="xName" hidden><label for="xn">Your name</label><input id="xn" autocomplete="name" placeholder="Your name" style="width:100%"></div>
 <label for="id" id="idL">WhatsApp number</label>
-<div class="row"><div class="cc"><span aria-hidden="true">+91</span><input id="id" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="16"></div><button class="btn" type="submit"><span class="wa" aria-hidden="true">✆</span>Send code</button></div>
+<div class="row"><div class="cc"><span aria-hidden="true">+91</span><input id="id" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="WhatsApp number" maxlength="16"></div><button class="btn" type="submit"><span class="wa" aria-hidden="true">✆</span>Send code</button></div>
 <p class="msg" id="msg" role="status"></p>
 </form>
 <form id="cf" novalidate hidden>
@@ -109,40 +148,35 @@ dialog .row{margin-top:14px;align-items:center}
 <p class="sent" id="sentTo"></p>
 <div class="row"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><button class="btn" type="submit">Log in →</button></div>
 <p class="msg" id="cmsg" role="status"></p>
-<p class="hint">Demo website: use code <b>123456</b>. <button type="button" class="lnk" id="chg">Change number</button> · <button type="button" class="lnk" id="resend">Resend code</button></p>
+<p class="hint">Demo code: <b>123456</b> · <button type="button" class="lnk" id="chg">Change number</button> · <button type="button" class="lnk" id="resend">Resend code</button></p>
 </form>
 </div>
-<p class="or2"><span>or</span></p>
-<button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Gmail</button>
-<p class="keep"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg><span>You stay logged in on this device for <b>30 days</b>, so you don’t need a new code each time. On a shared computer, tap “Log out” when you’re done.</span></p>
+
 </div>
 <div id="liStep" hidden>
 <ol class="steps2" aria-label="Progress"><li class="done">Logged in ✓</li><li class="now">Connect LinkedIn</li></ol>
-<div class="whyli">
-<p><b>Why we ask</b></p>
-<ul><li>We fill your profile from it, so you don’t type it all again.</li><li>We check your rank (years of work) and match you with the right seniors and jobs.</li><li>We only read your public profile. We never post on LinkedIn for you.</li></ul>
-</div>
+<ul class="whyt"><li>Fills your profile for you</li><li>Finds your rank and the right seniors</li><li>Public profile only. We never post.</li></ul>
 <form id="liF" novalidate>
 <label for="liIn">Your LinkedIn profile link</label>
 <input id="liIn" type="url" inputmode="url" autocomplete="url" placeholder="https://www.linkedin.com/in/your-name" style="width:100%">
-<p class="hint" style="margin-top:6px">Find it: open the LinkedIn app → your profile → <b>⋯</b> → <b>Share via</b> → <b>Copy link</b>. <a href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open LinkedIn ↗</a></p>
+<p class="hint" style="margin-top:6px">LinkedIn app → your profile → <b>⋯</b> → <b>Copy link</b></p>
 <button class="btn wide li" type="submit" id="liGo"><span class="inb" aria-hidden="true">in</span>Connect LinkedIn</button>
 <p class="msg" id="limsg" role="status"></p>
-<p class="hint" style="text-align:center"><button type="button" class="lnk" id="liSkip">Skip for now</button> <span>· you can add it later from your page</span></p>
+<p class="hint" style="text-align:center"><button type="button" class="lnk" id="liSkip">Skip for now</button></p>
 </form>
 </div>
 <dialog id="gD" aria-labelledby="gH"><form id="gf" novalidate>
 <h2 id="gH">Continue with Gmail</h2>
-<p class="mute" style="font-size:14px">Demo website: on the live site this button opens Google’s own sign-in window. We never see your Google password.</p>
+<p class="mute" style="font-size:14px">Demo: type any Gmail address.</p>
 <label for="gEm">Your Gmail address</label>
 <input id="gEm" type="email" autocomplete="email" placeholder="name@gmail.com">
 <p class="msg" id="gmsg" role="status"></p>
 <div class="row"><button class="btn" type="submit">Continue</button><button class="lnk" type="button" id="gX">Cancel</button></div>
 </form></dialog>
 
-<p class="note">Demo website: real login opens once applications start. Use code 123456.</p>
 </div>
-<p class="team"><button type="button" class="lnk" id="teamBtn">Club team? Team login</button></p>
+<p class="team"><button type="button" class="lnk" id="teamBtn">Team login</button></p>
+</div>
 <dialog id="teamD" aria-labelledby="teamH"><form id="tf" novalidate>
 <h2 id="teamH">Team login</h2>
 <p class="mute" style="font-size:14px">For Nanda’s club team only.</p>
@@ -150,7 +184,7 @@ dialog .row{margin-top:14px;align-items:center}
 <label for="pass">Team passcode</label>
 <input id="pass" type="password" autocomplete="current-password">
 <p class="msg" id="tmsg" role="status"></p>
-<p class="hint">Demo website: passcode <b>2026</b>. The real site will use a proper team login on a server.</p>
+<p class="hint">Demo passcode: <b>2026</b></p>
 <div class="row"><button class="btn" type="submit">Continue</button><button class="lnk" type="button" id="teamX">Cancel</button></div>
 </div>
 <div id="teamOk" hidden>
@@ -168,6 +202,18 @@ dialog .row{margin-top:14px;align-items:center}
 </form></dialog>
 </main>
 <script>
+/* left panel picture: four rows of example members, help flowing toward "You" */
+window.addEventListener('load',()=>{const T=window.TECF,el=document.getElementById('lart');if(!T||!el)return;
+ const W=420,H=320,rows={1:[110,310],2:[70,210,350],3:[40,150,270,380],4:[30,120,210,300,390]},ys={1:36,2:112,3:190,4:272},R=24;let L='',N='',c=0;
+ const pt=(k,i)=>[rows[k][i],ys[k]];
+ [[1,2],[2,3],[3,4]].forEach(([u,d])=>rows[d].forEach((x,i)=>{let best=rows[u].map((q,j)=>[j,Math.abs(q-x)]).sort((a,b)=>a[1]-b[1]).slice(0,2);best.forEach(([j])=>{const q=pt(u,j);L+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+x+'" y2="'+ys[d]+'" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>'})}));
+ const you=pt(3,2),hl=[pt(2,1),pt(2,2),pt(1,1),pt(4,1),pt(4,2),pt(4,3)];let H2='';
+ hl.forEach((q,i)=>{const col=q[1]>you[1]?'#35C78E':'#FFC233';H2+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+you[0]+'" y2="'+you[1]+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/><line class="lfl" x1="'+q[0]+'" y1="'+q[1]+'" x2="'+you[0]+'" y2="'+you[1]+'" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'});
+ [1,2,3,4].forEach(k=>rows[k].forEach((x,i)=>{if(k===3&&i===2)return;N+='<g class="lb" style="animation-delay:'+(-(c%7)*.5)+'s">'+T.face(x,ys[k],R,k,c++)+'</g>'}));
+ N+='<circle class="lrg" cx="'+you[0]+'" cy="'+you[1]+'" r="36" fill="#fff" opacity=".5"/><circle cx="'+you[0]+'" cy="'+you[1]+'" r="38" fill="#fff" opacity=".25"/><g class="lb">'+T.face(you[0],you[1],33,3,0)+'</g><rect x="'+(you[0]-24)+'" y="'+(you[1]+26)+'" width="48" height="20" rx="10" fill="#FFC233" stroke="#16181F" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+41)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="12" fill="#16181F">You</text>';
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Engineers helping each other">'+L+H2+N+'</svg>'});
+</script>
+<script>
 {
 /* member ID: 9 letters and numbers, made once at first log in.
    Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
@@ -183,8 +229,8 @@ const prettyLogin=v=>{const d=phoneOf(v);return d?'+91 '+d.slice(0,5)+' '+d.slic
 const needLi=()=>{if(liGet()&&liGet().url)return false;try{const pf=JSON.parse(localStorage.getItem('tec-profile-me'));if(pf&&pf.profile&&pf.profile.linkedinUrl)return false}catch(e){}return !(setupDone('me')&&profilePct('me')===100)};
 let goTo='explorer.html';
 const showLi=()=>{$('forms').hidden=true;$('stillIn').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=true;$('liStep').hidden=false;
-  $('tg').textContent='Step 2 of 2';$('lh').textContent='Connect your LinkedIn';
-  $('ls').textContent='One last step. It takes 20 seconds and makes the club work much better for you.';document.title='Connect LinkedIn · Top Engineers Club';$('liIn').focus()};
+  $('tg').textContent='Step 2 of 2';$('lh').textContent='Connect LinkedIn';
+  $('ls').textContent='Last step. 20 seconds.';document.title='Connect LinkedIn · Top Engineers Club';$('liIn').focus()};
 /* after any way of logging in: remember who, start the 30-day session, then LinkedIn, then their page */
 const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
   loginStamp();memberId('me');const paid=hasPaid('me');
@@ -206,8 +252,8 @@ $('liF').addEventListener('submit',e=>{e.preventDefault();const v=$('liIn').valu
 $('liSkip').addEventListener('click',()=>{location.href=goTo});
 /* Explorer sign-up (?explorer=1): name + WhatsApp number, no payment */
 const XMODE=new URLSearchParams(location.search).has('explorer');
-if(XMODE){$('tg').textContent='Free · Explorer';$('lh').textContent='Join free';
-  $('ls').textContent='Add your name and WhatsApp number to see jobs, join the free seminar and get the WhatsApp channel. No payment needed.';
+if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
+  $('ls').textContent='Free for every engineer. No card needed.';
   $('xName').hidden=false;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
 /* already logged in on this device (within 30 days): no new WhatsApp code needed */
 {const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;
@@ -231,12 +277,12 @@ f.addEventListener('submit',e=>{e.preventDefault();const dg=$('id').value.replac
   if(!dg){say(m,'Enter your WhatsApp number.');$('id').focus();return}
   if(!/^[6-9]\d{9}$/.test(dg)){say(m,'Enter a 10-digit Indian mobile number.');$('id').focus();return}
   try{localStorage.setItem('tec-login-pending',JSON.stringify(dg))}catch(e){}
-  say(m,'');f.hidden=true;cf.hidden=false;
+  say(m,'');f.hidden=true;cf.hidden=false;$('gBox').hidden=true;
   $('sentTo').textContent='We sent it to +91 '+dg.slice(0,5)+' '+dg.slice(5)+' on WhatsApp.';
   $('code').value='';say(cm,'');$('code').focus()});
 $('id').addEventListener('input',()=>say(m,''));
 $('code').addEventListener('input',()=>{$('code').value=$('code').value.replace(/\D/g,'').slice(0,6);say(cm,'')});
-$('chg').addEventListener('click',()=>{cf.hidden=true;f.hidden=false;$('id').focus()});
+$('chg').addEventListener('click',()=>{cf.hidden=true;f.hidden=false;$('gBox').hidden=false;$('id').focus()});
 $('resend').addEventListener('click',()=>{say(cm,'New code sent (demo: it is still 123456).')});
 cf.addEventListener('submit',e=>{e.preventDefault();const c=$('code').value;
   if(c.length!==6){say(cm,'Enter all 6 digits.');return}
