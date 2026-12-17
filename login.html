@@ -207,7 +207,7 @@ $('liSkip').addEventListener('click',()=>{location.href=goTo});
 /* Explorer sign-up (?explorer=1): name + WhatsApp number, no payment */
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free · Explorer';$('lh').textContent='Join free';
-  $('ls').textContent='Add your name and WhatsApp number to see jobs, join the free monthly seminar and get the WhatsApp channel. No payment needed.';
+  $('ls').textContent='Add your name and WhatsApp number to see jobs, join the free seminar and get the WhatsApp channel. No payment needed.';
   $('xName').hidden=false;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
 /* already logged in on this device (within 30 days): no new WhatsApp code needed */
 {const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;

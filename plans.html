@@ -117,7 +117,7 @@ details p{padding:0 0 16px;color:var(--mute)}
 
 <section class="sec" aria-labelledby="s5">
 <h2 id="s5">Questions</h2>
-<details><summary>Is joining really free?</summary><p>Yes. The Free plan has no card and no end date. You get the job portal, a free online seminar every month and the WhatsApp channel.</p></details>
+<details><summary>Is joining really free?</summary><p>Yes. The Free plan has no card and no end date. You get the job portal, a free online seminar and the WhatsApp channel.</p></details>
 <details><summary>How does the rank discount work?</summary><p>Rank 4 gets ₹1,000 off, Rank 3 gets ₹750, Rank 2 gets ₹500 and Rank 1 gets ₹250. It applies to the Member and Mentor plans. Pick your rank above to see your price.</p></details>
 <details><summary>What if my rank turns out different?</summary><p>We check your rank from your LinkedIn profile after you pay. If it is different, we refund or collect the difference in discount.</p></details>
 <details><summary>Who can be a Mentor?</summary><p>Members at Rank 3, 2 and 1, after our team approves them. Mentors can teach paid classes and give paid 1-to-1 sessions, and the money goes to their club wallet.</p></details>
@@ -154,7 +154,7 @@ const priceBlock=p=>{const pp=planPrice(p,rank,0);
 const drawPlans=()=>{const mOk=!rank||mentorOk(rank),cur=paid?(ST.plan||'member'):'free';
   const card=(id,head,body,btn,extra)=>'<article class="box plan'+(plan===id&&id!=='free'&&!paid?' on':'')+'">'+(extra||'')+'<h3>'+head+'</h3>'+body+btn+'</article>';
   $('plans').innerHTML=
-   card('free','Free','<p class="pr">₹0 <small>always</small></p><p class="off">For every engineer</p><ul><li>Job portal: see every opening and apply</li><li>A free online seminar every month</li><li>Our WhatsApp channel</li><li>Find your rank</li><li>AI career tools when they launch</li></ul>',
+   card('free','Free','<p class="pr">₹0 <small>always</small></p><p class="off">For every engineer</p><ul><li>Job portal: see every opening and apply</li><li>A free online seminar</li><li>Our WhatsApp channel</li><li>Find your rank</li><li>AI career tools when they launch</li></ul>',
      paid?'<button class="btn w" disabled>Included</button>':login?'<a class="btn w" href="explorer.html">Your plan · open my page</a>':'<a class="btn w" href="login.html?explorer=1">Join free</a>')
   +card('member','Member',priceBlock('member')+'<ul><li class="h">Everything in Free, plus</li><li>Your rank’s WhatsApp group</li><li>4 meetups a year</li><li>Introductions and job referrals from seniors</li><li>2 free 1-to-1 sessions with a senior</li><li>5 courses with certificates</li><li>Your referral code and club wallet</li></ul>',
      paid?'<button class="btn" disabled>'+(cur==='member'?'Your plan':'Included')+'</button>':'<button type="button" class="btn" data-plan="member">'+(plan==='member'?'Selected · see bill':'Choose Member')+'</button>','<span class="badge">Most popular</span>')
@@ -192,7 +192,7 @@ const drawMine=()=>{const m=$('mine');m.hidden=!paid;if(!paid)return;
 /* compare table */
 const Y='<span class="yes">✓</span>',N='<span class="no">–</span>';
 $('cmp').innerHTML=[['Price a year','₹0','₹2,000<br><small>₹1,000 to ₹1,750 with your rank discount</small>','₹4,000<br><small>₹3,250 to ₹3,750 with your rank discount</small>'],
- ['Job portal: see every opening and apply',Y,Y,Y],['Free online seminar every month',Y,Y,Y],['WhatsApp channel',Y,Y,Y],['Find your rank',Y,Y,Y],['AI career tools when they launch',Y,Y,Y],
+ ['Job portal: see every opening and apply',Y,Y,Y],['Free online seminar',Y,Y,Y],['WhatsApp channel',Y,Y,Y],['Find your rank',Y,Y,Y],['AI career tools when they launch',Y,Y,Y],
  ['Your rank’s WhatsApp group',N,Y,Y],['4 meetups a year',N,Y,Y],['Introductions and job referrals from seniors',N,Y,Y],['2 free 1-to-1 sessions',N,Y,Y],['5 courses with certificates',N,Y,Y],['Referral code and club wallet',N,Y,Y],
  ['Mentor badge and mentor list',N,N,Y],['Teach paid classes and 1-to-1 sessions',N,N,Y],['Speaker slots at seminars',N,N,Y],['Priority introductions',N,N,Y]]
  .map(r=>'<tr><th scope="row" style="font-weight:600">'+r[0]+'</th><td class="c">'+r[1]+'</td><td class="c">'+r[2]+'</td><td class="c">'+r[3]+'</td></tr>').join('');

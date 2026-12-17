@@ -86,7 +86,7 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 
 <section class="box hello" aria-labelledby="hi">
 <div><span class="tag">Free plan</span><h1 id="hi">Welcome</h1>
-<p>You’re on the Free plan. Browse and apply for jobs, join the free monthly seminar, and open the WhatsApp channel. Upgrade when you want a senior to guide you.</p></div>
+<p>You’re on the Free plan. Browse and apply for jobs, join the free seminar, and open the WhatsApp channel. Upgrade when you want a senior to guide you.</p></div>
 <div class="up"><b><span style="font-size:18px;font-weight:600">from </span><span data-rupee="LOWEST">₹1,000</span></b><span style="font-weight:700">a year for Member, after your rank discount</span><small id="upRef">Full refund in the first 7 days.</small><a class="btn sm" href="plans.html" id="upBtn">See plans</a></div>
 </section>
 
@@ -138,8 +138,8 @@ th{font:700 15px var(--f)}td.c,th.c{text-align:center;width:22%}
 </section>
 
 <section class="sec" aria-labelledby="sh">
-<h2 id="sh">A free online seminar every month</h2>
-<p class="mute">12 seminars a year by seniors from industry. We send the link on WhatsApp the day before.</p>
+<h2 id="sh">A free online seminar</h2>
+<p class="mute">Learn from seniors in industry. We send the link on WhatsApp before each seminar.</p>
 <div class="grid" id="sem"></div>
 <p class="mute" style="font-size:14px;margin-top:10px" id="semNote"></p>
 </section>
@@ -227,7 +227,7 @@ const drawJobs=()=>{const all=TEC_SAMPLE_JOBS.filter(j=>!rank||j.ranks.includes(
   $('jobs').innerHTML=all.map(j=>'<article class="card"><h3>'+esc(j.title)+'</h3><p class="sub">'+esc(j.company)+' · '+esc(j.loc)+'</p><div class="chips"><span class="chip">'+esc(j.type)+'</span>'+(j.ref?'<span class="chip mem">Referral: Member plan</span>':'')+'</div><p class="sub">'+esc(j.desc)+'</p>'
    +(j.link?'<a class="btn sm" href="'+esc(j.link)+'" target="_blank" rel="noopener">Apply</a>':'<a class="btn sm" href="'+WA+encodeURIComponent('Hi, I want to apply for '+j.title+' ('+j.company+').')+'" target="_blank" rel="noopener">Ask on WhatsApp</a>')+'</article>').join('')};
 /* seminars */
-$('sem').innerHTML=TEC_SEMINARS.map(x=>'<article class="card"><div class="ev"><div class="dt"><b style="font-size:20px">'+x[0]+'</b><span>2027</span></div><div><h3 style="font-size:16px">'+esc(x[1])+'</h3><p class="sub">Online · free</p></div></div></article>').join('');$('semNote').textContent=TEC_SEMINAR_NOTE;
+$('sem').innerHTML=TEC_SEMINARS.slice(0,6).map(x=>'<article class="card"><div class="ev"><div class="dt"><b style="font-size:20px">▶</b><span>Online</span></div><div><h3 style="font-size:16px">'+esc(x[1])+'</h3><p class="sub">Online · free</p></div></div></article>').join('');$('semNote').textContent=TEC_SEMINAR_NOTE;
 /* a plan picked on the plans page: carry on to payment */
 {const pk=pickGet();if(pk){const pp=planPrice(pk.plan,pk.rank||quizRankGet()||0,validRef(pk.ref)?1:0);$('picked').hidden=false;
   $('picked').innerHTML='<h2 style="font-size:24px">You picked the '+PLANS[pk.plan].name+' plan</h2><p class="mute" style="margin:6px 0 14px">'+rupee(pp.total)+' for one year'+(pp.rank?' after your Rank '+(pk.rank||quizRankGet())+' discount':'')+'. Demo website: no money is taken.</p><p><a class="btn" href="onboarding.html">Continue to payment</a> <a class="btn sm w" href="plans.html" style="margin-left:6px">Change plan</a></p>'}}
@@ -239,7 +239,7 @@ $('aiBtn').addEventListener('click',()=>{wait=!wait;lsSet('tec-ai-wait',wait);dr
 
 /* comparison */
 const Y='<span class="yes">✓</span>',N='<span class="no">–</span>';
-$('cmp').innerHTML=[['Job portal: see every opening and apply',Y,Y],['A free online seminar every month',Y,Y],['WhatsApp channel',Y,Y],['Find your rank',Y,Y],['AI career tools when they launch',Y,Y],['Your rank’s WhatsApp group',N,Y],['4 meetups a year',N,Y],['Introductions and job referrals from seniors',N,Y],['2 free 1-to-1 sessions',N,Y],['5 courses with certificates',N,Y],['Referral code and club wallet',N,Y]]
+$('cmp').innerHTML=[['Job portal: see every opening and apply',Y,Y],['A free online seminar',Y,Y],['WhatsApp channel',Y,Y],['Find your rank',Y,Y],['AI career tools when they launch',Y,Y],['Your rank’s WhatsApp group',N,Y],['4 meetups a year',N,Y],['Introductions and job referrals from seniors',N,Y],['2 free 1-to-1 sessions',N,Y],['5 courses with certificates',N,Y],['Referral code and club wallet',N,Y]]
  .map(r=>'<tr><th scope="row" style="font-weight:600">'+r[0]+'</th><td class="c">'+r[1]+'</td><td class="c">'+r[2]+'</td></tr>').join('');
 
 $('out').addEventListener('click',()=>{signOut();location.href='login.html'});

@@ -96,9 +96,11 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 @keyframes nudge{50%{transform:translateX(5px)}}
 @keyframes twinkle{50%{transform:scale(1.3) rotate(15deg)}}
 @keyframes wig{0%,84%,100%{transform:none}87%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}93%{transform:rotate(-2deg)}96%{transform:rotate(1deg)}}
-.stage{position:relative;background:var(--blue);aspect-ratio:1/1;overflow:visible;margin:24px 22px 24px auto;width:100%}
-@media(max-width:960px){.stage{max-width:520px;margin:24px auto}}
-@media(min-width:961px){.stage{width:min(100%,calc(100vh - 175px));min-width:380px}}
+.howc{display:flex;flex-direction:column;align-items:flex-end}.howh{width:100%;margin:0 22px 0 auto;max-width:600px}.howh h2{font:700 clamp(22px,2.6vw,30px) 'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}.howh p{margin:8px 0 0;font-size:16px;color:var(--mute)}
+@media(max-width:960px){.howc{align-items:center}.howh{margin:0 auto}}
+.stage{position:relative;background:var(--blue);aspect-ratio:1/1;overflow:visible;margin:56px 22px 24px auto;width:100%}
+@media(max-width:960px){.stage{max-width:520px;margin:56px auto 24px}}
+@media(min-width:961px){.stage{width:min(100%,calc(100vh - 340px));min-width:380px}}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%}
 .float{position:absolute;background:#fff;border:2.5px solid #16181F;border-radius:16px;box-shadow:4px 4px 0 #16181F;padding:10px 14px;font:700 14px var(--f);color:#16181F;display:flex;gap:10px;align-items:center;animation:bob 4s ease-in-out infinite}
 .float small{display:block;font-weight:400;color:#4B4F5C;font-size:13px}
@@ -113,18 +115,20 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 <div class="blob" style="width:260px;height:260px;background:var(--blue-soft);right:-80px;bottom:-60px"></div>
 <div class="wrap">
 <div>
-<span class="tag">Free to join · Started by Nanda’s Engineering Classes</span>
 <h1>In the AI era, your network is your net worth.</h1>
 <p class="lead mute">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. Join a free community of verified engineers: a job portal, a free online seminar to grow your network and a WhatsApp channel to update yourself in market.</p>
 <ul class="means" aria-label="What Top Engineers Club means"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Get jobs</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Grow your network</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg>Upskill</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg>Earn side income</li></ul>
 <div class="cta"><a class="btn b" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><a class="btn" href="#story">Why join?</a></div>
 <p class="refbar" id="refOn" hidden></p>
 </div>
+<div class="howc">
+<div class="howh"><h2>How our community works</h2><p>Every member sits on a rank. Each rank helps the one below it: seniors guide, juniors grow, and jobs, referrals and classes flow down the ladder.</p></div>
 <div class="stage box" aria-label="Animation: members on four ranks, with sparks of help travelling between ranks" role="img">
 <svg id="net" viewBox="0 0 600 600" aria-hidden="true"></svg>
 <div class="float f1"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></b><span>A senior said yes<small>Rank 3 member got a Rank 2 guide</small></span></div>
 <div class="float f2"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg></b><span>Class booked<small>Weekend SQL class by a Rank 3</small></span></div>
 <div class="float f3"><b><svg class="i" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg></b><span>New job referral<small>Data analyst job</small></span></div>
+</div>
 </div>
 </div></section>
 
@@ -385,7 +389,7 @@ label,.lb{font-size:14px;font-weight:700}
 .fr3 .box p{color:#4B4F5C;font-size:16px}.fr3 h3{font-size:22px}
 .fr3 .ico2{width:48px;height:48px;border-radius:14px;background:var(--blue-soft);border:2.5px solid #16181F;display:grid;place-items:center;color:var(--blue);font-size:22px}
 .sm12{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:14px}
-.sm12 b{display:inline-block;width:34px;color:var(--blue)}
+.sm12 li{list-style:disc;margin-left:16px}
 .fcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.fcta .mute{color:#DCE4FA}
 .plansS{padding:clamp(40px,7vw,84px) 0}.plansS .wrap{display:flex;flex-direction:column;gap:24px}
 .plansS h2{font-size:clamp(28px,4vw,44px)}
@@ -406,10 +410,10 @@ label,.lb{font-size:14px;font-weight:700}
 <div class="head" style="margin:0"><span class="tag" style="align-self:flex-start">Why join</span><h2 id="stH" style="margin-top:14px">The best jobs go to people who know someone.</h2><p class="mute" style="margin-top:12px;font-size:19px;max-width:640px">AI can write your code and your reports. It can’t refer you, vouch for you or open a door. People do. Here’s the story in five answers.</p></div>
 <ol class="sto">
 <li><span class="q">Why</span><div class="box rv"><h3>Because nobody gets far alone</h3><p>Most engineers don’t know a senior who will take their call. So good people miss good jobs, and good advice never reaches them.</p></div></li>
-<li><span class="q">What</span><div class="box rv"><h3>A free community of verified engineers</h3><p>Students, freshers, working engineers and experts, all checked, all there to help each other. You get a job portal, a free seminar every month and a WhatsApp channel.</p></div></li>
+<li><span class="q">What</span><div class="box rv"><h3>A free community of verified engineers</h3><p>Students, freshers, working engineers and experts, all checked, all there to help each other. You get a job portal, a free seminar and a WhatsApp channel.</p></div></li>
 <li><span class="q">Who</span><div class="box rv"><h3>Started by Nanda’s Engineering Classes</h3><p>20 years of teaching engineers. Those students are now in jobs, leading teams and hiring. The community is open to every engineer, not only Nanda’s students.</p>
 <div class="nums"><div class="box"><b>20</b><span>years teaching</span></div><div class="box"><b class="cnt" data-to="2000" data-suf="+">2,000+</b><span>former students</span></div><div class="box"><b>2</b><span>centres: Mulund West and Thane West</span></div></div></div></li>
-<li><span class="q">When and where</span><div class="box rv"><h3>All year, online and in person</h3><p>A free online seminar every month. A WhatsApp channel any time. Meetups in Mulund West and Thane West.</p></div></li>
+<li><span class="q">When and where</span><div class="box rv"><h3>All year, online and in person</h3><p>A free online seminar. A WhatsApp channel any time. Meetups in Mulund West and Thane West.</p></div></li>
 <li><span class="q">How</span><div class="box rv"><h3>Join in 30 seconds, free</h3><p>Add your WhatsApp number. No card, no long form. Pay only if you later want a senior to guide you.</p><p style="margin-top:14px"><a class="btn b" href="login.html?explorer=1">Join free <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></p></div></li>
 </ol>
 </div></section>
@@ -418,14 +422,14 @@ label,.lb{font-size:14px;font-weight:700}
 <div><span class="tag" style="background:#fff;color:#16181F">Free for every engineer</span><h2 id="frH" style="margin-top:14px">Join free. Here’s what you get.</h2><p class="lead2">No card. No end date. Joining costs ₹0.</p></div>
 <div class="fr3">
 <article class="box rv"><span class="ico2" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#briefcase"/></svg></span><h3>Job portal</h3><p>See every opening that members share, matched to your rank. Apply with one tap.</p><ul class="sm12" style="grid-template-columns:minmax(0,1fr)"><li><b style="width:auto">Graduate Engineer Trainee</b> · Thane</li><li><b style="width:auto">Data Analyst Intern</b> · Pune</li><li><b style="width:auto">Senior Data Analyst</b> · Mumbai</li></ul><p style="font-size:13px">Example openings.</p></article>
-<article class="box rv"><span class="ico2" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#calendar"/></svg></span><h3>A free online seminar every month</h3><p>12 seminars a year by seniors from industry.</p><ul class="sm12" id="sm12"></ul><p style="font-size:13px" id="smNote"></p></article>
+<article class="box rv"><span class="ico2" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#calendar"/></svg></span><h3>A free online seminar</h3><p>Learn from seniors in industry, and meet people who can open doors.</p><ul class="sm12" id="sm12"></ul><p style="font-size:13px" id="smNote"></p></article>
 <article class="box rv"><span class="ico2" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#chat"/></svg></span><h3>WhatsApp channel</h3><p>Job alerts, seminar links and career tips, straight on your phone.</p><ul class="sm12" style="grid-template-columns:minmax(0,1fr)"><li>New job openings as they are shared</li><li>Seminar link the day before</li><li>Short career tips from seniors</li></ul><p style="margin-top:auto"><a class="btn" href="https://wa.me/917666555854?text=Hi%2C%20please%20add%20me%20to%20the%20Top%20Engineers%20Club%20WhatsApp%20channel." target="_blank" rel="noopener">Ask to join the channel</a></p></article>
 </div>
 <div class="fcta"><a class="btn y" href="login.html?explorer=1">Join free in 30 seconds <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><span class="mute">AI career tools will be free too, when they launch.</span></div>
 </div></section>
 
 <section class="sec ev fit" id="events"><div class="wrap">
-<div class="head"><span class="tag" style="align-self:flex-start">Seminars and events</span><h2>Free seminars. Real people. Real jobs.</h2><p class="mute">A free online seminar every month, open to everyone. Rank meetups are for members. Seniors share job openings here.</p></div>
+<div class="head"><span class="tag" style="align-self:flex-start">Seminars and events</span><h2>Free seminars. Real people. Real jobs.</h2><p class="mute">A free online seminar, open to everyone. Rank meetups are for members. Seniors share job openings here.</p></div>
 <div class="evgrid" id="evgrid"></div>
 <div class="past" id="past"></div>
 <h3 class="rh">Job portal: openings shared by members</h3>
@@ -436,7 +440,7 @@ label,.lb{font-size:14px;font-weight:700}
 <div class="head"><span class="tag" style="align-self:flex-start">How it works</span><h2>Four easy steps</h2><p class="mute">You can stop at step 2 and never pay.</p></div>
 <div class="road">
 <div class="box rv"><h3>Join free</h3><p class="mute">Add your name and WhatsApp number. It takes 30 seconds.</p></div>
-<div class="box rv"><h3>Use the community</h3><p class="mute">Browse jobs, join the monthly seminar and open the WhatsApp channel.</p></div>
+<div class="box rv"><h3>Use the community</h3><p class="mute">Browse jobs, join the free seminar and open the WhatsApp channel.</p></div>
 <div class="box rv"><h3>Check your rank</h3><p class="mute">Your rank gives you up to ₹1,000 off a paid plan.</p></div>
 <div class="box rv"><h3>Upgrade if you want</h3><p class="mute">Member: seniors, referrals and courses. Mentor: teach and earn.</p></div>
 </div>
@@ -483,7 +487,7 @@ label,.lb{font-size:14px;font-weight:700}
 <section class="sec fit" id="faq"><div class="wrap">
 <div class="head"><span class="tag" style="align-self:flex-start">Questions</span><h2>Common questions</h2></div>
 <div class="faq">
-<details open><summary>Is joining really free?</summary><p>Yes. Free members get the job portal, a free online seminar every month and the WhatsApp channel. There is no card and no end date.</p></details>
+<details open><summary>Is joining really free?</summary><p>Yes. Free members get the job portal, a free online seminar and the WhatsApp channel. There is no card and no end date.</p></details>
 <details><summary>Who can join?</summary><p>Any engineer: students, freshers, working engineers and experts. You don’t need to be a Nanda’s student.</p></details>
 <details><summary>Why would I pay for Member?</summary><p>Member gives you a senior to ask. You get your rank’s WhatsApp group, 4 meetups a year, introductions and job referrals, 2 free 1-to-1 sessions and 5 courses with certificates.</p></details>
 <details><summary>How much do paid plans cost?</summary><p>Joining is free. The paid plans (Member and Mentor) and your rank discount are on the <a href="plans.html" style="color:var(--blue);font-weight:700">Plans page</a>.</p></details>
@@ -681,8 +685,8 @@ const pickWho=()=>{};
 /* a friend's referral link (?ref=CODE) is kept and used at billing */
 {const r=incomingRef();if(r){const e=$('refOn');e.hidden=false;e.textContent='Friend’s code '+r+' saved. You get '+rupee(CLUB.REF_DISCOUNT)+' off when you pick a paid plan.'}}
 ['inm','iwhy'].forEach(id=>$(id).addEventListener('input',()=>{$('e-'+id).textContent=''}));
-/* free seminars, every month */
-$('sm12').innerHTML=TEC_SEMINARS.map(x=>'<li><b>'+x[0]+'</b>'+esc(x[1])+'</li>').join('');$('smNote').textContent=TEC_SEMINAR_NOTE;
+/* free seminar: example topics, no dates promised */
+$('sm12').innerHTML=TEC_SEMINARS.slice(0,6).map(x=>'<li>'+esc(x[1])+'</li>').join('');$('smNote').textContent=TEC_SEMINAR_NOTE;
 /* CSS animations run only in sections on screen */
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('off',!en.isIntersecting)));document.querySelectorAll('section,.hero').forEach(x=>so.observe(x))}
 }
