@@ -68,7 +68,7 @@ details p{padding:0 0 16px;color:var(--mute)}
 /* ===== simple plans page ===== */
 .pp{max-width:1100px;padding-bottom:48px}
 .pph{text-align:center;padding:clamp(22px,5vh,44px) 0 10px}
-.pph h1{font-size:clamp(30px,5vw,48px);margin:0 0 6px}
+.pph{display:flex;flex-direction:column;align-items:center;gap:8px}.pph h1{font-size:clamp(30px,5vw,48px);margin:0 0 6px}
 .rkbar{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font-weight:700;font-size:15px;flex-wrap:wrap;justify-content:center}
 #rk4{display:inline-flex;background:#EFE8D8;border-radius:999px;padding:4px;gap:2px}
 #rk4 button{min-width:52px;min-height:42px;border:0;border-radius:999px;background:none;font:700 16px var(--f);color:#16181F;cursor:pointer}
@@ -112,6 +112,7 @@ html,body{min-height:100svh}
  .pc.rec{order:0!important}
  .pc ul{font-size:14.5px;gap:6px}.pc{padding:14px 16px}
 }
+@media(max-height:800px){.pph .mute{display:none}.pph h1{font-size:28px}}
 </style>
 </head>
 <body>
@@ -123,6 +124,7 @@ html,body{min-height:100svh}
 <section aria-labelledby="h1" class="pph">
 <h1 id="h1">Pick your plan</h1>
 <p class="mute">Joining is free. Join first, then get your rank discount.</p>
+<a class="btn sm w" id="goDash" href="login.html">Go to dashboard</a>
 </section>
 <section class="box paid" id="mine" hidden aria-labelledby="mineH"></section>
 <section class="pcs" id="plans" aria-label="Plans"></section>
@@ -146,6 +148,7 @@ if(login){$('me').textContent='My page';$('me').href=paid?(setupDone('me')?dashF
 const ic=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const li=(n,t)=>'<li>'+ic(n)+'<span>'+t+'</span></li>';
 /* plans: fixed yearly prices; every button goes to the free join page */
+$('goDash').href=login?'explorer.html#home':'login.html';
 const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
   const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
   const price=n=>'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>';
