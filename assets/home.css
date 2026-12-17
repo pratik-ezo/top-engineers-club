@@ -692,3 +692,6 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .dlg{padding:26px;display:flex;flex-direction:column;gap:12px;position:relative}
 .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#16181F}
 @media(max-width:900px){.wa{transition:opacity .3s,transform .3s}.wa.away{opacity:0;transform:translateY(16px);pointer-events:none}}
+
+/* 45 moving parts pause while their section is off screen */
+section.paused *,section.paused *::before,section.paused *::after{animation-play-state:paused!important}

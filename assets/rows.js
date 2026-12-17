@@ -25,8 +25,8 @@ const rows=[
 const HOST={rMem:'rowsA',rSto:'rowsA',rSem:'rowsB',rJob:'rowsB',rEar:'rowsC'};
 rows.forEach(r=>{const host=$(HOST[r[0]]);if(host)host.insertAdjacentHTML('beforeend','<div class="mrow '+r[5]+'"><div class="mr-h"><span class="mr-pill"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+r[1]+'"/></svg>'+r[2]+'</span><span class="mr-t">'+r[3]+'</span><button type="button" class="mr-all" data-lock="Members can see everything in this list.">See all <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button></div>'
  +'<div class="mr-v" id="'+r[0]+'" tabindex="-1"><div class="mr-tr">'+r[4].join('')+'</div></div></div>')});
-/* repeat each row once so it loops without a gap; the copy is hidden from screen readers and the tab key */
-document.querySelectorAll('.mr-tr').forEach(t=>{const c=t.cloneNode(true);c.querySelectorAll('button').forEach(b=>{b.tabIndex=-1});c.setAttribute('aria-hidden','true');c.classList.add('dup');t.parentNode.appendChild(c);
+/* repeat the moving row (Club members) once so it loops without a gap; the other rows stand still and need no copy; the copy is hidden from screen readers and the tab key */
+document.querySelectorAll('.t-mem .mr-tr').forEach(t=>{const c=t.cloneNode(true);c.querySelectorAll('button').forEach(b=>{b.tabIndex=-1});c.setAttribute('aria-hidden','true');c.classList.add('dup');t.parentNode.appendChild(c);
  t.parentNode.style.setProperty('--n',t.children.length)});
 
 /* members-only popup */
@@ -45,4 +45,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lock]');if
 document.querySelectorAll('.mr-v').forEach(v=>{let t;v.addEventListener('touchstart',()=>{clearTimeout(t);v.classList.add('hold')},{passive:true});
  v.addEventListener('touchend',()=>{clearTimeout(t);t=setTimeout(()=>v.classList.remove('hold'),3000)},{passive:true})});
 $('lockX').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* pause the moving parts while they are off screen, to save battery on phones */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));
+ document.querySelectorAll('section').forEach(s=>io.observe(s))}
 })();
