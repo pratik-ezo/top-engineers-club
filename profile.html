@@ -47,7 +47,9 @@ main{padding:28px 0 90px}.wrap{max-width:980px}
 .segs .on i{background:#35C78E}
 @media(max-width:600px){.prog{grid-template-columns:1fr;justify-items:start}.ring{grid-row:auto;width:84px;height:84px}.segs{grid-template-columns:1fr 1fr}}
 /* LinkedIn */
-.li{padding:18px 22px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px;background:#F3F7FF}
+.li{margin-top:14px;padding:16px;border:2.5px solid #16181F;border-radius:16px;display:flex;flex-direction:column;gap:10px;background:#F3F7FF}
+.lih{display:flex;align-items:center;gap:10px;margin:0}.lih .inb{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#0A66C2;color:#fff;font:800 15px Arial,sans-serif}
+.subh{font-size:18px;margin:22px 0 0}.req{color:var(--red)}
 .li h2{font-size:19px;display:flex;align-items:center;gap:10px}.li h2 .inb{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#0A66C2;color:#fff;font:800 15px Arial,sans-serif}
 .li p{color:var(--mute);font-size:15px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1 1 260px}
@@ -98,7 +100,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="tbar" role="navigation" aria-label="Site" data-cur="member"></div>
 </div></header>
 <main><div class="wrap">
-<div class="ph"><div><h1>My profile</h1><p>Four short sections. Each one done adds 25%.</p></div></div>
+<div class="ph"><div><h1>My profile</h1><p>Four short steps. Each one done adds 25%.</p></div></div>
 
 <section class="box prog" aria-labelledby="progH">
 <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#F3EEE2" stroke-width="11"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#35C78E" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#16181F" stroke-width="2.5"/><text id="ringT" x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#16181F">0%</text></svg>
@@ -106,30 +108,30 @@ textarea{min-height:110px;resize:vertical}
 <ol class="segs" id="segs"></ol>
 </section>
 
-<section class="box li" aria-labelledby="liH">
-<h2 id="liH"><span class="inb" aria-hidden="true">in</span>Fill from LinkedIn <span class="opt" style="font-size:15px">(optional)</span></h2>
-<p>Paste your LinkedIn profile link. We fill your work, education, about you and skills. You can change anything after.</p>
-<form class="row" id="liF" novalidate><input id="liIn" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name" aria-label="LinkedIn profile link"><button class="btn b" type="submit">Fill my profile</button></form>
-<p class="err" id="liErr" role="status"></p>
-</section>
-
 <details class="box sec" id="s-basic" data-sec="basic"><summary><span class="num">1</span><h2>Basic details</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form class="sbody" novalidate data-form="basic">
 <div class="fg">
 <div class="f w"><span class="lb">Photo</span><div class="photo"><span class="pv" id="pv"></span><label class="btn" for="phFile" style="margin:0">Upload a photo</label><input type="file" id="phFile" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="btn" id="phDel" hidden>Remove</button></div><p class="err" id="e-photo"></p></div>
-<div class="f"><label for="fFirst">First name</label><input id="fFirst" autocomplete="given-name"><p class="err"></p></div>
-<div class="f"><label for="fLast">Last name</label><input id="fLast" autocomplete="family-name"><p class="err"></p></div>
-<div class="f w"><label for="fHead">Headline</label><input id="fHead" placeholder="For example: Final-year civil engineering student"><p class="err"></p></div>
-<div class="f"><label for="fCity">City</label><input id="fCity" autocomplete="address-level2" placeholder="For example: Thane"><p class="err"></p></div>
+<div class="f"><label for="fFirst">First name <span class="req" aria-hidden="true">*</span></label><input id="fFirst" autocomplete="given-name"><p class="err"></p></div>
+<div class="f"><label for="fLast">Last name <span class="req" aria-hidden="true">*</span></label><input id="fLast" autocomplete="family-name"><p class="err"></p></div>
+<div class="f w"><label for="fHead">Headline <span class="req" aria-hidden="true">*</span></label><input id="fHead" placeholder="For example: Final-year civil engineering student"><p class="err"></p></div>
+<div class="f"><label for="fCity">Address</label><input id="fCity" autocomplete="street-address" placeholder="Area, city"><p class="err"></p></div>
 <div class="f"><label for="fPin">Pincode</label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"><p class="err"></p></div>
-<div class="f"><label for="fMail">Email</label><input id="fMail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com"><p class="err"></p></div>
-<div class="f"><label for="fPh">Phone number</label><div class="cc"><span aria-hidden="true">+91</span><input id="fPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number"></div><p class="err"></p></div>
+<div class="f"><label for="fMail">Email <span class="req" aria-hidden="true">*</span></label><input id="fMail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com"><p class="err"></p></div>
+<div class="f"><label for="fPh">Phone number <span class="req" aria-hidden="true">*</span></label><div class="cc"><span aria-hidden="true">+91</span><input id="fPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number"></div><p class="err"></p></div>
 </div>
+<p class="hint" style="margin-top:12px"><span class="req">*</span> Required</p>
 <div class="sv"><button class="btn b" type="submit">Save basic details</button></div>
 </form></details>
 
-<details class="box sec" id="s-work" data-sec="work"><summary><span class="num">2</span><h2>Work &amp; education</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-<form class="sbody" novalidate data-form="work">
+<details class="box sec" id="s-work" data-sec="work"><summary><span class="num">2</span><h2>Fill from LinkedIn</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="sbody">
+<div class="li" id="liBox"><p class="lih"><span class="inb" aria-hidden="true">in</span><b>Paste your LinkedIn profile link</b></p>
+<p class="hint">We fill your work, education, about you and skills. If LinkedIn can’t be read, fill the boxes below yourself.</p>
+<form class="row" id="liF" novalidate><input id="liIn" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name" aria-label="LinkedIn profile link"><button class="btn b" type="submit">Fill from LinkedIn</button></form>
+<p class="err" id="liErr" role="status"></p></div>
+<form novalidate data-form="work">
+<h3 class="subh">Work &amp; education</h3>
 <div class="fg">
 <div class="f"><label for="fYrs">Total years of full-time work</label><input id="fYrs" type="number" min="0" max="50" inputmode="numeric" placeholder="0 if you are a student"><p class="err"></p></div>
 <div class="f w"><span class="lb">Work experience <span class="opt" id="workOpt"></span></span><div class="list" id="workL"></div>
@@ -137,30 +139,33 @@ textarea{min-height:110px;resize:vertical}
 <div class="f w"><span class="lb">Education</span><div class="list" id="eduL"></div>
 <div class="add"><input id="eDeg" placeholder="Degree, like B.E." aria-label="Degree"><input id="eField" placeholder="Branch, like Mechanical" aria-label="Branch"><input id="eSch" class="w" placeholder="College" aria-label="College"><input id="eYr" inputmode="numeric" maxlength="4" placeholder="Year of passing" aria-label="Year of passing"><button type="button" class="btn" id="eAdd">+ Add education</button></div><p class="err" id="e-edu"></p></div>
 </div>
-<div class="sv"><button class="btn b" type="submit">Save work &amp; education</button></div>
-</form></details>
-
-<details class="box sec" id="s-skills" data-sec="skills"><summary><span class="num">3</span><h2>Skills &amp; resume</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-<form class="sbody" novalidate data-form="skills">
+<h3 class="subh">Skills &amp; resume</h3>
 <div class="fg">
 <div class="f w"><label for="fAbout">About you</label><textarea id="fAbout" placeholder="A few lines about your work and what you want next"></textarea><p class="err"></p></div>
 <div class="f w"><span class="lb">Skills <span class="opt">(add at least 3)</span></span><div class="chips" id="skC"></div><div class="row"><input id="skIn" placeholder="For example: AutoCAD" aria-label="Add a skill"><button type="button" class="btn" id="skAdd">Add</button></div><p class="err" id="e-sk"></p></div>
 <div class="f w"><span class="lb">Resume</span><div class="row" style="align-items:center"><label class="btn" for="cvFile" style="margin:0">Upload resume</label><input type="file" id="cvFile" accept=".pdf,.doc,.docx" hidden><span class="hint" id="cvName">PDF or Word, up to 5 MB</span><button type="button" class="x" id="cvDel" aria-label="Remove resume" hidden>×</button></div><p class="err" id="e-cv"></p></div>
 <div class="f w"><label for="fLi">LinkedIn profile link</label><input id="fLi" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name"><p class="err"></p></div>
 </div>
-<div class="sv"><button class="btn b" type="submit">Save skills &amp; resume</button></div>
-</form></details>
+<div class="sv"><button class="btn b" type="submit">Save</button></div>
+</form></div></details>
 
-<details class="box sec" id="s-prefs" data-sec="prefs"><summary><span class="num">4</span><h2>Preferences &amp; rank</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="box sec" id="s-prefs" data-sec="prefs"><summary><span class="num">3</span><h2>Job preferences</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form class="sbody" novalidate data-form="prefs">
 <div class="fg">
 <div class="f"><label for="fRole">Preferred job role</label><input id="fRole" placeholder="For example: Design Engineer"><p class="err"></p></div>
 <div class="f"><label for="fLocs">Preferred work location</label><input id="fLocs" placeholder="For example: Thane, Navi Mumbai"><p class="err"></p></div>
 <div class="f"><label for="fCtc">Current salary <span class="opt">(lakhs a year, optional)</span></label><input id="fCtc" inputmode="decimal" placeholder="For example: 4.5"><p class="err"></p></div>
 <div class="f"><label for="fExp">Preferred salary <span class="opt">(lakhs a year)</span></label><input id="fExp" inputmode="decimal" placeholder="For example: 6"><p class="err"></p></div>
-<div class="f w"><span class="lb">Your rank</span><p class="hint" id="rkHint"></p><div class="rkopts" id="rkOpts" role="radiogroup" aria-label="Your rank"></div><p class="err" id="e-rk"></p></div>
+
 </div>
-<div class="sv"><button class="btn b" type="submit">Save preferences &amp; rank</button></div>
+<div class="sv"><button class="btn b" type="submit">Save job preferences</button></div>
+</form></details>
+
+<details class="box sec" id="s-rank" data-sec="rank"><summary><span class="num">4</span><h2>Your rank</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<form class="sbody" novalidate data-form="rank">
+<div class="fg"><div class="f w"><span class="lb">Your rank</span><p class="hint" id="rkHint"></p><div class="rkopts" id="rkOpts" role="radiogroup" aria-label="Your rank"></div><p class="err" id="e-rk"></p></div>
+</div>
+<div class="sv"><button class="btn b" type="submit">Save my rank</button></div>
 </form></details>
 <p class="hint" style="text-align:center;margin-top:24px">Demo: your profile is kept in this browser only.</p>
 </div></main>

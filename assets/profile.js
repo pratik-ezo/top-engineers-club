@@ -1,4 +1,5 @@
-/* profile.html page script: the member's profile in 4 sections, 25% each.
+/* profile.html page script: the member's profile in 4 steps, 25% each
+   (1 Basic details, 2 Fill from LinkedIn, 3 Job preferences, 4 Your rank).
    Saved in this browser as tec-profile-<account>, in the same shape the dashboard reads:
    {name,last,role,years,rank,photo,profile:{headline,about,experience,education,skills,location,linkedinUrl},prefs:{role,locations,ctc,expected,email,whatsapp,resume}}
    Completion rules live in site.js (profileSections), so every page counts the same way. */
@@ -96,21 +97,27 @@ const bad=(id,msg)=>{const f=$(id).closest('.f');f.classList.add('bad');const e=
 const clear=form=>form.querySelectorAll('.f.bad').forEach(f=>{f.classList.remove('bad');const e=f.querySelector('.err');if(e&&!e.id)e.textContent=''});
 document.querySelectorAll('[data-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();clear(form);const k=form.dataset.form,B=[];
   if(k==='basic'){const pin=$('fPin').value.trim(),mail=$('fMail').value.trim().toLowerCase(),ph=$('fPh').value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+    if($('fFirst').value.trim().length<2)B.push(bad('fFirst','Add your first name'));
+    if(!$('fLast').value.trim())B.push(bad('fLast','Add your last name'));
+    if($('fHead').value.trim().length<3)B.push(bad('fHead','Add a headline, like Final-year civil engineering student'));
     if(pin&&!/^\d{6}$/.test(pin))B.push(bad('fPin','Pincode has 6 digits'));
-    if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))B.push(bad('fMail','Check the email, like name@gmail.com'));
-    if(ph&&!/^[6-9]\d{9}$/.test(ph))B.push(bad('fPh','Enter a 10-digit mobile number'));
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))B.push(bad('fMail',mail?'Check the email, like name@gmail.com':'Add your email'));
+    if(!/^[6-9]\d{9}$/.test(ph))B.push(bad('fPh',ph?'Enter a 10-digit mobile number':'Add your phone number'));
     if(B.length){B[0].focus();return}
     pf.name=$('fFirst').value.trim();pf.last=$('fLast').value.trim();P().headline=$('fHead').value.trim();pf.role=P().headline;
     const L=loc();L.city=$('fCity').value.trim();L.postalCode=pin;PR().email=mail;PR().whatsapp=ph;
     if(ACCT==='me'){const e2=exGet()||{};Object.assign(e2,{first:pf.name||e2.first,last:pf.last||e2.last,name:[pf.name,pf.last].filter(Boolean).join(' ')||e2.name,email:mail||e2.email,phone:ph||e2.phone});exSave(e2)}}
-  if(k==='work'){const y=$('fYrs').value.trim();if(y!==''&&(!/^\d{1,2}$/.test(y)||+y>50)){B.push(bad('fYrs','Enter whole years, like 3'));B[0].focus();return}
-    if(y==='')delete pf.years;else pf.years=+y}
-  if(k==='skills'){const li=$('fLi').value.trim();if(li&&!/linkedin\.com\/in\/[\w-]+/i.test(li)){B.push(bad('fLi','Paste your profile link, like https://www.linkedin.com/in/your-name'));B[0].focus();return}
+  if(k==='work'){const y=$('fYrs').value.trim(),li=$('fLi').value.trim();
+    if(y!==''&&(!/^\d{1,2}$/.test(y)||+y>50))B.push(bad('fYrs','Enter whole years, like 3'));
+    if(li&&!/linkedin\.com\/in\/[\w-]+/i.test(li))B.push(bad('fLi','Paste your profile link, like https://www.linkedin.com/in/your-name'));
+    if(B.length){B[0].focus();return}
+    if(y==='')delete pf.years;else pf.years=+y;
     P().about=$('fAbout').value.trim();P().linkedinUrl=li?(/^http/i.test(li)?li:'https://'+li):''}
   if(k==='prefs'){const n=v=>v===''||/^\d+(\.\d+)?$/.test(v);const ctc=$('fCtc').value.trim(),xp=$('fExp').value.trim();
     if(!n(ctc))B.push(bad('fCtc','Use a number, like 4.5'));if(!n(xp))B.push(bad('fExp','Use a number, like 6'));if(B.length){B[0].focus();return}
-    PR().role=$('fRole').value.trim();PR().locations=$('fLocs').value.trim();PR().ctc=ctc;PR().expected=xp;
-    const ch=document.querySelector('[name=rk]:checked');if(ch){pf.rank=+ch.value;if(ACCT==='me')try{localStorage.setItem('tec-rank',ch.value)}catch(x){}}}
+    PR().role=$('fRole').value.trim();PR().locations=$('fLocs').value.trim();PR().ctc=ctc;PR().expected=xp}
+  if(k==='rank'){const ch=document.querySelector('[name=rk]:checked');if(!ch){$('e-rk').textContent='Pick the rank that fits you.';return}$('e-rk').textContent='';
+    pf.rank=+ch.value;if(ACCT==='me')try{localStorage.setItem('tec-rank',ch.value)}catch(x){}}
   if(!store())return;
   const S=drawProg(),me=S.find(s=>s.key===k);drawPhoto();
   if(me.done){toast(me.title+' saved ✓');$('s-'+k).open=false;const nx=S.find(s=>!s.done);if(nx){$('s-'+nx.key).open=true;$('s-'+nx.key).scrollIntoView({behavior:'smooth',block:'start'})}}
@@ -120,7 +127,7 @@ $('fFirst').addEventListener('input',drawPhoto);
 /* ---------- fill from LinkedIn (demo: uses sample profiles) ---------- */
 $('liF').addEventListener('submit',async e=>{e.preventDefault();const v=$('liIn').value.trim();$('liErr').textContent='';
   if(!/linkedin\.com\/in\/[\w-]+/i.test(v)){$('liErr').textContent='Paste your profile link. It looks like https://www.linkedin.com/in/your-name';$('liIn').focus();return}
-  let S={};try{S=await (await fetch('assets/sample-profiles.json')).json()}catch(x){$('liErr').textContent='Could not read LinkedIn right now. Try again later.';return}
+  let S={};try{S=await (await fetch('assets/sample-profiles.json')).json()}catch(x){$('liErr').textContent='We couldn’t read LinkedIn right now. Please fill the boxes below yourself.';const f=[...document.querySelectorAll('[data-form=work] input,[data-form=work] textarea')].find(i=>!i.value&&i.type!=='file');if(f)f.focus();return}
   const want=+pf.rank||(ACCT==='me'?myRank():+ACCT)||4,src=Object.values(S).find(s=>v.toLowerCase().includes(String(s.publicIdentifier).toLowerCase()))||S[want]||S[4];
   P().headline=P().headline||src.headline;P().about=src.about||P().about;
   P().experience=(src.experience||[]).map(x=>({position:x.position,companyName:x.companyName,startDate:{year:(x.startDate||{}).year},endDate:x.endDate&&x.endDate.year?{year:x.endDate.year}:null}));
@@ -129,7 +136,8 @@ $('liF').addEventListener('submit',async e=>{e.preventDefault();const v=$('liIn'
   const L=loc(),sl=(src.location||{}).parsed||{};if(!L.city&&sl.city)L.city=sl.city;
   if(pf.years==null){const first=Math.min(...(P().experience.map(x=>x.startDate.year).filter(Boolean)),yr);pf.years=Math.max(0,yr-first)}
   if(!store())return;fill();drawProg();toast('Filled from LinkedIn. Check each section, then save.');
-  ['s-work','s-skills'].forEach(id=>$(id).open=true)});
+  $('s-work').open=true;$('liErr').textContent='';
+  const gap=profileSections(ACCT).find(s=>s.key==='work').missing;if(gap.length)$('liErr').textContent='Filled what LinkedIn has. Please add: '+gap.join(', ')+'.'});
 
 fill();openFirst();
 }

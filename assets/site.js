@@ -13,18 +13,18 @@ const memberId=acct=>{const k='tec-id-'+acct;const seed=acct==='me'?loginSeed():
   if(seed)id=idFrom(seed);else{try{id=localStorage.getItem(k)}catch(e){}if(!id||!/^[A-Z0-9]{9}$/.test(id))id=newId()}
   try{localStorage.setItem(k,id)}catch(e){}return id};
 /* ---------- setup and profile progress ---------- */
-/* ---------- profile completion: 4 sections, 25% each (profile.html) ----------
-   1 Basic details      photo, name, headline, city, pincode, email, phone
-   2 Work & education   years of experience, work (not needed with 0 years), education
-   3 Skills & resume    about you, 3+ skills, resume, LinkedIn link
-   4 Preferences & rank preferred role, location, salary, rank */
+/* ---------- profile completion: 4 steps, 25% each (profile.html) ----------
+   1 Basic details     name, headline, email, phone (required to save), photo, address, pincode
+   2 Fill from LinkedIn years of work, jobs (not needed with 0 years), education, about you, 3+ skills, resume
+   3 Job preferences   preferred role, location, salary
+   4 Your rank         rank 1 to 4 */
 const profileSections=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
   pf=pf||{};const P=pf.profile||{},pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{},yrs=pf.years;
   const S=[
-   ['basic','Basic details',[['Photo',!!pf.photo],['Name',!!(pf.name&&pf.last)],['Headline',!!P.headline],['City',!!loc.city],['Pincode',/^\d{6}$/.test(loc.postalCode||'')],['Email',!!pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
-   ['work','Work & education',[['Years of experience',yrs!==undefined&&yrs!==null&&yrs!==''],['Work experience',+yrs===0||!!(P.experience||[]).length],['Education',!!(P.education||[]).length]]],
-   ['skills','Skills & resume',[['About you',!!P.about],['3+ skills',(P.skills||[]).length>=3],['Resume',!!pre.resume],['LinkedIn link',!!P.linkedinUrl]]],
-   ['prefs','Preferences & rank',[['Preferred role',!!pre.role],['Preferred location',!!pre.locations],['Preferred salary',!!pre.expected],['Rank',+pf.rank>=1&&+pf.rank<=4]]]];
+   ['basic','Basic details',[['First name',!!pf.name],['Last name',!!pf.last],['Headline',!!P.headline],['Email',!!pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')],['Photo',!!pf.photo],['Address',!!loc.city],['Pincode',/^\d{6}$/.test(loc.postalCode||'')]]],
+   ['work','Fill from LinkedIn',[['Years of work',yrs!==undefined&&yrs!==null&&yrs!==''],['Work experience',+yrs===0||!!(P.experience||[]).length],['Education',!!(P.education||[]).length],['About you',!!P.about],['3+ skills',(P.skills||[]).length>=3],['Resume',!!pre.resume]]],
+   ['prefs','Job preferences',[['Preferred role',!!pre.role],['Preferred location',!!pre.locations],['Preferred salary',!!pre.expected]]],
+   ['rank','Your rank',[['Rank',+pf.rank>=1&&+pf.rank<=4]]]];
   return S.map(([k,t,c])=>({key:k,title:t,done:c.every(x=>x[1]),missing:c.filter(x=>!x[1]).map(x=>x[0])}))};
 const profilePct=acct=>profileSections(acct).filter(s=>s.done).length*25;
 const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
