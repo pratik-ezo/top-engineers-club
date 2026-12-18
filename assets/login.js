@@ -41,13 +41,15 @@ if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
   goTo=dest();$('stGo').href=goTo;
   $('stOut').addEventListener('click',()=>{signOut();$('stillIn').hidden=true;$('forms').hidden=false;(XMODE?$('id'):$('pu')).focus()})}}
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+/* joining free: the rank comes only from the quiz they just took (?rank=N); a direct join starts at Rank 0 */
+const joinRank=()=>{const r=+new URLSearchParams(location.search).get('rank');try{r>=1&&r<=4?localStorage.setItem('tec-quiz-rank',String(r)):localStorage.removeItem('tec-quiz-rank')}catch(e){}};
 /* ---------- Gmail (demo: the live site uses Google's own sign-in window) ---------- */
 const gD=$('gD');
 $('gBtn').addEventListener('click',()=>{$('gEm').value='';say($('gmsg'),'');try{gD.showModal()}catch(e){gD.setAttribute('open','')}$('gEm').focus()});
 $('gX').addEventListener('click',()=>gD.close());gD.addEventListener('click',e=>{if(e.target===gD)gD.close()});
 $('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('gEm').value.trim().toLowerCase();
   if(!okEmail(v)){say($('gmsg'),'Enter your full Gmail address.');return}
-  gD.close();finish(v,'google',$('msg'),false)});
+  gD.close();if(XMODE)joinRank();finish(v,'google',$('msg'),false)});
 /* ---------- join free: phone number and password ---------- */
 const phone10=v=>String(v||'').replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
 f.addEventListener('submit',async e=>{e.preventDefault();
@@ -55,7 +57,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
   if(!/^[6-9]\d{9}$/.test(dg)){say(m,'Enter a 10-digit Indian mobile number.');$('id').focus();return}
   if(pw.length<8){say(m,'Use 8 or more characters for the password.');$('xp').focus();return}
   if(credGet()[dg]){say(m,'This number already has an account. Log in instead.');return}
-  await saveCred(dg,pw);finish(dg,'password',m,true)});
+  await saveCred(dg,pw);joinRank();finish(dg,'password',m,true)});
 ['id','xp'].forEach(k=>$(k).addEventListener('input',()=>say(m,'')));
 
 /* ---------- password (demo) ----------

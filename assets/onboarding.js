@@ -402,7 +402,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
   ['handshake','#FFF1CC','1-to-1 with a senior','2 free one-hour sessions a year with a senior one rank above you.','mem','Book a session','#learn'],
   ['cert','#E3EBFF','Courses with certificates','5 courses free: Excel, SQL, Power BI, AI tools, project management.','mem','See courses','courses.html?'+(isMe?'me=1':'rank='+r)],
   ['chat','#DDF6EA',DR?'Rank '+DR+' WhatsApp group':'Your rank’s WhatsApp group','Your rank’s private group for jobs, referrals and help.','mem','Open group','grp'],
-  ['rupee','#FFF1CC','Teach & earn',(!DR||DR>=4)?'Teach paid classes and give paid 1-to-1s once you reach Rank 3.':'Teach paid classes, give paid 1-to-1s and earn the Mentor badge.',(!DR||DR>=4)?'From Rank 3':'mem','Open Earn','#earn']];
+  ['rupee','#FFF1CC','Teach & earn',(!DR||DR>=4)?'Teach paid classes and give paid 1-to-1s once you reach Rank 3.':'Teach paid classes, give paid 1-to-1s and earn the Mentor badge.',FREE?'mem':(!DR||DR>=4)?'From Rank 3':'mem','Open Earn','#earn']];
  const card=c=>{const locked=FREE&&c[4]==='mem',soon=c[4]==='soon',act=c[6]==='wa'||c[6]==='grp';
    const inner='<span class="oi" style="background:'+c[1]+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c[0]+'"/></svg></span>'+tag(c[4])+'<h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p>'+(soon?'':'<span class="og">'+(locked?'Unlock with Member':c[5])+' →</span>');
    if(soon)return '<div class="oc soon">'+inner+'</div>';
