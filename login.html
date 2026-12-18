@@ -42,7 +42,6 @@ input{flex:1;font:16px var(--f);min-height:52px;padding:0 14px;border-radius:14p
 .demo b{font:700 17px 'Space Grotesk',sans-serif}.demo span{font-size:13px}
 .note{font-size:14px;color:var(--mute);margin-top:16px}
 [hidden]{display:none!important}
-.sent{font-size:14px;color:var(--mute);margin:-2px 0 10px}
 .hint{font-size:14px;color:var(--mute);margin-top:10px}
 .lnk{background:none;border:0;padding:6px 2px;min-height:44px;font:600 14px var(--f);color:inherit;text-decoration:underline;cursor:pointer}
 .team{margin-top:14px;font-size:14px;color:var(--mute)}
@@ -103,14 +102,11 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 }
 @media(prefers-reduced-motion:reduce){.lb,.lfl,.lrg{animation:none}}
 
-.mtabs{display:flex;background:#EFE8D8;border-radius:999px;padding:4px;gap:2px;margin:6px 0 4px}
-.mtabs button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font:700 15px var(--f);color:var(--ink);cursor:pointer}
-.mtabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .pwrap{position:relative}.pwrap input{width:100%;padding-right:76px}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font:700 14px var(--f);color:var(--blue);cursor:pointer;min-height:40px;padding:0 10px}
 .opt{font-weight:400;color:var(--mute)}
 #pf label{margin-top:14px}#pf input{width:100%}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two input{width:100%}
+#lf .btn.wide,#pf .btn.wide{margin-top:14px}
 </style>
 <style id="fitl">
 /* one screen: tighter spacing on short screens, no picture on phones */
@@ -119,7 +115,6 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
  h1{font-size:clamp(26px,3.4vw,34px);margin:6px 0 2px}
  #gBox{margin-top:10px}.gbtn{min-height:46px}.or2{margin:8px 0 0}
  .card label{margin:8px 0 4px;font-size:14px}.card input{min-height:44px}.card .btn{min-height:46px}
- .mtabs{margin:2px 0}.mtabs button{min-height:38px}
  .ft{font-size:13px}
 }
 @media(max-height:780px){.side{gap:10px;padding-top:18px;padding-bottom:18px}.side .art{min-height:140px}.sp{display:none}.card .sub,.card>p.mute{display:none}}
@@ -130,7 +125,6 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
  .card .mute{margin:0}
 }
 @media(max-width:860px) and (max-height:760px){.card .mute{display:none}.card label{margin:6px 0 3px}.card input{min-height:42px}.gbtn{min-height:42px}}
-@media(max-width:700px){.mtabs button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -148,7 +142,8 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 <div class="card">
 <span class="tag" id="tg">Welcome back</span>
 <h1 id="lh">Log in</h1>
-<p class="mute" id="ls">We send a code on WhatsApp.</p>
+<p class="mute" id="ls">Use your phone number and password.</p>
+<p class="hint" id="xNew" style="margin:10px 0 0">New here? <a href="login.html?explorer=1" style="color:inherit;font-weight:700">Join free</a></p>
 <p class="hint" id="xAlready" hidden style="margin:10px 0 0">Already have an account? <a href="login.html" style="color:inherit;font-weight:700">Log in</a></p>
 <div id="stillIn" class="still" hidden>
 <p><b>You’re still logged in</b><br><span id="stWho"></span></p>
@@ -157,35 +152,24 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 </div>
 <div id="forms">
 <div id="gBox"><button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Google</button><p class="or2"><span>or</span></p></div>
-<div class="mtabs" id="mtabs" role="group" aria-label="How to log in"><button type="button" data-m="wa" aria-pressed="true">WhatsApp code</button><button type="button" data-m="pw" aria-pressed="false">Password</button></div>
-<div id="waBox">
-<form id="lf" novalidate>
-<div id="xName" hidden>
-<div class="two"><div><label for="xn">First name</label><input id="xn" autocomplete="given-name" placeholder="First name"></div><div><label for="xl">Last name</label><input id="xl" autocomplete="family-name" placeholder="Last name"></div></div>
-<label for="xe">Email</label><input id="xe" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="width:100%">
-</div>
-<label for="id" id="idL">WhatsApp number</label>
-<div class="row"><div class="cc"><span aria-hidden="true">+91</span><input id="id" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="WhatsApp number" maxlength="16"></div><button class="btn" type="submit"><span class="wa" aria-hidden="true">✆</span>Send code</button></div>
-<div id="xPw" hidden><label for="xp">Password <span class="opt">(optional)</span></label><input id="xp" type="password" autocomplete="new-password" placeholder="8+ characters" style="width:100%"><p class="hint" style="margin-top:6px">Lets you log in later without a code.</p></div>
+<!-- join free: phone number and a password -->
+<form id="lf" novalidate hidden>
+<label for="id">Phone number</label>
+<div class="cc"><span aria-hidden="true">+91</span><input id="id" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="16"></div>
+<label for="xp">Create a password</label>
+<div class="pwrap"><input id="xp" type="password" autocomplete="new-password" placeholder="8+ characters"><button type="button" class="eye" data-eye="xp" aria-label="Show password" aria-pressed="false">Show</button></div>
+<button class="btn wide" type="submit">Join free</button>
 <p class="msg" id="msg" role="status"></p>
 </form>
-<form id="cf" novalidate hidden>
-<label for="code">Enter the 6-digit code</label>
-<p class="sent" id="sentTo"></p>
-<div class="row"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><button class="btn" type="submit">Log in →</button></div>
-<p class="msg" id="cmsg" role="status"></p>
-<p class="hint">Demo code: <b>123456</b> · <button type="button" class="lnk" id="chg">Change number</button> · <button type="button" class="lnk" id="resend">Resend code</button></p>
-</form>
-</div>
-
-<form id="pf" novalidate hidden>
-<label for="pu">Email or WhatsApp number</label>
-<input id="pu" autocomplete="username" placeholder="name@gmail.com or 10-digit number" style="width:100%">
+<!-- log in: phone number and password -->
+<form id="pf" novalidate>
+<label for="pu">Phone number</label>
+<div class="cc"><span aria-hidden="true">+91</span><input id="pu" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="16"></div>
 <label for="pp">Password</label>
-<div class="pwrap"><input id="pp" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="eye" id="pe" aria-label="Show password" aria-pressed="false">Show</button></div>
+<div class="pwrap"><input id="pp" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="eye" data-eye="pp" aria-label="Show password" aria-pressed="false">Show</button></div>
 <button class="btn wide" type="submit">Log in</button>
 <p class="msg" id="pmsg" role="status"></p>
-<p class="hint" style="text-align:center"><button type="button" class="lnk" id="pforgot">Forgot password? Use a WhatsApp code</button></p>
+<p class="hint" style="text-align:center"><a class="lnk" id="pforgot" href="https://wa.me/917666555854?text=Hi%2C%20I%20forgot%20my%20Top%20Engineers%20Club%20password." target="_blank" rel="noopener">Forgot password? Chat with us on WhatsApp</a></p>
 </form>
 </div>
 <dialog id="gD" aria-labelledby="gH"><form id="gf" novalidate>

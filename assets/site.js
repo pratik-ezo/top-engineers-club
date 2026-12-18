@@ -44,9 +44,9 @@ const signOut=()=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-l
   if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});localStorage.setItem('tec-stash-'+a,JSON.stringify(keep))}
   ME_KEYS.forEach(k=>localStorage.removeItem(k));['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
 /* ---------- stay logged in for 30 days ----------
-   COST NOTE: every WhatsApp login code is a paid WhatsApp "authentication" message.
-   So once someone logs in, we keep them logged in on that phone or laptop for 30 days.
-   They only get a new code after 30 days, after they tap "Log out", or on a new device.
+   Members log in with their phone number and password (or Google).
+   Once someone logs in, we keep them logged in on that phone or laptop for 30 days.
+   They log in again after 30 days, after they tap "Log out", or on a new device.
    Demo: the login time is kept in this browser (tec-login-at).
    Real site: the server sets a secure, httpOnly session cookie that lasts 30 days
    (Max-Age=2592000) and renews it when the member comes back in the last week. */

@@ -51,7 +51,7 @@ const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clea
 const avatar=(ini,col)=>'<span class="av" style="background:'+col+'">'+esc(ini)+'</span>';
 
 /* a real account without a filled profile yet shows the name it joined with, never the sample name */
-if(new URLSearchParams(location.search).get('me')){let pn='';try{pn=(JSON.parse(localStorage.getItem('tec-profile-me'))||{}).name||''}catch(e){}const ex=exGet();if(!pn&&ex&&ex.name){me.name=ex.name;me.ini=ex.name[0].toUpperCase()}}
+if(new URLSearchParams(location.search).get('me')){let pn='';try{pn=(JSON.parse(localStorage.getItem('tec-profile-me'))||{}).name||''}catch(e){}const ex=exGet();if(!pn){if(ex&&ex.name){me.name=ex.name;me.ini=ex.name[0].toUpperCase()}else{me.name='';me.ini='E'}}}
 /* header + welcome */
 $('hAv').textContent=me.ini;$('avBtn').style.background=COL[r];
 if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent='';$('hAv').appendChild(im)}
@@ -64,7 +64,7 @@ if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}})}
 const h=new Date().getHours();
 $('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+me.name;
+$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(me.name?', '+me.name:'');
 $('who').textContent=me.role;$('mid').textContent=MID;
 $('rankBig').innerHTML='Rank '+r+' · '+WHO[r];$('rankBig').style.background=COL[r];
 if(me.claim){const c=document.createElement('p');c.className='claimnote';c.textContent='Your claim for Rank '+me.claim.rank+' is under review. We’ll message you within 2 working days.';$('rankBig').parentNode.after(c)}
