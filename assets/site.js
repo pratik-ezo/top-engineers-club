@@ -36,6 +36,11 @@ const exGet=()=>{try{return JSON.parse(localStorage.getItem('tec-explorer'))||nu
 const exSave=o=>{try{localStorage.setItem('tec-explorer',JSON.stringify(o))}catch(e){}};
 const phoneOf=v=>{v=String(v||'');if(v.includes('@'))return'';const d=v.replace(/\D/g,'').slice(-10);return/^[6-9]\d{9}$/.test(d)?d:''};
 const quizRankGet=()=>{try{const r=+localStorage.getItem('tec-quiz-rank');return r>=1&&r<=4?r:0}catch(e){return 0}};
+/* the logged-in member's own rank, or 0 while it isn't known yet
+   (no quiz taken, rank not set in setup or profile) */
+const myRank=()=>{try{const pf=JSON.parse(localStorage.getItem('tec-profile-me'))||{};if(+pf.rank>=1&&+pf.rank<=4)return +pf.rank;
+  const st=JSON.parse(localStorage.getItem('tec-onboard'))||{};if(st.rankDone&&+st.rank>=1&&+st.rank<=4)return +st.rank}catch(e){}return quizRankGet()};
+const RANK_COL={0:'#D9D2C3',1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 const quizRankSet=r=>{try{localStorage.setItem('tec-quiz-rank',String(r))}catch(e){}};
 const RANK_INFO={1:['Rank 1','Industry experts and consultants','#FF6B4A'],2:['Rank 2','5 or more years of work','#FFC233'],3:['Rank 3','1 to 4 years of work','#B9A8FF'],4:['Rank 4','Students, freshers and interns','#35C78E']};
 

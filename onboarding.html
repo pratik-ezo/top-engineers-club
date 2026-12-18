@@ -205,7 +205,10 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .hub h1{margin:2px 0 4px;font-size:clamp(30px,4vw,44px)}
 .hubsub{margin:0;font-size:16px;color:var(--ink)}
 .hubsub b{display:inline-block;border:2px solid #16181F;border-radius:999px;padding:1px 10px;font-size:14px;margin-right:4px}
-.hubh2{margin:10px 0 0;font-size:22px}
+.hubh2{margin:10px 0 12px;font-size:22px}
+.hubline{border:0;border-top:2.5px dashed #CFC8B8;margin:28px 0 6px}
+.hubmh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.hubmh p{margin:0;color:var(--mute);font-size:15px}
+.hubsub a{color:var(--blue);font-weight:700}
 .hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .oc{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;background:#fff;border:2.5px solid #16181F;border-radius:20px;box-shadow:4px 4px 0 #16181F;color:#16181F;text-decoration:none;text-align:left;font:inherit;cursor:pointer;min-height:180px;transition:transform .12s,box-shadow .12s}
 .oc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
@@ -242,8 +245,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section class="hub" id="v-home" data-view="home" aria-labelledby="hubH">
 <div class="hubtop"><div><p class="hubdate" id="hubDate" hidden></p><h1 id="hubH">Welcome</h1><p class="hubsub" id="hubSub"></p></div></div>
-<h2 class="hubh2">Explore the club</h2>
-<div class="hubgrid" id="hubGrid"></div>
+<div class="hubsecs" id="hubGrid"></div>
 </section>
 <section class="box nextstep rv" id="nextStep" data-view="old" aria-live="polite"></section>
 

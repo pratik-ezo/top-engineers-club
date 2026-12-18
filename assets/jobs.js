@@ -15,7 +15,8 @@ const qs=new URLSearchParams(location.search);
 const isMe=!!qs.get('me');let r=+qs.get('rank');
 const pf=get('tec-profile-'+(isMe?'me':r))||{};
 if(isMe&&pf.rank)r=pf.rank;
-if(isMe&&!pf.rank){const tr=+get('tec-rank');if(tr>=1&&tr<=4)r=tr;else if(typeof quizRankGet==='function'&&quizRankGet())r=quizRankGet()}
+/* rank 0: we don't know the member's rank yet, so show jobs for every rank */
+let noRank=false;if(isMe&&!pf.rank){const mr=myRank();if(mr)r=mr;else{r=4;noRank=true}}
 if(!(r>=1&&r<=4))r=3;
 const ACCT=isMe?'me':String(r);
 const ME=pf.name?[pf.name,pf.last].filter(Boolean).join(' '):({1:'Rajesh Kulkarni',2:'Anita Patil',3:'Priya Shah',4:'Rohan More'}[r]);
@@ -29,8 +30,8 @@ const all=()=>shared().concat(SAMPLE);
 const AKEY='tec-applied-'+ACCT;let applied=get(AKEY)||[];
 
 /* filters: default to the member's rank */
-let fr=String(r);
-$('fRank').insertAdjacentHTML('beforeend',[['','All ranks'],['1','Rank 1'],['2','Rank 2'],['3','Rank 3'],['4','Rank 4']].map(x=>'<button type="button" data-r="'+x[0]+'" aria-pressed="'+(x[0]===fr)+'">'+x[1]+(x[0]===String(r)?' (you)':'')+'</button>').join(''));
+let fr=noRank?'':String(r);
+$('fRank').insertAdjacentHTML('beforeend',[['','All ranks'],['1','Rank 1'],['2','Rank 2'],['3','Rank 3'],['4','Rank 4']].map(x=>'<button type="button" data-r="'+x[0]+'" aria-pressed="'+(x[0]===fr)+'">'+x[1]+(!noRank&&x[0]===String(r)?' (you)':'')+'</button>').join(''));
 const locs=()=>[...new Set(all().map(j=>j.loc))].sort();
 const fillLocs=()=>{const v=$('fLoc').value;$('fLoc').innerHTML='<option value="">All locations</option>'+locs().map(l=>'<option>'+esc(l)+'</option>').join('');$('fLoc').value=v};
 fillLocs();

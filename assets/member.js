@@ -30,13 +30,13 @@ const build=()=>{
  {const acct=sample?String(rk):'me';let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}const ex=sample?null:exGet();
   const n=(pf&&pf.name)||(ex&&ex.name)||'';if(n)document.getElementById('msWn').textContent=n.split(' ')[0];
   const ini=n?n.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase():'E';
-  const R=sample?rk:((pf&&+pf.rank)||quizRankGet()||4);
+  const R=sample?rk:myRank();
   let mentor=false;try{mentor=(JSON.parse(localStorage.getItem('tec-mentor-'+acct))||{}).status==='approved'}catch(e){}
   /* profile completion: the dashboard works it out (self.COMP); other pages use the same checks */
   const C=self.COMP;let pct,href='setup.html'+qs+'&step=1';
   if(C&&page==='onboarding'){pct=C.pct;href=C.href}
   else pct=pf&&pf.profile?profilePct(acct):sample?0:Math.round((((ex&&ex.email&&ex.phone)?1:0)+(liGet()?1:0))/11*100);
-  const RCOL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'},pic=pf&&pf.photo,L=2*Math.PI*64;
+  const RCOL=RANK_COL,pic=pf&&pf.photo,L=2*Math.PI*64;
   document.getElementById('msPh').innerHTML='<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="msPc"><circle cx="70" cy="70" r="56"/></clipPath><path id="msRib" d="M 22 70 A 48 48 0 0 0 118 70"/></defs>'
    +'<circle cx="70" cy="70" r="64" fill="#fff" stroke="#E3DCCD" stroke-width="8"/>'
    +'<circle class="ms-arc" cx="70" cy="70" r="64" fill="none" stroke="#2457D6" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+L+'" transform="rotate(-90 70 70)"/>'
