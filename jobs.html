@@ -95,6 +95,61 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 .okic{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;border:2.5px solid #16181F}
 .okin h2{font-size:26px}.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
 .claimok{display:flex;gap:10px;align-items:center;background:var(--blue-soft);border:2px solid #16181F;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
+
+/* ---------- jobs list and preferences (Naukri-style) ---------- */
+.jl{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.jmain{min-width:0}
+.jtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.jtabs button{min-height:44px;padding:0 16px;border:2.5px solid #16181F;border-radius:999px;background:#fff;font:700 15px var(--f);color:var(--ink);cursor:pointer}
+.jtabs button[aria-selected=true]{background:#16181F;color:#fff}
+.jtabs .tn:empty{display:none}.jtabs .tn{margin-left:4px;opacity:.8}
+.jlist{display:flex;flex-direction:column;gap:18px}
+.jc{position:relative;background:#fff;border:2.5px solid #16181F;border-radius:24px;box-shadow:4px 4px 0 #16181F;padding:22px 24px 16px}
+.jc .jh{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.jc h3{font-size:21px;margin:0}
+.jc .jco{margin:4px 0 0;font-size:16px;color:var(--mute)}
+.jc .jco b{color:var(--ink);font-weight:600}
+.jc .rd{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #16181F;margin:0 4px 0 8px;vertical-align:1px}
+.jc .lg{width:72px;height:72px;border-radius:16px;border:2.5px solid #16181F;display:grid;place-items:center;font:700 22px 'Space Grotesk',sans-serif;flex:none;color:#16181F}
+.jc .jm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:16px 0 0;padding:0;list-style:none;font-size:16px}
+.jc .jm li{display:flex;align-items:center;gap:8px;padding-right:16px;margin-right:16px;border-right:1.5px solid #D9D2C3}
+.jc .jm li:last-child{border-right:0;margin-right:0;padding-right:0}
+.jc .jm .i,.jc .jd .i{width:20px;height:20px;flex:none;color:var(--mute)}
+.jc .jd{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:15.5px;color:var(--ink)}
+.jc .jd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.jc .jt{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.jc .jt span+span::before{content:" • "}
+.jc .jt .ref{color:#0E8A55;font-weight:600}
+.jc .att2{margin:10px 0 0;font-size:14px}.jc .att2 button{background:none;border:0;color:var(--blue);font:600 14px var(--f);text-decoration:underline;cursor:pointer;padding:0}
+.jc .jf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.jc .ago{font-size:14px;color:var(--mute);margin-right:auto}
+.jc .ago .new{background:#35C78E;border:2px solid #16181F;border-radius:999px;padding:1px 8px;font:700 12px var(--f);color:#16181F;margin-left:6px}
+.jc .lnk3{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;background:none;border:0;border-radius:10px;font:600 15px var(--f);color:var(--ink);cursor:pointer}
+.jc .lnk3:hover{background:#F3EEE2}.jc .lnk3 .i{width:19px;height:19px}
+.jc .lnk3[aria-pressed=true]{color:var(--blue)}.jc .lnk3[aria-pressed=true] .i{fill:currentColor}
+.jc .jbtn{min-height:40px;padding:0 16px;font-size:15px;margin-left:6px}
+.jc .match{position:absolute;top:-12px;left:20px;background:#FFC233;border:2px solid #16181F;border-radius:999px;padding:2px 10px;font:700 12.5px var(--f)}
+.jc.mine{background:#F6F9FF}
+.prefs{position:sticky;top:20px;padding:24px;display:flex;flex-direction:column;gap:20px;border-radius:24px}
+.prefs h2{font-size:22px;line-height:1.25}
+.prefs .pl{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:16px;color:var(--mute)}
+.prefs .pen{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--blue);cursor:pointer}
+.prefs .pen:hover{background:#E3EBFF}.prefs .pen .i{width:18px;height:18px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#F3EEE2;font:600 15px var(--f);color:var(--ink);border:0}
+.pchip .x{display:grid;place-items:center;width:24px;height:24px;margin-right:-6px;border:0;border-radius:50%;background:#fff;font:700 14px var(--f);cursor:pointer}
+.pchips .pempty{margin:0;font-size:14px;color:var(--mute)}
+.padd{display:flex;gap:8px;margin-top:10px;width:100%}
+.padd input{flex:1;min-width:0;min-height:44px;border:2.5px solid #16181F;border-radius:12px;padding:0 12px;font:15px var(--f);background:#FFF8EC}
+.padd button{min-height:44px;padding:0 14px;border:2.5px solid #16181F;border-radius:12px;background:#16181F;color:#fff;font:700 15px var(--f);cursor:pointer}
+.psug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;width:100%}
+.psug button{min-height:36px;padding:0 12px;border:2px dashed #B9B2A3;border-radius:999px;background:none;font:600 14px var(--f);cursor:pointer}
+.ptog{display:none}
+@media(max-width:980px){.jl{grid-template-columns:1fr}.prefs{position:static;order:-1;padding:16px 18px;gap:12px}.prefs h2{font-size:18px}
+ .ptog{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2.5px solid #16181F;border-radius:999px;background:#fff;font:700 15px var(--f);cursor:pointer;align-self:flex-start}
+ .prefs:not(.open) .pg{display:none}}
+@media(max-width:600px){.jc{padding:18px 16px 12px}.jc .lg{width:52px;height:52px;font-size:17px;border-radius:12px}.jc h3{font-size:18.5px}
+ .jc .jm{font-size:15px}.jc .jm li{padding-right:10px;margin-right:10px}.jc .jf{gap:2px}.jc .jbtn{margin-left:auto}.jc .ago{flex-basis:100%;margin-bottom:4px}}
 </style>
 </head>
 <body>
@@ -117,8 +172,25 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 <label class="tog mf"><input type="checkbox" id="fRef"> With referral only</label></div>
 <div class="chips mf" role="group" aria-label="For rank" id="fRank"><span class="lab">For:</span></div>
 </section>
+<div class="jl">
+<div class="jmain">
+<div class="jtabs" role="tablist" aria-label="Which jobs">
+<button type="button" role="tab" data-tab="all" aria-selected="true">All jobs</button>
+<button type="button" role="tab" data-tab="match" aria-selected="false">Matching <span class="tn" id="nMatch"></span></button>
+<button type="button" role="tab" data-tab="saved" aria-selected="false">Saved <span class="tn" id="nSaved"></span></button>
+<button type="button" role="tab" data-tab="hidden" aria-selected="false" id="tabHidden" hidden>Hidden <span class="tn" id="nHidden"></span></button>
+</div>
 <p class="count" id="count" aria-live="polite"></p>
-<div class="grid" id="list"></div>
+<div class="jlist" id="list"></div>
+</div>
+<aside class="box prefs" id="prefs" aria-labelledby="prefH">
+<h2 id="prefH">Add preferences to get matching jobs</h2>
+<button type="button" class="ptog" id="pTog" aria-expanded="false" aria-controls="prefs"><span id="pTogT">Show preferences</span></button>
+<div class="pg" data-k="roles"><p class="pl">Preferred job role <button type="button" class="pen" data-edit="roles" aria-label="Edit preferred job roles"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pRoles"></div></div>
+<div class="pg" data-k="locs"><p class="pl">Preferred work location <button type="button" class="pen" data-edit="locs" aria-label="Edit preferred work locations"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pLocs"></div></div>
+<div class="pg" data-k="sal"><p class="pl">Preferred salary <button type="button" class="pen" data-edit="sal" aria-label="Edit preferred salary"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pSal"></div></div>
+</aside>
+</div>
 <p style="font-size:13px;color:var(--mute);text-align:center;margin-top:28px">Demo: these jobs are examples. Jobs you share in this browser are marked “shared by you”.</p>
 </div></main>
 

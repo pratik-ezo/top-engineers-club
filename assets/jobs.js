@@ -14,7 +14,9 @@ const COL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 const qs=new URLSearchParams(location.search);
 const isMe=!!qs.get('me');let r=+qs.get('rank');
 const pf=get('tec-profile-'+(isMe?'me':r))||{};
-if(isMe&&pf.rank)r=pf.rank;if(!(r>=1&&r<=4))r=3;
+if(isMe&&pf.rank)r=pf.rank;
+if(isMe&&!pf.rank){const tr=+get('tec-rank');if(tr>=1&&tr<=4)r=tr;else if(typeof quizRankGet==='function'&&quizRankGet())r=quizRankGet()}
+if(!(r>=1&&r<=4))r=3;
 const ACCT=isMe?'me':String(r);
 const ME=pf.name?[pf.name,pf.last].filter(Boolean).join(' '):({1:'Rajesh Kulkarni',2:'Anita Patil',3:'Priya Shah',4:'Rohan More'}[r]);
 
@@ -32,26 +34,76 @@ $('fRank').insertAdjacentHTML('beforeend',[['','All ranks'],['1','Rank 1'],['2',
 const locs=()=>[...new Set(all().map(j=>j.loc))].sort();
 const fillLocs=()=>{const v=$('fLoc').value;$('fLoc').innerHTML='<option value="">All locations</option>'+locs().map(l=>'<option>'+esc(l)+'</option>').join('');$('fLoc').value=v};
 fillLocs();
-const since=iso=>{const d=Math.round((Date.now()-new Date(iso))/864e5);return d<=0?'today':d===1?'yesterday':d+' days ago'};
+const since=iso=>{const d=Math.round((Date.now()-new Date(iso))/864e5);return d<=0?'Today':d===1?'1 Day Ago':d+' Days Ago'};
+/* experience shown for the ranks a job is for */
+const EXP={4:[0,1],3:[1,4],2:[5,9],1:[10,null]};
+const expOf=rs=>{const lo=Math.min(...rs.map(k=>EXP[k][0])),his=rs.map(k=>EXP[k][1]);return his.includes(null)?lo+'+ Yrs':lo+'-'+Math.max(...his)+' Yrs'};
+const salOf=s=>{if(!s)return 'Not disclosed';const n=String(s).match(/[\d.]+/g)||[];if(/month/i.test(s))return '₹'+Math.round(+n[0]*100000).toLocaleString('en-IN')+' a month';return '₹'+n.join('-')+' Lacs PA'};
+const salMax=s=>{const n=(String(s||'').match(/[\d.]+/g)||[]).map(Number);if(!n.length)return null;return /month/i.test(s)?n[0]*12:Math.max(...n)};
+const LGC=['#E3EBFF','#FFE3DB','#DDF6EA','#F1ECFF','#FFF1CC'];
+/* saved, hidden and preferences, kept per member in this browser */
+const SKEY='tec-jobs-saved-'+ACCT,HKEY='tec-jobs-hidden-'+ACCT,PKEY='tec-jobprefs-'+ACCT;
+let saved=get(SKEY)||[],hidden=get(HKEY)||[],prefs=get(PKEY)||{roles:[],locs:[],sal:''};let tab='all',editing='';
+const lc=s=>String(s||'').toLowerCase();
+const matches=j=>{const hasAny=prefs.roles.length||prefs.locs.length||prefs.sal;if(!hasAny)return false;
+  const rOk=!prefs.roles.length||prefs.roles.some(x=>lc(j.title).includes(lc(x))||lc(x).split(/\s+/).some(w=>w.length>3&&lc(j.title).includes(w)));
+  const lOk=!prefs.locs.length||prefs.locs.some(x=>lc(j.loc).includes(lc(x).replace(/\s*\(.*\)/,''))||lc(x).includes(lc(j.loc)));
+  const sm=salMax(j.sal),sOk=!prefs.sal||sm===null||sm*100000>=+prefs.sal;return rOk&&lOk&&sOk};
 const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('fType').value,l=$('fLoc').value,ref=$('fRef').checked;
   {const n=(t?1:0)+(l?1:0)+(ref?1:0)+(fr?1:0);$('fN').textContent=n?String(n):'';$('fTog').setAttribute('aria-label','Filters, '+n+' on')}
-  const L=all().filter(j=>(!fr||j.ranks.includes(+fr))&&(!t||j.type===t)&&(!l||j.loc===l)&&(!ref||j.ref)&&(!q||[j.title,j.company,j.desc,j.loc].join(' ').toLowerCase().includes(q)))
+  const base=all().filter(j=>(!fr||j.ranks.includes(+fr))&&(!t||j.type===t)&&(!l||j.loc===l)&&(!ref||j.ref)&&(!q||[j.title,j.company,j.desc,j.loc].join(' ').toLowerCase().includes(q)))
    .sort((a,b)=>new Date(b.at)-new Date(a.at));
-  $('count').textContent=L.length+' job'+(L.length===1?'':'s')+(fr?' for Rank '+fr:' for all ranks')+(L.length?'':'. Try another filter.');
-  $('list').innerHTML=L.map(j=>{const mine=j.acct===ACCT&&!j.id.startsWith('s'),ap=applied.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5;
-    const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    const att=j.file?'<div class="att">'+(j.file.thumb?'<img src="'+esc(j.file.thumb)+'" alt="Job post image" data-img="'+j.id+'">':'<span style="font-size:26px;color:var(--blue)"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#file"/></svg></span>')+'<div><b>'+esc(j.file.name)+'</b><br>'+(j.file.thumb?'<button type="button" data-img="'+j.id+'">View image</button>':'<span style="color:var(--mute)">Document attached'+(j.id.startsWith('s')?' (sample)':'')+'</span>')+'</div></div>':'';
-    const act=mine?'<span class="by">Members can apply or ask you for a referral.</span>':ap?'<button type="button" class="btn done" disabled>Applied ✓</button>':(j.link?'<button type="button" class="btn b" data-apply="'+j.id+'">Apply ↗</button>':'<button type="button" class="btn b" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>')+(j.ref&&j.link?'<button type="button" class="btn" data-refer="'+j.id+'">Ask for referral</button>':'');
-    return '<article class="box job"><div class="top"><span class="logo2">'+esc(ini)+'</span><div style="flex:1"><h3>'+esc(j.title)+'</h3><p class="co">'+esc(j.company)+' · '+esc(j.loc)+'</p></div>'+(fresh?'<span class="chip new">New</span>':'')+'</div>'
-     +'<div class="cl">'+j.ranks.map(k=>'<span class="chip" style="background:'+COL[k]+'">Rank '+k+'</span>').join('')+'<span class="chip">'+esc(j.type)+'</span>'+(j.sal?'<span class="chip">₹'+esc(j.sal)+' LPA</span>':'')+(j.ref?'<span class="chip" style="background:var(--blue-soft)"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg> Referral</span>':'')+'</div>'
-     +(j.desc?'<p class="desc">'+esc(j.desc)+'</p>':'')+att
-     +'<p class="by">Shared by '+esc(j.by)+' · Rank '+j.byRank+' · '+since(j.at)+(mine?' · <b>shared by you</b>':'')+'</p>'
-     +'<div class="acts">'+act+(mine?'<button type="button" class="del" data-del="'+j.id+'">Remove</button>':'')+'</div></article>'}).join('')||'<p class="empty box">No jobs match these filters yet.</p>'};
+  const vis=base.filter(j=>!hidden.includes(j.id));
+  const L=tab==='saved'?vis.filter(j=>saved.includes(j.id)):tab==='match'?vis.filter(matches):tab==='hidden'?base.filter(j=>hidden.includes(j.id)):vis;
+  $('nMatch').textContent=vis.filter(matches).length||'';$('nSaved').textContent=saved.length||'';$('nHidden').textContent=hidden.length||'';$('tabHidden').hidden=!hidden.length&&tab!=='hidden';
+  const what=tab==='saved'?'saved job':tab==='match'?'matching job':tab==='hidden'?'hidden job':'job';
+  $('count').textContent=L.length+' '+what+(L.length===1?'':'s')+(fr?' for Rank '+fr:' for all ranks')+(L.length?'':tab==='match'&&!(prefs.roles.length||prefs.locs.length||prefs.sal)?'. Add your preferences to see matching jobs.':'. Try another filter.');
+  $('list').innerHTML=L.map((j,ix)=>{const mine=j.acct===ACCT&&!j.id.startsWith('s'),ap=applied.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5,sv=saved.includes(j.id),hd=hidden.includes(j.id);
+    const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),bg=LGC[(j.company.length+ix)%LGC.length];
+    const I=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
+    const att=j.file?'<p class="att2">'+I('file')+' '+esc(j.file.name)+(j.file.thumb?' · <button type="button" data-img="'+j.id+'">View image</button>':'')+'</p>':'';
+    const act=mine?'':ap?'<button type="button" class="btn done jbtn" disabled>Applied ✓</button>':(j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>')+(j.ref&&j.link?'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral</button>':'');
+    return '<article class="jc'+(mine?' mine':'')+'">'+(tab!=='match'&&matches(j)?'<span class="match">Matches your preferences</span>':'')
+     +'<div class="jh"><div><h3>'+esc(j.title)+'</h3><p class="jco">'+esc(j.company)+' · shared by <b>'+esc(j.by)+'</b><span class="rd" style="background:'+COL[j.byRank]+'"></span>Rank '+j.byRank+(mine?' · <b>you</b>':'')+'</p></div><span class="lg" style="background:'+bg+'" aria-hidden="true">'+esc(ini)+'</span></div>'
+     +'<ul class="jm"><li>'+I('briefcase')+expOf(j.ranks)+'</li><li>'+I('rupee')+esc(salOf(j.sal))+'</li><li>'+I('pin')+esc(j.loc)+'</li></ul>'
+     +(j.desc?'<p class="jd">'+I('file')+'<span>'+esc(j.desc)+'</span></p>':'')
+     +'<p class="jt"><span>'+esc(j.type)+'</span>'+j.ranks.map(k=>'<span>Rank '+k+'</span>').join('')+(j.ref?'<span class="ref">Referral available</span>':'')+'</p>'+att
+     +'<div class="jf"><span class="ago">'+since(j.at)+(fresh?'<span class="new">New</span>':'')+'</span>'
+     +'<button type="button" class="lnk3" data-hide="'+j.id+'">'+I('eyeoff')+(hd?'Unhide':'Hide')+'</button>'
+     +'<button type="button" class="lnk3" data-save="'+j.id+'" aria-pressed="'+sv+'">'+I('bookmark')+(sv?'Saved':'Save')+'</button>'
+     +(mine?'<button type="button" class="lnk3" data-del="'+j.id+'">Remove</button>':'')+act+'</div></article>'}).join('')||'<p class="empty box">'+(tab==='saved'?'No saved jobs yet. Tap Save on a job to keep it here.':tab==='match'?'No matching jobs yet. Change your preferences on the right.':'No jobs match these filters yet.')+'</p>'};
+/* preferences panel */
+const SUG={roles:()=>[...new Set(all().map(j=>j.title))].slice(0,6),locs:()=>locs()};
+const drawPrefs=()=>{const chip=(k,v)=>'<span class="pchip">'+esc(k==='sal'?'₹'+(+v).toLocaleString('en-IN'):v)+(editing===k?'<button type="button" class="x" data-rm="'+k+'" data-v="'+esc(v)+'" aria-label="Remove '+esc(v)+'">×</button>':'')+'</span>';
+  [['roles','pRoles','Add a job role, like Data Analyst'],['locs','pLocs','Add a city, like Thane'],['sal','pSal','Yearly salary in ₹, like 600000']].forEach(([k,id,ph])=>{
+    const vals=k==='sal'?(prefs.sal?[prefs.sal]:[]):prefs[k];
+    let h=vals.map(v=>chip(k,v)).join('')||(editing===k?'':'<p class="pempty">Not added yet. Tap the pencil to add.</p>');
+    if(editing===k){h+='<form class="padd" data-add="'+k+'"><input '+(k==='sal'?'inputmode="numeric" ':'')+'placeholder="'+ph+'" aria-label="'+ph+'"><button type="submit">'+(k==='sal'?'Set':'Add')+'</button></form>';
+      if(k!=='sal'){const s=SUG[k]().filter(x=>!prefs[k].some(y=>lc(y)===lc(x))).slice(0,5);if(s.length)h+='<div class="psug">'+s.map(x=>'<button type="button" data-sug="'+k+'" data-v="'+esc(x)+'">+ '+esc(x)+'</button>').join('')+'</div>'}}
+    $(id).innerHTML=h});
+  document.querySelectorAll('.prefs .pen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.edit===editing))};
+const savePrefs=()=>{put(PKEY,prefs);drawPrefs();draw()};
+$('prefs').addEventListener('click',e=>{const pen=e.target.closest('[data-edit]'),rm=e.target.closest('[data-rm]'),sg=e.target.closest('[data-sug]');
+  if(pen){editing=editing===pen.dataset.edit?'':pen.dataset.edit;drawPrefs();const i=$('prefs').querySelector('.padd input');if(i)i.focus()}
+  if(rm){const k=rm.dataset.rm;if(k==='sal')prefs.sal='';else prefs[k]=prefs[k].filter(x=>x!==rm.dataset.v);savePrefs()}
+  if(sg){prefs[sg.dataset.sug].push(sg.dataset.v);savePrefs()}});
+$('prefs').addEventListener('submit',e=>{const f=e.target.closest('[data-add]');if(!f)return;e.preventDefault();const k=f.dataset.add,v=f.querySelector('input').value.trim();if(!v)return;
+  if(k==='sal'){const n=+v.replace(/[^\d]/g,'');if(!n){toast('Type the yearly salary in rupees, like 600000.');return}prefs.sal=String(n)}
+  else if(!prefs[k].some(x=>lc(x)===lc(v)))prefs[k].push(v);
+  savePrefs();const i=$('prefs').querySelector('.padd input');if(i)i.focus()});
+drawPrefs();
+$('pTog').addEventListener('click',()=>{const o=$('prefs').classList.toggle('open');$('pTog').setAttribute('aria-expanded',o);$('pTogT').textContent=o?'Hide preferences':'Show preferences'});
+/* tabs */
+document.querySelector('.jtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;
+  document.querySelectorAll('.jtabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
 draw();
 $('fRank').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;fr=b.dataset.r;$('fRank').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 ['q','fType','fLoc','fRef'].forEach(id=>$(id).addEventListener('input',draw));
 const mark=id=>{if(!applied.includes(id)){applied.push(id);put(AKEY,applied)}};
-$('list').addEventListener('click',e=>{const a=e.target.closest('[data-apply]'),rf=e.target.closest('[data-refer]'),im=e.target.closest('[data-img]'),dl=e.target.closest('[data-del]');
+$('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),sb=e.target.closest('[data-save]');
+  if(hb){const id=hb.dataset.hide;if(hidden.includes(id)){hidden=hidden.filter(x=>x!==id);toast('Job is back in your list.')}else{hidden.push(id);toast('Job hidden. Find it under Hidden.')}put(HKEY,hidden);draw();return}
+  if(sb){const id=sb.dataset.save;if(saved.includes(id)){saved=saved.filter(x=>x!==id);toast('Removed from saved jobs.')}else{saved.push(id);toast('Saved. Find it under Saved.')}put(SKEY,saved);draw();return}
+  const a=e.target.closest('[data-apply]'),rf=e.target.closest('[data-refer]'),im=e.target.closest('[data-img]'),dl=e.target.closest('[data-del]');
   const job=id=>all().find(j=>j.id===id);
   if(a){const j=job(a.dataset.apply);window.open(j.link,'_blank','noopener');mark(j.id);draw();toast('Opened the job page. We’ve marked it as applied.')}
   if(rf){const j=job(rf.dataset.refer);mark(j.id);draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+' (sample: nothing is sent).')}
