@@ -19,7 +19,9 @@ $('goDash').href=login?'onboarding.html#home':'login.html';$('goDash').textConte
 const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
   const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
   const price=n=>'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>';
-  const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?'setup.html?me=1':'login.html?explorer=1')+'" data-plan="'+p+'">'+label+'</a>';
+  /* logged in: ask the team for the rank discount on WhatsApp (payment is not on the site yet) */
+const waAsk=p=>'https://wa.me/917666555854?text='+encodeURIComponent('Hi, I would like the '+(p==='mentor'?'Mentor':'Member')+' plan with my rank discount.');
+const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?waAsk(p):'login.html?explorer=1')+'"'+(login?' target="_blank" rel="noopener"':'')+' data-plan="'+p+'">'+label+'</a>';
   $('plans').innerHTML=
    card('Free','Try the club',price(0),
      paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="onboarding.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',

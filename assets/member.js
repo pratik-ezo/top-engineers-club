@@ -1,4 +1,4 @@
-/* Member area menu, shared by onboarding.html (dashboard), setup.html, jobs.html and courses.html.
+/* Member area menu, shared by onboarding.html (dashboard), profile.html, jobs.html and courses.html.
    Free and paid members see the same menu and pages. Buttons in MEMBER_ONLY (site.js) open the
    Upgrade popup for free members (window.tecAskUpgrade, below). Needs site.js first. */
 (function(){
@@ -10,7 +10,7 @@ const D='onboarding.html'+qs;
 const ITEMS=[
  ['home','Home','home',D+'#home'],['learn','Learn','book',D+'#learn'],['events','Events','calendar',D+'#events'],
  ['jobs','Jobs','briefcase','jobs.html'+qs],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],
- ['setup',free?'Upgrade':'My profile',free?'star':'edit','setup.html'+qs+(free?'':'&step=1')]];
+ ['profile','My profile','edit','profile.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
 
@@ -19,23 +19,22 @@ const build=()=>{
  const sb=document.createElement('aside');sb.className='msb';sb.setAttribute('aria-label','My club menu');
  sb.innerHTML='<a class="ms-logo" href="index.html"><i>'+LOGO+'</i>Top Engineers Club</a>'
   +'<div class="ms-top"><b id="msCur">Home</b><button type="button" class="ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+icon('menu')+'Menu</button></div>'
-  +'<a class="ms-who" id="msWho" href="setup.html'+qs+'&step=1" aria-label="Edit my profile"><span class="ms-ph" id="msPh"></span><b id="msWn">Engineer</b><span class="ms-wt" id="msWt"></span>'
+  +'<a class="ms-who" id="msWho" href="profile.html'+qs+'" aria-label="Edit my profile"><span class="ms-ph" id="msPh"></span><b id="msWn">Engineer</b><span class="ms-wt" id="msWt"></span>'
   +'<span class="ms-pc"><span class="ms-pcl"><span>Profile</span><span id="msPct">0%</span></span><span class="ms-bar"><i id="msBar"></i></span><span class="ms-cta" id="msCta">Complete my profile →</span></span></a>'
-  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&i[0]!=='setup'&&i[0]!=='jobs'?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(free&&i[0]==='setup'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
+  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
   +'<div class="ms-sp"></div>'
   +'<div class="ms-nv" role="navigation" aria-label="More"><a href="index.html">'+icon('arrow')+'Website</a><button type="button" class="out" id="msOut">'+icon('logout')+'Log out</button></div>';
  document.body.insertBefore(sb,document.body.firstChild);
  /* who is logged in */
  document.getElementById('msWt').textContent=sample?'Sample rank '+rk:free?'Free plan':'Member';
- {const acct=sample?String(rk):'me';let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}const ex=sample?null:exGet();
+ const drawWho=()=>{const acct=sample?String(rk):'me';let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}const ex=sample?null:exGet();
   const n=(pf&&pf.name)||(ex&&ex.name)||'';if(n)document.getElementById('msWn').textContent=n.split(' ')[0];
   const ini=n?n.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase():'E';
   const R=sample?rk:myRank();
   let mentor=false;try{mentor=(JSON.parse(localStorage.getItem('tec-mentor-'+acct))||{}).status==='approved'}catch(e){}
   /* profile completion: the dashboard works it out (self.COMP); other pages use the same checks */
-  const C=self.COMP;let pct,href='setup.html'+qs+'&step=1';
-  if(C&&page==='onboarding'){pct=C.pct;href=C.href}
-  else pct=pf&&pf.profile?profilePct(acct):sample?0:Math.round((((ex&&ex.email&&ex.phone)?1:0)+(liGet()?1:0))/11*100);
+  /* profile completion: 4 sections, 25% each (site.js profileSections) */
+  const pct=profilePct(acct),href='profile.html'+qs;
   const RCOL=RANK_COL,pic=pf&&pf.photo,L=2*Math.PI*64;
   document.getElementById('msPh').innerHTML='<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="msPc"><circle cx="70" cy="70" r="56"/></clipPath><path id="msRib" d="M 22 70 A 48 48 0 0 0 118 70"/></defs>'
    +'<circle cx="70" cy="70" r="64" fill="#fff" stroke="#E3DCCD" stroke-width="8"/>'
@@ -49,14 +48,15 @@ const build=()=>{
   document.getElementById('msWho').href=href;
   document.getElementById('msPct').textContent=pct+'%';
   document.getElementById('msCta').textContent=pct>=100?'Profile complete · edit →':pct<30?'Let’s build your profile →':'Finish my profile →';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('msBar').style.width=pct+'%';const a=document.querySelector('.ms-arc');if(a)a.setAttribute('stroke-dasharray',(L*pct/100)+' '+L)}))}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('msBar').style.width=pct+'%';const a=document.querySelector('.ms-arc');if(a)a.setAttribute('stroke-dasharray',(L*pct/100)+' '+L)}))};
+ drawWho();window.tecMenuRefresh=drawWho;
  document.getElementById('msOut').addEventListener('click',()=>{if(!sample)signOut();location.href='login.html'});
  /* which item is open */
  const nv=document.getElementById('msNv'),btn=document.getElementById('msMenu');
  const setMenu=o=>{sb.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.innerHTML=icon(o?'x':'menu')+(o?'Close':'Menu')};
  btn.addEventListener('click',()=>setMenu(!sb.classList.contains('open')));
  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
- const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'learn':'setup';
+ const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'learn':page==='profile'?'profile':'home';
   if(!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.getElementById('msCur').textContent=(ITEMS.find(i=>i[0]===v)||ITEMS[0])[1];setMenu(false)};
@@ -66,12 +66,12 @@ const build=()=>{
  const dlg=document.createElement('dialog');dlg.id='msUp';dlg.setAttribute('aria-labelledby','msUpT');
  dlg.innerHTML='<div class="ms-upb"><span class="ms-lk">'+icon('lock')+'</span><h2 id="msUpT">Member feature</h2>'
   +'<p id="msUpP"></p><ul class="ms-upl" id="msUpL"></ul>'
-  +'<a class="ms-go" id="msUpGo" href="setup.html?me=1"></a><button type="button" class="ms-x" id="msUpX">Not now</button></div>';
+  +'<a class="ms-go" id="msUpGo" href="plans.html"></a><button type="button" class="ms-x" id="msUpX">Not now</button></div>';
  document.body.appendChild(dlg);
  document.getElementById('msUpX').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  /* kind: 'member' (default) or 'mentor' */
- const UP={member:['Member feature','Upgrade for <b>₹1,000</b> to unlock this and every member feature:',['Your rank’s WhatsApp group','4 meetups a year and 2 free 1-to-1 sessions','5 courses with certificates'],'Upgrade for ₹1,000','setup.html?me=1'],
+ const UP={member:['Member feature','Upgrade for <b>₹1,000</b> to unlock this and every member feature:',['Your rank’s WhatsApp group','4 meetups a year and 2 free 1-to-1 sessions','5 courses with certificates'],'See paid plans','plans.html'],
   mentor:['Mentor feature','Upgrade to <b>Mentor</b> (₹3,999 a year) to unlock this and every mentor feature:',['Teach paid classes and paid 1-to-1s','Mentor badge and a place on the mentor list','Speaker slots at seminars','Priority introductions'],'See the Mentor plan','plans.html']};
  window.tecAskUpgrade=kind=>{const u=UP[kind==='mentor'?'mentor':'member'];document.getElementById('msUpT').textContent=u[0];document.getElementById('msUpP').innerHTML=u[1];
   document.getElementById('msUpL').innerHTML=u[2].map(x=>'<li>'+x+'</li>').join('');const g=document.getElementById('msUpGo');g.textContent=u[3];g.href=u[4];

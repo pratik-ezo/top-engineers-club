@@ -18,7 +18,7 @@ const say=(el,t)=>{el.style.display=t?'block':'none';el.textContent=t||''};
 document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',e=>{const k=new URL(x.href).searchParams.get('rank');memberId(k);
   if(setupDone(k)&&profilePct(k)===100){e.preventDefault();location.href=dashFor(k)}}));
 /* where a logged-in member goes: dashboard (all set), setup (paid), or their free Explorer page */
-const dest=()=>{const ready=setupDone('me');return ready?dashFor('me'):hasPaid('me')?'setup.html?me=1':'onboarding.html?me=1#home'};
+const dest=()=>dashFor('me');
 const prettyLogin=v=>{const d=phoneOf(v);return d?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v)};
 let goTo='onboarding.html';
 /* after any way of logging in: remember who, start the 30-day session, then open their page */

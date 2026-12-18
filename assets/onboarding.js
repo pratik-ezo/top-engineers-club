@@ -37,7 +37,7 @@ const me=ME[r],up=r-1,down=r+1;
    Letters and numbers that look alike (0/O, 1/I) are left out. On the real site the
    server should make the ID and check it isn't already used. */
 const MID=memberId(new URLSearchParams(location.search).get('me')?'me':r);
-/* details approved in onboarding (setup.html) replace the sample name and role */
+/* details saved in profile.html replace the sample name and role */
 try{const pf=JSON.parse(localStorage.getItem('tec-profile-'+(new URLSearchParams(location.search).get('me')?'me':r)));
   if(pf&&pf.name){me.name=pf.name;me.ini=(pf.name[0]+((pf.last||'')[0]||'')).toUpperCase();if(pf.role)me.role=pf.role+(pf.years?' · '+pf.years+' years':'')}
   if(pf&&pf.photo&&/^data:image\//.test(pf.photo))me.photo=pf.photo;
@@ -55,7 +55,7 @@ if(new URLSearchParams(location.search).get('me')){let pn='';try{pn=(JSON.parse(
 /* header + welcome */
 $('hAv').textContent=me.ini;$('avBtn').style.background=COL[r];
 if(me.photo){const im=new Image();im.alt='';im.src=me.photo;$('hAv').textContent='';$('hAv').appendChild(im)}
-{const isMe=new URLSearchParams(location.search).get('me');const base='setup.html?'+(isMe?'':'rank='+r+'&');
+{const isMe=new URLSearchParams(location.search).get('me');const base='profile.html?'+(isMe?'me=1&':'rank='+r+'&');
  $('mEdit').href=base+'step=1';$('mPrefs').href=base+'step=2';
  $('avWho').innerHTML='<b>'+esc(me.name)+'</b>ID '+MID+' · Rank '+r+'<br>Edit your details any time';
  const menu=$('avMenu'),mb=$('avBtn');const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
@@ -223,18 +223,12 @@ $('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=
   putM(ACCT,M);$('logD').close();drawMentor();toast('Session added. '+Math.max(0,NEED-hrs(M)).toFixed(1)+' hours to go.')});
 
 /* ---------- home: profile completion ---------- */
-{const P=pfAll.profile,pre=pfAll.prefs||{};let checks;
- if(P){const loc=(P.location&&P.location.parsed)||{};
-  checks=[['Photo',!!pfAll.photo],['Headline',!!P.headline],['About you',!!P.about],['Work experience',!!(P.experience||[]).length],['Education',!!(P.education||[]).length],['3+ skills',(P.skills||[]).length>=3],['Pincode',!!loc.postalCode],['Career preferences',!!(pre.role&&pre.locations)],['Email and WhatsApp',!!(pre.email&&pre.whatsapp)],['Resume',!!pre.resume],['LinkedIn link',!!P.linkedinUrl]]}
- else if(isMe){const l=liGet(),ex=exGet()||{};checks=[['Photo',false],['Headline',false],['About you',false],['Work experience',false],['Education',false],['3+ skills',false],['Pincode',false],['Career preferences',false],['Email and WhatsApp',!!(ex.email&&ex.phone)],['Resume',false],['LinkedIn link',!!(l&&l.url)]]}
- else checks=[['Photo',false],['Headline',true],['About you',false],['Work experience',true],['Education',true],['3+ skills',true],['Pincode',true],['Career preferences',true],['Email and WhatsApp',true],['Resume',false],['LinkedIn link',true]];
- const ok=checks.filter(c=>c[1]).length,pct=Math.round(ok/checks.length*100),miss=checks.filter(c=>!c[1]).map(c=>c[0]);
+{const secs=profileSections(ACCT),pct=secs.filter(s=>s.done).length*25,miss=secs.filter(s=>!s.done).map(s=>s.title);
  $('compPct').textContent=pct+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('compFill').style.width=pct+'%'}));
- $('compMiss').textContent=miss.length?'Add: '+miss.join(', '):'Your profile is complete.';
- const base='setup.html?'+(isMe?'':'rank='+r+'&');
- const photoSide=miss.some(m=>['Photo','Career preferences','Email and WhatsApp','Resume'].includes(m));
- $('compBtn').href=base+'step='+(photoSide?2:1);$('compBtn').hidden=!miss.length;
- self.COMP={pct,miss,href:base+'step='+(photoSide?2:1)}}
+ $('compMiss').textContent=miss.length?'To finish: '+miss.join(', '):'Your profile is complete.';
+ const href='profile.html?'+(isMe?'me=1':'rank='+r);
+ $('compBtn').href=href;$('compBtn').hidden=!miss.length;
+ self.COMP={pct,miss,href}}
 
 /* ---------- learn: membership benefits ---------- */
 const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});

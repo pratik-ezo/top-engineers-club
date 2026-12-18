@@ -13,10 +13,20 @@ const memberId=acct=>{const k='tec-id-'+acct;const seed=acct==='me'?loginSeed():
   if(seed)id=idFrom(seed);else{try{id=localStorage.getItem(k)}catch(e){}if(!id||!/^[A-Z0-9]{9}$/.test(id))id=newId()}
   try{localStorage.setItem(k,id)}catch(e){}return id};
 /* ---------- setup and profile progress ---------- */
-const profilePct=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
-  if(!pf||!pf.profile)return 0;const P=pf.profile,pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{};
-  const c=[!!pf.photo,!!P.headline,!!P.about,!!(P.experience||[]).length,!!(P.education||[]).length,(P.skills||[]).length>=3,!!loc.postalCode,!!(pre.role&&pre.locations),!!(pre.email&&pre.whatsapp),!!pre.resume,!!P.linkedinUrl];
-  return Math.round(c.filter(Boolean).length/c.length*100)};
+/* ---------- profile completion: 4 sections, 25% each (profile.html) ----------
+   1 Basic details      photo, name, headline, city, pincode, email, phone
+   2 Work & education   years of experience, work (not needed with 0 years), education
+   3 Skills & resume    about you, 3+ skills, resume, LinkedIn link
+   4 Preferences & rank preferred role, location, salary, rank */
+const profileSections=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
+  pf=pf||{};const P=pf.profile||{},pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{},yrs=pf.years;
+  const S=[
+   ['basic','Basic details',[['Photo',!!pf.photo],['Name',!!(pf.name&&pf.last)],['Headline',!!P.headline],['City',!!loc.city],['Pincode',/^\d{6}$/.test(loc.postalCode||'')],['Email',!!pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
+   ['work','Work & education',[['Years of experience',yrs!==undefined&&yrs!==null&&yrs!==''],['Work experience',+yrs===0||!!(P.experience||[]).length],['Education',!!(P.education||[]).length]]],
+   ['skills','Skills & resume',[['About you',!!P.about],['3+ skills',(P.skills||[]).length>=3],['Resume',!!pre.resume],['LinkedIn link',!!P.linkedinUrl]]],
+   ['prefs','Preferences & rank',[['Preferred role',!!pre.role],['Preferred location',!!pre.locations],['Preferred salary',!!pre.expected],['Rank',+pf.rank>=1&&+pf.rank<=4]]]];
+  return S.map(([k,t,c])=>({key:k,title:t,done:c.every(x=>x[1]),missing:c.filter(x=>!x[1]).map(x=>x[0])}))};
+const profilePct=acct=>profileSections(acct).filter(s=>s.done).length*25;
 const setupDone=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&st.rankDone)}catch(e){return false}};
 const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct));return !!(st&&(st.paid||st.rankDone))}catch(e){return false}};
 const dashFor=acct=>'onboarding.html'+(acct==='me'?'?me=1':'?rank='+acct)+'#home';
@@ -134,7 +144,7 @@ const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('r
   if(!sample&&!loginGet()){go('login.html');return}
   if(sample)return;
   /* free and paid members see the same pages; only some buttons are for paid members (see MEMBER_ONLY) */
-  if(page==='setup')return;
+  if(page==='profile')return;
   if(!q.get('me'))go(page+'.html?me=1'+(page==='onboarding'?(location.hash||'#home'):''))};
 /* ---------- member-only buttons ----------
    A free member who clicks one of these sees the "Upgrade for ₹1,000" popup (shown by onboarding.html).
