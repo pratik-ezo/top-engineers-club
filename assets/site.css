@@ -13,12 +13,12 @@
 
 /* WhatsApp help button */
 .wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:3px solid #16181F;box-shadow:4px 4px 0 #16181F;display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
+.wa a{width:60px;height:60px;border-radius:50%;background:#25D366;border:1px solid var(--edge);box-shadow: var(--sh);display:grid;place-items:center;animation:wap 2.6s ease-in-out infinite}
 .wa a:hover{transform:translate(-2px,-2px)}
 .wa svg{width:32px;height:32px}
-.wa .tip{background:#fff;border:2.5px solid #16181F;border-radius:16px 16px 4px 16px;white-space:nowrap;box-shadow:3px 3px 0 #16181F;padding:8px 8px 8px 14px;font:700 14px var(--f);display:flex;align-items:center;gap:4px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
+.wa .tip{background:var(--card);border:1px solid var(--edge);border-radius:16px 16px 4px 16px;white-space:nowrap;box-shadow: var(--sh);padding:8px 8px 8px 14px;font:700 14px var(--f);display:flex;align-items:center;gap:4px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
 .wa .tip.on{opacity:1;transform:none;pointer-events:auto}
-.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:#16181F}
+.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color: var(--ink)}
 @keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
 @media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
 @media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}
@@ -28,9 +28,9 @@
 
 /* shared top bar (see drawTopBar in site.js) */
 .tbar{display:flex;align-items:center;gap:4px;margin-left:auto}
-.tb-l{color:#16181F;font:700 15px var(--f,system-ui);min-height:44px;display:inline-flex;align-items:center;padding:0 10px;text-decoration:none;white-space:nowrap}.tb-l:hover{text-decoration:underline;text-underline-offset:4px}
-.tb-b{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 18px;border-radius:999px;border:2.5px solid #16181F;background:#2457D6;color:#fff;font:700 15px var(--f,system-ui);box-shadow:3px 3px 0 #16181F;text-decoration:none;white-space:nowrap}
-.tb-b:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #16181F}
+.tb-l{color: var(--ink);font:700 15px var(--f,system-ui);min-height:44px;display:inline-flex;align-items:center;padding:0 10px;text-decoration:none;white-space:nowrap}.tb-l:hover{text-decoration:underline;text-underline-offset:4px}
+.tb-b{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background: var(--grad);color:#fff;font:700 15px var(--f,system-ui);box-shadow: var(--sh);text-decoration:none;white-space:nowrap}
+.tb-b:hover{transform:translate(-1px,-1px);box-shadow: var(--sh)}
 .tb-sh{display:none}
 @media(max-width:900px){.tbar .tb-nav{display:none}}
 @media(max-width:400px){.tb-lg{display:none}.tb-sh{display:inline}.tb-b{padding:0 14px}}

@@ -1,0 +1,62 @@
+/* ================= Premium dark theme, shared by every page except the home page =================
+   (the home page has the same rules at the end of home.css)
+   Near-black navy background, dark cards with a faint edge, violet→cyan gradient on buttons
+   and key words. Rank colours (coral, yellow, lilac, green) keep their meaning and dark text. */
+:root{color-scheme:dark;--bg:#04040F;--bg2:#0A0A1F;--card:#0F0F2B;--card2:#141438;--ink:#F1F5F9;--mute:#A5B0C2;--line:rgba(255,255,255,.1);--edge:rgba(255,255,255,.09);
+ --blue:#8B5CF6;--blue-soft:rgba(124,58,237,.16);--soft:rgba(124,58,237,.12);--tint2:rgba(124,58,237,.14);--navy:#0A0A1F;--done:rgba(255,255,255,.06);
+ --grad:linear-gradient(135deg,#7C3AED 0%,#06B6D4 100%);--gradt:linear-gradient(135deg,#A78BFA 0%,#22D3EE 100%);
+ --sh:0 12px 34px rgba(0,0,0,.45);--glow:0 10px 30px rgba(124,58,237,.35)}
+html,body{background-color:var(--bg)!important;color:var(--ink)}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.20),transparent 60%),radial-gradient(800px 500px at 0% 35%,rgba(6,182,212,.08),transparent 60%),var(--bg)!important;background-attachment:fixed!important}
+::selection{background:rgba(124,58,237,.45)}
+header{background:rgba(4,4,15,.72)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)!important}
+.tb-l,.logo{color:var(--ink)!important}.tb-l:hover{color:#C4B5FD!important}
+/* buttons */
+.btn.b,.tb-b,.btn.y,.btn.blue,.ms-go,.padd button[type=submit]{background:var(--grad)!important;color:#fff!important;border:0!important;box-shadow:var(--glow)!important}
+.btn.b:hover,.tb-b:hover,.btn.blue:hover,.ms-go:hover{filter:brightness(1.08)}
+.btn:not(.b):not(.y):not(.blue):not(.done){background:rgba(255,255,255,.06)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important}
+.btn.dark{background:rgba(255,255,255,.08)!important}
+.btn.done,.btn[disabled]{background:rgba(255,255,255,.05)!important;color:var(--mute)!important;border:1px solid var(--edge)!important;box-shadow:none!important}
+/* headings */
+h1,h2,h3{color:var(--ink)}
+h1 em,h1 mark,h2 em,h2 mark,.gt{background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:normal}
+/* inputs */
+input,select,textarea{background:rgba(255,255,255,.04)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.14)!important}
+input::placeholder,textarea::placeholder{color:#6B7690!important}
+input:focus,select:focus,textarea:focus{border-color:#8B5CF6!important;box-shadow:0 0 0 3px rgba(139,92,246,.25)!important;outline:none}
+select option{background:#0F0F2B;color:var(--ink)}
+.cc,.ms-cc{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.14)!important}
+.cc input,.ms-cc input{background:none!important;border:0!important;box-shadow:none!important}
+/* cards, dialogs, pills */
+.box,.card,dialog,.jc,.oc,.pc,.sec,.prefs,.ms-who{background:var(--card)!important;border-color:var(--edge)!important}
+dialog{color:var(--ink)!important}
+dialog::backdrop{background:rgba(2,2,10,.7)!important;backdrop-filter:blur(4px)}
+.tag,.eyebrow{background:rgba(124,58,237,.14)!important;border:1px solid rgba(124,58,237,.35)!important;color:#C4B5FD!important}
+.toast{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--edge)}
+/* member menu */
+.msb{background:rgba(8,8,26,.92)!important;border-color:var(--edge)!important;backdrop-filter:blur(14px)}
+.ms-nv a,.ms-nv button{color:var(--ink)!important}
+.ms-nv a:hover,.ms-nv button:hover{background:rgba(255,255,255,.06)!important}
+.ms-nv a.on{background:rgba(124,58,237,.2)!important;border-color:rgba(167,139,250,.5)!important;box-shadow:none!important}
+.ms-nv a.up{background:var(--grad)!important;color:#fff!important;border:0!important}
+.ms-btn{background:rgba(255,255,255,.06)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important}
+/* drawings: dark outlines become light */
+svg [stroke="#16181F"],svg [stroke="#16181f"]{stroke:#CBD5E1}
+svg [fill="#16181F"],svg [fill="#16181f"]{fill:#0F0F2B}
+svg text[fill="#16181F"],svg text[fill="#16181f"]{fill:#F1F5F9}
+:focus-visible{outline-color:#A78BFA!important}
+a{color:inherit}
+footer{background:#02020A!important;border-top:1px solid var(--edge)}
+/* help note next to the WhatsApp button */
+.wa .tip{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--edge)!important;box-shadow:var(--sh)!important}
+.wa .tip button{color:var(--ink)}
+/* leftover light boxes */
+.ocount,.item,.lock{background:rgba(255,255,255,.04)!important}
+.li,#liBox{background:rgba(124,58,237,.10)!important}
+.jc .lg{background:rgba(124,58,237,.18)!important;color:#E9D5FF!important}
+.sec summary .st{color:#16181F!important}
+p.draft,.draft{background:rgba(255,194,51,.10)!important;color:#FDE68A!important;border:1px solid rgba(255,194,51,.35)!important}
+.draft b{color:#FDE68A!important}
+/* coloured text made readable on dark */
+.jc .jt .ref{color:#34D399!important}
+.req,.err{color:#F87171!important}
