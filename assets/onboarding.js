@@ -383,13 +383,12 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
  $('hubH').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:'');
  $('hubDate').textContent=today.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
  $('hubSub').innerHTML='<b style="background:'+COL[r]+'">Rank '+r+'</b> '+(FREE?'Free plan':'Member')+' · ID '+esc(MID);
- if(FREE)$('hubUp').hidden=false;
  const nextMeet=MEET.find(m=>m.d>=today),evs=EV_ALL.filter(e=>e.ranks.includes(r)&&e.d>=today).sort((a,b)=>a.d-b.d),jobs=tecJobsFor(r,ACCT).length;
  const d=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
  const LOCK='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>';
  const tag=t=>t==='free'?'<span class="ot free">'+(FREE?'FREE':'INCLUDED')+'</span>':t==='mem'?(FREE?'<span class="ot mem">'+LOCK+'MEMBER</span>':'<span class="ot free">INCLUDED</span>'):t==='soon'?'<span class="ot soon">SOON</span>':'<span class="ot rk">'+t+'</span>';
  const C=[
-  ['briefcase','#E3EBFF','Jobs for you',jobs+' openings for Rank '+r+', shared by seniors in the club.','free','See jobs','#jobs'],
+  ['briefcase','#E3EBFF','Jobs for you',jobs+' openings for Rank '+r+', shared by seniors in the club.','free','See jobs','jobs.html?'+(isMe?'me=1':'rank='+r)],
   ['mic','#FFE3DB','Seminars & events',evs.length?'Next: '+evs[0].t+' · '+d(evs[0].d):'Talks and Q&As with senior engineers.','free','See events','#events'],
   ['chat','#DDF6EA','WhatsApp channel','Jobs, tips and seminar news for every engineer.','free','Open channel','wa'],
   ['users','#F1ECFF','Rank '+r+' meetups','4 meetups a year with engineers at your rank.'+(nextMeet?' Next: '+d(nextMeet.d)+' · '+nextMeet.place:''),'mem','Open','#learn'],

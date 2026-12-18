@@ -9,7 +9,7 @@ const page=(location.pathname.split('/').pop()||'onboarding.html').replace('.htm
 const D='onboarding.html'+qs;
 const ITEMS=[
  ['home','Home','home',D+'#home'],['learn','Learn','book',D+'#learn'],['events','Events','calendar',D+'#events'],
- ['jobs','Jobs','briefcase',D+'#jobs'],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],
+ ['jobs','Jobs','briefcase','jobs.html'+qs],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],
  ['setup',free?'Upgrade':'My profile',free?'star':'edit','setup.html'+qs+(free?'':'&step=1')]];
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
@@ -19,15 +19,37 @@ const build=()=>{
  const sb=document.createElement('aside');sb.className='msb';sb.setAttribute('aria-label','My club menu');
  sb.innerHTML='<a class="ms-logo" href="index.html"><i>'+LOGO+'</i>Top Engineers Club</a>'
   +'<div class="ms-top"><b id="msCur">Home</b><button type="button" class="ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+icon('menu')+'Menu</button></div>'
-  +'<div class="ms-who"><span class="ms-dot" id="msDot">E</span><div><b id="msWn">Engineer</b><span id="msWt"></span></div></div>'
-  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&i[0]!=='setup'?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(free&&i[0]==='setup'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
+  +'<a class="ms-who" id="msWho" href="setup.html'+qs+'&step=1" aria-label="Edit my profile"><span class="ms-ph" id="msPh"></span><b id="msWn">Engineer</b><span class="ms-wt" id="msWt"></span>'
+  +'<span class="ms-pc"><span class="ms-pcl"><span>Profile</span><span id="msPct">0%</span></span><span class="ms-bar"><i id="msBar"></i></span><span class="ms-cta" id="msCta">Complete my profile →</span></span></a>'
+  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&i[0]!=='setup'&&i[0]!=='jobs'?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(free&&i[0]==='setup'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
   +'<div class="ms-sp"></div>'
   +'<div class="ms-nv" role="navigation" aria-label="More"><a href="index.html">'+icon('arrow')+'Website</a><button type="button" class="out" id="msOut">'+icon('logout')+'Log out</button></div>';
  document.body.insertBefore(sb,document.body.firstChild);
  /* who is logged in */
  document.getElementById('msWt').textContent=sample?'Sample rank '+rk:free?'Free plan':'Member';
- {let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+(sample?rk:'me')))}catch(e){}const ex=sample?null:exGet();
-  const n=(pf&&pf.name)||(ex&&ex.name)||'';if(n){document.getElementById('msWn').textContent=n.split(' ')[0];document.getElementById('msDot').textContent=n[0].toUpperCase()}}
+ {const acct=sample?String(rk):'me';let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}const ex=sample?null:exGet();
+  const n=(pf&&pf.name)||(ex&&ex.name)||'';if(n)document.getElementById('msWn').textContent=n.split(' ')[0];
+  const ini=n?n.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase():'E';
+  const R=sample?rk:((pf&&+pf.rank)||quizRankGet()||4);
+  let mentor=false;try{mentor=(JSON.parse(localStorage.getItem('tec-mentor-'+acct))||{}).status==='approved'}catch(e){}
+  /* profile completion: the dashboard works it out (self.COMP); other pages use the same checks */
+  const C=self.COMP;let pct,href='setup.html'+qs+'&step=1';
+  if(C&&page==='onboarding'){pct=C.pct;href=C.href}
+  else pct=pf&&pf.profile?profilePct(acct):sample?0:Math.round((((ex&&ex.email&&ex.phone)?1:0)+(liGet()?1:0))/11*100);
+  const RCOL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'},pic=pf&&pf.photo,L=2*Math.PI*64;
+  document.getElementById('msPh').innerHTML='<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="msPc"><circle cx="70" cy="70" r="56"/></clipPath><path id="msRib" d="M 22 70 A 48 48 0 0 0 118 70"/></defs>'
+   +'<circle cx="70" cy="70" r="64" fill="#fff" stroke="#E3DCCD" stroke-width="8"/>'
+   +'<circle class="ms-arc" cx="70" cy="70" r="64" fill="none" stroke="#2457D6" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+L+'" transform="rotate(-90 70 70)"/>'
+   +'<circle cx="70" cy="70" r="57.5" fill="#fff" stroke="#16181F" stroke-width="2.5"/>'
+   +(pic?'<image href="'+String(pic).replace(/"/g,'&quot;')+'" x="14" y="14" width="112" height="112" clip-path="url(#msPc)" preserveAspectRatio="xMidYMid slice"/>'
+        :'<circle cx="70" cy="70" r="56" fill="'+RCOL[R]+'"/><text x="70" y="56" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#16181F">'+ini+'</text>')
+   +'<g clip-path="url(#msPc)"><path d="M 22 70 A 48 48 0 0 0 118 70" fill="none" stroke="'+RCOL[R]+'" stroke-width="20"/></g>'
+   +'<text font-family="system-ui,sans-serif" font-weight="800" font-size="14" fill="#16181F" letter-spacing="1"><textPath href="#msRib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+R+(mentor?' · MENTOR':'')+'</textPath></text></svg>'
+   +'<span class="ms-ed" aria-hidden="true">'+icon('edit')+'</span>';
+  document.getElementById('msWho').href=href;
+  document.getElementById('msPct').textContent=pct+'%';
+  document.getElementById('msCta').textContent=pct>=100?'Profile complete · edit →':pct<30?'Let’s build your profile →':'Finish my profile →';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('msBar').style.width=pct+'%';const a=document.querySelector('.ms-arc');if(a)a.setAttribute('stroke-dasharray',(L*pct/100)+' '+L)}))}
  document.getElementById('msOut').addEventListener('click',()=>{if(!sample)signOut();location.href='login.html'});
  /* which item is open */
  const nv=document.getElementById('msNv'),btn=document.getElementById('msMenu');
