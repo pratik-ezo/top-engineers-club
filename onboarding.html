@@ -197,6 +197,32 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .chan{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}.chan .i{width:18px;height:18px;flex:none}.chan span{flex:1}.lnk2{background:#fff;color:#16181F;border:2px solid #16181F;border-radius:999px;font:700 13px var(--f);min-height:36px;padding:0 12px;cursor:pointer}
+
+/* ---------- Home: explore the club's offerings ---------- */
+.hub{display:flex;flex-direction:column;gap:14px}
+.hubtop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hubdate{margin:0;color:var(--mute);font-size:15px}
+.hub h1{margin:2px 0 4px;font-size:clamp(30px,4vw,44px)}
+.hubsub{margin:0;font-size:16px;color:var(--ink)}
+.hubsub b{display:inline-block;border:2px solid #16181F;border-radius:999px;padding:1px 10px;font-size:14px;margin-right:4px}
+.hubh2{margin:10px 0 0;font-size:22px}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.oc{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;background:#fff;border:2.5px solid #16181F;border-radius:20px;box-shadow:4px 4px 0 #16181F;color:#16181F;text-decoration:none;text-align:left;font:inherit;cursor:pointer;min-height:180px;transition:transform .12s,box-shadow .12s}
+.oc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #16181F}
+.oc:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.oc .oi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:2.5px solid #16181F}
+.oc .oi .i{width:24px;height:24px}
+.oc h3{margin:4px 0 0;font-size:20px}
+.oc p{margin:0;color:var(--mute);font-size:15px;line-height:1.4}
+.oc .ot{position:absolute;top:16px;right:16px;font:700 12.5px var(--f);letter-spacing:.03em;border:2px solid #16181F;border-radius:999px;padding:3px 10px;display:inline-flex;align-items:center;gap:5px;background:#fff}
+.oc .ot.free{background:#35C78E}.oc .ot.mem{background:#FFC233}.oc .ot.soon{background:#16181F;color:#fff}.oc .ot.rk{background:#E3EBFF}
+.oc .ot .i{width:13px;height:13px}
+.oc .og{margin-top:auto;font-weight:700;color:var(--blue);font-size:15px}
+.oc.soon{cursor:default;box-shadow:none;background:#FBF6EA}.oc.soon:hover{transform:none}
+@media(max-width:600px){.hubgrid{grid-template-columns:1fr;gap:10px}.hubup{width:100%}
+ .oc{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:3px;align-items:start;min-height:0;padding:14px}
+ .oc .oi{grid-row:1/span 3;width:44px;height:44px}.oc h3{margin:0;font-size:18px;padding-right:96px}.oc p{font-size:14.5px}.oc .og{margin-top:2px}
+ .oc .ot{top:12px;right:12px}}
 </style>
 </head>
 <body>
@@ -214,9 +240,14 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <main id="top"><div class="wrap grid">
 
-<section class="box nextstep rv" id="nextStep" data-view="home" aria-live="polite"></section>
+<section class="hub" id="v-home" data-view="home" aria-labelledby="hubH">
+<div class="hubtop"><div><p class="hubdate" id="hubDate"></p><h1 id="hubH">Welcome</h1><p class="hubsub" id="hubSub"></p></div><a class="btn b hubup" id="hubUp" href="setup.html?me=1" hidden>Upgrade for ₹1,000</a></div>
+<h2 class="hubh2">Explore the club</h2>
+<div class="hubgrid" id="hubGrid"></div>
+</section>
+<section class="box nextstep rv" id="nextStep" data-view="old" aria-live="polite"></section>
 
-<section class="hello" id="v-home" data-view="home">
+<section class="hello" id="oldHome" data-view="old">
 <div class="box welcome rv"><div class="wgrid">
 <div class="pcol">
 <div class="frame" id="frame" role="img"></div>
@@ -224,7 +255,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div>
 <div class="tcol">
 <p class="mute" id="today"></p>
-<h1 id="hi"></h1>
+<p id="hi"></p>
 <p class="mute" id="who"></p>
 <p class="mid"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#idcard"/></svg> Member ID <b id="mid"></b></p>
 <p style="margin-top:14px"><span class="rankbig" id="rankBig"></span></p>
@@ -243,9 +274,9 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div>
 </section>
 
-<section class="stats" id="stats" data-view="home"></section>
+<section class="stats" id="stats" data-view="old"></section>
 
-<section class="sum" id="sum" data-view="home" aria-label="Your club at a glance"></section>
+<section class="sum" id="sum" data-view="old" aria-label="Your club at a glance"></section>
 
 <section id="v-learn" class="learn" data-view="learn" aria-labelledby="learnH">
 <div class="ph"><div><h2 id="learnH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Learn: your membership benefits</h2><p class="mute" id="learnS"></p></div></div>

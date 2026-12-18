@@ -374,4 +374,36 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1),true);
 /* log out: forget the demo login on this browser */
 document.getElementById('mOut').addEventListener('click',()=>{signOut();location.href='login.html'});
+
+/* ---------- Home: explore the club's offerings ----------
+   One card per offering. Free members see what is free and what needs Member (🔒, opens the
+   upgrade pop-up); paid members see everything unlocked. */
+{const hub=document.getElementById('hubGrid');if(hub){
+ const h=new Date().getHours(),nm=(me.name||'').split(' ')[0];
+ $('hubH').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:'');
+ $('hubDate').textContent=today.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ $('hubSub').innerHTML='<b style="background:'+COL[r]+'">Rank '+r+'</b> '+(FREE?'Free plan':'Member')+' · ID '+esc(MID);
+ if(FREE)$('hubUp').hidden=false;
+ const nextMeet=MEET.find(m=>m.d>=today),evs=EV_ALL.filter(e=>e.ranks.includes(r)&&e.d>=today).sort((a,b)=>a.d-b.d),jobs=tecJobsFor(r,ACCT).length;
+ const d=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ const LOCK='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>';
+ const tag=t=>t==='free'?'<span class="ot free">'+(FREE?'FREE':'INCLUDED')+'</span>':t==='mem'?(FREE?'<span class="ot mem">'+LOCK+'MEMBER</span>':'<span class="ot free">INCLUDED</span>'):t==='soon'?'<span class="ot soon">SOON</span>':'<span class="ot rk">'+t+'</span>';
+ const C=[
+  ['briefcase','#E3EBFF','Jobs for you',jobs+' openings for Rank '+r+', shared by seniors in the club.','free','See jobs','#jobs'],
+  ['mic','#FFE3DB','Seminars & events',evs.length?'Next: '+evs[0].t+' · '+d(evs[0].d):'Talks and Q&As with senior engineers.','free','See events','#events'],
+  ['chat','#DDF6EA','WhatsApp channel','Jobs, tips and seminar news for every engineer.','free','Open channel','wa'],
+  ['users','#F1ECFF','Rank '+r+' meetups','4 meetups a year with engineers at your rank.'+(nextMeet?' Next: '+d(nextMeet.d)+' · '+nextMeet.place:''),'mem','Open','#learn'],
+  ['handshake','#FFF1CC','1-to-1 with a senior','2 free one-hour sessions a year with a senior one rank above you.','mem','Book a session','#learn'],
+  ['cert','#E3EBFF','Courses with certificates','5 courses free: Excel, SQL, Power BI, AI tools, project management.','mem','See courses','courses.html?'+(isMe?'me=1':'rank='+r)],
+  ['chat','#DDF6EA','Rank '+r+' WhatsApp group','Your rank’s private group for jobs, referrals and help.','mem','Open group','grp'],
+  ['rupee','#FFF1CC','Teach & earn',r>=4?'Teach paid classes and give paid 1-to-1s once you reach Rank 3.':'Teach paid classes, give paid 1-to-1s and earn the Mentor badge.',r>=4?'From Rank 3':'mem','Open Earn','#earn'],
+  ['star','#FFE3DB','Refer & earn','Your friend gets ₹100 off. You get ₹200 in your wallet.','free','Invite friends','#wallet'],
+  ['bot','#F1ECFF','AI career tools','Resume check, career roadmap and mock interviews.','soon','','']];
+ hub.innerHTML=C.map(c=>{const locked=FREE&&c[4]==='mem',soon=c[4]==='soon',act=c[6]==='wa'||c[6]==='grp';
+   const inner='<span class="oi" style="background:'+c[1]+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c[0]+'"/></svg></span>'+tag(c[4])+'<h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p>'+(soon?'':'<span class="og">'+(locked?'Unlock with Member':c[5])+' →</span>');
+   if(soon)return '<div class="oc soon">'+inner+'</div>';
+   if(locked||act)return '<button type="button" class="oc"'+(locked?' data-member':' data-act="'+c[6]+'"')+'>'+inner+'</button>';
+   return '<a class="oc" href="'+c[6]+'">'+inner+'</a>'}).join('');
+ hub.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)toast('This sample doesn’t open WhatsApp yet.')});
+}}
 }
