@@ -51,7 +51,7 @@ const build=()=>{
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  window.tecAskUpgrade=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 };
-/* ---------- first visit after joining: ask for name, email and phone, then send a welcome email ----------
+/* ---------- first visit after joining: ask for name, email and phone, then open the dashboard ----------
    Shows on the dashboard until these four details are filled in.
    Demo: no email is really sent. The live site sends the welcome email from the server. */
 const details=()=>{
@@ -76,8 +76,8 @@ const details=()=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg('Enter your email, like name@gmail.com');$('dEm').focus();return}
   if(!/^[6-9]\d{9}$/.test(ph)){msg('Enter a 10-digit Indian mobile number.');$('dPh').focus();return}
   Object.assign(ex,{first:fn,last:ln,name:fn+' '+ln,email:em,phone:ph,welcomeSent:new Date().toISOString()});exSave(ex);
-  d.innerHTML='<div class="ms-upb"><span class="ms-lk ms-ok">'+icon('check')+'</span><h2 id="msDetT">Welcome email sent</h2><p>We sent a welcome email to <b>'+em.replace(/</g,'&lt;')+'</b>.</p><p class="ms-note">Demo: no email is really sent yet.</p><button type="button" class="ms-go" id="dGo">Go to my dashboard</button></div>';
-  $('dGo').focus();$('dGo').addEventListener('click',()=>location.reload())});
+  /* welcome email goes out from the server on the live site; here we go straight to the dashboard */
+  d.close();location.reload()});
  try{d.showModal()}catch(e){d.setAttribute('open','')}
  setTimeout(()=>{const first=[...d.querySelectorAll('input')].find(i=>!i.value);(first||$('dFn')).focus()},50)};
 const start=()=>{build();details()};
