@@ -226,7 +226,7 @@ $('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=
 {const P=pfAll.profile,pre=pfAll.prefs||{};let checks;
  if(P){const loc=(P.location&&P.location.parsed)||{};
   checks=[['Photo',!!pfAll.photo],['Headline',!!P.headline],['About you',!!P.about],['Work experience',!!(P.experience||[]).length],['Education',!!(P.education||[]).length],['3+ skills',(P.skills||[]).length>=3],['Pincode',!!loc.postalCode],['Career preferences',!!(pre.role&&pre.locations)],['Email and WhatsApp',!!(pre.email&&pre.whatsapp)],['Resume',!!pre.resume],['LinkedIn link',!!P.linkedinUrl]]}
- else if(isMe){const l=liGet();checks=[['Photo',false],['Headline',false],['About you',false],['Work experience',false],['Education',false],['3+ skills',false],['Pincode',false],['Career preferences',false],['Email and WhatsApp',false],['Resume',false],['LinkedIn link',!!(l&&l.url)]]}
+ else if(isMe){const l=liGet(),ex=exGet()||{};checks=[['Photo',false],['Headline',false],['About you',false],['Work experience',false],['Education',false],['3+ skills',false],['Pincode',false],['Career preferences',false],['Email and WhatsApp',!!(ex.email&&ex.phone)],['Resume',false],['LinkedIn link',!!(l&&l.url)]]}
  else checks=[['Photo',false],['Headline',true],['About you',false],['Work experience',true],['Education',true],['3+ skills',true],['Pincode',true],['Career preferences',true],['Email and WhatsApp',true],['Resume',false],['LinkedIn link',true]];
  const ok=checks.filter(c=>c[1]).length,pct=Math.round(ok/checks.length*100),miss=checks.filter(c=>!c[1]).map(c=>c[0]);
  $('compPct').textContent=pct+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('compFill').style.width=pct+'%'}));

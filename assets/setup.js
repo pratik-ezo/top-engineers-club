@@ -155,7 +155,7 @@ const drawPrefs=()=>{const p=saved.prefs||{};const login=store.get('tec-login-id
   $('pfRole').value=p.role||'';$('pfCtc').value=p.currentCtcLpa??'';$('pfExp').value=p.expectedCtcLpa??'';
   $('pfYrs').value=p.totalYears??(+(saved.years||0)).toFixed(1);
   $('pfYrsHint').textContent='Full-time work from your profile: '+(saved.years?(+saved.years).toFixed(1)+' years':'none yet')+'. Your rank uses full-time work only.';
-  $('pfMail').value=p.email||(/@/.test(login)?login:'');
+  $('pfMail').value=p.email||((exGet()||{}).email)||(/@/.test(login)?login:'');
   let wa=p.whatsapp||(/@/.test(login)?'':String(login));wa=wa.replace(/[\s-]/g,'');let cc='+91';
   const hit=CODES.map(c=>c[0]).sort((a,b)=>b.length-a.length).find(c=>wa.startsWith(c));if(hit){cc=hit;wa=wa.slice(hit.length)}else wa=wa.replace(/^0(?=\d{10}$)/,'');
   $('pfCc').value=cc;$('pfWa').value=wa;

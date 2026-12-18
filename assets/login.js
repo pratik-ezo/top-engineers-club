@@ -20,32 +20,19 @@ document.querySelectorAll('.demo a').forEach(x=>x.addEventListener('click',e=>{c
 /* where a logged-in member goes: dashboard (all set), setup (paid), or their free Explorer page */
 const dest=()=>{const ready=setupDone('me');return ready?dashFor('me'):hasPaid('me')?'setup.html?me=1':'onboarding.html?me=1#home'};
 const prettyLogin=v=>{const d=phoneOf(v);return d?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v)};
-/* LinkedIn is asked once, right after login, unless we already have it */
-const needLi=()=>{if(liGet()&&liGet().url)return false;try{const pf=JSON.parse(localStorage.getItem('tec-profile-me'));if(pf&&pf.profile&&pf.profile.linkedinUrl)return false}catch(e){}return !(setupDone('me')&&profilePct('me')===100)};
 let goTo='onboarding.html';
-const showLi=()=>{$('forms').hidden=true;$('stillIn').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=true;$('liStep').hidden=false;
-  $('tg').textContent='Step 2 of 2';$('lh').textContent='Connect LinkedIn';
-  $('ls').textContent='Last step. 20 seconds.';document.title='Connect LinkedIn · Top Engineers Club';$('liIn').focus()};
-/* after any way of logging in: remember who, start the 30-day session, then LinkedIn, then their page */
+/* after any way of logging in: remember who, start the 30-day session, then open their page */
 const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
   loginStamp();memberId('me');const paid=hasPaid('me');
   /* not paid yet: they are a free Explorer (the page asks for a WhatsApp number if there isn't one) */
-  if(!paid){let nm='';try{nm=localStorage.getItem('tec-login-name')||'';localStorage.removeItem('tec-login-name')}catch(e){}
-    const ex=exGet()||{name:'',phone:'',since:new Date().toISOString().slice(0,10)};if(nm)ex.name=nm;const ph=phoneOf(loginId);if(ph)ex.phone=ph;exSave(ex)}
+  if(!paid){let jn=null;try{jn=JSON.parse(localStorage.getItem('tec-join'));localStorage.removeItem('tec-join')}catch(e){}
+    const ex=exGet()||{name:'',phone:'',since:new Date().toISOString().slice(0,10)};
+    if(jn){ex.first=jn.first;ex.last=jn.last;ex.name=(jn.first+' '+jn.last).trim();ex.email=jn.email}
+    if(!ex.email&&/@/.test(loginId))ex.email=String(loginId);const ph=phoneOf(loginId);if(ph)ex.phone=ph;exSave(ex)}
   goTo=dest();
-  if(needLi()){say(el,'');showLi();return}
   say(el,goTo.startsWith('dashboard')?'Welcome back! Opening your dashboard…':paid?'Welcome back! Opening your setup…':newAcct||XMODE?'You’re in. Opening your club page…':'Logged in. Opening your page…');
   setTimeout(()=>{location.href=goTo},800)};
-/* LinkedIn step. Demo: we keep the link and use it to fill the profile in setup.
-   Real site: "Sign In with LinkedIn" only shares name, email and photo, so we still ask for the
-   profile link and read work history through the LinkedIn profile API used in setup step 2. */
-$('liIn').addEventListener('input',()=>say($('limsg'),''));
-$('liF').addEventListener('submit',e=>{e.preventDefault();const v=$('liIn').value.trim();
-  if(!liOk(v)){say($('limsg'),'Paste your profile link. It looks like https://www.linkedin.com/in/your-name');$('liIn').focus();return}
-  liSave({url:/^http/i.test(v)?v:'https://'+v,at:new Date().toISOString().slice(0,10)});
-  say($('limsg'),'LinkedIn connected ✓ Opening your page…');setTimeout(()=>{location.href=goTo},800)});
-$('liSkip').addEventListener('click',()=>{location.href=goTo});
-/* Explorer sign-up (?explorer=1): name + WhatsApp number, no payment */
+/* Free sign-up (?explorer=1): first name, last name, email and WhatsApp number, no payment */
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
   $('ls').textContent='Free for every engineer. No card needed.';
@@ -54,7 +41,6 @@ if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
 {const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;
   $('stWho').textContent=prettyLogin(who);const d=sessionLeft();$('stLeft').textContent='You stay logged in on this device for '+d+' more day'+(d===1?'':'s')+'.';
   goTo=dest();$('stGo').href=goTo;
-  $('stGo').addEventListener('click',e=>{if(needLi()){e.preventDefault();showLi()}});
   $('stOut').addEventListener('click',()=>{signOut();$('stillIn').hidden=true;$('forms').hidden=false;$('id').focus()})}}
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 /* ---------- Gmail (demo: the live site uses Google's own sign-in window) ---------- */
@@ -63,12 +49,15 @@ $('gBtn').addEventListener('click',()=>{$('gEm').value='';say($('gmsg'),'');try{
 $('gX').addEventListener('click',()=>gD.close());gD.addEventListener('click',e=>{if(e.target===gD)gD.close()});
 $('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('gEm').value.trim().toLowerCase();
   if(!okEmail(v)){say($('gmsg'),'Enter your full Gmail address.');return}
-  if(XMODE){const nm=$('xn').value.trim();if(nm.length>=2)try{localStorage.setItem('tec-login-name',nm)}catch(x){}}
+  if(XMODE)try{localStorage.setItem('tec-join',JSON.stringify({first:$('xn').value.trim(),last:$('xl').value.trim(),email:okEmail($('xe').value.trim())?$('xe').value.trim().toLowerCase():v}))}catch(x){}
   gD.close();finish(v,'google',$('msg'),false)});
 /* ---------- WhatsApp code (the main way to log in) ---------- */
 f.addEventListener('submit',e=>{e.preventDefault();const dg=$('id').value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
-  if(XMODE){const nm=$('xn').value.trim();if(nm.length<2){say(m,'Type your name first.');$('xn').focus();return}
-    try{localStorage.setItem('tec-login-name',nm)}catch(e){}}
+  if(XMODE){const fn=$('xn').value.trim(),ln=$('xl').value.trim(),em=$('xe').value.trim().toLowerCase();
+    if(fn.length<2){say(m,'Type your first name.');$('xn').focus();return}
+    if(!ln){say(m,'Type your last name.');$('xl').focus();return}
+    if(!okEmail(em)){say(m,'Enter your email, like name@gmail.com');$('xe').focus();return}
+    try{localStorage.setItem('tec-join',JSON.stringify({first:fn,last:ln,email:em}))}catch(e){}}
   if(!dg){say(m,'Enter your WhatsApp number.');$('id').focus();return}
   pendingPw='';if(XMODE&&$('xp').value){if($('xp').value.length<8){say(m,'Use 8 or more characters for the password.');$('xp').focus();return}pendingPw=$('xp').value}
   if(!/^[6-9]\d{9}$/.test(dg)){say(m,'Enter a 10-digit Indian mobile number.');$('id').focus();return}
@@ -76,7 +65,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const dg=$('id').value.replac
   say(m,'');f.hidden=true;cf.hidden=false;$('gBox').hidden=true;$('mtabs').hidden=true;
   $('sentTo').textContent='We sent it to +91 '+dg.slice(0,5)+' '+dg.slice(5)+' on WhatsApp.';
   $('code').value='';say(cm,'');$('code').focus()});
-$('id').addEventListener('input',()=>say(m,''));
+['id','xn','xl','xe'].forEach(k=>$(k).addEventListener('input',()=>say(m,'')));
 $('code').addEventListener('input',()=>{$('code').value=$('code').value.replace(/\D/g,'').slice(0,6);say(cm,'')});
 $('chg').addEventListener('click',()=>{cf.hidden=true;f.hidden=false;$('gBox').hidden=false;$('mtabs').hidden=XMODE;$('id').focus()});
 $('resend').addEventListener('click',()=>{say(cm,'New code sent (demo: it is still 123456).')});
