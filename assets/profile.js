@@ -114,7 +114,9 @@ document.querySelectorAll('[data-form]').forEach(form=>form.addEventListener('su
     if(y==='')delete pf.years;else pf.years=+y;
     P().about=$('fAbout').value.trim();P().linkedinUrl=li?(/^http/i.test(li)?li:'https://'+li):''}
   if(k==='prefs'){const n=v=>v===''||/^\d+(\.\d+)?$/.test(v);const ctc=$('fCtc').value.trim(),xp=$('fExp').value.trim();
-    if(!n(ctc))B.push(bad('fCtc','Use a number, like 4.5'));if(!n(xp))B.push(bad('fExp','Use a number, like 6'));if(B.length){B[0].focus();return}
+    if($('fRole').value.trim().length<2)B.push(bad('fRole','Add the job role you want, like Design Engineer'));
+    if($('fLocs').value.trim().length<2)B.push(bad('fLocs','Add where you want to work, like Thane'));
+    if(!ctc)B.push(bad('fCtc','Add your current salary, like 4.5 (0 if you are a student)'));else if(!n(ctc))B.push(bad('fCtc','Use a number, like 4.5'));if(!xp)B.push(bad('fExp','Add the salary you want, like 6'));else if(!n(xp))B.push(bad('fExp','Use a number, like 6'));if(B.length){B[0].focus();return}
     PR().role=$('fRole').value.trim();PR().locations=$('fLocs').value.trim();PR().ctc=ctc;PR().expected=xp}
   if(k==='rank'){const ch=document.querySelector('[name=rk]:checked');if(!ch){$('e-rk').textContent='Pick the rank that fits you.';return}$('e-rk').textContent='';
     pf.rank=+ch.value;if(ACCT==='me')try{localStorage.setItem('tec-rank',ch.value)}catch(x){}}

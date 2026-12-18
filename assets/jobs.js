@@ -43,8 +43,13 @@ const salOf=s=>{if(!s)return 'Not disclosed';const n=String(s).match(/[\d.]+/g)|
 const salMax=s=>{const n=(String(s||'').match(/[\d.]+/g)||[]).map(Number);if(!n.length)return null;return /month/i.test(s)?n[0]*12:Math.max(...n)};
 const LGC=['#E3EBFF','#FFE3DB','#DDF6EA','#F1ECFF','#FFF1CC'];
 /* saved, hidden and preferences, kept per member in this browser */
-const SKEY='tec-jobs-saved-'+ACCT,HKEY='tec-jobs-hidden-'+ACCT,PKEY='tec-jobprefs-'+ACCT;
-let saved=get(SKEY)||[],hidden=get(HKEY)||[],prefs=get(PKEY)||{roles:[],locs:[],sal:''};let tab='all',editing='';
+/* preferences start from My profile (Job preferences). Edits here last only for this visit (this browser tab) and never change the profile.
+   The old saved key tec-jobprefs-<account> is no longer read. */
+const SKEY='tec-jobs-saved-'+ACCT,HKEY='tec-jobs-hidden-'+ACCT,TKEY='tec-jobprefs-tmp-'+ACCT;
+const fromProfile=()=>{const p=pf.prefs||{},sp=s=>String(s||'').split(/\s*(?:,|\/|;|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
+  const ex=parseFloat(p.expected);return{roles:sp(p.role),locs:sp(p.locations),sal:ex>0?String(Math.round(ex*100000)):''}};
+let tmpPrefs=null;try{tmpPrefs=JSON.parse(sessionStorage.getItem(TKEY))}catch(e){}
+let saved=get(SKEY)||[],hidden=get(HKEY)||[],prefs=tmpPrefs||fromProfile();let tab='all',editing='';
 const lc=s=>String(s||'').toLowerCase();
 const matches=j=>{const hasAny=prefs.roles.length||prefs.locs.length||prefs.sal;if(!hasAny)return false;
   const rOk=!prefs.roles.length||prefs.roles.some(x=>lc(j.title).includes(lc(x))||lc(x).split(/\s+/).some(w=>w.length>3&&lc(j.title).includes(w)));
@@ -83,7 +88,7 @@ const drawPrefs=()=>{const chip=(k,v)=>'<span class="pchip">'+esc(k==='sal'?'₹
       if(k!=='sal'){const s=SUG[k]().filter(x=>!prefs[k].some(y=>lc(y)===lc(x))).slice(0,5);if(s.length)h+='<div class="psug">'+s.map(x=>'<button type="button" data-sug="'+k+'" data-v="'+esc(x)+'">+ '+esc(x)+'</button>').join('')+'</div>'}}
     $(id).innerHTML=h});
   document.querySelectorAll('.prefs .pen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.edit===editing))};
-const savePrefs=()=>{put(PKEY,prefs);drawPrefs();draw()};
+const savePrefs=()=>{try{sessionStorage.setItem(TKEY,JSON.stringify(prefs))}catch(e){}drawPrefs();draw()};
 $('prefs').addEventListener('click',e=>{const pen=e.target.closest('[data-edit]'),rm=e.target.closest('[data-rm]'),sg=e.target.closest('[data-sug]');
   if(pen){editing=editing===pen.dataset.edit?'':pen.dataset.edit;drawPrefs();const i=$('prefs').querySelector('.padd input');if(i)i.focus()}
   if(rm){const k=rm.dataset.rm;if(k==='sal')prefs.sal='';else prefs[k]=prefs[k].filter(x=>x!==rm.dataset.v);savePrefs()}
@@ -106,10 +111,14 @@ $('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),
   if(sb){const id=sb.dataset.save;if(saved.includes(id)){saved=saved.filter(x=>x!==id);toast('Removed from saved jobs.')}else{saved.push(id);toast('Saved. Find it under Saved.')}put(SKEY,saved);draw();return}
   const a=e.target.closest('[data-apply]'),rf=e.target.closest('[data-refer]'),im=e.target.closest('[data-img]'),dl=e.target.closest('[data-del]');
   const job=id=>all().find(j=>j.id===id);
+  
+  /* applying or asking for a referral needs a 100% profile */
+  if((a||rf)&&typeof profilePct==='function'&&profilePct(ACCT)<100){const p=profilePct(ACCT);$('cpPct').textContent=p+'%';$('cpBar').style.width=p+'%';$('cpGo').href='profile.html'+(isMe?'?me=1':'?rank='+r);try{$('cpD').showModal()}catch(x){$('cpD').setAttribute('open','')}return}
   if(a){const j=job(a.dataset.apply);window.open(j.link,'_blank','noopener');mark(j.id);draw();toast('Opened the job page. We’ve marked it as applied.')}
   if(rf){const j=job(rf.dataset.refer);mark(j.id);draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+' (sample: nothing is sent).')}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;try{$('imgD').showModal()}catch(x){$('imgD').setAttribute('open','')}}
   if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));fillLocs();draw();toast('Job removed.')}});
+$('cpX').addEventListener('click',()=>$('cpD').close());$('cpD').addEventListener('click',e=>{if(e.target===$('cpD'))$('cpD').close()});
 $('iX').addEventListener('click',()=>$('imgD').close());$('imgD').addEventListener('click',e=>{if(e.target===$('imgD'))$('imgD').close()});
 
 /* share a job */

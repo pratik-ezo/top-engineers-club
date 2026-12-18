@@ -9,8 +9,7 @@ const page=(location.pathname.split('/').pop()||'onboarding.html').replace('.htm
 const D='onboarding.html'+qs;
 const ITEMS=[
  ['home','Home','home',D+'#home'],['learn','Learn','book',D+'#learn'],['events','Events','calendar',D+'#events'],
- ['jobs','Jobs','briefcase','jobs.html'+qs],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],
- ['profile','My profile','edit','profile.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
+ ['jobs','Jobs','briefcase','jobs.html'+qs],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet']].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
 
@@ -20,7 +19,8 @@ const build=()=>{
  sb.innerHTML='<a class="ms-logo" href="index.html"><i>'+LOGO+'</i>Top Engineers Club</a>'
   +'<div class="ms-top"><b id="msCur">Home</b><button type="button" class="ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+icon('menu')+'Menu</button></div>'
   +'<a class="ms-who" id="msWho" href="profile.html'+qs+'" aria-label="Edit my profile"><span class="ms-ph" id="msPh"></span><b id="msWn">Engineer</b><span class="ms-wt" id="msWt"></span>'
-  +'<span class="ms-pc"><span class="ms-pcl"><span>Profile</span><span id="msPct">0%</span></span><span class="ms-bar"><i id="msBar"></i></span><span class="ms-cta" id="msCta">Complete my profile →</span></span></a>'
+  +'<span class="ms-pc"><span class="ms-pcl"><span>Profile</span><span id="msPct">0%</span></span><span class="ms-bar"><i id="msBar"></i></span><span class="ms-cta" id="msCta">Edit profile</span></span></a>'
+  +'<div class="ms-id" id="msIdRow"><span>Your ID <b id="msId"></b></span><button type="button" class="ms-cp" id="msCp" aria-label="Copy your member ID">Copy ID</button></div>'
   +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
   +'<div class="ms-sp"></div>'
   +'<div class="ms-nv" role="navigation" aria-label="More"><a href="index.html">'+icon('arrow')+'Website</a><button type="button" class="out" id="msOut">'+icon('logout')+'Log out</button></div>';
@@ -47,9 +47,15 @@ const build=()=>{
    +'<span class="ms-ed" aria-hidden="true">'+icon('edit')+'</span>';
   document.getElementById('msWho').href=href;
   document.getElementById('msPct').textContent=pct+'%';
-  document.getElementById('msCta').textContent=pct>=100?'Profile complete · edit →':pct<30?'Let’s build your profile →':'Finish my profile →';
+  document.getElementById('msCta').textContent='Edit profile';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('msBar').style.width=pct+'%';const a=document.querySelector('.ms-arc');if(a)a.setAttribute('stroke-dasharray',(L*pct/100)+' '+L)}))};
  drawWho();window.tecMenuRefresh=drawWho;
+ /* member ID with a copy button */
+ {const mid=memberId(sample?String(rk):'me')||'',row=document.getElementById('msIdRow'),cp=document.getElementById('msCp');
+  if(!mid)row.hidden=true;else{document.getElementById('msId').textContent=mid;
+   const ok=()=>{cp.textContent='Copied ✓';clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.textContent='Copy ID'},1800)};
+   const fb=()=>{const t=document.createElement('textarea');t.value=mid;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()};
+   cp.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(mid).then(ok,fb);else fb()})}}
  document.getElementById('msOut').addEventListener('click',()=>{if(!sample)signOut();location.href='login.html'});
  /* which item is open */
  const nv=document.getElementById('msNv'),btn=document.getElementById('msMenu');
@@ -57,9 +63,9 @@ const build=()=>{
  btn.addEventListener('click',()=>setMenu(!sb.classList.contains('open')));
  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
  const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'learn':page==='profile'?'profile':'home';
-  if(!ITEMS.some(i=>i[0]===v))v='home';
+  if(v!=='profile'&&!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  document.getElementById('msCur').textContent=(ITEMS.find(i=>i[0]===v)||ITEMS[0])[1];setMenu(false)};
+  document.getElementById('msCur').textContent=v==='profile'?'My profile':(ITEMS.find(i=>i[0]===v)||ITEMS[0])[1];setMenu(false)};
  addEventListener('hashchange',mark);mark();
  nv.addEventListener('click',()=>setMenu(false));
  /* upgrade popup */
@@ -76,6 +82,14 @@ const build=()=>{
  window.tecAskUpgrade=kind=>{const u=UP[kind==='mentor'?'mentor':'member'];document.getElementById('msUpT').textContent=u[0];document.getElementById('msUpP').innerHTML=u[1];
   document.getElementById('msUpL').innerHTML=u[2].map(x=>'<li>'+x+'</li>').join('');const g=document.getElementById('msUpGo');g.textContent=u[3];g.href=u[4];
   try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+ /* 'complete profile' popup: shown when an action needs a 100% profile */
+ const pd=document.createElement('dialog');pd.id='msPf';pd.setAttribute('aria-labelledby','msPfT');
+ pd.innerHTML='<div class="ms-upb"><span class="ms-lk">'+icon('user')+'</span><h2 id="msPfT">Complete your profile</h2><p id="msPfP"></p><a class="ms-go" href="profile.html'+qs+'">Complete profile</a><button type="button" class="ms-x" id="msPfX">Not now</button></div>';
+ document.body.appendChild(pd);
+ document.getElementById('msPfX').addEventListener('click',()=>pd.close());
+ pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+ window.tecProfileOk=()=>profilePct(sample?String(rk):'me')>=100;
+ window.tecAskProfile=why=>{const p=profilePct(sample?String(rk):'me');document.getElementById('msPfP').innerHTML='Your profile is <b>'+p+'%</b> complete. '+(why||'Finish it to use this.');try{pd.showModal()}catch(e){pd.setAttribute('open','')}};
 };
 /* ---------- first visit after joining: ask for name, email and phone, then open the dashboard ----------
    Shows on the dashboard until these four details are filled in.

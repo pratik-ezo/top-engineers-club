@@ -271,12 +271,13 @@ const drawOffers=()=>{
   const bb=$('bookBtn');if(bb)bb.addEventListener('click',openBook);
   drawEvents()};
 /* upcoming events: your own rank meetup (same date as Offering 1) plus events open to your rank */
+/* open:true = free for everyone; the rest are for members and mentors */
 const EV_ALL=[{d:new Date(2027,0,23),t:'Expert panel: hiring engineers in 2027',p:'Online · 7 pm',ranks:[1]},
- {d:new Date(2027,0,24),t:'Ask an expert: becoming a manager',p:'Online · 7 pm',ranks:[2,3]},
+ {d:new Date(2027,0,24),t:'Ask an expert: becoming a manager',p:'Online · 7 pm',ranks:[2,3],open:true},
  {d:new Date(2027,0,30),t:'Interview practice evening',p:'Thane West · 5 pm',ranks:[2,3,4]},
- {d:new Date(2027,1,6),t:'PMP study group kickoff',p:'Online · 8 pm',ranks:[2,3]},
+ {d:new Date(2027,1,6),t:'PMP study group kickoff',p:'Online · 8 pm',ranks:[2,3],open:true},
  {d:new Date(2027,1,6),t:'Mentor badge review circle',p:'Online · 6 pm',ranks:[1]},
- {d:new Date(2027,1,7),t:'Campus to first job: Q&A',p:'Mulund West · 11 am',ranks:[4]}];
+ {d:new Date(2027,1,7),t:'Campus to first job: Q&A',p:'Mulund West · 11 am',ranks:[4],open:true}];
 const EVGO='tec-events-'+ACCT;let evGo=[];try{evGo=JSON.parse(localStorage.getItem(EVGO))||[]}catch(e){}
 const drawSide=()=>{const up=MEET.find(m=>m.d>=today),left=Math.max(0,2-L.sessions.length),ready=L.completed.filter(c=>!L.claimed.includes(c)).length;
   $('sideList').innerHTML=[['calendar','Next meetup',up?fmt(up.d)+' · '+up.place:'All 4 done this year'],['users','Free 1-to-1 sessions',left+' of 2 left'],['cert','Certificates',ready?ready+' ready to claim':L.claimed.length+' claimed'],['rupee','Wallet',rupee(walletBalance(wallet(ACCT)))+' balance']]
@@ -306,10 +307,13 @@ const drawSum=()=>{const up=MEET.find(m=>m.d>=today),req=r===4?0:(REQUESTS[r]||[
    .map(x=>'<a class="box" href="#'+x[0]+'"><span class="h"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+x[1]+'"/></svg>'+x[2]+'</span><p>'+esc(x[3])+'</p><span class="go">'+x[4]+' →</span></a>').join('')};
 const drawEvents=()=>{drawSide();setTimeout(()=>{drawNext();drawSum()});const up=MEET.find(m=>m.d>=today);
   const list=(up?[{id:'meet',d:up.d,t:'Rank '+r+' meetup (Meetup '+(MEET.indexOf(up)+1)+' of 4)',p:up.place+' · 6 pm'}]:[])
-   .concat(EV_ALL.map((v,i)=>Object.assign({id:'e'+i},v)).filter(v=>v.ranks.includes(r)&&v.d>=today)).sort((a,b)=>a.d-b.d).slice(0,3);
-  $('evList').innerHTML=list.map(v=>{const on=v.id==='meet'?!!L.rsvp:evGo.includes(v.id);
-   return '<li class="item"><span class="dt"><b>'+v.d.getDate()+'</b><span>'+v.d.toLocaleDateString('en-IN',{month:'short'})+'</span></span><div class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.p)+'</span></div><div class="acts"><button type="button" class="btn sm'+(on?' g':'')+'" data-ev="'+v.id+'" data-t="'+esc(v.t)+'" aria-pressed="'+on+'">'+(on?'Going ✓':'I’m going')+'</button></div></li>'}).join('')||'<li class="empty">No events for your rank right now.</li>'};
-$('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev;let on;
+   .concat(EV_ALL.map((v,i)=>Object.assign({id:'e'+i},v)).filter(v=>v.ranks.includes(r)&&v.d>=today)).sort((a,b)=>a.d-b.d);
+  const row=v=>{const lk=FREE&&!v.open,on=!lk&&(v.id==='meet'?!!L.rsvp:evGo.includes(v.id));
+   return '<li class="item"><span class="dt"><b>'+v.d.getDate()+'</b><span>'+v.d.toLocaleDateString('en-IN',{month:'short'})+'</span></span><div class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.p)+'</span></div><div class="acts">'+(lk?'<button type="button" class="btn sm" data-evlock><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Unlock</button>':'<button type="button" class="btn sm'+(on?' g':'')+'" data-ev="'+v.id+'" data-t="'+esc(v.t)+'" aria-pressed="'+on+'">'+(on?'Going ✓':'I’m going')+'</button>')+'</div></li>'};
+  const fr=list.filter(v=>v.open).slice(0,3),mm=list.filter(v=>!v.open).slice(0,3);
+  $('evList').innerHTML='<li class="evh"><h3>Free for everyone</h3></li>'+(fr.map(row).join('')||'<li class="empty">No free events for your rank right now.</li>')
+   +'<li class="evh" role="presentation"><hr class="hubline"></li><li class="evh"><h3>Members &amp; mentors</h3>'+(FREE?'<p>Unlock these with Member for ₹1,000.</p>':'')+'</li>'+(mm.map(row).join('')||'<li class="empty">No member events for your rank right now.</li>')};
+$('evList').addEventListener('click',e=>{if(e.target.closest('[data-evlock]')&&window.tecAskUpgrade){window.tecAskUpgrade('member');return}const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev;let on;
   if(id==='meet'){L.rsvp=!L.rsvp;on=L.rsvp;saveL();drawOffers()}
   else{on=!evGo.includes(id);evGo=on?evGo.concat(id):evGo.filter(x=>x!==id);try{localStorage.setItem(EVGO,JSON.stringify(evGo))}catch(e){};drawEvents()}
   toast(on?'Seat saved for '+b.dataset.t+'.':'Seat cancelled.')});

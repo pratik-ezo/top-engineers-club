@@ -95,6 +95,27 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 .okic{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;border:2.5px solid #16181F}
 .okin h2{font-size:26px}.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
 .claimok{display:flex;gap:10px;align-items:center;background:var(--blue-soft);border:2px solid #16181F;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
+/* Share a job: one screen, three columns on laptops */
+#share{width:min(880px,96vw);max-height:96svh}
+#share .dlg{padding:18px 22px 20px;gap:14px}
+#share .shd{display:flex;gap:14px;align-items:center;padding-right:40px}
+#share .shic{width:50px;height:50px;border-radius:16px;background:var(--sun);border:2.5px solid #16181F;box-shadow:3px 3px 0 #16181F;display:grid;place-items:center;flex:none;transform:rotate(-6deg)}#share .shic .i{width:26px;height:26px}
+#share .shd h2{font-size:26px}#share .shd p{font-size:14px;color:var(--mute);margin-top:2px}
+#share .fg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+#share .fg .w2{grid-column:span 2}
+#share .f label,#share .f .lb{font-size:13px;margin-bottom:4px}
+#share .f input,#share .f select{min-height:44px}
+#share .f textarea{min-height:60px;height:60px}
+#share .rk label{transition:transform .12s}#share .rk label:hover{transform:translateY(-1px)}
+#share .rk label:nth-child(1):has(input:checked){background:var(--r1)}#share .rk label:nth-child(2):has(input:checked){background:var(--r2)}#share .rk label:nth-child(3):has(input:checked){background:var(--r3)}#share .rk label:nth-child(4):has(input:checked){background:var(--r4)}
+#share .f label.refc{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:0 12px;border:2px solid #16181F;border-radius:12px;background:var(--blue-soft);font-size:14px;font-weight:600;cursor:pointer}
+#share .refc input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}
+#share .upl .btn{min-height:44px;padding:0 14px;font-size:14px}
+#share .or{margin-top:3px;font-size:12px}
+#share .sfoot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px dashed #E3DCCD;padding-top:12px}
+#share .sfoot p{font-size:13px;color:var(--mute)}#share .sfoot .btn{min-height:48px;padding:0 26px;font-size:15.5px}
+@media(max-width:760px){#share .fg{grid-template-columns:repeat(2,minmax(0,1fr))}#share .fg .w2{grid-column:1/-1}}
+@media(max-width:480px){#share .fg{grid-template-columns:minmax(0,1fr)}#share .shd h2{font-size:22px}#share .sfoot .btn{width:100%}}
 
 /* ---------- jobs list and preferences (Naukri-style) ---------- */
 .jl{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
@@ -185,41 +206,47 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 </div>
 <aside class="box prefs" id="prefs" aria-labelledby="prefH">
 <h2 id="prefH">Add preferences to get matching jobs</h2>
+<p class="pg" style="margin:-12px 0 0;font-size:14px;color:var(--mute)">Filled from <a href="profile.html#s-prefs" style="color:var(--blue);font-weight:600">My profile</a>. Changes here are only for this visit.</p>
 <button type="button" class="ptog" id="pTog" aria-expanded="false" aria-controls="prefs"><span id="pTogT">Show preferences</span></button>
 <div class="pg" data-k="roles"><p class="pl">Preferred job role <button type="button" class="pen" data-edit="roles" aria-label="Edit preferred job roles"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pRoles"></div></div>
 <div class="pg" data-k="locs"><p class="pl">Preferred work location <button type="button" class="pen" data-edit="locs" aria-label="Edit preferred work locations"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pLocs"></div></div>
 <div class="pg" data-k="sal"><p class="pl">Preferred salary <button type="button" class="pen" data-edit="sal" aria-label="Edit preferred salary"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pSal"></div></div>
 </aside>
 </div>
-<p style="font-size:13px;color:var(--mute);text-align:center;margin-top:28px">Demo: these jobs are examples. Jobs you share in this browser are marked “shared by you”.</p>
 </div></main>
 
 <dialog id="okD" aria-labelledby="okT" class="okdlg"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><h2 id="okT"></h2><p id="okM"></p><ul id="okL"></ul><button type="button" class="btn b" id="okX">Done</button></div></dialog>
 <dialog id="share" aria-labelledby="sT"><div class="dlg">
 <button type="button" class="x" id="sX" aria-label="Close">×</button>
-<h2 id="sT" style="font-size:24px">Share a job</h2>
-<p style="font-size:14px;color:var(--mute)">Share an opening from your company or network. Add a link, or a photo or document of the job post.</p>
+<div class="shd"><span class="shic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#megaphone"/></svg></span><div><h2 id="sT">Share a job</h2><p>Help a fellow engineer land their next role. Add a link, or a photo or document of the job post.</p></div></div>
 <form id="sf" novalidate class="fg">
-<div class="f w"><label for="jT">Job title <span class="req">*</span></label><input id="jT" placeholder="For example: Data Analyst"><p class="err"></p></div>
+<div class="f w2"><label for="jT">Job title <span class="req">*</span></label><input id="jT" placeholder="For example: Data Analyst"><p class="err"></p></div>
 <div class="f"><label for="jC">Company <span class="req">*</span></label><input id="jC" placeholder="Company name"><p class="err"></p></div>
-<div class="f"><label for="jL">Location <span class="req">*</span></label><input id="jL" placeholder="For example: Mumbai or Remote"><p class="err"></p></div>
-<div class="f w"><span class="lb">Who is it for? <span class="req">*</span></span><div class="rk" id="jR">
-<label><input type="checkbox" value="1"> Rank 1</label><label><input type="checkbox" value="2"> Rank 2</label><label><input type="checkbox" value="3"> Rank 3</label><label><input type="checkbox" value="4"> Rank 4</label></div><p class="err" id="e-jR"></p></div>
+<div class="f"><label for="jL">Location <span class="req">*</span></label><input id="jL" placeholder="Mumbai or Remote"><p class="err"></p></div>
 <div class="f"><label for="jType">Job type</label><select id="jType"><option>Full-time</option><option>Internship</option><option>Contract</option><option>Part-time</option></select></div>
 <div class="f"><label for="jSal">Salary (CTC, lakhs a year)</label><input id="jSal" placeholder="For example: 6 to 9"><p class="err"></p></div>
-<div class="f w"><label for="jLink">Apply link</label><input id="jLink" type="url" placeholder="https://company.com/careers/…"><p class="err"></p></div>
-<div class="f w"><span class="lb">Or job post photo or document</span><div class="upl"><label class="btn" for="jFile" style="margin:0"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clip"/></svg> Add image or document</label><input type="file" id="jFile" accept="image/png,image/jpeg,image/webp,.pdf,.doc,.docx" hidden><span class="fn" id="jFn" hidden></span><button type="button" class="del" id="jFdel" hidden style="color:#16181F">Remove</button></div><p class="or">JPG, PNG, PDF or Word, up to 5 MB. Add a link, a file, or both.</p><p class="err" id="e-jFile"></p></div>
+<div class="f w2"><span class="lb">Who is it for? <span class="req">*</span></span><div class="rk" id="jR">
+<label><input type="checkbox" value="1"> Rank 1</label><label><input type="checkbox" value="2"> Rank 2</label><label><input type="checkbox" value="3"> Rank 3</label><label><input type="checkbox" value="4"> Rank 4</label></div><p class="err" id="e-jR"></p></div>
+<div class="f"><span class="lb">Referral</span><label class="tog refc"><input type="checkbox" id="jRef" checked> I can refer members</label></div>
+<div class="f w2"><label for="jLink">Apply link</label><input id="jLink" type="url" placeholder="https://company.com/careers/…"><p class="err"></p></div>
+<div class="f"><span class="lb">Or photo / document</span><div class="upl"><label class="btn" for="jFile" style="margin:0"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clip"/></svg> Add image or document</label><input type="file" id="jFile" accept="image/png,image/jpeg,image/webp,.pdf,.doc,.docx" hidden><span class="fn" id="jFn" hidden></span><button type="button" class="del" id="jFdel" hidden style="color:#16181F">Remove</button></div><p class="or">JPG, PNG, PDF or Word, up to 5 MB.</p><p class="err" id="e-jFile"></p></div>
 <div class="f w"><label for="jD">About the job</label><textarea id="jD" placeholder="Skills needed, experience, how to reach you"></textarea></div>
-<div class="f w"><label class="tog" style="font-size:15px"><input type="checkbox" id="jRef" checked> I can refer members for this job</label></div>
-<div class="f w"><button type="submit" class="btn b">Share this job</button></div>
+<div class="sfoot"><p>Fields with <span class="req">*</span> are required. Add a link, a file, or both.</p><button type="submit" class="btn b"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share this job</button></div>
 </form>
 </div></dialog>
 
+<dialog id="cpD" aria-labelledby="cpT" class="okdlg"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"/></svg></span><h2 id="cpT">Complete your profile</h2><p>Your profile is <b id="cpPct">0%</b> complete. Finish it to apply for jobs or ask a senior for a referral.</p><div style="width:100%;height:14px;border:2px solid #16181F;border-radius:999px;background:#F3EDE0;overflow:hidden"><i id="cpBar" style="display:block;height:100%;width:0;background:var(--blue)"></i></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px"><a class="btn b" id="cpGo" href="profile.html">Complete profile</a><button type="button" class="btn" id="cpX">Not now</button></div></div></dialog>
 <dialog id="imgD" aria-label="Job post image"><div class="dlg img-view"><button type="button" class="x" id="iX" aria-label="Close">×</button><img id="iImg" alt="Job post"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 
 <script src="assets/jobs-data.js"></script>
 <script src="assets/jobs.js"></script>
+<script>
+/* Save, Apply and Ask for referral need a 100% profile; Hide and Delete stay open */
+document.addEventListener('click',e=>{const b=e.target.closest('#list .jf button,#list .jf a');if(!b||!window.tecAskProfile||window.tecProfileOk())return;
+ if(/hide|unhide|show|delete|remove/i.test(b.textContent))return;
+ e.preventDefault();e.stopImmediatePropagation();window.tecAskProfile('Finish it to save jobs, apply and ask for referrals.')},true);
+</script>
 </body>
 </html>

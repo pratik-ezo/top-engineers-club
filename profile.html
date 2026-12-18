@@ -100,7 +100,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="tbar" role="navigation" aria-label="Site" data-cur="member"></div>
 </div></header>
 <main><div class="wrap">
-<div class="ph"><div><h1>My profile</h1><p>Four short steps. Each one done adds 25%.</p></div></div>
+<div class="ph"><div><h1>My profile</h1></div></div>
 
 <section class="box prog" aria-labelledby="progH">
 <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#F3EEE2" stroke-width="11"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#35C78E" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#16181F" stroke-width="2.5"/><text id="ringT" x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#16181F">0%</text></svg>
@@ -111,12 +111,12 @@ textarea{min-height:110px;resize:vertical}
 <details class="box sec" id="s-basic" data-sec="basic"><summary><span class="num">1</span><h2>Basic details</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form class="sbody" novalidate data-form="basic">
 <div class="fg">
-<div class="f w"><span class="lb">Photo</span><div class="photo"><span class="pv" id="pv"></span><label class="btn" for="phFile" style="margin:0">Upload a photo</label><input type="file" id="phFile" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="btn" id="phDel" hidden>Remove</button></div><p class="err" id="e-photo"></p></div>
+<div class="f w"><span class="lb">Photo <span class="opt">(optional)</span></span><div class="photo"><span class="pv" id="pv"></span><label class="btn" for="phFile" style="margin:0">Upload a photo</label><input type="file" id="phFile" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="btn" id="phDel" hidden>Remove</button></div><p class="err" id="e-photo"></p></div>
 <div class="f"><label for="fFirst">First name <span class="req" aria-hidden="true">*</span></label><input id="fFirst" autocomplete="given-name"><p class="err"></p></div>
 <div class="f"><label for="fLast">Last name <span class="req" aria-hidden="true">*</span></label><input id="fLast" autocomplete="family-name"><p class="err"></p></div>
 <div class="f w"><label for="fHead">Headline <span class="req" aria-hidden="true">*</span></label><input id="fHead" placeholder="For example: Final-year civil engineering student"><p class="err"></p></div>
-<div class="f"><label for="fCity">Address</label><input id="fCity" autocomplete="street-address" placeholder="Area, city"><p class="err"></p></div>
-<div class="f"><label for="fPin">Pincode</label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"><p class="err"></p></div>
+<div class="f"><label for="fCity">Address <span class="opt">(optional)</span></label><input id="fCity" autocomplete="street-address" placeholder="Area, city"><p class="err"></p></div>
+<div class="f"><label for="fPin">Pincode <span class="opt">(optional)</span></label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"><p class="err"></p></div>
 <div class="f"><label for="fMail">Email <span class="req" aria-hidden="true">*</span></label><input id="fMail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com"><p class="err"></p></div>
 <div class="f"><label for="fPh">Phone number <span class="req" aria-hidden="true">*</span></label><div class="cc"><span aria-hidden="true">+91</span><input id="fPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number"></div><p class="err"></p></div>
 </div>
@@ -152,12 +152,12 @@ textarea{min-height:110px;resize:vertical}
 <details class="box sec" id="s-prefs" data-sec="prefs"><summary><span class="num">3</span><h2>Job preferences</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form class="sbody" novalidate data-form="prefs">
 <div class="fg">
-<div class="f"><label for="fRole">Preferred job role</label><input id="fRole" placeholder="For example: Design Engineer"><p class="err"></p></div>
-<div class="f"><label for="fLocs">Preferred work location</label><input id="fLocs" placeholder="For example: Thane, Navi Mumbai"><p class="err"></p></div>
-<div class="f"><label for="fCtc">Current salary <span class="opt">(lakhs a year, optional)</span></label><input id="fCtc" inputmode="decimal" placeholder="For example: 4.5"><p class="err"></p></div>
-<div class="f"><label for="fExp">Preferred salary <span class="opt">(lakhs a year)</span></label><input id="fExp" inputmode="decimal" placeholder="For example: 6"><p class="err"></p></div>
-
+<div class="f"><label for="fRole">Preferred job role <span class="req" aria-hidden="true">*</span></label><input id="fRole" placeholder="For example: Design Engineer"><p class="err"></p></div>
+<div class="f"><label for="fLocs">Preferred work location <span class="req" aria-hidden="true">*</span></label><input id="fLocs" placeholder="For example: Thane, Navi Mumbai"><p class="err"></p></div>
+<div class="f"><label for="fCtc">Current salary <span class="req" aria-hidden="true">*</span> <span class="opt">(lakhs a year)</span></label><input id="fCtc" inputmode="decimal" placeholder="For example: 4.5, or 0 if a student"><p class="err"></p></div>
+<div class="f"><label for="fExp">Preferred salary <span class="req" aria-hidden="true">*</span> <span class="opt">(lakhs a year)</span></label><input id="fExp" inputmode="decimal" placeholder="For example: 6"><p class="err"></p></div>
 </div>
+<p class="hint" style="margin-top:12px"><span class="req">*</span> Required</p>
 <div class="sv"><button class="btn b" type="submit">Save job preferences</button></div>
 </form></details>
 
@@ -167,7 +167,6 @@ textarea{min-height:110px;resize:vertical}
 </div>
 <div class="sv"><button class="btn b" type="submit">Save my rank</button></div>
 </form></details>
-<p class="hint" style="text-align:center;margin-top:24px">Demo: your profile is kept in this browser only.</p>
 </div></main>
 <div class="toast" id="toast" role="status"></div>
 <script src="assets/profile.js"></script>
