@@ -65,13 +65,17 @@ const build=()=>{
  /* upgrade popup */
  const dlg=document.createElement('dialog');dlg.id='msUp';dlg.setAttribute('aria-labelledby','msUpT');
  dlg.innerHTML='<div class="ms-upb"><span class="ms-lk">'+icon('lock')+'</span><h2 id="msUpT">Member feature</h2>'
-  +'<p>Upgrade for <b>₹1,000</b> to unlock this and every member feature:</p>'
-  +'<ul class="ms-upl"><li>Your rank’s WhatsApp group</li><li>4 meetups a year and 2 free 1-to-1 sessions</li><li>5 courses with certificates</li></ul>'
-  +'<a class="ms-go" href="setup.html?me=1">Upgrade for ₹1,000</a><button type="button" class="ms-x" id="msUpX">Not now</button></div>';
+  +'<p id="msUpP"></p><ul class="ms-upl" id="msUpL"></ul>'
+  +'<a class="ms-go" id="msUpGo" href="setup.html?me=1"></a><button type="button" class="ms-x" id="msUpX">Not now</button></div>';
  document.body.appendChild(dlg);
  document.getElementById('msUpX').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
- window.tecAskUpgrade=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+ /* kind: 'member' (default) or 'mentor' */
+ const UP={member:['Member feature','Upgrade for <b>₹1,000</b> to unlock this and every member feature:',['Your rank’s WhatsApp group','4 meetups a year and 2 free 1-to-1 sessions','5 courses with certificates'],'Upgrade for ₹1,000','setup.html?me=1'],
+  mentor:['Mentor feature','Upgrade to <b>Mentor</b> (₹3,999 a year) to unlock this and every mentor feature:',['Teach paid classes and paid 1-to-1s','Mentor badge and a place on the mentor list','Speaker slots at seminars','Priority introductions'],'See the Mentor plan','plans.html']};
+ window.tecAskUpgrade=kind=>{const u=UP[kind==='mentor'?'mentor':'member'];document.getElementById('msUpT').textContent=u[0];document.getElementById('msUpP').innerHTML=u[1];
+  document.getElementById('msUpL').innerHTML=u[2].map(x=>'<li>'+x+'</li>').join('');const g=document.getElementById('msUpGo');g.textContent=u[3];g.href=u[4];
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 };
 /* ---------- first visit after joining: ask for name, email and phone, then open the dashboard ----------
    Shows on the dashboard until these four details are filled in.

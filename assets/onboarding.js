@@ -389,7 +389,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
  const jobs=DR?tecJobsFor(DR,ACCT).length:[1,2,3,4].reduce((n,k)=>n+tecJobsFor(k,ACCT).filter(j=>Math.min(...j.ranks)===k).length,0);
  const d=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
  const LOCK='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>';
- const tag=t=>t==='free'?'<span class="ot free">'+(FREE?'FREE':'INCLUDED')+'</span>':t==='mem'?(FREE?'<span class="ot mem">'+LOCK+'MEMBER</span>':'<span class="ot free">INCLUDED</span>'):t==='soon'?'<span class="ot soon">SOON</span>':'<span class="ot rk">'+t+'</span>';
+ const tag=t=>t==='free'?'<span class="ot free">'+(FREE?'FREE':'INCLUDED')+'</span>':t==='mem'?(FREE?'<span class="ot mem">'+LOCK+'MEMBER</span>':'<span class="ot free">INCLUDED</span>'):t==='soon'?'<span class="ot soon">SOON</span>':t==='menl'?'<span class="ot men">'+LOCK+'MENTOR</span>':t==='inc'?'<span class="ot free">INCLUDED</span>':'<span class="ot rk">'+t+'</span>';
  const jl='jobs.html?'+(isMe?'me=1':'rank='+r);
  const FREE_C=[
   ['briefcase','#E3EBFF','Jobs for you',DR?jobs+' openings for Rank '+DR+', shared by seniors in the club.':jobs+' openings shared by seniors in the club.','free','See jobs',jl],
@@ -402,15 +402,26 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
   ['handshake','#FFF1CC','1-to-1 with a senior','2 free one-hour sessions a year with a senior one rank above you.','mem','Book a session','#learn'],
   ['cert','#E3EBFF','Courses with certificates','5 courses free: Excel, SQL, Power BI, AI tools, project management.','mem','See courses','courses.html?'+(isMe?'me=1':'rank='+r)],
   ['chat','#DDF6EA',DR?'Rank '+DR+' WhatsApp group':'Your rank’s WhatsApp group','Your rank’s private group for jobs, referrals and help.','mem','Open group','grp'],
-  ['rupee','#FFF1CC','Teach & earn',(!DR||DR>=4)?'Teach paid classes and give paid 1-to-1s once you reach Rank 3.':'Teach paid classes, give paid 1-to-1s and earn the Mentor badge.',FREE?'mem':(!DR||DR>=4)?'From Rank 3':'mem','Open Earn','#earn']];
- const card=c=>{const locked=FREE&&c[4]==='mem',soon=c[4]==='soon',act=c[6]==='wa'||c[6]==='grp';
+];
+ /* mentors use this page too: mentor-plan cards, locked for Free and Member, open for the Mentor plan */
+ let MENTOR=false;try{MENTOR=(JSON.parse(localStorage.getItem(ACCT==='me'?'tec-onboard':'tec-onboard-'+ACCT))||{}).plan==='mentor'}catch(e){}
+ const MEN_C=[
+  ['rupee','#FFF1CC','Teach & earn','Teach paid classes and give paid 1-to-1s to juniors. Earnings go to your wallet.','men','Open Earn','#earn'],
+  ['medal','#FFE3DB','Mentor badge','Get the Mentor badge and a place on the club’s mentor list.','men','See how','#earn'],
+  ['mic','#F1ECFF','Speaker slots','Speak at club seminars and meetups.','men','See events','#events'],
+  ['star','#DDF6EA','Priority introductions','Get introduced first to companies and senior engineers.','men','Learn more','#learn']];
+ const card=c=>{const mlock=c[4]==='men'&&!MENTOR;if(c[4]==='men')c=c.slice(),c[4]=mlock?'menl':'inc';const locked=FREE&&c[4]==='mem',soon=c[4]==='soon',act=c[6]==='wa'||c[6]==='grp';
    const inner='<span class="oi" style="background:'+c[1]+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c[0]+'"/></svg></span>'+tag(c[4])+'<h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p>'+(soon?'':'<span class="og">'+(locked?'Unlock with Member':c[5])+' →</span>');
+   if(mlock){const mi=inner.replace(/<span class="og">.*?<\/span>$/,'<span class="og">Unlock with Mentor →</span>');return '<button type="button" class="oc" data-mentor>'+mi+'</button>'}
    if(soon)return '<div class="oc soon">'+inner+'</div>';
    if(locked||act)return '<button type="button" class="oc"'+(locked?' data-member':' data-act="'+c[6]+'"')+'>'+inner+'</button>';
    return '<a class="oc" href="'+c[6]+'">'+inner+'</a>'};
  hub.innerHTML='<h2 class="hubh2">'+(FREE?'Free for you':'Free for everyone')+'</h2><div class="hubgrid">'+FREE_C.map(card).join('')+'</div>'
   +'<hr class="hubline">'
-  +'<div class="hubmh"><h2 class="hubh2">'+(FREE?'Members only':'Your member benefits')+'</h2>'+(FREE?'<p>Unlock all of these with Member for ₹1,000.</p>':'')+'</div><div class="hubgrid">'+MEM_C.map(card).join('')+'</div>';
+  +'<div class="hubmh"><h2 class="hubh2">'+(FREE?'Members only':'Your member benefits')+'</h2>'+(FREE?'<p>Unlock all of these with Member for ₹1,000.</p>':'')+'</div><div class="hubgrid">'+MEM_C.map(card).join('')+'</div>'
+  +'<hr class="hubline">'
+  +'<div class="hubmh"><h2 class="hubh2">'+(MENTOR?'Your mentor benefits':'Mentors only')+'</h2>'+(MENTOR?'':'<p>For Rank 1 to 3. Unlock with the Mentor plan, ₹3,999 a year.</p>')+'</div><div class="hubgrid">'+MEN_C.map(card).join('')+'</div>';
+ hub.addEventListener('click',e=>{const b=e.target.closest('[data-mentor]');if(b&&window.tecAskUpgrade)window.tecAskUpgrade('mentor')});
  hub.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)toast('This sample doesn’t open WhatsApp yet.')});
 }}
 }
