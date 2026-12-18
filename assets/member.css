@@ -43,3 +43,17 @@ body.mshell>header,body.mshell header.top,body.mshell>.top,body.mshell .back,bod
  .msb.open>.ms-nv:last-child{border-top:2px dashed #CFC8B8;padding-top:8px;margin-bottom:6px}
  .ms-nv a,.ms-nv button{min-height:48px}
 }
+/* first-visit details pop-up */
+#msDet{border:2.5px solid #16181F;border-radius:22px;box-shadow:6px 6px 0 #16181F;padding:0;width:min(460px,94vw);background:#fff;color:#16181F;max-height:94svh}
+#msDet::backdrop{background:rgba(22,24,31,.55)}
+.ms-det{gap:6px}.ms-det h2{margin-bottom:2px}.ms-det>p{font-size:16px;color:#4B4F5C;margin-bottom:6px}
+.ms-det label{font:700 15px system-ui,sans-serif;margin-top:6px;display:block}
+.ms-det input{width:100%;box-sizing:border-box;min-height:48px;border:2.5px solid #16181F;border-radius:14px;background:#FFF8EC;padding:0 14px;font:16px system-ui,sans-serif;color:#16181F}
+.ms-det input:focus-visible{outline:3px solid #2457D6;outline-offset:2px}
+.ms-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.ms-det>input,.ms-det>.ms-cc{width:100%}
+.ms-cc{display:flex;align-items:center;border:2.5px solid #16181F;border-radius:14px;background:#FFF8EC;box-sizing:border-box}
+.ms-cc span{padding:0 4px 0 14px;font-weight:700}.ms-cc input{border:0;background:none;min-height:43px;padding-left:6px}
+.ms-cc:focus-within{outline:3px solid #2457D6;outline-offset:2px}.ms-cc input:focus-visible{outline:none}
+.ms-msg{display:none;margin:4px 0 0;color:#B3261E;font:600 15px system-ui,sans-serif}
+.ms-det .ms-go{margin-top:12px}
+.ms-ok{background:#35C78E}.ms-note{font-size:14px!important;color:#4B4F5C}

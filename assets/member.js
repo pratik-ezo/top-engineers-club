@@ -51,5 +51,35 @@ const build=()=>{
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  window.tecAskUpgrade=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 };
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+/* ---------- first visit after joining: ask for name, email and phone, then send a welcome email ----------
+   Shows on the dashboard until these four details are filled in.
+   Demo: no email is really sent. The live site sends the welcome email from the server. */
+const details=()=>{
+ if(sample||page!=='onboarding')return;
+ const ex=exGet()||{name:'',phone:'',since:new Date().toISOString().slice(0,10)};
+ if(ex.first&&ex.last&&ex.email&&ex.phone)return;
+ const d=document.createElement('dialog');d.id='msDet';d.setAttribute('aria-labelledby','msDetT');
+ const f=(id,l,type,ac,ph,val,extra)=>'<label for="'+id+'">'+l+'</label>'+(extra||'')+'<input id="'+id+'" type="'+type+'" autocomplete="'+ac+'" placeholder="'+ph+'" value="'+(val||'').replace(/"/g,'&quot;')+'"'+(type==='tel'?' inputmode="numeric" maxlength="16"':type==='email'?' inputmode="email"':'')+'>';
+ d.innerHTML='<form class="ms-upb ms-det" novalidate><h2 id="msDetT">Welcome to the club!</h2><p>Tell us a little about you. We’ll send a welcome email.</p>'
+  +'<div class="ms-two"><div>'+f('dFn','First name','text','given-name','First name',ex.first)+'</div><div>'+f('dLn','Last name','text','family-name','Last name',ex.last)+'</div></div>'
+  +f('dEm','Email','email','email','name@gmail.com',ex.email)
+  +'<label for="dPh">Phone number</label><div class="ms-cc"><span aria-hidden="true">+91</span><input id="dPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number" value="'+(ex.phone||'')+'"></div>'
+  +'<p class="ms-msg" id="dMsg" role="status"></p><button class="ms-go" type="submit">Submit</button></form>';
+ document.body.appendChild(d);
+ d.addEventListener('cancel',e=>e.preventDefault());
+ const $=id=>document.getElementById(id),msg=t=>{$('dMsg').textContent=t;$('dMsg').style.display=t?'block':'none'};msg('');
+ d.querySelector('form').addEventListener('input',()=>msg(''));
+ d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
+  const fn=$('dFn').value.trim(),ln=$('dLn').value.trim(),em=$('dEm').value.trim().toLowerCase(),ph=$('dPh').value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+  if(fn.length<2){msg('Type your first name.');$('dFn').focus();return}
+  if(!ln){msg('Type your last name.');$('dLn').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg('Enter your email, like name@gmail.com');$('dEm').focus();return}
+  if(!/^[6-9]\d{9}$/.test(ph)){msg('Enter a 10-digit Indian mobile number.');$('dPh').focus();return}
+  Object.assign(ex,{first:fn,last:ln,name:fn+' '+ln,email:em,phone:ph,welcomeSent:new Date().toISOString()});exSave(ex);
+  d.innerHTML='<div class="ms-upb"><span class="ms-lk ms-ok">'+icon('check')+'</span><h2 id="msDetT">Welcome email sent</h2><p>We sent a welcome email to <b>'+em.replace(/</g,'&lt;')+'</b>.</p><p class="ms-note">Demo: no email is really sent yet.</p><button type="button" class="ms-go" id="dGo">Go to my dashboard</button></div>';
+  $('dGo').focus();$('dGo').addEventListener('click',()=>location.reload())});
+ try{d.showModal()}catch(e){d.setAttribute('open','')}
+ setTimeout(()=>{const first=[...d.querySelectorAll('input')].find(i=>!i.value);(first||$('dFn')).focus()},50)};
+const start=()=>{build();details()};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
