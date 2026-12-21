@@ -94,11 +94,6 @@ if($('grpBtn'))$('grpBtn').addEventListener('click',()=>toast('This sample doesn
   me.stats=me.stats.map(s=>s[1]==='Earned'||s[0]==='—'?s:/^Jobs/.test(s[1])?[String(saved),'Jobs applied','so far']:['0',s[1],'so far'])}}
 $('stats').innerHTML=me.stats.map((s,i)=>'<div class="box stat rv" style="animation-delay:'+(i*.06)+'s"><b>'+s[0]+'</b><span>'+s[1]+'</span><small>'+s[2]+'</small></div>').join('');
 
-/* learn */
-if(up){$('lT').textContent='Learn from Rank '+up;$('lS').textContent='Seniors one rank above you who are open to help.'}
-else{$('lT').textContent='Your expert network';$('lS').textContent='Other Rank 1 experts and consultants.'}
-$('lList').innerHTML=SENIORS[r].map(m=>'<li class="item">'+avatar(m[0],COL[Math.max(1,up||1)])+'<div class="tx"><b>'+esc(m[1])+'</b><span>'+esc(m[2])+' · '+esc(m[3])+'</span></div><div class="acts"><button type="button" class="btn b sm" data-ask="'+esc(m[1])+'">Ask to connect</button></div></li>').join('');
-$('lList').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b||b.classList.contains('done'))return;b.classList.add('done');b.textContent='Requested ✓';toast('Request sent to the '+b.dataset.ask+'. We’ll tell you when they reply.')});
 
 /* earn */
 let classes=(CLASSES[r]||[]).slice();
@@ -232,7 +227,6 @@ $('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=
 
 /* ---------- learn: membership benefits ---------- */
 const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-$('learnS').textContent='Your membership year: '+fmt(START)+' to '+fmt(nx)+'.';
 const LKEY='tec-learn-'+ACCT;
 let L=(()=>{try{return JSON.parse(localStorage.getItem(LKEY))}catch(e){return null}})();
 if(!L){L=isMe?{completed:[],claimed:[],bought:[],sessions:[],rsvp:false}
@@ -257,15 +251,7 @@ const drawOffers=()=>{
    +(up?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Coming up</p><p><b>Meetup '+(MEET.indexOf(up)+1)+'</b> · '+fmt(up.d)+' · '+up.place+'</p><button type="button" class="btn sm '+(L.rsvp?'done':'b')+'" id="rsvp">'+(L.rsvp?'Going ✓':'I’m going')+'</button></div>':'<div class="next"><p>All 4 meetups for this year are done. New dates come with your renewal.</p></div>')+'</div>'
    +'<ul class="done-list">'+MEET.map((m,i)=>m.d<today?'<li><span class="ic">'+(ATT.includes(i)?'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg>':'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg>')+'</span><span>Meetup '+(i+1)+' · '+fmt(m.d)+' · '+m.place+(ATT.includes(i)?' · attended':' · missed')+'</span></li>':'').join('')+'</ul>'
   +'';
-  /* Learn: 1-to-1 sessions (courses have their own page, courses.html; the meetups have their own panel on Seminars, #v-meet) */
-  $('offers').innerHTML='<article class="box offer"><div class="oh"><span class="oi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg></span><div><small>Offering 1</small><h3>Unlock any 2 free 1-to-1 sessions with mentors (1 hour)</h3></div></div>'
-   +'<div class="ocount"><div><b>'+used+' of 2</b><br><span>used</span></div><div class="dots" aria-hidden="true">'+[0,1].map(i=>'<i class="'+(L.sessions[i]?(L.sessions[i].done?'on':'up'):'')+'"></i>').join('')+'</div></div>'
-   +(nextS?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Coming up</p><p><b>'+esc(nextS.who)+'</b> · '+fmt(new Date(nextS.date+'T12:00'))+', '+esc(nextS.time)+'</p><p style="font-size:13px">Topic: '+esc(nextS.topic)+'</p></div>'
-     :used<2?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> Ready to book</p><p>You have '+(2-used)+' free session'+(2-used>1?'s':'')+' left this year. Pick any mentor.</p><button type="button" class="btn sm b" id="bookBtn">Book a session</button></div>'
-     :'<div class="next"><p>You’ve used both free sessions this year. You can still book paid sessions with mentors.</p></div>')
-   +'<ul class="done-list">'+doneS.map(x=>'<li><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg></span><span>'+fmt(new Date(x.date+'T12:00'))+' with a '+esc(x.who)+' · '+esc(x.topic)+'</span></li>').join('')+'</ul></article>';
   const rs=$('rsvp');if(rs)rs.addEventListener('click',()=>{L.rsvp=!L.rsvp;saveL();drawOffers();toast(L.rsvp?'Seat saved for the next meetup.':'Seat cancelled.')});
-  const bb=$('bookBtn');if(bb)bb.addEventListener('click',openBook);
   /* free members: meetups come with Member, so the seat button becomes an unlock button */
   if(FREE){const r0=$('rsvp');if(r0)r0.outerHTML='<button type="button" class="btn sm b" id="meetUp"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Unlock with Member</button>'}
   const mu=$('meetUp');if(mu)mu.addEventListener('click',()=>{if(window.tecAskUpgrade)window.tecAskUpgrade('member')});
@@ -300,7 +286,7 @@ $('nextStep').addEventListener('click',e=>{const b=e.target.closest('[data-next]
   if(b.dataset.next==='rsvp'){L.rsvp=true;saveL();drawOffers();done('Seat saved','You’re going to the next meetup.',['We send the address and time on WhatsApp','We remind you one day before','You can cancel from Seminars'])}});
 const drawSum=()=>{const up=MEET.find(m=>m.d>=today),req=r===4?0:(REQUESTS[r]||[]).filter(q=>!q.done).length,J=tecJobsFor(r,ACCT).length;
   const ev=document.querySelector('#evList .tx b');
-  $('sum').innerHTML=[['learn','book','Learn',ATT.length+' of 4 meetups · '+L.sessions.length+' of 2 sessions · '+L.completed.length+' of 5 courses','Open Learn'],
+  $('sum').innerHTML=[['network','network','Grow network',ATT.length+' of 4 meetups · '+L.sessions.length+' of 2 sessions · '+L.completed.length+' of 5 courses','Open Learn'],
    ['events','calendar','Events',ev?'Next: '+ev.textContent:'No events right now','See events'],
    ['jobs','briefcase','Jobs',J+' job'+(J===1?'':'s')+' for your rank','See jobs'],
    ['earn','rupee','Earn',r===4?'Starts at Rank 3, after your first job':req+' new request'+(req===1?'':'s')+' from juniors','Open Earn']]
@@ -318,19 +304,11 @@ $('evList').addEventListener('click',e=>{if(e.target.closest('[data-evlock]')&&w
   if(id==='meet'){L.rsvp=!L.rsvp;on=L.rsvp;saveL();drawOffers()}
   else{on=!evGo.includes(id);evGo=on?evGo.concat(id):evGo.filter(x=>x!==id);try{localStorage.setItem(EVGO,JSON.stringify(evGo))}catch(e){};drawEvents()}
   toast(on?'Seat saved for '+b.dataset.t+'.':'Seat cancelled.')});
-const bk=$('book');
-/* members unlock any 2 free 1-to-1 sessions with any mentor above their rank (Rank 1 picks other Rank 1 experts) */
-const MENTORS={3:SENIORS[4],2:SENIORS[3],1:SENIORS[2].concat(SENIORS[1].filter(m=>!SENIORS[2].some(x=>x[1]===m[1])))};
-const openBook=()=>{const ks=r===1?[1]:[3,2,1].filter(k=>k<r);$('bWho').innerHTML=ks.map(k=>'<optgroup label="Rank '+k+' mentors">'+MENTORS[k].map(m=>'<option>'+esc(m[1])+' (Rank '+k+') · '+esc(m[2])+'</option>').join('')+'</optgroup>').join('');
-  $('bf').reset();['bDate','bTopic'].forEach(i=>$('e-'+i).textContent='');const t=new Date();t.setDate(t.getDate()+1);$('bDate').min=t.toISOString().slice(0,10);
-  try{bk.showModal()}catch(e){bk.setAttribute('open','')}};
-$('bX').addEventListener('click',()=>bk.close());bk.addEventListener('click',e=>{if(e.target===bk)bk.close()});
-$('bf').addEventListener('submit',e=>{e.preventDefault();let ok=true;const d=$('bDate').value;
-  if(!d||new Date(d+'T23:59')<new Date()){$('e-bDate').textContent='Pick a date from tomorrow';ok=false}else $('e-bDate').textContent='';
-  if($('bTopic').value.trim().length<3){$('e-bTopic').textContent='Add a short topic';ok=false}else $('e-bTopic').textContent='';
-  if(!ok)return;L.sessions.push({who:$('bWho').value.split(' · ')[0],date:d,time:$('bTime').value,topic:$('bTopic').value.trim(),done:false});saveL();bk.close();drawOffers();
-  const who=L.sessions[L.sessions.length-1].who;done('Session requested','Your request has gone to the mentor you picked ('+who+').',['They confirm the time with you on WhatsApp','We remind you one day before','This uses 1 of your 2 free sessions'])});
+/* 1-to-1 booking lives on Grow network (assets/network.js); Home's "Book a session" goes there */
+const openBook=()=>{location.hash='#network';setTimeout(()=>{const m=$('nwMentors');if(m)m.scrollIntoView({block:'start'})},80)};
 drawOffers();
+/* shared with assets/network.js (Grow network): your rank, account, sessions and the dialog helpers */
+window.TEC_DASH={$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL,drawEvents:()=>{try{drawEvents()}catch(e){}}};
 
 /* ---------- wallet and referrals ---------- */
 {let wf='';const W=()=>wallet(ACCT);
@@ -364,11 +342,12 @@ drawOffers();
 }
 
 /* ---------- one view at a time: Home, Learn, Events, Jobs, Earn, Wallet ---------- */
-const links=[...document.querySelectorAll('nav a')],VIEWS=['home','learn','events','jobs','earn','wallet'];
-const show=(v,first)=>{if(!VIEWS.includes(v))v='home';
+const links=[...document.querySelectorAll('nav a')],VIEWS=['home','network','events','jobs','earn','wallet'];
+const show=(v,first)=>{if(v==='learn'){v='network';history.replaceState(null,'','#network')}/* old links */
+  if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   links.forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=(v==='home'?'My dashboard':v.charAt(0).toUpperCase()+v.slice(1))+' · Top Engineers Club';
+  document.title=(v==='home'?'My dashboard':v==='network'?'Grow network':v.charAt(0).toUpperCase()+v.slice(1))+' · Top Engineers Club';
   /* always start at the top: the browser would otherwise jump to the section's anchor and hide the cards above it */
   scrollTo(0,0);if(first){addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),60)}};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -400,7 +379,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
   ['bot','#F1ECFF','AI career tools','Resume check, career roadmap and mock interviews.','soon','','']];
  const MEM_C=[
   ['cert','#E3EBFF','Courses with certificates','Unlock any 5 industry-demand courses free, each with a certificate.','mem','See courses','courses.html?'+(isMe?'me=1':'rank='+r)],
-  ['handshake','#FFF1CC','1-to-1 with mentors','Unlock any 2 free one-hour sessions a year with mentors above your rank.','mem','Book a session','#learn'],
+  ['handshake','#FFF1CC','1-to-1 with mentors','Unlock any 2 free one-hour sessions a year with mentors above your rank.','mem','Book a session','#network'],
   ['users','#F1ECFF',DR?'Rank '+DR+' meetups':'Rank meetups','4 meetups a year with engineers at your rank.'+(nextMeet?' Next: '+d(nextMeet.d)+' · '+nextMeet.place:''),'mem','See meetups','#events'],
   ['chat','#DDF6EA',DR?'Rank '+DR+' WhatsApp group':'Your rank’s WhatsApp group','Your rank’s private group for jobs, referrals and help.','mem','Open group','grp'],
   ['sparkle','#F1ECFF','AI community builder','A personal AI that suggests you to the right peers, and them to you.','soon','',''],
@@ -411,7 +390,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
   ['rupee','#FFF1CC','Teach & earn','Teach paid classes and give paid 1-to-1s to juniors. Earnings go to your wallet.','men','Open Earn','#earn'],
   ['medal','#FFE3DB','Mentor badge','Get the Mentor badge and a place on the club’s mentor list.','men','See how','#earn'],
   ['mic','#F1ECFF','Speaker slots','Speak at club seminars and meetups.','men','See events','#events'],
-  ['star','#DDF6EA','Priority introductions','Get introduced first to companies and senior engineers.','men','Learn more','#learn'],
+  ['star','#DDF6EA','Priority introductions','Get introduced first to companies and senior engineers.','men','Learn more','#network'],
   ['trend','#F1ECFF','AI mentor builder','A personal AI that helps you build mentoring into a career: your topics, sessions and next steps.','soon','','']];
  const card=c=>{const mlock=c[4]==='men'&&!MENTOR;if(c[4]==='men')c=c.slice(),c[4]=mlock?'menl':'inc';const locked=FREE&&c[4]==='mem',soon=c[4]==='soon',act=c[6]==='wa'||c[6]==='grp';
    const inner='<span class="oi" style="background:'+c[1]+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c[0]+'"/></svg></span>'+tag(c[4])+'<h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p>'+(soon?'':'<span class="og">'+(locked?'Unlock with Member':c[5])+' →</span>');

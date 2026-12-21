@@ -8,7 +8,7 @@ const qs=sample?'?rank='+rk:'?me=1';
 const page=(location.pathname.split('/').pop()||'onboarding.html').replace('.html','');
 const D='onboarding.html'+qs;
 const ITEMS=[
- ['home','Home','home',D+'#home'],['jobs','Jobs','briefcase','jobs.html'+qs],['courses','Courses','cap','courses.html'+qs],['learn','Learn','book',D+'#learn'],['events','Seminars','calendar',D+'#events'],
+ ['home','Home','home',D+'#home'],['jobs','Jobs','briefcase','jobs.html'+qs],['courses','Courses','cap','courses.html'+qs],['network','Grow network','network',D+'#network'],['events','Seminars','calendar',D+'#events'],
  ['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],['settings','Settings','tool','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
@@ -73,7 +73,7 @@ const build=()=>{
  /* D29 phones: a tab bar at the bottom (Home, Learn, Jobs, Profile, Help on WhatsApp) instead of opening the menu for everything */
  const tabHref=v=>v==='jobs'?'jobs.html'+qs:v==='profile'?'profile.html'+qs:(page==='onboarding'?'#'+v:D+'#'+v);
  document.body.insertAdjacentHTML('beforeend','<nav class="mtab" id="mTab" aria-label="Quick menu">'
-  +[['home','Home','home'],['jobs','Jobs','briefcase'],['learn','Learn','book'],['profile','Profile','user']].map(t=>'<a href="'+tabHref(t[0])+'" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></a>').join('')
+  +[['home','Home','home'],['jobs','Jobs','briefcase'],['network','Network','network'],['profile','Profile','user']].map(t=>'<a href="'+tabHref(t[0])+'" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></a>').join('')
   +'<a href="https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.')+'" target="_blank" rel="noopener" data-v="help">'+icon('chat')+'<span>Help</span></a></nav>');
  /* which item is open */
  const nv=document.getElementById('msNv'),btn=document.getElementById('msMenu');
@@ -85,10 +85,10 @@ const build=()=>{
  {let m0=false;try{m0=localStorage.getItem('tec-menu-mini')==='1'}catch(e){}setMini(m0)}
  lg.addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)setMenu(!sb.classList.contains('open'));else setMini(!document.body.classList.contains('ms-mini'))});
  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
- const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'courses':page==='profile'?'profile':page==='settings'?'settings':'home';
+ const mark=()=>{let v=page==='onboarding'?((location.hash.slice(1)==='learn'?'network':location.hash.slice(1))||'home'):page==='jobs'?'jobs':page==='courses'?'courses':page==='profile'?'profile':page==='settings'?'settings':'home';
   if(v!=='profile'&&!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v==='courses'?'learn':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v==='courses'?'':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.getElementById('msCur').textContent=v==='profile'?'My profile':(ITEMS.find(i=>i[0]===v)||ITEMS[0])[1];setMenu(false)};
  addEventListener('hashchange',mark);mark();
  nv.addEventListener('click',()=>setMenu(false));
