@@ -35,35 +35,42 @@ const ADV=[
  {id:'pm-adv',of:'pm',t:'PMP exam preparation',min:120,d:'Exam structure, practice questions and a 6-week study plan.'}];
 const ALL=[...FREE,...ADV.map(a=>({...a,ic:FREE.find(f=>f.id===a.of).ic,adv:true}))];
 const byId=id=>ALL.find(c=>c.id===id);
+/* members unlock any 5 of the 10 paid courses free; courses already finished count as unlocked */
+const FREE_N=5;
+if(!Array.isArray(L.unlocked))L.unlocked=[...new Set([...L.completed,...L.claimed])].filter(id=>byId(id)).slice(0,FREE_N);
+const left=()=>Math.max(0,FREE_N-L.unlocked.length);
 
 /* free members: courses are a member benefit, so every course button opens the "Upgrade to Member" popup (data-member) */
 const LOCKED=isMe&&isFree();
 const lockI='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>';
-if(LOCKED){$('cIntro').textContent='Members get these 5 courses free, each worth ₹500, with a certificate when you finish.';$('fH').textContent='Free for members';$('fP').textContent='Upgrade to Member to watch them and earn your certificates.';const pg=document.querySelector('.prog');if(pg)pg.hidden=true}
-const card=c=>{const owned=!c.adv||L.bought.includes(c.id),done=L.completed.includes(c.id),claimed=L.claimed.includes(c.id);
-  const status=LOCKED?'<span class="chip new">Members only</span>':!owned?'<span class="chip new">Advanced · paid</span>':done?(claimed?'<span class="chip done">✓ Certificate claimed</span>':'<span class="chip claim">✓ Done · claim certificate</span>'):c.adv?'<span class="chip own">Bought</span>':'<span class="chip new">Not started</span>';
+if(LOCKED){$('cIntro').textContent='Members unlock any 5 of these courses free, each worth ₹500, with a certificate when they finish.';$('fP').textContent='Upgrade to Member to pick your 5 courses and earn your certificates.';const pg=document.querySelector('.prog');if(pg)pg.hidden=true}
+const card=c=>{const owned=L.unlocked.includes(c.id)||L.bought.includes(c.id),done=L.completed.includes(c.id),claimed=L.claimed.includes(c.id);
+  const status=LOCKED?'<span class="chip new">Members only</span>':!owned?'<span class="chip new">Locked · '+(left()?'free unlock':'₹500')+'</span>':done?(claimed?'<span class="chip done">✓ Certificate claimed</span>':'<span class="chip claim">✓ Done · claim certificate</span>'):L.bought.includes(c.id)?'<span class="chip own">Bought</span>':'<span class="chip own">Unlocked · not started</span>';
   let acts;
-  if(LOCKED)acts='<button type="button" class="btn b" data-member>'+lockI+' '+(c.adv?'Members can buy · ₹500':'Unlock with Member')+'</button>';
-  else if(!owned)acts='<button type="button" class="btn b" data-buy="'+c.id+'">Buy course · ₹500</button>';
+  if(LOCKED)acts='<button type="button" class="btn b" data-member>'+lockI+' Unlock with Member</button>';
+  else if(!owned)acts=left()?'<button type="button" class="btn b" data-unlock="'+c.id+'">'+lockI+' Unlock free · '+left()+' left</button>':'<button type="button" class="btn b" data-buy="'+c.id+'">Buy course · ₹500</button>';
   else acts='<button type="button" class="btn '+(done?'':'b')+'" data-watch="'+c.id+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg> '+(done?'Watch again':'Watch')+'</button>'+(done?'<button type="button" class="btn '+(claimed?'':'b')+'" data-cert="'+c.id+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cert"/></svg> '+(claimed?'View certificate':'Claim certificate')+'</button>':'');
   return '<article class="box course"><div class="thumb'+(c.adv?' adv':'')+'"><span class="lvl">'+(c.adv?'Advanced':'Beginner')+'</span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c.ic+'"/></svg><span class="dur">'+c.min+' min</span>'+(owned&&!LOCKED?'':'<span class="lock" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg></span>')+'</div>'
    +'<div class="cb">'+status+'<h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p>'+(c.adv?'<p style="font-size:14px">Next level of: <b>'+esc(byId(c.of).t)+'</b></p>':'')+'<div class="acts">'+acts+'</div></div></article>'};
 const draw=()=>{$('free').innerHTML=FREE.map(card).join('');$('adv').innerHTML=ALL.filter(c=>c.adv).map(card).join('');
-  const n=FREE.filter(c=>L.completed.includes(c.id)).length;$('pCount').textContent=n+' of 5';requestAnimationFrame(()=>{$('pFill').style.width=n*20+'%'})};
+  const n=Math.min(FREE_N,L.unlocked.length);$('pCount').textContent=n+' of '+FREE_N;requestAnimationFrame(()=>{$('pFill').style.width=n*20+'%'})};
 draw();
 
 const show=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 let cur=null;
-document.addEventListener('click',e=>{const w=e.target.closest('[data-watch]'),b=e.target.closest('[data-buy]'),c=e.target.closest('[data-cert]');
+document.addEventListener('click',e=>{const u=e.target.closest('[data-unlock]');
+  if(u&&left()>0){const uc=byId(u.dataset.unlock);if(!L.unlocked.includes(uc.id))L.unlocked.push(uc.id);save();draw();
+    done('Course unlocked','“'+uc.t+'” is yours to keep, free with your membership.',['It’s open now. Watch it any time',left()?'You have '+left()+' free unlock'+(left()===1?'':'s')+' left':'You have used all 5 free unlocks. Other courses are ₹500 each','Finish it to claim your certificate']);return}
+  const w=e.target.closest('[data-watch]'),b=e.target.closest('[data-buy]'),c=e.target.closest('[data-cert]');
   if(w){cur=byId(w.dataset.watch);$('vT').textContent=cur.t;$('vD').textContent=cur.d+' · '+cur.min+' minutes.';const done=L.completed.includes(cur.id);$('vDone').hidden=done;show($('vid'))}
-  if(b){cur=byId(b.dataset.buy);$('buyS').innerHTML='<b>'+esc(cur.t)+'</b>, the advanced version of '+esc(byId(cur.of).t)+'. Includes a certificate.';
+  if(b){cur=byId(b.dataset.buy);$('buyS').innerHTML='<b>'+esc(cur.t)+'</b>'+(cur.adv?', the advanced version of '+esc(byId(cur.of).t):'')+'. Includes a certificate.';
     const bal=walletBalance(wallet(ACCT)),can=bal>=500;$('pmW').disabled=!can;$('pmWs').textContent='Balance '+rupee(bal)+(can?'':' · not enough for this course');$(can?'pmW':'pmU').checked=true;show($('buy'))}
   if(c){cur=byId(c.dataset.cert);openCert(cur)}});
 $('vDone').addEventListener('click',()=>{if(!L.completed.includes(cur.id))L.completed.push(cur.id);save();$('vid').close();draw();toast('Course completed! You can claim your certificate now.')});
 $('buyOk').addEventListener('click',()=>{const viaW=$('pmW').checked;if(viaW&&walletBalance(wallet(ACCT))<500)return;
   if(viaW)walletAdd(ACCT,'out',500,'Bought: '+cur.t);
   if(!L.bought.includes(cur.id))L.bought.push(cur.id);save();$('buy').close();draw();
-  done('Course unlocked','“'+cur.t+'” is yours to keep.',['It’s now open under Advanced courses',viaW?'₹500 was paid from your wallet. Balance now '+rupee(walletBalance(wallet(ACCT))):'Paid by UPI, card or net banking (demo: no money taken)','Finish it to claim your certificate'])});
+  done('Course unlocked','“'+cur.t+'” is yours to keep.',['It’s open now in your courses',viaW?'₹500 was paid from your wallet. Balance now '+rupee(walletBalance(wallet(ACCT))):'Paid by UPI, card or net banking (demo: no money taken)','Finish it to claim your certificate'])});
 const certNo=id=>'TEC-'+(MID||'MEMBER').slice(0,5)+'-'+id.replace(/[^a-z]/g,'').slice(0,4).toUpperCase();
 const openCert=c=>{let fresh=false;if(!L.claimed.includes(c.id)){L.claimed.push(c.id);L['claimedAt_'+c.id]=new Date().toISOString();save();draw();fresh=true}
   $('cOk').hidden=!fresh;

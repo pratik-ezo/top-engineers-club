@@ -256,11 +256,11 @@ const drawOffers=()=>{
    +'<div class="ocount"><div><b>'+ATT.length+' of 4</b><br><span>attended</span></div><div class="dots" aria-hidden="true">'+mDots+'</div></div>'
    +(up?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Coming up</p><p><b>Meetup '+(MEET.indexOf(up)+1)+'</b> · '+fmt(up.d)+' · '+up.place+'</p><button type="button" class="btn sm '+(L.rsvp?'done':'b')+'" id="rsvp">'+(L.rsvp?'Going ✓':'I’m going')+'</button></div>':'<div class="next"><p>All 4 meetups for this year are done. New dates come with your renewal.</p></div>')
    +'<ul class="done-list">'+MEET.map((m,i)=>m.d<today?'<li><span class="ic">'+(ATT.includes(i)?'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg>':'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg>')+'</span><span>Meetup '+(i+1)+' · '+fmt(m.d)+' · '+m.place+(ATT.includes(i)?' · attended':' · missed')+'</span></li>':'').join('')+'</ul></article>'
-  +'<article class="box offer"><div class="oh"><span class="oi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg></span><div><small>Offering 2</small><h3>2 free 1-to-1 sessions with a senior (1 hour)</h3></div></div>'
+  +'<article class="box offer"><div class="oh"><span class="oi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg></span><div><small>Offering 2</small><h3>Unlock any 2 free 1-to-1 sessions with mentors (1 hour)</h3></div></div>'
    +'<div class="ocount"><div><b>'+used+' of 2</b><br><span>used</span></div><div class="dots" aria-hidden="true">'+[0,1].map(i=>'<i class="'+(L.sessions[i]?(L.sessions[i].done?'on':'up'):'')+'"></i>').join('')+'</div></div>'
    +(nextS?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg> Coming up</p><p><b>'+esc(nextS.who)+'</b> · '+fmt(new Date(nextS.date+'T12:00'))+', '+esc(nextS.time)+'</p><p style="font-size:13px">Topic: '+esc(nextS.topic)+'</p></div>'
-     :used<2?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> Ready to book</p><p>You have '+(2-used)+' free session'+(2-used>1?'s':'')+' left this year.</p><button type="button" class="btn sm b" id="bookBtn">Book a session</button></div>'
-     :'<div class="next"><p>You’ve used both free sessions this year. You can still book paid sessions with seniors.</p></div>')
+     :used<2?'<div class="next"><p class="k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sparkle"/></svg> Ready to book</p><p>You have '+(2-used)+' free session'+(2-used>1?'s':'')+' left this year. Pick any mentor.</p><button type="button" class="btn sm b" id="bookBtn">Book a session</button></div>'
+     :'<div class="next"><p>You’ve used both free sessions this year. You can still book paid sessions with mentors.</p></div>')
    +'<ul class="done-list">'+doneS.map(x=>'<li><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg></span><span>'+fmt(new Date(x.date+'T12:00'))+' with a '+esc(x.who)+' · '+esc(x.topic)+'</span></li>').join('')+'</ul></article>'
   +'<article class="box offer"><div class="oh"><span class="oi"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span><div><small>Offering 3</small><h3>5 paid courses free, with certificates</h3></div></div>'
    +'<div class="ocount"><div><b>'+comp.length+' of 5</b><br><span>completed</span></div><div class="dots" aria-hidden="true">'+COURSES.map(c=>'<i class="'+(L.completed.includes(c[0])?'on':'')+'"></i>').join('')+'</div></div>'
@@ -287,7 +287,7 @@ const drawNext=()=>{const up=MEET.find(m=>m.d>=today),left=Math.max(0,2-L.sessio
   const cl='courses.html?'+(isMe?'me=1':'rank='+r);
   const all=[];
   if(cp.pct<100)all.push({ic:'user',t:'Complete your profile',m:'You’re at '+cp.pct+'%. Add '+cp.miss.slice(0,3).join(', ').toLowerCase()+' so seniors know how to help you.',b:'Complete my profile',href:cp.href});
-  if(left&&!L.sessions.some(s=>!s.done))all.push({ic:'users',t:'Book your free 1-to-1 session',m:'You have '+left+' free hour'+(left>1?'s':'')+' with a senior this year.',b:'Book a session',act:'book'});
+  if(left&&!L.sessions.some(s=>!s.done))all.push({ic:'users',t:'Book your free 1-to-1 session',m:'You have '+left+' free hour'+(left>1?'s':'')+' with any mentor this year.',b:'Book a session',act:'book'});
   if(up&&!L.rsvp)all.push({ic:'calendar',t:'Save your seat for Meetup '+(MEET.indexOf(up)+1),m:fmt(up.d)+' · '+up.place+' · 6 pm, with your rank.',b:'I’m going',act:'rsvp'});
   if(ready.length)all.push({ic:'cert',t:'Claim your '+C2[ready[0]]+' certificate',m:'You finished the course. Your certificate is ready.',b:'Claim certificate',href:cl});
   if(!wallet(ACCT).friends.length)all.push({ic:'users',t:'Invite a friend',m:'They get '+rupee(CLUB.REF_DISCOUNT)+' off their first year. You get '+rupee(CLUB.REF_REWARD)+' in your wallet.',b:'Invite friends',href:'#wallet'});
@@ -318,7 +318,9 @@ $('evList').addEventListener('click',e=>{if(e.target.closest('[data-evlock]')&&w
   else{on=!evGo.includes(id);evGo=on?evGo.concat(id):evGo.filter(x=>x!==id);try{localStorage.setItem(EVGO,JSON.stringify(evGo))}catch(e){};drawEvents()}
   toast(on?'Seat saved for '+b.dataset.t+'.':'Seat cancelled.')});
 const bk=$('book');
-const openBook=()=>{$('bWho').innerHTML=(SENIORS[r]||[]).map(m=>'<option>'+esc(m[1])+' · '+esc(m[2])+'</option>').join('');
+/* members unlock any 2 free 1-to-1 sessions with any mentor above their rank (Rank 1 picks other Rank 1 experts) */
+const MENTORS={3:SENIORS[4],2:SENIORS[3],1:SENIORS[2].concat(SENIORS[1].filter(m=>!SENIORS[2].some(x=>x[1]===m[1])))};
+const openBook=()=>{const ks=r===1?[1]:[3,2,1].filter(k=>k<r);$('bWho').innerHTML=ks.map(k=>'<optgroup label="Rank '+k+' mentors">'+MENTORS[k].map(m=>'<option>'+esc(m[1])+' (Rank '+k+') · '+esc(m[2])+'</option>').join('')+'</optgroup>').join('');
   $('bf').reset();['bDate','bTopic'].forEach(i=>$('e-'+i).textContent='');const t=new Date();t.setDate(t.getDate()+1);$('bDate').min=t.toISOString().slice(0,10);
   try{bk.showModal()}catch(e){bk.setAttribute('open','')}};
 $('bX').addEventListener('click',()=>bk.close());bk.addEventListener('click',e=>{if(e.target===bk)bk.close()});
@@ -326,7 +328,7 @@ $('bf').addEventListener('submit',e=>{e.preventDefault();let ok=true;const d=$('
   if(!d||new Date(d+'T23:59')<new Date()){$('e-bDate').textContent='Pick a date from tomorrow';ok=false}else $('e-bDate').textContent='';
   if($('bTopic').value.trim().length<3){$('e-bTopic').textContent='Add a short topic';ok=false}else $('e-bTopic').textContent='';
   if(!ok)return;L.sessions.push({who:$('bWho').value.split(' · ')[0],date:d,time:$('bTime').value,topic:$('bTopic').value.trim(),done:false});saveL();bk.close();drawOffers();
-  const who=L.sessions[L.sessions.length-1].who;done('Session requested','Your request has gone to the senior you picked ('+who+').',['They confirm the time with you on WhatsApp','We remind you one day before','This uses 1 of your 2 free sessions'])});
+  const who=L.sessions[L.sessions.length-1].who;done('Session requested','Your request has gone to the mentor you picked ('+who+').',['They confirm the time with you on WhatsApp','We remind you one day before','This uses 1 of your 2 free sessions'])});
 drawOffers();
 
 /* ---------- wallet and referrals ---------- */
@@ -397,7 +399,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
   ['bot','#F1ECFF','AI career tools','Resume check, career roadmap and mock interviews.','soon','','']];
  const MEM_C=[
   ['users','#F1ECFF',DR?'Rank '+DR+' meetups':'Rank meetups','4 meetups a year with engineers at your rank.'+(nextMeet?' Next: '+d(nextMeet.d)+' · '+nextMeet.place:''),'mem','Open','#learn'],
-  ['handshake','#FFF1CC','1-to-1 with a senior','2 free one-hour sessions a year with a senior one rank above you.','mem','Book a session','#learn'],
+  ['handshake','#FFF1CC','1-to-1 with mentors','Unlock any 2 free one-hour sessions a year with mentors above your rank.','mem','Book a session','#learn'],
   ['cert','#E3EBFF','Courses with certificates','5 courses free: Excel, SQL, Power BI, AI tools, project management.','mem','See courses','courses.html?'+(isMe?'me=1':'rank='+r)],
   ['chat','#DDF6EA',DR?'Rank '+DR+' WhatsApp group':'Your rank’s WhatsApp group','Your rank’s private group for jobs, referrals and help.','mem','Open group','grp'],
 ];
