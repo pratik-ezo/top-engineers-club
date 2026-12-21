@@ -18,7 +18,7 @@
 .wa svg{width:32px;height:32px}
 .wa .tip{background:var(--card);border:1px solid var(--edge);border-radius:16px 16px 4px 16px;white-space:nowrap;box-shadow: var(--sh);padding:8px 8px 8px 14px;font:700 14px var(--f);display:flex;align-items:center;gap:4px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
 .wa .tip.on{opacity:1;transform:none;pointer-events:auto}
-.wa .tip button{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color: var(--ink)}
+.wa .tip button{border:0;background:none;width:40px;height:40px;min-width:40px;border-radius:50%;cursor:pointer;font-size:16px;color: var(--ink)}
 @keyframes wap{0%,100%{box-shadow:4px 4px 0 #16181F,0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:4px 4px 0 #16181F,0 0 0 12px rgba(37,211,102,0)}}
 @media (prefers-reduced-motion:reduce){.wa a{animation:none}.wa .tip{transition:none}}
 @media(max-width:600px){.wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}

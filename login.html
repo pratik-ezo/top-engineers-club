@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in · Top Engineers Club</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
-<meta name="description" content="Log in to Top Engineers Club with your WhatsApp number or Gmail.">
+<meta name="description" content="Log in to Top Engineers Club with your phone number or Google.">
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; each account gets a 9-character member ID at first login; real login by WhatsApp or email code comes later. An Admin panel button below the card opens the club team’s admin page. Bright yellow, blue and coral sticker style matching the main site.">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -190,7 +190,8 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 </form></dialog>
 
 </div>
-<p class="team"><button type="button" class="lnk" id="teamBtn">Team login</button></p>
+<!-- Team login is not shown to visitors. The team opens it at login.html?team=1; on a device that already has team access the link shows here. -->
+<p class="team" id="teamP" hidden><button type="button" class="lnk" id="teamBtn">Team login</button></p>
 </div>
 <dialog id="teamD" aria-labelledby="teamH"><form id="tf" novalidate>
 <h2 id="teamH">Team login</h2>
@@ -199,7 +200,6 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 <label for="pass">Team passcode</label>
 <input id="pass" type="password" autocomplete="current-password">
 <p class="msg" id="tmsg" role="status"></p>
-<p class="hint">Demo passcode: <b>2026</b></p>
 <div class="row"><button class="btn" type="submit">Continue</button><button class="lnk" type="button" id="teamX">Cancel</button></div>
 </div>
 <div id="teamOk" hidden>

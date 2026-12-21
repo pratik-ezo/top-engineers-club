@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const T=window.TECF;if(!T)return;
-const face=T.face,GREY=T.GREY_DEF,RC=T.RC;
+const face=T.face,GREY=T.GREY_DEF,RC=T.RC;let AHN=0;
 const $=id=>document.getElementById(id);
 const RN={1:'Experts',2:'Seniors',3:'Working engineers',4:'Students'};
 const TINT={1:'#FFE3DB',2:'#FFF0C7',3:'#EAE4FF',4:'#D2F3E5'};
@@ -82,12 +82,12 @@ function pain(k){const w=WHY[k],C=[163,222],R=40,cw=156,ch=64,bp=[[6,40],[164,40
 function help(k){const w=WHY[k],C=[163,222],R=40,hx=[84,242],hy=[66,346];
  let rv='<circle cx="'+C[0]+'" cy="'+C[1]+'" r="'+(R+14)+'" fill="#fff" opacity=".55"/>',lab='';
  for(let j=0;j<4;j++){const x=hx[j%2],top=j<2,y=top?hy[0]:hy[1],sy=top?y+78:y-30,ang=Math.atan2(C[1]-sy,C[0]-x),ex=C[0]-Math.cos(ang)*(R+10),ey=C[1]-Math.sin(ang)*(R+10);
-  rv+='<line x1="'+x+'" y1="'+sy+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>';
+  rv+='<line x1="'+x+'" y1="'+sy+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah'+(AHN+1)+')"/>';
   lab+='<div class="lab" style="left:'+(x-76)+'px;top:'+(y+40)+'px;width:152px">'+w.sols[j]+'</div>'}
  for(let j=0;j<4;j++){const x=hx[j%2],y=j<2?hy[0]:hy[1],hr=w.help[j];
   rv+=bob(face(x,y,27,hr,(k+j*2)%6))+'<rect x="'+(x-22)+'" y="'+(y+19)+'" width="44" height="18" rx="9" fill="'+RC[hr]+'" stroke="'+INK+'" stroke-width="2"/><text x="'+x+'" y="'+(y+32)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="'+INK+'">Rank '+hr+'</text>'}
  rv+=bob(face(C[0],C[1],R+2,k,w.fi))+'<rect x="'+(C[0]-26)+'" y="'+(C[1]+R-6)+'" width="52" height="22" rx="11" fill="#fff" stroke="'+INK+'" stroke-width="2"/><text x="'+C[0]+'" y="'+(C[1]+R+10)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="12" fill="'+INK+'">You</text>';
- return '<em class="tg">In the network</em><svg width="'+W+'" height="'+H+'" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+INK+'"/></marker></defs>'+rv+'</svg>'+lab}
+ return '<em class="tg">In the network</em><svg width="'+W+'" height="'+H+'" aria-hidden="true"><defs><marker id="ah'+(++AHN)+'" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+INK+'"/></marker></defs>'+rv+'</svg>'+lab}
 function whyCard(k){const w=WHY[k];
  return '<article class="wc" style="--rc:'+RC[k]+';--tint:'+TINT[k]+'" aria-label="Rank '+k+': '+w.name+'"><div class="wh"><b>Rank '+k+'</b><span>'+w.name+' <i>·</i> '+w.who+'</span></div>'
   +'<div class="wb"><div class="hf hfp"><div class="fitin">'+pain(k)+'</div></div><div class="wd"></div><div class="hf hfh"><div class="fitin">'+help(k)+'</div></div></div></article>'}

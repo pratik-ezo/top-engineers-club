@@ -80,7 +80,7 @@ $('renew').textContent='Renews on '+nx.toLocaleDateString('en-IN',{day:'numeric'
 $('grpT').textContent='Your Rank '+r+' WhatsApp group';
 /* WhatsApp: the club channel is for everyone (free and paid); each rank's group is for paid members */
 $('chanBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
-if(FREE){document.querySelector('.status').innerHTML='<span class="dot"></span>Free plan';$('renew').textContent='Upgrade for ₹1,000 to unlock member features.';
+if(FREE){document.querySelector('.status').innerHTML='<span class="dot"></span>Free plan';$('renew').textContent='Upgrade to Member ('+myPriceNote('member')+') to unlock member features.';
  $('grpT').textContent='Club WhatsApp channel';$('grpS').textContent='Jobs, tips and seminar news for every engineer. Free for everyone.';
  const gb=$('grpBtn');gb.id='chanMain';gb.innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Open WhatsApp channel';gb.addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
  const row=$('chanRow');row.innerHTML='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg><span><b>Your Rank '+r+' WhatsApp group</b> · for paid members</span><button type="button" class="lnk2" data-member>Unlock</button>'}
@@ -312,7 +312,7 @@ const drawEvents=()=>{drawSide();setTimeout(()=>{drawNext();drawSum()});const up
    return '<li class="item"><span class="dt"><b>'+v.d.getDate()+'</b><span>'+v.d.toLocaleDateString('en-IN',{month:'short'})+'</span></span><div class="tx"><b>'+esc(v.t)+'</b><span>'+esc(v.p)+'</span></div><div class="acts">'+(lk?'<button type="button" class="btn sm" data-evlock><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Unlock</button>':'<button type="button" class="btn sm'+(on?' g':'')+'" data-ev="'+v.id+'" data-t="'+esc(v.t)+'" aria-pressed="'+on+'">'+(on?'Going ✓':'I’m going')+'</button>')+'</div></li>'};
   const fr=list.filter(v=>v.open).slice(0,3),mm=list.filter(v=>!v.open).slice(0,3);
   $('evList').innerHTML='<li class="evh"><h3>Free for everyone</h3></li>'+(fr.map(row).join('')||'<li class="empty">No free events for your rank right now.</li>')
-   +'<li class="evh" role="presentation"><hr class="hubline"></li><li class="evh"><h3>Members &amp; mentors</h3>'+(FREE?'<p>Unlock these with Member for ₹1,000.</p>':'')+'</li>'+(mm.map(row).join('')||'<li class="empty">No member events for your rank right now.</li>')};
+   +'<li class="evh" role="presentation"><hr class="hubline"></li><li class="evh"><h3>Members &amp; mentors</h3>'+(FREE?'<p>Unlock these with Member, '+myPriceNote('member')+'.</p>':'')+'</li>'+(mm.map(row).join('')||'<li class="empty">No member events for your rank right now.</li>')};
 $('evList').addEventListener('click',e=>{if(e.target.closest('[data-evlock]')&&window.tecAskUpgrade){window.tecAskUpgrade('member');return}const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev;let on;
   if(id==='meet'){L.rsvp=!L.rsvp;on=L.rsvp;saveL();drawOffers()}
   else{on=!evGo.includes(id);evGo=on?evGo.concat(id):evGo.filter(x=>x!==id);try{localStorage.setItem(EVGO,JSON.stringify(evGo))}catch(e){};drawEvents()}
@@ -333,7 +333,7 @@ drawOffers();
 {let wf='';const W=()=>wallet(ACCT);
  const code=refCode(ACCT),link=new URL('index.html?ref='+code,location.href).href;
  $('rCode').textContent=code;$('rLink').textContent=link;
- $('rWa').href='https://wa.me/?text='+encodeURIComponent('Join me in Top Engineers Club: verified engineers helping each other grow. In the AI era, your network is your net worth. Use my code '+code+' to get '+rupee(CLUB.REF_DISCOUNT)+' off your first year: '+link);
+ $('rWa').href='https://wa.me/?text='+encodeURIComponent('Join me in Top Engineers Club: engineers helping each other grow. In the AI era, your network is your net worth. Use my code '+code+' to get '+rupee(CLUB.REF_DISCOUNT)+' off your first year: '+link);
  const cp=async(t,b)=>{let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}const o=b.textContent;b.textContent=ok?'Copied ✓':'Select it';setTimeout(()=>b.textContent=o,1500)};
  $('rCopy').addEventListener('click',e=>cp(code,e.currentTarget));$('rCopyL').addEventListener('click',e=>cp(link,e.currentTarget));
  const drawW=()=>{const w=W(),bal=walletBalance(w),yr=String(new Date().getFullYear());
@@ -416,9 +416,9 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
    return '<a class="oc" href="'+c[6]+'">'+inner+'</a>'};
  hub.innerHTML='<h2 class="hubh2">'+(FREE?'Free for you':'Free for everyone')+'</h2><div class="hubgrid">'+FREE_C.map(card).join('')+'</div>'
   +'<hr class="hubline">'
-  +'<div class="hubmh"><h2 class="hubh2">'+(FREE?'Members only':'Your member benefits')+'</h2>'+(FREE?'<p>Unlock all of these with Member for ₹1,000.</p>':'')+'</div><div class="hubgrid">'+MEM_C.map(card).join('')+'</div>'
+  +'<div class="hubmh"><h2 class="hubh2">'+(FREE?'Members only':'Your member benefits')+'</h2>'+(FREE?'<p>Unlock all of these with Member, '+myPriceNote('member')+'.</p>':'')+'</div><div class="hubgrid">'+MEM_C.map(card).join('')+'</div>'
   +'<hr class="hubline">'
-  +'<div class="hubmh"><h2 class="hubh2">'+(MENTOR?'Your mentor benefits':'Mentors only')+'</h2>'+(MENTOR?'':'<p>For Rank 1 to 3. Unlock with the Mentor plan, ₹3,999 a year.</p>')+'</div><div class="hubgrid">'+MEN_C.map(card).join('')+'</div>';
+  +'<div class="hubmh"><h2 class="hubh2">'+(MENTOR?'Your mentor benefits':'Mentors only')+'</h2>'+(MENTOR?'':'<p>For Rank 1 to 3. Unlock with the Mentor plan, '+myPriceNote('mentor')+'.</p>')+'</div><div class="hubgrid">'+MEN_C.map(card).join('')+'</div>';
  hub.addEventListener('click',e=>{const b=e.target.closest('[data-mentor]');if(b&&window.tecAskUpgrade)window.tecAskUpgrade('mentor')});
  hub.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)toast('This sample doesn’t open WhatsApp yet.')});
 }}

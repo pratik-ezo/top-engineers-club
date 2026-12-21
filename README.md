@@ -103,7 +103,9 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
   Not logged in → login page. Free member → Explorer page. Paid but setup not done → setup.
 - Setup (onboarding): logged in.
 - Sample members (`?rank=1..4`) and the admin panel: club team only, after the team passcode
-  (Team login on the login page). "End team access on this device" turns it off.
+  Open `login.html?team=1` to enter it (the Team login link is hidden from visitors and shows only
+  on a device that already has team access). The passcode is not printed on the page; ask the club team.
+  "End team access on this device" turns it off.
 - Real site: the server must do these checks; the browser checks here are for the demo only.
 
 

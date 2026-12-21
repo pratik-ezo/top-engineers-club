@@ -79,6 +79,9 @@ const liSave=o=>{try{localStorage.setItem('tec-li',JSON.stringify(o))}catch(e){}
 const liOk=v=>/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i.test(String(v||'').trim());
 /* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
 /* Rules, all in one place: change the numbers here */
+/* ===== The club's WhatsApp number: change it HERE only =====
+   Country code + number, digits only. Every WhatsApp link and every number shown on the site uses it. */
+const SUPPORT_WA='917666555854';
 const CLUB={FEE:1999,MENTOR:3999,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
 /* Plans: Free is Rs 0. Member and Mentor are yearly. The rank discount is bigger for juniors (up to Rs 1,000). */
 const PLANS={member:{name:'Member',base:CLUB.FEE},mentor:{name:'Mentor',base:CLUB.MENTOR}};
@@ -86,6 +89,9 @@ const RANK_DISC={4:1000,3:750,2:500,1:250};
 const mentorOk=r=>r>=1&&r<=3;
 /* price = plan price - rank discount - friend's code discount. rank 0 means not picked yet: no rank discount */
 const planPrice=(plan,rank,ref)=>{const base=PLANS[plan].base,rk=RANK_DISC[rank]||0,rf=ref?CLUB.REF_DISCOUNT:0;return{base,rank:rk,ref:rf,total:base-rk-rf}};
+/* what this visitor pays a year: the plan price minus their rank discount (full price until a rank is known).
+   Every price on the member pages uses this, so it always matches plans.html */
+const myPriceNote=plan=>{const r=myRank(),p=planPrice(plan,r,0);if(plan==='mentor'&&r&&!mentorOk(r))return rupee(p.base)+' a year';return p.rank?rupee(p.total)+' a year with your Rank '+r+' discount':rupee(p.base)+' a year, less with your rank discount'};
 /* the plan a visitor picked on the plans page (kept before and after login) */
 const pickGet=()=>{try{const o=JSON.parse(localStorage.getItem('tec-plan-pick'));return o&&PLANS[o.plan]?o:null}catch(e){return null}};
 const pickSet=o=>{try{localStorage.setItem('tec-plan-pick',JSON.stringify(o))}catch(e){}};
@@ -118,10 +124,12 @@ const hashPw=async(pw,salt)=>{const b=await crypto.subtle.digest('SHA-256',new T
 
 /* ---------- WhatsApp help button ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
+/* every WhatsApp link and shown number on the page uses SUPPORT_WA */
+document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{const h=a.getAttribute('href');if(/wa\.me\/\d+/.test(h))a.setAttribute('href',h.replace(/wa\.me\/\d+/,'wa.me/'+SUPPORT_WA))});
+document.querySelectorAll('[data-wa-num]').forEach(e=>{const n=SUPPORT_WA.replace(/^91/,'');e.textContent='+91 '+n.slice(0,5)+' '+n.slice(5)});
 document.querySelectorAll('[data-rupee]').forEach(e=>{e.textContent=rupee(e.dataset.rupee==='FIRST_YEAR'?CLUB.FEE-CLUB.REF_DISCOUNT:e.dataset.rupee==='LOWEST'?CLUB.FEE-RANK_DISC[4]:CLUB[e.dataset.rupee])});
 document.body.insertAdjacentHTML('beforeend','<div class="wa" id="wa"><p class="tip" id="waTip" role="status"><span>Need any help?</span><button type="button" id="waClose" aria-label="Hide message">×</button></p><a id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat with Top Engineers Club support on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.8 4.8-10.5 10.7-10.5s10.6 4.7 10.6 10.5S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>');
-{/* support WhatsApp number (country code + number, digits only) */
-const SUPPORT_WA='917666555854';
+{/* support WhatsApp number: set once at the top of this file (SUPPORT_WA) */
 const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
 g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
 const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
@@ -147,9 +155,8 @@ const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('r
   if(page==='profile')return;
   if(!q.get('me'))go(page+'.html?me=1'+(page==='onboarding'?(location.hash||'#home'):''))};
 /* ---------- member-only buttons ----------
-   A free member who clicks one of these sees the "Upgrade for ₹1,000" popup (shown by onboarding.html).
+   A free member who clicks one of these sees the "Upgrade to Member" popup (shown by onboarding.html).
    Change this list to decide what is for members. Add data-member to any button to lock it too. */
-const UPGRADE_PRICE=1000;
 const MEMBER_ONLY='[data-member],#grpBtn,#bookBtn,#offerBtn,#wOut,#rsvp,#wSpend,#coursesShort,#mSend,#mLog,#shareLink';
 const isFree=()=>{const q=new URLSearchParams(location.search),r=+q.get('rank');return !(!q.get('me')&&r>=1&&r<=4)&&!hasPaid('me')};
 try{if(/\/(onboarding|jobs|courses)\.html$/.test(location.pathname)&&isFree()){

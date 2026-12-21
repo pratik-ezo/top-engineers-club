@@ -26,8 +26,19 @@ const HOST={rMem:'rowsA',rSto:'rowsA',rSem:'rowsB',rJob:'rowsB',rEar:'rowsC'};
 rows.forEach(r=>{const host=$(HOST[r[0]]);if(host)host.insertAdjacentHTML('beforeend','<div class="mrow '+r[5]+'"><div class="mr-h"><span class="mr-pill"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+r[1]+'"/></svg>'+r[2]+'</span><span class="mr-t">'+r[3]+'</span><button type="button" class="mr-all" data-lock="Members can see everything in this list.">See all <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button></div>'
  +'<div class="mr-v" id="'+r[0]+'" tabindex="-1"><div class="mr-tr">'+r[4].join('')+'</div></div></div>')});
 /* repeat the moving row (Club members) once so it loops without a gap; the other rows stand still and need no copy; the copy is hidden from screen readers and the tab key */
-document.querySelectorAll('.t-mem .mr-tr').forEach(t=>{const c=t.cloneNode(true);c.querySelectorAll('button').forEach(b=>{b.tabIndex=-1});c.setAttribute('aria-hidden','true');c.classList.add('dup');t.parentNode.appendChild(c);
+document.querySelectorAll('.t-mem .mr-tr').forEach(t=>{const c=t.cloneNode(true);c.querySelectorAll('button').forEach(b=>{b.tabIndex=-1});c.setAttribute('aria-hidden','true');c.classList.add('dup');
+ /* the copy gets its own ids (face clip paths), so no id appears twice on the page */
+ let h=c.innerHTML;c.querySelectorAll('[id]').forEach(x=>{const id=x.id;h=h.split('id="'+id+'"').join('id="'+id+'c"').split('url(#'+id+')').join('url(#'+id+'c)').split('url(&quot;#'+id+'&quot;)').join('url(#'+id+'c)')});c.innerHTML=h;t.parentNode.appendChild(c);
  t.parentNode.style.setProperty('--n',t.children.length)});
+
+/* rows that stand still: line them up with the page margin, and give mouse users ‹ › buttons to move through them */
+document.querySelectorAll('.t-sto,.t-sem,.t-job,.t-ear').forEach(row=>{const v=row.querySelector('.mr-v'),h=row.querySelector('.mr-h');if(!v||!h)return;
+ const ic='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>';
+ h.insertAdjacentHTML('beforeend','<span class="mr-arw"><button type="button" class="prev" aria-label="Scroll back">'+ic+'</button><button type="button" class="next" aria-label="Scroll forward">'+ic+'</button></span>');
+ const [pb,nb]=h.querySelectorAll('.mr-arw button');
+ const upd=()=>{pb.disabled=v.scrollLeft<4;nb.disabled=v.scrollLeft+v.clientWidth>=v.scrollWidth-4};
+ const go=d=>v.scrollBy({left:d*Math.max(260,v.clientWidth*.8),behavior:'smooth'});
+ pb.addEventListener('click',()=>go(-1));nb.addEventListener('click',()=>go(1));v.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
 
 /* members-only popup */
 const dlg=$('lockDlg');

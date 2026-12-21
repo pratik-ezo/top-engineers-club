@@ -36,12 +36,17 @@ const ADV=[
 const ALL=[...FREE,...ADV.map(a=>({...a,ic:FREE.find(f=>f.id===a.of).ic,adv:true}))];
 const byId=id=>ALL.find(c=>c.id===id);
 
+/* free members: courses are a member benefit, so every course button opens the "Upgrade to Member" popup (data-member) */
+const LOCKED=isMe&&isFree();
+const lockI='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>';
+if(LOCKED){$('cIntro').textContent='Members get these 5 courses free, each worth ₹500, with a certificate when you finish.';$('fH').textContent='Free for members';$('fP').textContent='Upgrade to Member to watch them and earn your certificates.';const pg=document.querySelector('.prog');if(pg)pg.hidden=true}
 const card=c=>{const owned=!c.adv||L.bought.includes(c.id),done=L.completed.includes(c.id),claimed=L.claimed.includes(c.id);
-  const status=!owned?'<span class="chip new">Advanced · paid</span>':done?(claimed?'<span class="chip done">✓ Certificate claimed</span>':'<span class="chip claim">✓ Done · claim certificate</span>'):c.adv?'<span class="chip own">Bought</span>':'<span class="chip new">Not started</span>';
+  const status=LOCKED?'<span class="chip new">Members only</span>':!owned?'<span class="chip new">Advanced · paid</span>':done?(claimed?'<span class="chip done">✓ Certificate claimed</span>':'<span class="chip claim">✓ Done · claim certificate</span>'):c.adv?'<span class="chip own">Bought</span>':'<span class="chip new">Not started</span>';
   let acts;
-  if(!owned)acts='<button type="button" class="btn b" data-buy="'+c.id+'">Buy course · ₹500</button>';
+  if(LOCKED)acts='<button type="button" class="btn b" data-member>'+lockI+' '+(c.adv?'Members can buy · ₹500':'Unlock with Member')+'</button>';
+  else if(!owned)acts='<button type="button" class="btn b" data-buy="'+c.id+'">Buy course · ₹500</button>';
   else acts='<button type="button" class="btn '+(done?'':'b')+'" data-watch="'+c.id+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg> '+(done?'Watch again':'Watch')+'</button>'+(done?'<button type="button" class="btn '+(claimed?'':'b')+'" data-cert="'+c.id+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cert"/></svg> '+(claimed?'View certificate':'Claim certificate')+'</button>':'');
-  return '<article class="box course"><div class="thumb'+(c.adv?' adv':'')+'"><span class="lvl">'+(c.adv?'Advanced':'Beginner')+'</span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c.ic+'"/></svg><span class="dur">'+c.min+' min</span>'+(owned?'':'<span class="lock" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg></span>')+'</div>'
+  return '<article class="box course"><div class="thumb'+(c.adv?' adv':'')+'"><span class="lvl">'+(c.adv?'Advanced':'Beginner')+'</span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c.ic+'"/></svg><span class="dur">'+c.min+' min</span>'+(owned&&!LOCKED?'':'<span class="lock" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg></span>')+'</div>'
    +'<div class="cb">'+status+'<h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p>'+(c.adv?'<p style="font-size:14px">Next level of: <b>'+esc(byId(c.of).t)+'</b></p>':'')+'<div class="acts">'+acts+'</div></div></article>'};
 const draw=()=>{$('free').innerHTML=FREE.map(card).join('');$('adv').innerHTML=ALL.filter(c=>c.adv).map(card).join('');
   const n=FREE.filter(c=>L.completed.includes(c.id)).length;$('pCount').textContent=n+' of 5';requestAnimationFrame(()=>{$('pFill').style.width=n*20+'%'})};

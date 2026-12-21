@@ -512,7 +512,7 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 @media(max-width:900px){#sticks{display:none}.stairs{margin-top:0}}
 @media(max-width:900px){.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.stairs{grid-template-columns:minmax(0,1fr)}}
-.step{padding:24px;display:flex;flex-direction:column;gap:10px;border-color:#fff;box-shadow:6px 6px 0 #fff}
+.step{padding:24px;display:flex;flex-direction:column;gap:10px;border-color:var(--edge);box-shadow:var(--sh)}
 .step .n{font:700 54px/1 'Space Grotesk',sans-serif}
 .step ul{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:4px}
 .s4{background:var(--mint);min-height:340px}.s3{background:var(--lilac);min-height:390px}.s2{background:var(--sun);min-height:440px}.s1{background:var(--coral);min-height:490px}
@@ -520,7 +520,7 @@ header .btn{min-height:46px;padding:0 20px;margin-left:auto}
 .step .who{font-weight:700}
 .step .top{display:flex;align-items:center;gap:12px}.step .top .n{flex:none}.step .top .who{line-height:1.25}
 .step .lab{font:700 13px var(--f);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
-.step .earnl{border-top:1px dashed rgba(22,24,31,.45);padding-top:10px;margin-top:8px}
+.step .earnl{border-top:1px dashed rgba(255,255,255,.18);padding-top:10px;margin-top:8px}
 .hl{background: var(--grad);color:#fff;padding:0 .12em;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
 /* tapping finger hint on the first question */
 .opts.hint button{position:relative;animation:tapb 4s infinite}
@@ -748,3 +748,27 @@ footer{background:#02020A!important;border-top:1px solid var(--edge)}
  .stairs .s3{--rise:var(--st)}.stairs .s2{--rise:calc(2*var(--st))}.stairs .s1{--rise:calc(3*var(--st))}
  .stairs .s3::after,.stairs .s2::after,.stairs .s1::after{content:"";position:absolute;left:12px;right:12px;top:calc(100% + 1px);height:var(--rise);border:1px dashed rgba(255,255,255,.18);border-top:0;border-radius:0 0 18px 18px;background:rgba(255,255,255,.03);pointer-events:none}
 }
+
+/* ===== review fixes, section A (Dec 2026) ===== */
+/* A6: rows that stand still start at the page margin, like their headings; ‹ › buttons for mouse users */
+.t-sto .mr-v,.t-sem .mr-v,.t-job .mr-v,.t-ear .mr-v{padding:0 max(20px,calc((100vw - 1180px)/2));scroll-padding-inline:max(20px,calc((100vw - 1180px)/2))}
+.mr-arw{display:none;gap:8px;margin-left:4px}
+@media(hover:hover) and (pointer:fine){.mr-arw{display:inline-flex}}
+.mr-arw button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--ink)}
+.mr-arw button:hover:not(:disabled){background:rgba(124,58,237,.25);border-color:rgba(167,139,250,.6)}
+.mr-arw button:disabled{opacity:.35;cursor:default}
+.mr-arw .i{width:16px;height:16px}.mr-arw .prev .i{transform:rotate(180deg)}
+/* A8: readable text on bright rank colours, and a visible FAQ + / – */
+.wtabs button[aria-selected=true],.wtabs button[aria-selected=true] b,.wtabs button[aria-selected=true] span{color:#16181F!important}
+.rkp:not(.ref){color:#16181F!important}
+.rdt,.rdt b,.rdt span{color:#16181F!important}
+.fx{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.22)!important}
+.fx::before,.fx::after{background:#E2E8F0!important}
+.fx::after{transform:translate(-50%,-50%) rotate(90deg)!important}
+.fq[open] .fx{background:var(--grad)!important;border-color:transparent!important}
+.fq[open] .fx::before{background:#fff!important}
+.fq[open] .fx::after{transform:translate(-50%,-50%) rotate(0)!important;opacity:0}
+/* A9: no text under 13px */
+.tg{font-size:13px!important}
+.pv small,.pv .live{font-size:13px!important}
+.rdt span{font-size:13px!important}

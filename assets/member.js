@@ -77,8 +77,8 @@ const build=()=>{
  document.getElementById('msUpX').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  /* kind: 'member' (default) or 'mentor' */
- const UP={member:['Member feature','Upgrade for <b>₹1,000</b> to unlock this and every member feature:',['Your rank’s WhatsApp group','4 meetups a year and 2 free 1-to-1 sessions','5 courses with certificates'],'See paid plans','plans.html'],
-  mentor:['Mentor feature','Upgrade to <b>Mentor</b> (₹3,999 a year) to unlock this and every mentor feature:',['Teach paid classes and paid 1-to-1s','Mentor badge and a place on the mentor list','Speaker slots at seminars','Priority introductions'],'See the Mentor plan','plans.html']};
+ const UP={member:['Member feature','Upgrade to <b>Member</b> ('+myPriceNote('member')+') to unlock this and every member feature:',['Your rank’s WhatsApp group','4 meetups a year and 2 free 1-to-1 sessions','5 courses with certificates'],'See paid plans','plans.html'],
+  mentor:['Mentor feature','Upgrade to <b>Mentor</b> ('+myPriceNote('mentor')+') to unlock this and every mentor feature:',['Teach paid classes and paid 1-to-1s','Mentor badge and a place on the mentor list','Speaker slots at seminars','Priority introductions'],'See the Mentor plan','plans.html']};
  window.tecAskUpgrade=kind=>{const u=UP[kind==='mentor'?'mentor':'member'];document.getElementById('msUpT').textContent=u[0];document.getElementById('msUpP').innerHTML=u[1];
   document.getElementById('msUpL').innerHTML=u[2].map(x=>'<li>'+x+'</li>').join('');const g=document.getElementById('msUpGo');g.textContent=u[3];g.href=u[4];
   try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};

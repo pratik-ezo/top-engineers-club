@@ -60,3 +60,10 @@ p.draft,.draft{background:rgba(255,194,51,.10)!important;color:#FDE68A!important
 /* coloured text made readable on dark */
 .jc .jt .ref{color:#34D399!important}
 .req,.err{color:#F87171!important}
+/* readable text on bright rank colours (dashboard tags, rank badges) and violet links */
+.ot.free,.ot.mem,.ot.men,.ot.free .i,.ot.mem .i,.ot.men .i{color:#16181F!important}
+.hubsub b{color:#16181F!important}
+.rkp:not(.ref){color:#16181F!important}
+.pg a{color:#A78BFA!important}
+/* no text under 13px: small tags, badges and chips */
+.tag,.rb,.ago .new,.chip{font-size:13px!important}

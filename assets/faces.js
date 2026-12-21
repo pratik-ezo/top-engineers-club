@@ -48,5 +48,7 @@ function face(x,y,r,rank,i,opt){opt=opt||{};i=i||0;const id='f'+(FID++);
  return `<g${filt}><circle cx="${x}" cy="${y}" r="${r}" fill="${grey?'#E7E7E7':bg}" stroke="${INK}" stroke-width="${sw}"/>
  <clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r-sw/2}"/></clipPath>
  <g clip-path="url(#${id})"><g transform="translate(${x},${y+r*.1}) scale(${k})">${back}${body}${neck}${headShape}${top}${eyes}${smile}${acc}</g></g></g>`}
-const GREY_DEF='<filter id="gs"><feColorMatrix type="saturate" values="0.05"/></filter>';
+/* the grey filter is defined once for the whole page; drawings use it with filter="url(#gs)" */
+try{const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="gs"><feColorMatrix type="saturate" values="0.05"/></filter></svg>';document.body.prepend(d.firstChild)}catch(e){}
+const GREY_DEF='';
 window.TECF={face:face,GREY_DEF:GREY_DEF,RC:RC};})();
