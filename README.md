@@ -121,7 +121,8 @@ The site can be installed on a phone like an app. No Play Store or APK is needed
 
 - `manifest.webmanifest`: app name, colours, icons and start page
 - `sw.js`: service worker. Pages load from the network first and fall back to the saved copy when offline (`offline.html` shows if a page was never saved). Files in `assets/` load from the saved copy first. Change `VERSION` in `sw.js` after a release so phones drop old files.
-- `assets/pwa.js`: registers the service worker and shows the small "Install" button (Android/Chrome) or the "Share, Add to Home Screen" hint (iPhone Safari). Hidden for 7 days after a member taps ×.
+- `assets/pwa.js`: registers the service worker and shows the small "Install" button (Android/Chrome) the "Share, Add to Home Screen" hint (iPhone Safari) or the "File, Add to Dock" hint (Safari on Mac). On desktop Chrome and Edge the same Install button adds the site as a window with its own icon. Hidden for 7 days after a member taps ×.
+- `assets/screenshots/`: desktop and phone previews shown in the install dialog (Chrome and Edge on desktop, Android)
 - `assets/icons/`: app icons (192, 512, maskable 512, Apple touch icon), drawn from the logo bars
 - Every page has the manifest, theme colour and `pwa.js` lines in its `<head>`. All paths are relative, so it works at a domain root (Hostinger) and in a subfolder (GitHub Pages).
 - Needs HTTPS. GitHub Pages and Hostinger's free SSL both provide it.

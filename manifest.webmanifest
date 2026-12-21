@@ -5,18 +5,65 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#16181F",
   "theme_color": "#16181F",
   "lang": "en-IN",
   "icons": [
-    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "Member log in", "url": "login.html"},
-    {"name": "Jobs", "url": "jobs.html"},
-    {"name": "Courses", "url": "courses.html"}
+    {
+      "name": "Member log in",
+      "url": "login.html"
+    },
+    {
+      "name": "Jobs",
+      "url": "jobs.html"
+    },
+    {
+      "name": "Courses",
+      "url": "courses.html"
+    }
+  ],
+  "display_override": [
+    "standalone"
+  ],
+  "id": "./index.html",
+  "categories": [
+    "education",
+    "social"
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/desktop-1280x720.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Top Engineers Club on desktop"
+    },
+    {
+      "src": "assets/screenshots/mobile-390x844.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Top Engineers Club on mobile"
+    }
   ]
 }
