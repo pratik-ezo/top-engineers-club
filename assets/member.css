@@ -4,6 +4,20 @@ body.mshell{padding-left:248px}
 body.mshell>header,body.mshell header.top,body.mshell>.top,body.mshell .back,body.mshell>footer{display:none!important}
 .msb{position:fixed;left:0;top:0;bottom:0;width:248px;box-sizing:border-box;z-index:40;background:var(--card);border-right:1px solid var(--edge);display:flex;flex-direction:column;padding:16px 14px;gap:8px;overflow-y:auto;color: var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ms-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color: var(--ink);font:700 18px/1.2 'Space Grotesk',sans-serif;padding:4px 6px 12px}
+.ms-logo{border:0;background:none;cursor:pointer;width:100%;text-align:left;border-radius:12px}
+.ms-logo:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+.ms-hb{margin-left:auto;display:grid;place-items:center;color:var(--mute)}.ms-hb .i{width:20px;height:20px}
+.ms-logo:hover .ms-hb{color:var(--ink)}
+@media(min-width:861px){
+ body.mshell{transition:padding-left .2s}.msb{transition:width .2s,padding .2s}
+ body.mshell.ms-mini{padding-left:76px}
+ body.ms-mini .msb{width:76px;padding:16px 10px;overflow-x:hidden}
+ body.ms-mini .ms-logo{justify-content:center;padding:4px 0 12px}
+ body.ms-mini .ms-ln,body.ms-mini .ms-hb,body.ms-mini .ms-id{display:none}
+ body.ms-mini .ms-nv a,body.ms-mini .ms-nv button{justify-content:center;padding:0}
+ body.ms-mini .ms-lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){body.mshell,.msb{transition:none}}
 .ms-logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#0A0A1F;flex:none}
 .ms-who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 12px 12px;border:1px solid var(--edge);border-radius:18px;background:#F3F7FF;margin-bottom:6px;color: var(--ink);text-decoration:none;box-shadow: var(--sh);transition:transform .12s,box-shadow .12s}
 .ms-who:hover{transform:translate(-1px,-1px);box-shadow: var(--sh)}
@@ -19,6 +33,11 @@ body.mshell>header,body.mshell header.top,body.mshell>.top,body.mshell .back,bod
 .ms-cta{align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:6px;padding:0 18px;border:1px solid var(--edge);border-radius:999px;background: var(--grad);color:#fff;font:700 14px system-ui,sans-serif;box-shadow: var(--sh);white-space:nowrap}
 .ms-who:hover .ms-cta{background:#1D47B3}
 .ms-id{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;border:1px dashed #CFC8B8;border-radius:14px;font:600 13px system-ui,sans-serif;color: var(--mute);margin-bottom:6px}
+.ms-id{flex-wrap:wrap;row-gap:8px}
+.ms-rp{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap}
+.ms-rp span{font:700 12.5px system-ui,sans-serif;border-radius:999px;padding:3px 10px;border:1px solid var(--edge);white-space:nowrap}
+.ms-rk{color:#16181F!important}
+.ms-pl{background:var(--tint2);color:var(--ink)}
 .ms-id b{display:block;font:700 15px 'Space Grotesk',sans-serif;color: var(--ink);letter-spacing:.04em}
 .ms-cp{min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:999px;background:var(--card);color: var(--ink);font:700 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow: var(--sh)}
 .ms-cp:hover{background:var(--tint2)}.ms-cp:focus-visible{outline:1px solid #2457D6;outline-offset:2px}

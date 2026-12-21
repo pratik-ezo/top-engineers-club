@@ -52,9 +52,13 @@ const card=c=>{const owned=L.unlocked.includes(c.id)||L.bought.includes(c.id),do
   else acts='<button type="button" class="btn '+(done?'':'b')+'" data-watch="'+c.id+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg> '+(done?'Watch again':'Watch')+'</button>'+(done?'<button type="button" class="btn '+(claimed?'':'b')+'" data-cert="'+c.id+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cert"/></svg> '+(claimed?'View certificate':'Claim certificate')+'</button>':'');
   return '<article class="box course"><div class="thumb'+(c.adv?' adv':'')+'"><span class="lvl">'+(c.adv?'Advanced':'Beginner')+'</span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c.ic+'"/></svg><span class="dur">'+c.min+' min</span>'+(owned&&!LOCKED?'':'<span class="lock" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg></span>')+'</div>'
    +'<div class="cb">'+status+'<h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p>'+(c.adv?'<p style="font-size:14px">Next level of: <b>'+esc(byId(c.of).t)+'</b></p>':'')+'<div class="acts">'+acts+'</div></div></article>'};
-const draw=()=>{$('free').innerHTML=FREE.map(card).join('');$('adv').innerHTML=ALL.filter(c=>c.adv).map(card).join('');
+/* top trending courses (example order), shown first in one row */
+const TREND=['ai','sql','powerbi-adv','pm-adv'];
+let F='all';
+const draw=()=>{$('trend').innerHTML=TREND.map(byId).map(card).join('');$('all').innerHTML=ALL.filter(c=>F==='all'||(F==='adv')===!!c.adv).map(card).join('');
   const n=Math.min(FREE_N,L.unlocked.length);$('pCount').textContent=n+' of '+FREE_N;requestAnimationFrame(()=>{$('pFill').style.width=n*20+'%'})};
 draw();
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()}));
 
 const show=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 let cur=null;

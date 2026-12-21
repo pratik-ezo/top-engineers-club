@@ -39,8 +39,15 @@ h1{font:700 clamp(32px,5vw,44px)/1.1 'Space Grotesk',sans-serif;margin:8px 0 6px
 .sw[aria-checked=true]{background:var(--grad);border-color:transparent}
 .sw[aria-checked=true]::after{transform:translateX(24px)}
 .sw:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+.set .btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:700 15px var(--f);cursor:pointer;white-space:nowrap}
 .note{font-size:13.5px;color:var(--mute);margin:6px 2px 0}
 .tag{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--f);border:1px solid var(--edge);border-radius:999px;padding:3px 12px}.tag .i{width:15px;height:15px}
+/* profile card (built by member.js into #setWho) */
+.pwho .ms-who{display:grid!important;grid-template-columns:104px 1fr;column-gap:20px;row-gap:2px;align-items:center;text-align:left;padding:18px 22px;margin:0 0 16px;border-radius:22px}
+.pwho .ms-ph{grid-row:1/span 3;margin:0}
+.pwho .ms-pc{margin-top:6px;max-width:420px}
+.pwho .ms-cta{align-self:flex-start}
+@media(max-width:520px){.pwho .ms-who{grid-template-columns:80px 1fr;column-gap:14px;padding:14px 16px}.pwho .ms-ph{width:80px;height:80px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;border-radius:14px;padding:12px 18px;font-weight:600;z-index:80;transition:transform .25s,visibility .25s}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 @media (prefers-reduced-motion:reduce){.sw,.sw::after,.toast{transition:none}}
@@ -65,6 +72,7 @@ h1{font:700 clamp(32px,5vw,44px)/1.1 'Space Grotesk',sans-serif;margin:8px 0 6px
 <span class="tag"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#tool"/></svg> Settings</span>
 <h1>Settings</h1>
 <p class="lead">Choose how the club looks and how we reach you. Changes save right away.</p>
+<section class="pwho" id="setWho" aria-label="Your profile"></section>
 
 <section class="box" aria-labelledby="hLook">
 <h2 id="hLook">Appearance</h2>
@@ -81,6 +89,15 @@ h1{font:700 clamp(32px,5vw,44px)/1.1 'Space Grotesk',sans-serif;margin:8px 0 6px
 <div class="set"><span class="ic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#chat"/></svg></span>
 <div class="tx"><b id="lWa">WhatsApp messages</b><p id="pWa">Job alerts, seminar reminders and club news on WhatsApp.</p><span class="st" id="sWa" role="status"></span></div>
 <button type="button" class="sw" id="swWa" role="switch" aria-checked="true" aria-labelledby="lWa" aria-describedby="pWa"></button></div>
+</section>
+<section class="box" aria-labelledby="hAcc">
+<h2 id="hAcc">Account</h2>
+<div class="set"><span class="ic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#home"/></svg></span>
+<div class="tx"><b>Club website</b><p>Open the public home page with plans, seminars and partners.</p></div>
+<a class="btn" href="index.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg> Website</a></div>
+<div class="set"><span class="ic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#logout"/></svg></span>
+<div class="tx"><b>Log out</b><p>Log out of the club on this device. Do this on a shared computer.</p></div>
+<button type="button" class="btn" id="msOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Log out</button></div>
 </section>
 <p class="note">Messages about your account and payments always reach you, whatever you choose here.</p>
 </div></main>

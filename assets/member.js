@@ -8,27 +8,30 @@ const qs=sample?'?rank='+rk:'?me=1';
 const page=(location.pathname.split('/').pop()||'onboarding.html').replace('.html','');
 const D='onboarding.html'+qs;
 const ITEMS=[
- ['home','Home','home',D+'#home'],['learn','Learn','book',D+'#learn'],['events','Events','calendar',D+'#events'],
- ['jobs','Jobs','briefcase','jobs.html'+qs],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],['settings','Settings','tool','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
+ ['home','Home','home',D+'#home'],['jobs','Jobs','briefcase','jobs.html'+qs],['courses','Courses','cap','courses.html'+qs],['learn','Learn','book',D+'#learn'],['events','Seminars','calendar',D+'#events'],
+ ['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],['settings','Settings','tool','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
 
 const build=()=>{
  document.body.classList.add('mshell');
+ /* profile card: shown on the Settings page (#setWho), not in the menu */
+ const WHO='<a class="ms-who" id="msWho" href="profile.html'+qs+'" aria-label="Edit my profile"><span class="ms-ph" id="msPh"></span><b id="msWn">Engineer</b><span class="ms-wt" id="msWt"></span>'
+  +'<span class="ms-pc"><span class="ms-pcl"><span>Profile</span><span id="msPct">0%</span></span><span class="ms-bar"><i id="msBar"></i></span><span class="ms-cta" id="msCta">Edit profile</span></span></a>';
  const sb=document.createElement('aside');sb.className='msb';sb.setAttribute('aria-label','My club menu');
- sb.innerHTML='<a class="ms-logo" href="index.html"><i>'+LOGO+'</i>Top Engineers Club</a>'
+ sb.innerHTML='<button type="button" class="ms-logo" id="msLogo" aria-controls="msNv" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu"><i>'+LOGO+'</i><span class="ms-ln">Top Engineers Club</span><span class="ms-hb">'+icon('menu')+'</span></button>'
   +'<div class="ms-top"><b id="msCur">Home</b><button type="button" class="ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+icon('menu')+'Menu</button></div>'
-  +'<a class="ms-who" id="msWho" href="profile.html'+qs+'" aria-label="Edit my profile"><span class="ms-ph" id="msPh"></span><b id="msWn">Engineer</b><span class="ms-wt" id="msWt"></span>'
-  +'<span class="ms-pc"><span class="ms-pcl"><span>Profile</span><span id="msPct">0%</span></span><span class="ms-bar"><i id="msBar"></i></span><span class="ms-cta" id="msCta">Edit profile</span></span></a>'
-  +'<div class="ms-id" id="msIdRow"><span>Your ID <b id="msId"></b></span><button type="button" class="ms-cp" id="msCp" aria-label="Copy your member ID">Copy ID</button></div>'
-  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs','settings'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
+  +'<div class="ms-id" id="msIdRow"><span id="msIdT">Your ID <b id="msId"></b></span><button type="button" class="ms-cp" id="msCp" aria-label="Copy your member ID">Copy ID</button><span class="ms-rp" id="msRp"></span></div>'
+  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs','courses','settings'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+' title="'+i[1]+'">'+icon(i[2])+'<span class="ms-lb">'+i[1]+'</span></a>').join('')+'</div>'
   +'<div class="ms-sp"></div>'
-  +'<div class="ms-nv" role="navigation" aria-label="More"><a href="index.html">'+icon('arrow')+'Website</a><button type="button" class="out" id="msOut">'+icon('logout')+'Log out</button></div>';
+  ;
+  /* the Website link lives on the Settings page (Account section) */
  document.body.insertBefore(sb,document.body.firstChild);
+ {const wh=document.getElementById('setWho');if(wh)wh.innerHTML=WHO}
  /* who is logged in */
- document.getElementById('msWt').textContent=sample?'Sample rank '+rk:free?'Free plan':'Member';
+ const wt=document.getElementById('msWt');if(wt)wt.textContent=sample?'Sample rank '+rk:free?'Free plan':'Member';
  const drawWho=()=>{const acct=sample?String(rk):'me';let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}const ex=sample?null:exGet();
-  const n=(pf&&pf.name)||(ex&&ex.name)||'';if(n)document.getElementById('msWn').textContent=n.split(' ')[0];
+  const n=(pf&&pf.name)||(ex&&ex.name)||'';const wn=document.getElementById('msWn');if(n&&wn)wn.textContent=n.split(' ')[0];
   const ini=n?n.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase():'E';
   const R=sample?rk:myRank();
   let mentor=false;try{mentor=(JSON.parse(localStorage.getItem('tec-mentor-'+acct))||{}).status==='approved'}catch(e){}
@@ -36,15 +39,24 @@ const build=()=>{
   /* profile completion: 4 sections, 25% each (site.js profileSections) */
   const pct=profilePct(acct),href='profile.html'+qs;
   const RCOL=RANK_COL,pic=pf&&pf.photo,L=2*Math.PI*64;
-  document.getElementById('msPh').innerHTML='<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="msPc"><circle cx="70" cy="70" r="56"/></clipPath><path id="msRib" d="M 22 70 A 48 48 0 0 0 118 70"/></defs>'
+  const PH='<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="msPc"><circle cx="70" cy="70" r="56"/></clipPath><path id="msRib" d="M 22 70 A 48 48 0 0 0 118 70"/></defs>'
    +'<circle cx="70" cy="70" r="64" fill="#fff" stroke="#E3DCCD" stroke-width="8"/>'
    +'<circle class="ms-arc" cx="70" cy="70" r="64" fill="none" stroke="#2457D6" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+L+'" transform="rotate(-90 70 70)"/>'
    +'<circle cx="70" cy="70" r="57.5" fill="#fff" stroke="#16181F" stroke-width="2.5"/>'
    +(pic?'<image href="'+String(pic).replace(/"/g,'&quot;')+'" x="14" y="14" width="112" height="112" clip-path="url(#msPc)" preserveAspectRatio="xMidYMid slice"/>'
         :'<circle cx="70" cy="70" r="56" fill="'+RCOL[R]+'"/><text x="70" y="56" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#16181F">'+ini+'</text>')
    +'<g clip-path="url(#msPc)"><path d="M 22 70 A 48 48 0 0 0 118 70" fill="none" stroke="'+RCOL[R]+'" stroke-width="20"/></g>'
-   +'<text font-family="system-ui,sans-serif" font-weight="800" font-size="14" fill="#16181F" letter-spacing="1"><textPath href="#msRib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+R+(mentor?' · MENTOR':'')+'</textPath></text></svg>'
-   +'<span class="ms-ed" aria-hidden="true">'+icon('edit')+'</span>';
+   +'<text font-family="system-ui,sans-serif" font-weight="800" font-size="14" fill="#16181F" letter-spacing="1"><textPath href="#msRib" startOffset="50%" text-anchor="middle" dominant-baseline="central">#RANK'+R+(mentor?' · MENTOR':'')+'</textPath></text></svg>';
+  /* current rank and plan, under the member ID in the menu */
+  {const rp=document.getElementById('msRp');if(rp){let pl='member';if(!sample){try{pl=(JSON.parse(localStorage.getItem('tec-onboard'))||{}).plan||'member'}catch(e){}}
+   const plan=free?'Free plan':pl==='mentor'?'Mentor plan':'Member plan';
+   rp.innerHTML='<span class="ms-rk" style="background:'+(R?RCOL[R]:'#CBD5E1')+'">Rank '+(R||0)+'</span><span class="ms-pl">'+plan+'</span>'}}
+  const phEl=document.getElementById('msPh');if(phEl)phEl.innerHTML=PH+'<span class="ms-ed" aria-hidden="true">'+icon('edit')+'</span>';
+  /* small copy of the photo at the top right of Home, with Edit profile */
+  const hm=document.getElementById('hubMe');
+  if(hm){hm.href=href;hm.hidden=false;
+   hm.innerHTML='<span class="hm-ph">'+PH.replace(/msPc/g,'hmPc').replace(/msRib/g,'hmRib').replace(' class="ms-arc"','').replace('stroke-dasharray="0 '+L+'"','stroke-dasharray="'+(L*pct/100)+' '+L+'"')+'</span><span class="hm-tx"><span>'+icon('edit')+' Edit profile</span><small>'+pct+'% complete</small></span>'}
+  if(!document.getElementById('msWho'))return;
   document.getElementById('msWho').href=href;
   document.getElementById('msPct').textContent=pct+'%';
   document.getElementById('msCta').textContent='Edit profile';
@@ -52,25 +64,31 @@ const build=()=>{
  drawWho();window.tecMenuRefresh=drawWho;
  /* member ID with a copy button */
  {const mid=memberId(sample?String(rk):'me')||'',row=document.getElementById('msIdRow'),cp=document.getElementById('msCp');
-  if(!mid)row.hidden=true;else{document.getElementById('msId').textContent=mid;
+  if(!mid){document.getElementById('msIdT').hidden=true;cp.hidden=true}else{document.getElementById('msId').textContent=mid;
    const ok=()=>{cp.textContent='Copied ✓';clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.textContent='Copy ID'},1800)};
    const fb=()=>{const t=document.createElement('textarea');t.value=mid;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()};
    cp.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(mid).then(ok,fb);else fb()})}}
- document.getElementById('msOut').addEventListener('click',()=>{if(!sample)signOut();location.href='login.html'});
+ /* Log out lives on the Settings page (#msOut there) */
+ {const out=document.getElementById('msOut');if(out)out.addEventListener('click',()=>{if(!sample)signOut();location.href='login.html'})}
  /* D29 phones: a tab bar at the bottom (Home, Learn, Jobs, Profile, Help on WhatsApp) instead of opening the menu for everything */
  const tabHref=v=>v==='jobs'?'jobs.html'+qs:v==='profile'?'profile.html'+qs:(page==='onboarding'?'#'+v:D+'#'+v);
  document.body.insertAdjacentHTML('beforeend','<nav class="mtab" id="mTab" aria-label="Quick menu">'
-  +[['home','Home','home'],['learn','Learn','book'],['jobs','Jobs','briefcase'],['profile','Profile','user']].map(t=>'<a href="'+tabHref(t[0])+'" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></a>').join('')
+  +[['home','Home','home'],['jobs','Jobs','briefcase'],['learn','Learn','book'],['profile','Profile','user']].map(t=>'<a href="'+tabHref(t[0])+'" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></a>').join('')
   +'<a href="https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.')+'" target="_blank" rel="noopener" data-v="help">'+icon('chat')+'<span>Help</span></a></nav>');
  /* which item is open */
  const nv=document.getElementById('msNv'),btn=document.getElementById('msMenu');
  const setMenu=o=>{sb.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.innerHTML=icon(o?'x':'menu')+(o?'Close':'Menu')};
  btn.addEventListener('click',()=>setMenu(!sb.classList.contains('open')));
+ /* laptops: the logo folds the menu down to icons (remembered on this device); phones: it opens the menu */
+ const lg=document.getElementById('msLogo');
+ const setMini=m=>{document.body.classList.toggle('ms-mini',m);const t=m?'Expand menu':'Collapse menu';lg.setAttribute('aria-label',t);lg.title=t;lg.setAttribute('aria-expanded',!m);try{localStorage.setItem('tec-menu-mini',m?'1':'0')}catch(e){}};
+ {let m0=false;try{m0=localStorage.getItem('tec-menu-mini')==='1'}catch(e){}setMini(m0)}
+ lg.addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)setMenu(!sb.classList.contains('open'));else setMini(!document.body.classList.contains('ms-mini'))});
  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
- const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'learn':page==='profile'?'profile':page==='settings'?'settings':'home';
+ const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'courses':page==='profile'?'profile':page==='settings'?'settings':'home';
   if(v!=='profile'&&!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v==='courses'?'learn':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.getElementById('msCur').textContent=v==='profile'?'My profile':(ITEMS.find(i=>i[0]===v)||ITEMS[0])[1];setMenu(false)};
  addEventListener('hashchange',mark);mark();
  nv.addEventListener('click',()=>setMenu(false));
@@ -83,8 +101,8 @@ const build=()=>{
  document.getElementById('msUpX').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  /* kind: 'member' (default) or 'mentor' */
- const UP={member:['Member feature','Upgrade to <b>Member</b> ('+myPriceNote('member')+') to unlock this and every member feature:',['Your rank’s WhatsApp group','4 meetups a year and 2 free 1-to-1 sessions','5 courses with certificates'],'See paid plans','plans.html'],
-  mentor:['Mentor feature','Upgrade to <b>Mentor</b> ('+myPriceNote('mentor')+') to unlock this and every mentor feature:',['Teach paid classes and paid 1-to-1s','Mentor badge and a place on the mentor list','Speaker slots at seminars','Priority introductions'],'See the Mentor plan','plans.html']};
+ const UP={member:['Member feature','Upgrade to <b>Member</b> to unlock this and every member feature:',['Your rank’s WhatsApp group','4 meetups a year and 2 free 1-to-1 sessions','5 courses with certificates'],'See paid plans','plans.html'],
+  mentor:['Mentor feature','Upgrade to <b>Mentor</b> to unlock this and every mentor feature:',['Teach paid classes and paid 1-to-1s','Mentor badge and a place on the mentor list','Speaker slots at seminars','Priority introductions'],'See the Mentor plan','plans.html']};
  window.tecAskUpgrade=kind=>{const u=UP[kind==='mentor'?'mentor':'member'];document.getElementById('msUpT').textContent=u[0];document.getElementById('msUpP').innerHTML=u[1];
   document.getElementById('msUpL').innerHTML=u[2].map(x=>'<li>'+x+'</li>').join('');const g=document.getElementById('msUpGo');g.textContent=u[3];g.href=u[4];
   try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};

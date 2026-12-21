@@ -123,7 +123,11 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media (prefers-reduced-moti
 .stat b{font:700 34px/1.1 'Space Grotesk',sans-serif;color: #A78BFA}.stat span{font-size:14px;font-weight:600}
 .stat small{font-size:14px;color: var(--mute)}
 .learn .ph{margin-bottom:12px}
-.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.meetp{margin-bottom:22px}
+.meetg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:stretch}
+.meetg .next{justify-content:center}
+@media(max-width:700px){.meetg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.offers{grid-template-columns:minmax(0,1fr)}}
 .offer{padding:20px;display:flex;flex-direction:column;gap:12px}
 .oh{display:flex;gap:12px;align-items:flex-start}
@@ -200,7 +204,13 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 /* ---------- Home: explore the club's offerings ---------- */
 .hub{display:flex;flex-direction:column;gap:14px}
-.hubtop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hubtop{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hubtop>div:first-child{flex:1 1 0}
+.hubme{flex:none;display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border:1px solid var(--edge);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font:700 14px var(--f);box-shadow:var(--sh)}
+.hubme:hover{background:var(--tint2)}
+.hubme:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hm-ph{width:40px;height:40px;flex:none}.hm-ph svg{display:block;width:100%;height:100%}
+.hm-tx{display:flex;flex-direction:column;line-height:1.15}.hm-tx small{font:600 12px var(--f);color:var(--mute)}
 .hubdate{margin:0;color: var(--mute);font-size:15px}
 .hub h1{margin:2px 0 4px;font-size:clamp(30px,4vw,44px)}
 .hubsub{margin:0;font-size:16px;color: var(--ink)}
@@ -209,6 +219,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .hubline{border:0;border-top:1px dashed #CFC8B8;margin:28px 0 6px}
 .hubmh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.hubmh p{margin:0;color: var(--mute);font-size:15px}
 .hubsub a{color: #A78BFA;font-weight:700}
+#hubSub{display:none!important}
 .evh{list-style:none}.evh h3{font-size:18px;margin:4px 0 0}.evh p{font-size:14px;color: var(--mute);margin-top:2px}.evh .hubline{margin:14px 0 4px}
 .hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .oc{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--card);border:1px solid var(--edge);border-radius:20px;box-shadow: var(--sh);color: var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer;min-height:180px;transition:transform .12s,box-shadow .12s}
@@ -227,8 +238,24 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
  .oc{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:3px;align-items:start;min-height:0;padding:14px}
  .oc .oi{grid-row:1/span 3;width:44px;height:44px}.oc h3{margin:0;font-size:18px;padding-right:96px}.oc p{font-size:14.5px}.oc .og{margin-top:2px}
  .oc .ot{top:12px;right:12px}}
+/* laptops: Home fits one screen, five compact cards per row */
+@media(min-width:861px){
+ .hub{gap:6px;margin-top:-14px}
+ .hub h1{font-size:28px;margin:0}
+ .hubh2{margin:2px 0 6px;font-size:17px}
+ .hubline{margin:8px 0 2px}
+ .hubmh p{font-size:13.5px}
+ .hubgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+ .oc{min-height:0;padding:10px 12px;gap:4px;border-radius:16px}
+ .oc .oi{width:32px;height:32px;border-radius:10px}.oc .oi .i{width:18px;height:18px}
+ .oc h3{margin:2px 0 0;font-size:16px;line-height:1.15}
+ .oc p{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .oc .og{font-size:13.5px}
+ .oc .ot{top:10px;right:10px;font-size:11.5px;padding:2px 8px}
+}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/light.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#16181F">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -236,12 +263,11 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TEC">
 <script src="assets/pwa.js" defer></script>
-<link rel="stylesheet" href="assets/light.css">
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#events">Events</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a><a href="#wallet">Wallet</a></nav>
+<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#learn">Learn</a><a href="#events">Seminars</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a><a href="#wallet">Wallet</a></nav>
 <div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="hAv"></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"></p>
@@ -254,7 +280,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <main id="top"><div class="wrap grid">
 
 <section class="hub" id="v-home" data-view="home" aria-labelledby="hubH">
-<div class="hubtop"><div><p class="hubdate" id="hubDate" hidden></p><h1 id="hubH">Welcome</h1><p class="hubsub" id="hubSub"></p></div></div>
+<div class="hubtop"><div><p class="hubdate" id="hubDate" hidden></p><h1 id="hubH">Welcome</h1><p class="hubsub" id="hubSub"></p></div><a class="hubme" id="hubMe" href="profile.html" aria-label="Edit my profile" hidden></a></div>
 <div class="hubsecs" id="hubGrid"></div>
 </section>
 <section class="box nextstep rv" id="nextStep" data-view="old" aria-live="polite"></section>
@@ -301,7 +327,8 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </section>
 
 <section class="evjobs">
-<div class="box panel" id="v-events" data-view="events"><div class="ph"><div><h2>Upcoming events</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
+<div class="box panel meetp" id="v-meet" data-view="events" aria-labelledby="meetH"></div>
+<div class="box panel" id="v-events" data-view="events"><div class="ph"><div><h2>Upcoming seminars</h2><p class="mute">Tap to save your seat.</p></div></div><ul class="list" id="evList"></ul></div>
 <div class="box panel" id="v-jobs" data-view="jobs"><div class="ph"><div><h2>Jobs for you</h2><p class="mute">Shared by seniors in the club.</p></div><a class="btn sm b" id="jobsAll" href="jobs.html">See all jobs →</a></div><ul class="list" id="jobList"></ul><p class="mute" id="jobsCount" style="font-size:14px;margin-top:10px"></p></div>
 </section>
 
@@ -345,7 +372,6 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </div>
 </section>
 
-<p class="sample">Demo dashboard: the member, people, events, jobs and earnings are examples. Buttons don’t send anything yet.</p>
 </div></main>
 
 <dialog id="dlg" aria-labelledby="dT"><div class="dlg">

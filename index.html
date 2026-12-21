@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem('tec-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Top Engineers Club · Your network is your net worth</title>
+<title>Top Engineers Club</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
 <meta name="description" content="In the AI era, your network is your net worth. Top Engineers Club connects engineers, from students to experts, to learn from seniors, help juniors and grow their careers. An initiative by Nanda’s Engineering Classes.">
 <meta property="og:title" content="Top Engineers Club: your network is your net worth">
@@ -33,6 +33,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TEC">
 <script src="assets/pwa.js" defer></script>
+<style>
+/* quiz: slow "Click here" hint on the first answer of question 1; it goes away once they answer */
+#quiz .opts.hint button:first-child{position:relative;animation:qhGlow 3s ease-in-out infinite}
+#quiz .opts.hint button:first-child::after{content:"";position:absolute;right:20px;top:50%;width:30px;height:30px;margin-top:-10px;background:var(--blue);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5.5a1.5 1.5 0 013 0V11'/%3E%3Cpath d='M12 10.5a1.5 1.5 0 013 0v1a1.5 1.5 0 013 0v4.5a5 5 0 01-5 5h-1.5a5 5 0 01-4-2l-3-4a1.5 1.5 0 012.3-1.9L9 15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5.5a1.5 1.5 0 013 0V11'/%3E%3Cpath d='M12 10.5a1.5 1.5 0 013 0v1a1.5 1.5 0 013 0v4.5a5 5 0 01-5 5h-1.5a5 5 0 01-4-2l-3-4a1.5 1.5 0 012.3-1.9L9 15'/%3E%3C/svg%3E") center/contain no-repeat;animation:qhTap 3s ease-in-out infinite}
+#quiz .opts.hint button:first-child::before{content:"Click here";position:absolute;right:58px;top:50%;transform:translateY(-50%);font:700 13px var(--f);color:var(--blue);background:var(--soft);border:1px solid currentColor;border-radius:999px;padding:3px 10px;pointer-events:none;white-space:nowrap;animation:qhFade 3s ease-in-out infinite}
+@keyframes qhTap{0%,100%{transform:translate(8px,8px)}45%{transform:translate(0,0)}55%{transform:translate(0,0) scale(.82)}70%{transform:translate(0,0) scale(1)}}
+@keyframes qhGlow{0%,45%,100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}55%{box-shadow:0 0 0 3px rgba(124,58,237,.45)}85%{box-shadow:0 0 0 12px rgba(124,58,237,0)}}
+@keyframes qhFade{0%,100%{opacity:.55}50%{opacity:1}}
+.off #quiz .opts.hint button:first-child,.off #quiz .opts.hint button:first-child::after,.off #quiz .opts.hint button:first-child::before{animation-play-state:paused}
+@media(max-width:480px){#quiz .opts.hint button:first-child::before{display:none}}
+@media(prefers-reduced-motion:reduce){#quiz .opts.hint button:first-child,#quiz .opts.hint button:first-child::after,#quiz .opts.hint button:first-child::before{animation:none}}
+</style>
 <link rel="stylesheet" href="assets/light.css">
 </head>
 <body>
