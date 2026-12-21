@@ -60,6 +60,9 @@ main{padding:28px 0 90px}.wrap{max-width:980px}
 .sec .num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);font:700 17px 'Space Grotesk',sans-serif;flex:none;background:var(--card)}
 .sec.done .num{background:#35C78E}
 .sec summary h2{font-size:21px;flex:1}
+.sec summary .sti{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sec summary .unl{font:500 13.5px/1.35 system-ui,sans-serif;color:var(--mute)}
+.prog .unl0{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .sec summary .st{font-size:14px;font-weight:700;border:1px solid var(--edge);border-radius:999px;padding:3px 12px;white-space:nowrap;background:#FFF1CC}
 .sec.done summary .st{background:#35C78E}
 .sec summary .chev{width:22px;height:22px;transition:transform .2s;flex:none}.sec[open] summary .chev{transform:rotate(180deg)}
@@ -111,12 +114,13 @@ textarea{min-height:110px;resize:vertical}
 <div class="ph"><div><h1>My profile</h1></div></div>
 
 <section class="box prog" aria-labelledby="progH">
-<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#F3EEE2" stroke-width="11"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#35C78E" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#16181F" stroke-width="2.5"/><text id="ringT" x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#16181F">0%</text></svg>
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="11"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#35C78E" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#16181F" stroke-width="2.5"/><text id="ringT" x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#16181F">0%</text></svg>
 <h2 id="progH">Profile 0% complete</h2>
+<p class="unl0">Finish all 4 steps to apply for jobs and ask for referrals.</p>
 <ol class="segs" id="segs"></ol>
 </section>
 
-<details class="box sec" id="s-basic" data-sec="basic"><summary><span class="num">1</span><h2>Basic details</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="box sec" id="s-basic" data-sec="basic"><summary><span class="num">1</span><span class="sti"><h2>Basic details</h2><small class="unl">So members and the club team know who you are.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form class="sbody" novalidate data-form="basic">
 <div class="fg">
 <div class="f w"><span class="lb">Photo <span class="opt">(optional)</span></span><div class="photo"><span class="pv" id="pv"></span><label class="btn" for="phFile" style="margin:0">Upload a photo</label><input type="file" id="phFile" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="btn" id="phDel" hidden>Remove</button></div><p class="err" id="e-photo"></p></div>
@@ -132,7 +136,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="sv"><button class="btn b" type="submit">Save basic details</button></div>
 </form></details>
 
-<details class="box sec" id="s-work" data-sec="work"><summary><span class="num">2</span><h2>Fill from LinkedIn</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="box sec" id="s-work" data-sec="work"><summary><span class="num">2</span><span class="sti"><h2>Fill from LinkedIn</h2><small class="unl">Your work and skills, shown when you apply or ask for a referral.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="sbody">
 <div class="li" id="liBox"><p class="lih"><span class="inb" aria-hidden="true">in</span><b>Paste your LinkedIn profile link</b></p>
 <p class="hint">We fill your work, education, about you and skills. If LinkedIn can’t be read, fill the boxes below yourself.</p>
@@ -157,7 +161,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="sv"><button class="btn b" type="submit">Save</button></div>
 </form></div></details>
 
-<details class="box sec" id="s-prefs" data-sec="prefs"><summary><span class="num">3</span><h2>Job preferences</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="box sec" id="s-prefs" data-sec="prefs"><summary><span class="num">3</span><span class="sti"><h2>Job preferences</h2><small class="unl">Turns on “Matching” jobs on the Jobs page.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form class="sbody" novalidate data-form="prefs">
 <div class="fg">
 <div class="f"><label for="fRole">Preferred job role <span class="req" aria-hidden="true">*</span></label><input id="fRole" placeholder="For example: Design Engineer"><p class="err"></p></div>
@@ -169,7 +173,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="sv"><button class="btn b" type="submit">Save job preferences</button></div>
 </form></details>
 
-<details class="box sec" id="s-rank" data-sec="rank"><summary><span class="num">4</span><h2>Your rank</h2><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="box sec" id="s-rank" data-sec="rank"><summary><span class="num">4</span><span class="sti"><h2>Your rank</h2><small class="unl">Sets your rank group and your discount on paid plans.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form class="sbody" novalidate data-form="rank">
 <div class="fg"><div class="f w"><span class="lb">Your rank</span><p class="hint" id="rkHint"></p><div class="rkopts" id="rkOpts" role="radiogroup" aria-label="Your rank"></div><p class="err" id="e-rk"></p></div>
 </div>

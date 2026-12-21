@@ -132,6 +132,11 @@ document.body.insertAdjacentHTML('beforeend','<div class="wa" id="wa"><p class="
 {/* support WhatsApp number: set once at the top of this file (SUPPORT_WA) */
 const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('me')?'me':(q.get('rank')||'')))||''}catch(e){}
 g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
+/* phones, public pages: a slim bar at the bottom with the main action and WhatsApp, so the round button never covers a card's button
+   (member pages have their own tab bar, see member.js) */
+if(!/\/(onboarding|jobs|courses|profile|admin)\.html$/.test(location.pathname)){const li=!!loginGet(),onLogin=/\/login\.html$/.test(location.pathname);
+ const main=onLogin?'':li?'<a class="pb-go" href="onboarding.html#home">My dashboard</a>':'<a class="pb-go" href="login.html?explorer=1">Join free</a>';
+ document.body.insertAdjacentHTML('beforeend','<div class="pbar'+(onLogin?' solo':'')+'" id="pBar">'+main+'<a class="pb-wa" href="'+g('waBtn').href+'" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span>'+(onLogin?'Need help? Chat with us':'WhatsApp')+'</span></a></div>')}
 const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
 /* the "Need any help?" note shows once per visit, for 5 seconds, above the button.
    Not on phones: there it would cover buttons, and the green WhatsApp button speaks for itself. */

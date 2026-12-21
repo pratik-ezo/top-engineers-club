@@ -251,10 +251,10 @@ dialog::backdrop{background:rgba(22,24,31,.6)}
 <script src="assets/jobs-data.js"></script>
 <script src="assets/jobs.js"></script>
 <script>
-/* Save, Apply and Ask for referral need a 100% profile; Hide and Delete stay open */
+/* Apply and Ask for referral need a 100% profile (employers and referrers see it); Save, Hide and Delete always work */
 document.addEventListener('click',e=>{const b=e.target.closest('#list .jf button,#list .jf a');if(!b||!window.tecAskProfile||window.tecProfileOk())return;
- if(/hide|unhide|show|delete|remove/i.test(b.textContent))return;
- e.preventDefault();e.stopImmediatePropagation();window.tecAskProfile('Finish it to save jobs, apply and ask for referrals.')},true);
+ if(/save|hide|unhide|show|delete|remove/i.test(b.textContent))return;
+ e.preventDefault();e.stopImmediatePropagation();window.tecAskProfile('Employers and referrers see your profile, so finish it before you apply or ask for a referral.')},true);
 </script>
 </body>
 </html>

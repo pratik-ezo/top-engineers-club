@@ -57,6 +57,11 @@ const build=()=>{
    const fb=()=>{const t=document.createElement('textarea');t.value=mid;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()};
    cp.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(mid).then(ok,fb);else fb()})}}
  document.getElementById('msOut').addEventListener('click',()=>{if(!sample)signOut();location.href='login.html'});
+ /* D29 phones: a tab bar at the bottom (Home, Learn, Jobs, Profile, Help on WhatsApp) instead of opening the menu for everything */
+ const tabHref=v=>v==='jobs'?'jobs.html'+qs:v==='profile'?'profile.html'+qs:(page==='onboarding'?'#'+v:D+'#'+v);
+ document.body.insertAdjacentHTML('beforeend','<nav class="mtab" id="mTab" aria-label="Quick menu">'
+  +[['home','Home','home'],['learn','Learn','book'],['jobs','Jobs','briefcase'],['profile','Profile','user']].map(t=>'<a href="'+tabHref(t[0])+'" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></a>').join('')
+  +'<a href="https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.')+'" target="_blank" rel="noopener" data-v="help">'+icon('chat')+'<span>Help</span></a></nav>');
  /* which item is open */
  const nv=document.getElementById('msNv'),btn=document.getElementById('msMenu');
  const setMenu=o=>{sb.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.innerHTML=icon(o?'x':'menu')+(o?'Close':'Menu')};
@@ -65,6 +70,7 @@ const build=()=>{
  const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'learn':page==='profile'?'profile':'home';
   if(v!=='profile'&&!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.getElementById('msCur').textContent=v==='profile'?'My profile':(ITEMS.find(i=>i[0]===v)||ITEMS[0])[1];setMenu(false)};
  addEventListener('hashchange',mark);mark();
  nv.addEventListener('click',()=>setMenu(false));

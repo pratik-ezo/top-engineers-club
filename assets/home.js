@@ -105,6 +105,8 @@ function whyEvents(){const t=$('wtabs');if(!t)return;
  /* the ranks change by themselves every 2 seconds, until someone taps a rank button */
  let auto=true,vis=false;const sec=document.getElementById('why'),order=[4,3,2,1];
  const stop=()=>{auto=false};
+ /* the rank quiz (just above) picks the same rank here */
+ window.tecWhyPick=k=>{if(!(k>=1&&k<=4))return;stop();wk=k;whyTabs();fit()};
  if('IntersectionObserver' in window&&sec)new IntersectionObserver(es=>es.forEach(en=>{vis=en.isIntersecting})).observe(sec);else vis=true;
  setInterval(()=>{if(!auto||!vis||document.hidden)return;wk=order[(order.indexOf(wk)+1)%4];whyTabs();fit()},2000);
  t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();wk=+b.dataset.k;whyTabs();fit()});

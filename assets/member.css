@@ -72,3 +72,17 @@ body.mshell>header,body.mshell header.top,body.mshell>.top,body.mshell .back,bod
 .ms-cc:focus-within{outline:1px solid #2457D6;outline-offset:2px}.ms-cc input:focus-visible{outline:none}
 .ms-msg{display:none;margin:4px 0 0;color:#B3261E;font:600 15px system-ui,sans-serif}
 .ms-det .ms-go{margin-top:12px}
+
+/* D29 phones: bottom tab bar on member pages; the round WhatsApp button moves into it (Help) so nothing is covered */
+.mtab{display:none}
+@media(max-width:860px){
+ .mtab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(8,8,26,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--edge);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .mtab a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:var(--mute);font:600 12.5px system-ui,sans-serif;text-decoration:none}
+ .mtab a span{font-size:13px}
+ .mtab .i{width:22px;height:22px}
+ .mtab a.on{color:#fff;background:rgba(124,58,237,.22)}
+ .mtab a[data-v=help]{color:#4ADE80}
+ body.mshell{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ body.mshell .wa{display:none!important}
+ body.mshell .toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}

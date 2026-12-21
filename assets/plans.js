@@ -18,11 +18,12 @@ const li=(n,t)=>'<li>'+ic(n)+'<span>'+t+'</span></li>';
 $('goDash').href=login?'onboarding.html#home':'login.html';$('goDash').textContent=login?'Go to dashboard':'Log in';
 const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
   const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
-  const price=(n,pl)=>{let r=login&&pl?myRank():0;if(pl==='mentor'&&r&&!mentorOk(r))r=0;const p=pl?planPrice(pl,r,0):null;
-    return p&&p.rank?'<p class="pr"><b>'+R(p.total)+'</b> <small>/ year</small> <s>'+R(p.base)+'</s><small style="flex-basis:100%">Your Rank '+r+' price</small></p>':'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>'};
+  const price=(n,pl)=>{let r=pl?myRank():0;if(pl==='mentor'&&r&&!mentorOk(r))r=0;const p=pl?planPrice(pl,r,0):null;
+    return p&&p.rank?'<p class="pr"><b>'+R(p.total)+'</b> <small>/ year</small> <s>'+R(p.base)+'</s><small style="flex-basis:100%">Your Rank '+r+' price'+(login?'':', after you join free')+'</small></p>':'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>'};
   /* logged in: ask the team for the rank discount on WhatsApp (payment is not on the site yet) */
 const waAsk=p=>'https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I would like the '+(p==='mentor'?'Mentor':'Member')+' plan with my rank discount.');
-const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?waAsk(p):'login.html?explorer=1')+'"'+(login?' target="_blank" rel="noopener"':'')+' data-plan="'+p+'">'+label+'</a>';
+const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?waAsk(p):'login.html?explorer=1')+'"'+(login?' target="_blank" rel="noopener"':'')+' data-plan="'+p+'">'+(login?label:'Join free first')+'</a>'
+   +'<p class="how">'+(login?'Opens WhatsApp. Our team confirms your price and sends a payment link.':'Joining is free. Then ask for your rank discount on WhatsApp.')+'</p>';
   $('plans').innerHTML=
    card('Free','Try the club',price(0),
      paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="onboarding.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',

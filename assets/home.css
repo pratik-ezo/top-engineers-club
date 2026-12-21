@@ -781,7 +781,7 @@ footer{background:#02020A!important;border-top:1px solid var(--edge)}
 /* B13 gradient only on the main button of each screen and one keyword per heading */
 header .btn.b,header .tb-b{background:rgba(124,58,237,.16)!important;border:1px solid rgba(167,139,250,.55)!important;box-shadow:none!important;color:#fff!important}
 header .btn.b:hover,header .tb-b:hover{background:rgba(124,58,237,.3)!important}
-.find .hl,.hl{background:var(--gradt)!important;-webkit-background-clip:text;background-clip:text;color:transparent!important;padding:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important}
+.find .hl,.hl{background:none!important;background-image:var(--gradt)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent!important;padding:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important}
 .final h2{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)!important}
 .final h2 em{font-style:normal;background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* B14 no drawn hand cursor on buttons */
@@ -825,3 +825,5 @@ header .btn.b:hover,header .tb-b:hover{background:rgba(124,58,237,.3)!important}
 /* C20 the promise under the headline shows on phones too (short) */
 @media(max-width:900px){.hero2 .lead{display:block!important;font-size:14px!important;line-height:1.4;margin:6px auto 0!important;max-width:34ch}}
 @media(max-width:699px){#why .shead p,#members .shead p{display:block!important;font-size:14px;margin-top:6px}}
+/* quiz result: rank badge keeps dark text on its rank colour */
+.lvb{color:#16181F!important}
