@@ -344,12 +344,14 @@ window.TEC_DASH={$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL,drawEvents:()=
 /* ---------- one view at a time: Home, Learn, Events, Jobs, Earn, Wallet ---------- */
 const links=[...document.querySelectorAll('nav a')],VIEWS=['home','network','events','jobs','earn','wallet'];
 const show=(v,first)=>{if(v==='learn'){v='network';history.replaceState(null,'','#network')}/* old links */
+  let sub='';if(v==='wallet'){v='earn';sub='v-wallet'}/* the wallet sits under Earn; old #wallet links scroll to it */
   if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   links.forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=(v==='home'?'My dashboard':v==='network'?'Grow network':v.charAt(0).toUpperCase()+v.slice(1))+' · Top Engineers Club';
   /* always start at the top: the browser would otherwise jump to the section's anchor and hide the cards above it */
-  scrollTo(0,0);if(first){addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),60)}};
+  const top=()=>{const el=sub&&document.getElementById(sub);if(el)el.scrollIntoView({block:'start'});else scrollTo(0,0)};
+  top();if(first){addEventListener('load',top);setTimeout(top,60)}};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1),true);
 /* log out: forget the demo login on this browser */

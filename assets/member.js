@@ -9,7 +9,7 @@ const page=(location.pathname.split('/').pop()||'onboarding.html').replace('.htm
 const D='onboarding.html'+qs;
 const ITEMS=[
  ['home','Home','home',D+'#home'],['jobs','Jobs','briefcase','jobs.html'+qs],['courses','Courses','cap','courses.html'+qs],['network','Grow network','network',D+'#network'],['events','Seminars','calendar',D+'#events'],
- ['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],['settings','Settings','tool','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
+ ['earn','Earn','rupee',D+'#earn'],['settings','Settings','tool','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
 
@@ -86,6 +86,7 @@ const build=()=>{
  lg.addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)setMenu(!sb.classList.contains('open'));else setMini(!document.body.classList.contains('ms-mini'))});
  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
  const mark=()=>{let v=page==='onboarding'?((location.hash.slice(1)==='learn'?'network':location.hash.slice(1))||'home'):page==='jobs'?'jobs':page==='courses'?'courses':page==='profile'?'profile':page==='settings'?'settings':'home';
+  if(v==='wallet')v='earn';/* the wallet is part of Earn */
   if(v!=='profile'&&!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v==='courses'?'':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
