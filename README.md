@@ -114,3 +114,15 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
 ## Member area
 
 `onboarding.html` is the member page (dashboard). It, `profile.html`, `jobs.html` and `courses.html` share one menu from `assets/member.js` and `assets/member.css`. Free and paid members see the same pages; buttons listed in `MEMBER_ONLY` (`assets/site.js`) show free members a small lock and the "Upgrade for ₹1,000" popup.
+
+## Install as an app (PWA)
+
+The site can be installed on a phone like an app. No Play Store or APK is needed.
+
+- `manifest.webmanifest`: app name, colours, icons and start page
+- `sw.js`: service worker. Pages load from the network first and fall back to the saved copy when offline (`offline.html` shows if a page was never saved). Files in `assets/` load from the saved copy first. Change `VERSION` in `sw.js` after a release so phones drop old files.
+- `assets/pwa.js`: registers the service worker and shows the small "Install" button (Android/Chrome) or the "Share, Add to Home Screen" hint (iPhone Safari). Hidden for 7 days after a member taps ×.
+- `assets/icons/`: app icons (192, 512, maskable 512, Apple touch icon), drawn from the logo bars
+- Every page has the manifest, theme colour and `pwa.js` lines in its `<head>`. All paths are relative, so it works at a domain root (Hostinger) and in a subfolder (GitHub Pages).
+- Needs HTTPS. GitHub Pages and Hostinger's free SSL both provide it.
+- Not done yet: push notifications. They need a server to store each member's subscription and send messages.
