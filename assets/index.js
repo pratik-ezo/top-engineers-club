@@ -4,36 +4,27 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* stick figures joining hands across the staircase */
+/* staircase: each step has a member face (the same faces as the rest of the site);
+   on laptops a dashed arrow runs from each rank down to the one below: "each one helps the next" */
 const stairs=$('stairs'),sk=$('sticks');
 const stairUp=()=>{const cs=[...stairs.querySelectorAll('.step')];cs.forEach(c=>c.style.minHeight=innerWidth<=900?'':'0px');if(innerWidth<=900)return;
-  const H=Math.max(...cs.map(c=>c.offsetHeight)),d=Math.max(22,Math.min(44,innerHeight*.042));cs.forEach(c=>c.style.minHeight=H+'px')};
-const drawSticks=()=>{stairUp();if(innerWidth<=900){sk.innerHTML='';return}
-  const cards=[...stairs.querySelectorAll('.step')],cols=['#FFC233','#B9A8FF','#35C78E','#FF6B4A'];
-  /* DOM order: s4,s3,s2,s1 -> colours green, lilac, yellow, coral */
-  const cc=['#35C78E','#B9A8FF','#FFC233','#FF6B4A'];
-  let out='';
-  const fig=(x,fy,col,hand,free,lean)=>{const hx=x+lean,sh=[hx,fy-38];
-    return '<g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">'
-     +'<line x1="'+x+'" y1="'+(fy-20)+'" x2="'+(x-10)+'" y2="'+fy+'"/><line x1="'+x+'" y1="'+(fy-20)+'" x2="'+(x+10)+'" y2="'+fy+'"/>'
-     +'<line x1="'+x+'" y1="'+(fy-20)+'" x2="'+hx+'" y2="'+(fy-44)+'"/>'
-     +'<polyline points="'+sh[0]+','+sh[1]+' '+((sh[0]+hand[0])/2)+','+((sh[1]+hand[1])/2+4)+' '+hand[0]+','+hand[1]+'"/>'
-     +'<line x1="'+sh[0]+'" y1="'+sh[1]+'" x2="'+free[0]+'" y2="'+free[1]+'"/></g>'
-     +'<circle cx="'+(hx+lean*.3)+'" cy="'+(fy-56)+'" r="11" fill="'+col+'" stroke="#fff" stroke-width="3.5"/>'};
-  for(let i=0;i<cards.length-1;i++){const lo=cards[i],up=cards[i+1];
-    const lx=lo.offsetLeft+lo.offsetWidth-46,ly=lo.offsetTop,ux=up.offsetLeft+46,uy=up.offsetTop;
-    const m=[(lx+ux)/2,Math.min(ly,uy)+((Math.max(ly,uy)-Math.min(ly,uy))/2)-40];
-    /* lower member reaches up, upper member leans down and gives a hand */
-    out+=fig(lx,ly,cc[i],m,[lx-16,ly-62],3);
-    out+=fig(ux,uy,cc[i+1],m,[ux+18,uy-16],-6);
-    out+='<circle class="hand" cx="'+m[0]+'" cy="'+m[1]+'" r="6" fill="#fff"/>'
-      +'<g class="spk" fill="#fff"><path d="M'+m[0]+' '+(m[1]-26)+'l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>';}
-  sk.innerHTML=out;
-  /* keep the figures clear of the intro text above them */
-  stairs.style.removeProperty('margin-top');
-  try{const hd=stairs.parentNode.querySelector('.head'),bb=sk.getBBox(),top=stairs.getBoundingClientRect().top+bb.y,gap=hd.getBoundingClientRect().bottom+14-top;
-   if(gap>0)stairs.style.setProperty('margin-top',(parseFloat(getComputedStyle(stairs).marginTop)+gap)+'px','important')}catch(e){}};
-drawSticks();addEventListener('resize',drawSticks);if(document.fonts)document.fonts.ready.then(drawSticks);
+  const H=Math.max(...cs.map(c=>c.offsetHeight));cs.forEach(c=>c.style.minHeight=H+'px')};
+const addFaces=()=>{const T=window.TECF;if(!T)return;stairs.querySelectorAll('.step').forEach(c=>{if(c.querySelector('.sav'))return;const k=+c.className.match(/\bs([1-4])\b/)[1];
+  c.querySelector('.top').insertAdjacentHTML('afterbegin','<span class="sav" aria-hidden="true"><svg viewBox="0 0 72 72">'+T.face(36,36,34,k,{4:0,3:1,2:2,1:3}[k])+'</svg></span>')})};
+const drawSticks=()=>{stairUp();if(innerWidth<=900||!sk){if(sk)sk.innerHTML='';return}
+  /* layout offsets, not screen boxes, so the scroll-in animation of the cards does not move the arrows */
+  const pos=e=>{let x=0,y=0,n=e;while(n&&n!==stairs){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return [x,y]};
+  const av=[...stairs.querySelectorAll('.step .sav')].map(e=>{const [x,y]=pos(e),w=e.offsetWidth||44;return [x+w/2,y+w/2,w/2]});
+  if(av.length<4){sk.innerHTML='';return}
+  let out='<defs><marker id="hlpA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A78BFA"/></marker></defs>';
+  /* DOM order s4,s3,s2,s1: the arrow goes from the higher rank (i+1) down to the lower (i) */
+  for(let i=0;i<3;i++){const [x1,y1,r1]=av[i+1],[x0,y0,r0]=av[i];const sx=x1-r1-4,sy=y1,ex=x0+r0+6,ey=y0-4,mx=(sx+ex)/2,my=Math.min(sy,ey)-34;
+    out+='<path d="M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1)+'" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="5 6" marker-end="url(#hlpA)"/>'
+     +'<g class="spk" fill="#22D3EE"><path d="M'+mx.toFixed(1)+' '+(my+8).toFixed(1)+'l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>'}
+  sk.innerHTML=out};
+const stairsGo=()=>{addFaces();drawSticks()};
+if(window.TECF)stairsGo();else document.addEventListener('DOMContentLoaded',stairsGo);
+addEventListener('resize',drawSticks);if(document.fonts)document.fonts.ready.then(drawSticks);
 
 /* mobile menu */
 const hdr=document.querySelector('header'),mb=$('menuBtn');
@@ -42,7 +33,7 @@ mb.addEventListener('click',()=>setMenu(!hdr.classList.contains('open')));
 $('nav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 
 /* quiz */
-const LV={1:{n:'Rank 1',d:'Industry experts, consultants',c:'#FF6B4A',st:'exp',lh:'What you get',learn:['Verified engineers at every rank you can hire','Get known among senior engineers','Meet other industry experts'],earn:['Paid talks for members','Consulting work through the club','Hire good people at lower cost']},
+const LV={1:{n:'Rank 1',d:'Industry experts, consultants',c:'#FF6B4A',st:'exp',lh:'What you get',learn:['Engineers at every rank you can hire','Get known among senior engineers','Meet other industry experts'],earn:['Paid talks for members','Consulting work through the club','Hire good people at lower cost']},
 2:{n:'Rank 2',d:'5+ years of experience',c:'#FFC233',st:'work',lh:'What you’ll learn',learn:['Guidance and contacts from Rank 1 experts','How to lead and manage teams','Help with certifications, chances to speak at events'],earn:['Teach PMP, SAP or ERP to Rank 3','Paid workshops and guidance sessions','Your company’s referral bonus when someone you refer gets hired']},
 3:{n:'Rank 3',d:'1 to 4 years of experience',c:'#B9A8FF',st:'work',lh:'What you’ll learn',learn:['Career advice and job referrals from Rank 2','Help with PMP, SAP and ERP certifications','Courses that help you reach Rank 2'],earn:['Teach weekend classes in Excel, SQL, Power BI and AI','Paid 1-to-1 guidance for students','Paid interview practice and CV checks']},
 4:{n:'Rank 4',d:'Students, freshers, interns',c:'#35C78E',st:'study',lh:'What you’ll learn',learn:['1-to-1 career guidance from Rank 3','Interview practice and CV checks','Job and internship openings from members','Free recorded starter courses'],earn:['You can start earning at Rank 3. After your first job, you can teach paid classes to students.']}};

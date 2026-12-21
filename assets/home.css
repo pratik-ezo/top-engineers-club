@@ -772,3 +772,51 @@ footer{background:#02020A!important;border-top:1px solid var(--edge)}
 .tg{font-size:13px!important}
 .pv small,.pv .live{font-size:13px!important}
 .rdt span{font-size:13px!important}
+
+/* ===== review fixes, section B: visual design (Dec 2026) ===== */
+/* B12 hero: the "With Top Engineers Club" side is a dark card with a violet edge and soft glow, not a bright block */
+.cmp-b{background:linear-gradient(180deg,rgba(124,58,237,.18),rgba(6,182,212,.05) 70%),var(--card)!important;border:1px solid rgba(167,139,250,.45)!important;box-shadow:0 0 0 1px rgba(124,58,237,.12),0 18px 50px rgba(124,58,237,.25)!important;color:var(--ink)!important}
+.cmp-b .sub{color:var(--mute)!important}
+.cmp-b h2{color:var(--ink)!important}
+/* B13 gradient only on the main button of each screen and one keyword per heading */
+header .btn.b,header .tb-b{background:rgba(124,58,237,.16)!important;border:1px solid rgba(167,139,250,.55)!important;box-shadow:none!important;color:#fff!important}
+header .btn.b:hover,header .tb-b:hover{background:rgba(124,58,237,.3)!important}
+.find .hl,.hl{background:var(--gradt)!important;-webkit-background-clip:text;background-clip:text;color:transparent!important;padding:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important}
+.final h2{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)!important}
+.final h2 em{font-style:normal;background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* B14 no drawn hand cursor on buttons */
+.tapi{display:none!important}
+/* B15 merged sections take their natural height */
+.whyN,#members,.final{min-height:0!important}
+.final{padding:clamp(56px,9vh,100px) 0!important}
+#members .rowsHost+.rowsHost{margin-top:clamp(6px,1.2vh,14px)}
+/* staircase = rank picker (laptops); the rank buttons are only for phones */
+.rankpick{margin:0 0 clamp(18px,3vh,30px)}
+@media(min-width:901px){.whyN .wtabs{display:none!important}.whyN .stairs{margin-top:clamp(36px,6vh,56px)!important}}
+.stairs .step{cursor:pointer;transition:opacity .25s,box-shadow .25s,border-color .25s,transform .6s}
+.stairs .s4{--rk:#35C78E}.stairs .s3{--rk:#B9A8FF}.stairs .s2{--rk:#FFC233}.stairs .s1{--rk:#FF6B4A}
+.stairs .step.on{border-color:var(--rk)!important;box-shadow:0 0 0 1px var(--rk),0 16px 40px rgba(0,0,0,.45)!important}
+@media(hover:hover){.stairs .step:not(.on){opacity:.66}.stairs .step:not(.on):hover{opacity:1}}
+.stairs .step:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+.stairs .step .n{color:var(--rk)}
+@media(max-width:900px){
+ .stairs{display:block!important;overflow:visible!important;margin:12px 0 0!important;padding:0!important}
+ .stairs .step{display:none!important;opacity:1!important;transform:none!important}
+ .stairs .step.on{display:flex!important}
+}
+/* B16 one avatar style: member faces on the steps (no stick figures); one icon style: line icons on glass */
+.step .top{display:flex;align-items:center;gap:12px}
+.step .sav{display:block;width:46px;height:46px;flex:none;border-radius:50%}
+.step .sav svg{width:100%;height:100%;display:block}
+#sticks .spk{animation:spk 1.8s ease-in-out infinite}
+.fi,.fq:nth-child(3n+2) .fi,.fq:nth-child(3n) .fi{background:rgba(124,58,237,.14)!important;border:1px solid rgba(167,139,250,.35)!important;color:#C4B5FD!important}
+.fi .i{stroke:currentColor!important;color:#C4B5FD}
+.fq-ic{background:rgba(124,58,237,.14)!important;border-color:rgba(167,139,250,.35)!important;color:#C4B5FD}
+/* B17 cards in the club rows read left to right, like the dashboard */
+.mc{align-items:flex-start!important;text-align:left!important}
+.mc .act{align-self:flex-start}
+/* B18 plain FAQs heading */
+.faqL h2::after{content:none!important;display:none!important}
+/* the network diagram's label rule (.whyN .lab) must not reach the staircase cards now that they share a section */
+.whyN .step .lab{position:static!important;text-align:left!important;font:700 13px var(--f)!important;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px}
+@media(max-width:900px){.whyN .wtabs{margin-bottom:10px}}

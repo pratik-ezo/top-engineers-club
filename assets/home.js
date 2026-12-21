@@ -98,6 +98,8 @@ let wk=4;
 function whyTabs(){const t=$('wtabs');if(!t)return;
  t.innerHTML=[4,3,2,1].map(k=>'<button type="button" role="tab" data-k="'+k+'" aria-selected="'+(k===wk)+'" style="--rc:'+RC[k]+'"><b>Rank '+k+'</b><span>'+({4:'Students',3:'Working',2:'Seniors',1:'Experts'})[k]+'</span></button>').join('');
  document.querySelectorAll('.whyN .wc').forEach((c,i)=>c.classList.toggle('on',[4,3,2,1][i]===wk));
+ /* the staircase is the rank picker too: the chosen step is marked (on phones only the chosen step shows) */
+ document.querySelectorAll('#stairs .step').forEach(c=>{const k=+c.className.match(/\bs([1-4])\b/)[1],on=k===wk;c.classList.toggle('on',on);c.setAttribute('role','tab');c.setAttribute('aria-selected',on);c.tabIndex=on?0:-1;c.dataset.k=k});
  const jn=$('whyJoin');if(jn)jn.hidden=false}
 function whyEvents(){const t=$('wtabs');if(!t)return;
  /* the ranks change by themselves every 2 seconds, until someone taps a rank button */
@@ -106,6 +108,10 @@ function whyEvents(){const t=$('wtabs');if(!t)return;
  if('IntersectionObserver' in window&&sec)new IntersectionObserver(es=>es.forEach(en=>{vis=en.isIntersecting})).observe(sec);else vis=true;
  setInterval(()=>{if(!auto||!vis||document.hidden)return;wk=order[(order.indexOf(wk)+1)%4];whyTabs();fit()},2000);
  t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();wk=+b.dataset.k;whyTabs();fit()});
+ const st=$('stairs');if(st){st.addEventListener('click',e=>{const c=e.target.closest('.step');if(!c)return;stop();wk=+c.dataset.k;whyTabs();fit()});
+  st.addEventListener('keydown',e=>{const c=e.target.closest('.step');if(!c)return;const o=[4,3,2,1],i=o.indexOf(+c.dataset.k);
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();wk=+c.dataset.k;whyTabs();fit()}
+   else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stop();wk=o[(i+(e.key==='ArrowRight'?1:3))%4];whyTabs();fit();st.querySelector('.s'+wk).focus()}})}
  const g=$('wtog');if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('wgrid').dataset.half=b.dataset.h;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit()})}
 
 /* ---------- seminar card: a few member faces ---------- */
