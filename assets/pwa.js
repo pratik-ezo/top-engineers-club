@@ -34,4 +34,7 @@
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
   var safari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent);
   if(ios&&safari)window.addEventListener('load',function(){setTimeout(function(){show('To install: tap Share, then Add to Home Screen')},2500)});
+  // Safari on Mac (Sonoma or newer) also has no install event: File menu, Add to Dock
+  var mac=/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints<2;
+  if(mac&&safari&&'standalone' in navigator)window.addEventListener('load',function(){setTimeout(function(){show('To install: in Safari choose File, then Add to Dock')},2500)});
 })();
