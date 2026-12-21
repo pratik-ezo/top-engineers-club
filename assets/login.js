@@ -77,7 +77,7 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const id=phone10(
   if(!c){say(pm,'No account with this number. Check it, or join free.');return}
   if(await sha(c.s+':'+pw)!==c.h){say(pm,'Wrong password. Try again.');$('pp').select();return}
   finish(id,'password',pm,false)});
-/* admin: team login (hidden from visitors; open it with login.html?team=1) */
+/* team login: sample member previews (hidden from visitors; open it with login.html?team=1) */
 const td=$('teamD');
 $('teamBtn').addEventListener('click',()=>{$('pass').value='';say($('tmsg'),'');teamView();try{td.showModal()}catch(e){td.setAttribute('open','')}if(!demoOn())$('pass').focus()});
 $('teamX').addEventListener('click',()=>td.close());td.addEventListener('click',e=>{if(e.target===td)td.close()});

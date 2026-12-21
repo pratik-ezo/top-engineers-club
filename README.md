@@ -34,9 +34,12 @@ An initiative by Nanda's Engineering Classes. Live at https://pratik-ezo.github.
 
 ## Versions
 
+**21 Dec 2026**: the admin panel (`admin.html`) was removed; `settings.html` added (theme, notifications, WhatsApp messages).
+
+
 **Version 2.0 (16 Dec 2026)**: member area added: log in, onboarding (payment, LinkedIn profile, photo,
 career preferences and rank), member dashboard (learn, events, jobs, earn, Mentor badge), courses,
-jobs board, admin panel and WhatsApp help button. Member ID at first login.
+jobs board and WhatsApp help button. Member ID at first login.
 
 **Version 1.0 (15 Dec 2026)**: public website (`index.html`).
 
@@ -49,7 +52,6 @@ jobs board, admin panel and WhatsApp help button. Member ID at first login.
 | `onboarding.html` | The one page for every member, free or paid: a left menu (Home, Learn, Events, Jobs, Earn, Wallet, Upgrade or My profile) with the dashboard inside. Buttons listed in `MEMBER_ONLY` (assets/site.js) show an "Upgrade for ₹1,000" popup to free members. | 
 | `profile.html` | My profile in 4 sections, 25% each: basic details, work & education, skills & resume, preferences & rank. Optional "Fill from LinkedIn" at the top. No payment here. |
 | `onboarding.html` | Member dashboard: photo with a LinkedIn-style rank ribbon (shows MENTOR and a medal once earned), profile completion %, Learn benefits (meetups, 1-to-1 sessions, courses), seniors, events, jobs, and Earn at the bottom: requests, classes and the Mentor badge (10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert; Rank 1 members see the review queue) |
-| `admin.html` | Admin panel for the club team (button below the login card): summary, members by rank, searchable members table, member details with rank change, rank claims to approve or reject, CSV download. On the real site it must sit behind an admin login |
 | `courses.html` | Member courses: 5 courses free with membership (video, mark completed, claim a printable certificate) and 5 advanced paid versions (Buy course ₹500 unlocks them) |
 | `jobs.html` | Jobs for you: openings shared by members, filtered to the member's rank by default, with search, type, location and referral filters; Apply or Ask for referral; Share a job with a link, image or document |
 
@@ -102,7 +104,7 @@ publications, volunteering and patents. `moreProfiles` (other people) is not kep
 - Dashboard, Jobs and Courses: only members who are logged in, have paid and finished setup.
   Not logged in → login page. Free member → Explorer page. Paid but setup not done → setup.
 - Setup (onboarding): logged in.
-- Sample members (`?rank=1..4`) and the admin panel: club team only, after the team passcode
+- Sample members (`?rank=1..4`): club team only, after the team passcode
   Open `login.html?team=1` to enter it (the Team login link is hidden from visitors and shows only
   on a device that already has team access). The passcode is not printed on the page; ask the club team.
   "End team access on this device" turns it off.

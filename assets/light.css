@@ -1,0 +1,88 @@
+/* ================= Light theme =================
+   Used only when <html data-theme="light"> (Settings → Light theme; kept per device by themeGet/themeSet in site.js).
+   Linked last on every page, after theme.css / home.css, so it can undo the dark-only colours. */
+html[data-theme=light]{color-scheme:light;--bg:#F6F7FB;--bg2:#EEF0F8;--card:#FFFFFF;--card2:#F4F2FF;--ink:#16181F;--mute:#525A6B;--line:rgba(22,24,31,.12);--edge:rgba(22,24,31,.11);
+ --blue:#6D28D9;--blue-soft:rgba(109,40,217,.10);--soft:rgba(109,40,217,.08);--tint2:rgba(109,40,217,.07);--navy:#EEF0F8;--done:rgba(22,24,31,.05);
+ --grad:linear-gradient(135deg,#7C3AED 0%,#0891B2 100%);--gradt:linear-gradient(135deg,#6D28D9 0%,#0E7490 100%);
+ --sh:0 10px 28px rgba(22,24,31,.08);--glow:0 10px 26px rgba(124,58,237,.25)}
+html[data-theme=light],html[data-theme=light] body{background-color:var(--bg)!important;color:var(--ink)}
+html[data-theme=light] body{background:radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.10),transparent 60%),radial-gradient(800px 500px at 0% 35%,rgba(6,182,212,.07),transparent 60%),var(--bg)!important;background-attachment:fixed!important}
+html[data-theme=light] ::selection{background:rgba(124,58,237,.22)}
+/* header and footer */
+html[data-theme=light] header{background:rgba(246,247,251,.82)!important;border-bottom:1px solid var(--edge)!important}
+html[data-theme=light] footer{background:#EEF0F8!important;border-top:1px solid var(--edge)}
+html[data-theme=light] .tb-l:hover{color:#6D28D9!important}
+/* buttons */
+html[data-theme=light] .btn:not(.b):not(.y):not(.blue):not(.done){background:#fff!important;color:var(--ink)!important;border:1px solid rgba(22,24,31,.16)!important}
+html[data-theme=light] header .btn.b,html[data-theme=light] header .tb-b,html[data-theme=light] .ms-cta,html[data-theme=light] .jc .jbtn.b,html[data-theme=light] .jc .btn.b,html[data-theme=light] .course .acts .btn.b{background:rgba(109,40,217,.08)!important;border:1px solid rgba(109,40,217,.45)!important;color:#4C1D95!important}
+html[data-theme=light] .btn.done,html[data-theme=light] .btn[disabled]{background:rgba(22,24,31,.05)!important;color:var(--mute)!important}
+html[data-theme=light] .btn.dark{background:#16181F!important;color:#fff!important}
+/* inputs */
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff!important;color:var(--ink)!important;border:1px solid rgba(22,24,31,.18)!important}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#7A8090!important}
+html[data-theme=light] select option{background:#fff;color:var(--ink)}
+html[data-theme=light] .cc,html[data-theme=light] .ms-cc{background:#fff!important;border:1px solid rgba(22,24,31,.18)!important}
+/* cards, dialogs, pills */
+html[data-theme=light] .box,html[data-theme=light] .card,html[data-theme=light] dialog,html[data-theme=light] .jc,html[data-theme=light] .oc,html[data-theme=light] .pc,html[data-theme=light] .sec,html[data-theme=light] .prefs,html[data-theme=light] .ms-who{background:#fff!important;border-color:var(--edge)!important}
+html[data-theme=light] dialog::backdrop{background:rgba(22,24,31,.45)!important}
+html[data-theme=light] .tag,html[data-theme=light] .eyebrow{background:rgba(109,40,217,.08)!important;border:1px solid rgba(109,40,217,.28)!important;color:#5B21B6!important}
+html[data-theme=light] .toast{background:#16181F!important;color:#fff!important}
+/* member menu, tab bar, phone bar */
+html[data-theme=light] .msb{background:rgba(255,255,255,.94)!important;border-color:var(--edge)!important}
+html[data-theme=light] .ms-nv a,html[data-theme=light] .ms-nv button{color:var(--ink)!important}
+html[data-theme=light] .ms-nv a:hover,html[data-theme=light] .ms-nv button:hover{background:rgba(22,24,31,.05)!important}
+html[data-theme=light] .ms-nv a.on{background:rgba(109,40,217,.10)!important;border-color:rgba(109,40,217,.35)!important}
+html[data-theme=light] .ms-btn{background:#fff!important;color:var(--ink)!important;border:1px solid rgba(22,24,31,.16)!important}
+html[data-theme=light] .mtab{background:rgba(255,255,255,.95)!important}
+html[data-theme=light] .mtab a{color:var(--mute)!important}
+html[data-theme=light] .mtab a.on{color:#4C1D95!important;background:rgba(109,40,217,.10)!important}
+html[data-theme=light] .mtab a[data-v=help],html[data-theme=light] .pb-wa{color:#15803D!important}
+html[data-theme=light] .pbar{background:rgba(246,247,251,.94)!important;border-top-color:var(--edge)!important}
+html[data-theme=light] .wa .tip{background:#fff!important;color:var(--ink)!important}
+/* drawings: outlines and dark fills back to ink */
+html[data-theme=light] svg [stroke="#16181F"],html[data-theme=light] svg [stroke="#16181f"]{stroke:#16181F}
+html[data-theme=light] svg [fill="#16181F"],html[data-theme=light] svg [fill="#16181f"]{fill:#16181F}
+html[data-theme=light] svg text[fill="#16181F"],html[data-theme=light] svg text[fill="#16181f"]{fill:#16181F}
+/* violet text: darker on white so it stays readable */
+html[data-theme=light] .pg a,html[data-theme=light] .mr-all,html[data-theme=light] .mc .act,html[data-theme=light] .lnk{color:#6D28D9!important}
+html[data-theme=light] .req,html[data-theme=light] .err{color:#DC2626!important}
+html[data-theme=light] .jc .jt .ref{color:#047857!important}
+html[data-theme=light] .thumb.adv{background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(6,182,212,.10))!important;color:#5B21B6!important}
+html[data-theme=light] .li,html[data-theme=light] #liBox{background:rgba(109,40,217,.06)!important}
+html[data-theme=light] .ocount,html[data-theme=light] .item,html[data-theme=light] .lock{background:rgba(22,24,31,.04)!important}
+html[data-theme=light] .jc .lg{background:rgba(109,40,217,.10)!important;color:#5B21B6!important}
+html[data-theme=light] p.draft,html[data-theme=light] .draft,html[data-theme=light] .draft b{background:#FFF6D6!important;color:#713F12!important;border-color:#F2C94C!important}
+/* ===== home page ===== */
+html[data-theme=light] .cmp-b{background:linear-gradient(180deg,rgba(124,58,237,.08),rgba(6,182,212,.04) 70%),#fff!important;border:1px solid rgba(109,40,217,.35)!important;box-shadow:0 18px 44px rgba(124,58,237,.14)!important}
+html[data-theme=light] .final{background:radial-gradient(700px 360px at 50% 0%,rgba(124,58,237,.14),transparent 70%),radial-gradient(600px 320px at 50% 100%,rgba(6,182,212,.10),transparent 70%),var(--bg2)!important}
+html[data-theme=light] .fx{background:#fff!important;border-color:rgba(22,24,31,.2)!important}
+html[data-theme=light] .fx::before,html[data-theme=light] .fx::after{background:#16181F!important}
+html[data-theme=light] .fq[open] .fx::before{background:#fff!important}
+html[data-theme=light] .fi,html[data-theme=light] .fq-ic{background:rgba(109,40,217,.08)!important;border-color:rgba(109,40,217,.25)!important;color:#5B21B6!important}
+html[data-theme=light] .fi .i{color:#5B21B6}
+html[data-theme=light] .whyN .hfp{background:rgba(22,24,31,.03)!important}
+html[data-theme=light] .whyN .wd{background:rgba(22,24,31,.12)!important}
+html[data-theme=light] .stairs .step.on{box-shadow:0 0 0 1px var(--rk),0 14px 32px rgba(22,24,31,.12)!important}
+html[data-theme=light] .mr-arw button{background:#fff;border-color:rgba(22,24,31,.16);color:var(--ink)}
+html[data-theme=light] .ptag.t-a{color:#A21CAF;border-color:rgba(162,28,175,.35)}html[data-theme=light] .ptag.t-t{color:#0E7490;border-color:rgba(14,116,144,.35)}html[data-theme=light] .ptag.t-c{color:#92400E;border-color:rgba(146,64,14,.35)}
+html[data-theme=light] .shead .tag.sample{background:#FFF6D6!important;border-color:#F2C94C!important;color:#713F12!important}
+html[data-theme=light] .side{background:radial-gradient(620px 420px at 25% 15%,rgba(124,58,237,.14),transparent 62%),radial-gradient(520px 420px at 85% 95%,rgba(6,182,212,.10),transparent 60%),#EEF0F8!important;border-color:var(--edge)!important}
+/* settings switch off-state on light */
+html[data-theme=light] .sw[aria-checked=false]{background:rgba(22,24,31,.18)}
+
+/* GENERATED START */
+/* GENERATED by tools/light-colors.py: do not edit by hand */
+html[data-theme=light] .jc .jt .ref{color:#047857!important}
+html[data-theme=light] .ptag.t-t{color:#0E7490!important}
+html[data-theme=light] .mtab a[data-v=help],html[data-theme=light] .pb-wa{color:#15803D!important}
+html[data-theme=light] .jc .lg{color:#5B21B6!important}
+html[data-theme=light] .aistrip .i,html[data-theme=light] .bens .i,html[data-theme=light] .eye,html[data-theme=light] .eyebrow,html[data-theme=light] .fa a,html[data-theme=light] .fc .bub small,html[data-theme=light] .fc .crs small,html[data-theme=light] .fi,html[data-theme=light] .fi .i,html[data-theme=light] .fq-ic,html[data-theme=light] .fq:nth-child(3n) .fi,html[data-theme=light] .fq:nth-child(3n+2) .fi,html[data-theme=light] .hero2 h1 em,html[data-theme=light] .hubsub a,html[data-theme=light] .jc .att2 button,html[data-theme=light] .jc .lnk3[aria-pressed=true],html[data-theme=light] .logo2,html[data-theme=light] .mc .act,html[data-theme=light] .mr-all,html[data-theme=light] .mr-pill,html[data-theme=light] .ms-pcl span:last-child,html[data-theme=light] .nextstep .k,html[data-theme=light] .oc .og,html[data-theme=light] .oi,html[data-theme=light] .pc.rec li .i,html[data-theme=light] .peek .qm,html[data-theme=light] .pg a,html[data-theme=light] .pill,html[data-theme=light] .prefs .pen,html[data-theme=light] .rb,html[data-theme=light] .refd summary,html[data-theme=light] .rkbar a,html[data-theme=light] .shead h2 em,html[data-theme=light] .stat b,html[data-theme=light] .sum .go,html[data-theme=light] .sum .h .i,html[data-theme=light] .t-sto .qm,html[data-theme=light] .tag,html[data-theme=light] .tb-l:hover,html[data-theme=light] .thumb,html[data-theme=light] .trust .ti,html[data-theme=light] .wic,html[data-theme=light] a{color:#6D28D9!important}
+html[data-theme=light] .draft,html[data-theme=light] .draft b,html[data-theme=light] .ptag.t-c,html[data-theme=light] .shead .tag.sample,html[data-theme=light] p.draft{color:#92400E!important}
+html[data-theme=light] .ptag.t-a{color:#A21CAF!important}
+html[data-theme=light] .err,html[data-theme=light] .req{color:#DC2626!important}
+html[data-theme=light] .chan,html[data-theme=light] .mtab a.on,html[data-theme=light] .past b,html[data-theme=light] .wbal .btn.ghost,html[data-theme=light] footer .fl,html[data-theme=light] footer .tagl,html[data-theme=light] footer a,html[data-theme=light] footer h4{color:var(--ink)!important}
+html[data-theme=light] .cmp-b .sub,html[data-theme=light] .lv .mute,html[data-theme=light] .past,html[data-theme=light] .player small,html[data-theme=light] .pr s,html[data-theme=light] .whyN .tg,html[data-theme=light] footer .bot,html[data-theme=light] footer li,html[data-theme=light] footer p{color:var(--mute)!important}
+/* GENERATED END */
+html[data-theme=light] footer .bot{border-top-color:var(--edge)!important}
+html[data-theme=light] .fl i{border-color:var(--edge)!important}
+html[data-theme=light] .knob{color:#16181F!important}

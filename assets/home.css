@@ -827,3 +827,14 @@ header .btn.b:hover,header .tb-b:hover{background:rgba(124,58,237,.3)!important}
 @media(max-width:699px){#why .shead p,#members .shead p{display:block!important;font-size:14px;margin-top:6px}}
 /* quiz result: rank badge keeps dark text on its rank colour */
 .lvb{color:#16181F!important}
+/* Our partners: a moving row (right to left), like Club members; logo, name and kind of partner */
+.t-par .mr-tr{--dur:40s}
+.t-par .mc.pcd{width:236px;min-height:0;flex-direction:row;align-items:center!important;gap:12px;padding:14px 16px;cursor:default}
+.t-par .mc.pcd .plg{width:48px;height:48px;flex:none}
+.t-par .mc.pcd .nm{display:block;font:700 15.5px/1.25 'Space Grotesk',sans-serif;margin:0}
+.t-par .mc.pcd>b+.ptag{margin-top:4px}
+.t-par .mc.pcd{display:grid!important;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:4px}
+.t-par .mc.pcd .plg{grid-row:1 / span 2}
+.ptag{justify-self:start;font:700 12.5px var(--f);padding:2px 9px;border-radius:999px;border:1px solid var(--edge);color:var(--mute)}
+.ptag.t-a{color:#F0ABFC;border-color:rgba(240,171,252,.35)}.ptag.t-t{color:#67E8F9;border-color:rgba(103,232,249,.35)}.ptag.t-c{color:#FCD34D;border-color:rgba(252,211,77,.35)}
+.t-par .mc.pcd{width:252px}.ptag{white-space:nowrap}

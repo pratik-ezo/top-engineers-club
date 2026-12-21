@@ -79,6 +79,15 @@ const liSave=o=>{try{localStorage.setItem('tec-li',JSON.stringify(o))}catch(e){}
 const liOk=v=>/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i.test(String(v||'').trim());
 /* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
 /* Rules, all in one place: change the numbers here */
+/* ===== Theme: dark (default) or light, chosen on settings.html; kept per device ===== */
+const themeGet=()=>{try{return localStorage.getItem('tec-theme')==='light'?'light':'dark'}catch(e){return 'dark'}};
+const themeSet=t=>{try{localStorage.setItem('tec-theme',t)}catch(e){}document.documentElement.dataset.theme=t;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F6F7FB':'#04040F'};
+document.documentElement.dataset.theme=themeGet();
+/* member settings (settings.html): notifications and WhatsApp messages, both on unless turned off */
+const prefsGet=()=>{try{return Object.assign({notify:true,wa:true},JSON.parse(localStorage.getItem('tec-settings-me'))||{})}catch(e){return{notify:true,wa:true}}};
+const prefsSet=p=>{try{localStorage.setItem('tec-settings-me',JSON.stringify(p))}catch(e){}};
+
 /* ===== The club's WhatsApp number: change it HERE only =====
    Country code + number, digits only. Every WhatsApp link and every number shown on the site uses it. */
 const SUPPORT_WA='917666555854';
@@ -134,7 +143,7 @@ const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchPara
 g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
 /* phones, public pages: a slim bar at the bottom with the main action and WhatsApp, so the round button never covers a card's button
    (member pages have their own tab bar, see member.js) */
-if(!/\/(onboarding|jobs|courses|profile|admin)\.html$/.test(location.pathname)){const li=!!loginGet(),onLogin=/\/login\.html$/.test(location.pathname);
+if(!/\/(onboarding|jobs|courses|profile|settings)\.html$/.test(location.pathname)){const li=!!loginGet(),onLogin=/\/login\.html$/.test(location.pathname);
  const main=onLogin?'':li?'<a class="pb-go" href="onboarding.html#home">My dashboard</a>':'<a class="pb-go" href="login.html?explorer=1">Join free</a>';
  document.body.insertAdjacentHTML('beforeend','<div class="pbar'+(onLogin?' solo':'')+'" id="pBar">'+main+'<a class="pb-wa" href="'+g('waBtn').href+'" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span>'+(onLogin?'Need help? Chat with us':'WhatsApp')+'</span></a></div>')}
 const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}

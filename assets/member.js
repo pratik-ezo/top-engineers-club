@@ -9,7 +9,7 @@ const page=(location.pathname.split('/').pop()||'onboarding.html').replace('.htm
 const D='onboarding.html'+qs;
 const ITEMS=[
  ['home','Home','home',D+'#home'],['learn','Learn','book',D+'#learn'],['events','Events','calendar',D+'#events'],
- ['jobs','Jobs','briefcase','jobs.html'+qs],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet']].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
+ ['jobs','Jobs','briefcase','jobs.html'+qs],['earn','Earn','rupee',D+'#earn'],['wallet','Wallet','trophy',D+'#wallet'],['settings','Settings','tool','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
 
@@ -21,7 +21,7 @@ const build=()=>{
   +'<a class="ms-who" id="msWho" href="profile.html'+qs+'" aria-label="Edit my profile"><span class="ms-ph" id="msPh"></span><b id="msWn">Engineer</b><span class="ms-wt" id="msWt"></span>'
   +'<span class="ms-pc"><span class="ms-pcl"><span>Profile</span><span id="msPct">0%</span></span><span class="ms-bar"><i id="msBar"></i></span><span class="ms-cta" id="msCta">Edit profile</span></span></a>'
   +'<div class="ms-id" id="msIdRow"><span>Your ID <b id="msId"></b></span><button type="button" class="ms-cp" id="msCp" aria-label="Copy your member ID">Copy ID</button></div>'
-  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
+  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs','settings'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+'>'+icon(i[2])+i[1]+'</a>').join('')+'</div>'
   +'<div class="ms-sp"></div>'
   +'<div class="ms-nv" role="navigation" aria-label="More"><a href="index.html">'+icon('arrow')+'Website</a><button type="button" class="out" id="msOut">'+icon('logout')+'Log out</button></div>';
  document.body.insertBefore(sb,document.body.firstChild);
@@ -67,7 +67,7 @@ const build=()=>{
  const setMenu=o=>{sb.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.innerHTML=icon(o?'x':'menu')+(o?'Close':'Menu')};
  btn.addEventListener('click',()=>setMenu(!sb.classList.contains('open')));
  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
- const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'learn':page==='profile'?'profile':'home';
+ const mark=()=>{let v=page==='onboarding'?(location.hash.slice(1)||'home'):page==='jobs'?'jobs':page==='courses'?'learn':page==='profile'?'profile':page==='settings'?'settings':'home';
   if(v!=='profile'&&!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});

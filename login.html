@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
 <meta name="description" content="Log in to Top Engineers Club with your phone number or Google.">
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Member login page for Top Engineers Club. In this sample version, visitors pick a sample member (Rank 1 to Rank 4) to preview onboarding and the member dashboard; each account gets a 9-character member ID at first login; real login by WhatsApp or email code comes later. An Admin panel button below the card opens the club team’s admin page. Bright yellow, blue and coral sticker style matching the main site.">
+<meta name="claude:search" content="Log in and join page for Top Engineers Club: phone number and password, or Continue with Google. Dark premium theme with violet-to-cyan gradients and a network of member faces.">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
@@ -137,6 +137,7 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TEC">
 <script src="assets/pwa.js" defer></script>
+<link rel="stylesheet" href="assets/light.css">
 </head>
 <body>
 <div class="top">
@@ -207,7 +208,6 @@ h1{font-size:clamp(30px,4vw,40px);margin:12px 0 4px}
 </div>
 <div id="teamOk" hidden>
 <p class="hint">Team access on this device. Visitors can’t see these pages.</p>
-<p style="margin-top:12px"><a class="btn" href="admin.html">Open admin panel</a></p>
 <div id="sampleBox" hidden><p class="or">PREVIEW AS A SAMPLE MEMBER</p>
 <div class="demo">
 <a href="onboarding.html?rank=4#home" style="background:var(--r4)"><b>Rank 4</b><span>Rohan · final-year student</span></a>
