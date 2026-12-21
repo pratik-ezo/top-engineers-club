@@ -740,3 +740,11 @@ footer{background:#02020A!important;border-top:1px solid var(--edge)}
 /* rank header bar in Why join keeps dark text on its rank colour */
 .wc .wh{background:var(--rc)!important;color:#16181F!important}.wc .wh *{color:#16181F!important}
 .wc{background:var(--card)!important}
+/* ranks as a ladder: Rank 4 on the lowest step, Rank 1 on the highest (laptops; phones keep the swipe) */
+@media(min-width:901px){
+ .stairs{--st:clamp(30px,5.5vh,60px);padding-bottom:calc(3*var(--st))}
+ .stairs .step{position:relative}
+ .stairs .s4{top:calc(3*var(--st))}.stairs .s3{top:calc(2*var(--st))}.stairs .s2{top:var(--st)}.stairs .s1{top:0}
+ .stairs .s3{--rise:var(--st)}.stairs .s2{--rise:calc(2*var(--st))}.stairs .s1{--rise:calc(3*var(--st))}
+ .stairs .s3::after,.stairs .s2::after,.stairs .s1::after{content:"";position:absolute;left:12px;right:12px;top:calc(100% + 1px);height:var(--rise);border:1px dashed rgba(255,255,255,.18);border-top:0;border-radius:0 0 18px 18px;background:rgba(255,255,255,.03);pointer-events:none}
+}
