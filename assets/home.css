@@ -820,3 +820,8 @@ header .btn.b:hover,header .tb-b:hover{background:rgba(124,58,237,.3)!important}
 /* the network diagram's label rule (.whyN .lab) must not reach the staircase cards now that they share a section */
 .whyN .step .lab{position:static!important;text-align:left!important;font:700 13px var(--f)!important;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px}
 @media(max-width:900px){.whyN .wtabs{margin-bottom:10px}}
+/* C25 "Sample" tag above the club heading */
+.shead .tag.sample{display:inline-block;margin-bottom:10px;font:700 13px var(--f);letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:rgba(255,194,51,.12)!important;border:1px solid rgba(255,194,51,.45)!important;color:#FDE68A!important}
+/* C20 the promise under the headline shows on phones too (short) */
+@media(max-width:900px){.hero2 .lead{display:block!important;font-size:14px!important;line-height:1.4;margin:6px auto 0!important;max-width:34ch}}
+@media(max-width:699px){#why .shead p,#members .shead p{display:block!important;font-size:14px;margin-top:6px}}

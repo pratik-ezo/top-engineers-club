@@ -128,3 +128,9 @@ The site can be installed on a phone like an app. No Play Store or APK is needed
 - Every page has the manifest, theme colour and `pwa.js` lines in its `<head>`. All paths are relative, so it works at a domain root (Hostinger) and in a subfolder (GitHub Pages).
 - Needs HTTPS. GitHub Pages and Hostinger's free SSL both provide it.
 - Not done yet: push notifications. They need a server to store each member's subscription and send messages.
+
+## Before launch: confirm with Nanda’s Engineering Classes
+- Trust strip on the home page: "20 years of Nanda’s Engineering Classes" and "2,000+ former students".
+- The club's WhatsApp number (`SUPPORT_WA` in `assets/site.js`; it is a placeholder now).
+- The open items listed under "To confirm before launch" on the legal page.
+- The sample members, stories, seminars and jobs on the home page (marked "Sample") are replaced by real ones.
