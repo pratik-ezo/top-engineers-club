@@ -66,7 +66,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <section id="v-network" class="nw" data-view="network" aria-labelledby="nwH">
 <!-- home: your numbers, find people, recommended members -->
 <div id="nwHome">
- <div class="nw-top"><h2 id="nwH">Grow network</h2><p class="mute">Connect with engineers above, beside and below your rank, and book a 1-to-1 with someone who is free.</p></div>
+ <div class="nw-top"><h2 id="nwH">Grow network</h2><p class="mute">Connect with engineers above, beside and below your rank, and book a 1-to-1 with someone who is available.</p></div>
  <div class="nw-free" id="nwFree" hidden></div>
  <nav class="nw-tiles" id="nwTiles" aria-label="Your network"></nav>
  <div class="nw-find">
@@ -117,5 +117,14 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <div class="toast" id="toast" role="status"></div>
 <script src="assets/faces.js"></script>
 <script src="assets/network.js"></script>
+<script>
+/* free plan: invite them to upgrade to Member when they open Grow network (once per visit to the site) */
+addEventListener('load',()=>{if(!document.querySelector('#msNv a[data-v=upgrade]')||!window.tecAskUpgrade)return;
+ try{if(sessionStorage.getItem('tec-nw-up'))return;sessionStorage.setItem('tec-nw-up','1')}catch(e){}
+ setTimeout(()=>{tecAskUpgrade('member');document.getElementById('msUpT').textContent='Grow faster with Member';
+  document.getElementById('msUpP').innerHTML='You’re on the Free plan. Upgrade to <b>Member</b> to connect with engineers and book 1-to-1s:';
+  document.getElementById('msUpL').innerHTML=['Send connect requests and see LinkedIn profiles','2 free 1-to-1 sessions with mentors','Your rank’s WhatsApp group and 4 meetups a year'].map(x=>'<li>'+x+'</li>').join('');
+  document.getElementById('msUpGo').textContent='See the Member plan'},600)});
+</script>
 </body>
 </html>

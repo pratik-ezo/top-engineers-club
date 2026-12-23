@@ -140,7 +140,8 @@ const drawTiles=()=>{const c=Object.keys(N.conn).length,s=Object.keys(N.sent).le
   $('nwTiles').innerHTML=[['connections','Connections',c,'#7C3AED',c/20],['requested','Requested',s,'#FFC233',s/10],['received','Received',p,'#FF6B4A',p/4]]
    .map(t=>'<a class="nw-tile" href="#'+t[0]+'" data-go aria-label="'+t[1]+': '+t[2]+(t[0]==='received'&&p?', new':'')+'">'+ring(t[2],t[3],Math.min(1,t[4]))+'<span>'+t[1]+'</span>'+(t[0]==='received'&&p?'<i class="nw-new"></i>':'')+'</a>').join('')};
 
-const drawFree=()=>{const el=$('nwFree');if(!FREE){el.hidden=true;return}el.hidden=false;
+/* the free-member upgrade banner is removed; locked buttons still open the upgrade popup */
+const drawFree=()=>{const el=$('nwFree');el.hidden=true;if(true)return;
   el.innerHTML='<span class="nw-fi">'+ic('star')+'</span><div><b>You can see everyone in the club.</b><p>Connecting and 1-to-1 meets come with Member'+(typeof myPriceNote==='function'?', '+esc(myPriceNote('member')):'')+'.</p></div><button type="button" class="btn b sm" data-member>'+lockI+' Unlock with Member</button>'};
 
 const state=p=>N.conn[p.id]?'<em class="ok">'+ic('checkc')+' Connected</em>':N.sent[p.id]?'<em>'+ic('clock')+' Request sent</em>':incOf(p.id)?'<em class="hot">Wants to connect with you</em>':canBook(p)&&thisWeek(slots(p)[0].d)?'<em class="ok"><i class="nw-gd"></i> Free for a 1-to-1 this week</em>':'';
