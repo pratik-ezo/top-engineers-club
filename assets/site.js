@@ -92,6 +92,20 @@ const prefsSet=p=>{try{localStorage.setItem('tec-settings-me',JSON.stringify(p))
 /* ===== The club's WhatsApp number: change it HERE only =====
    Country code + number, digits only. Every WhatsApp link and every number shown on the site uses it. */
 const SUPPORT_WA='917666555854';
+/* ---------- the club on social media ----------
+   Sample links: replace each address with the club's real page. Any element with data-social
+   (the home page footer) gets a row of round icons that open these in a new tab. */
+const SOCIAL=[
+ ['instagram','Instagram','https://www.instagram.com/topengineersclub/','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>'],
+ ['linkedin','LinkedIn','https://www.linkedin.com/company/topengineersclub/','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-3.6a2.3 2.3 0 0 1 4.6 0V17M12 10.5V17"/>'],
+ ['youtube','YouTube','https://www.youtube.com/@topengineersclub','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/>'],
+ ['facebook','Facebook','https://www.facebook.com/topengineersclub','<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.6-1.5H17V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9v2.2H8.5v3H11V21"/>'],
+ ['x','X (Twitter)','https://x.com/topengineersclub','<path d="M4 4l16 16M20 4L4 20" stroke-width="2.2"/>'],
+ ['whatsapp','WhatsApp channel','https://whatsapp.com/channel/topengineersclub','<path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.3 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.6.5-3-.2a8.6 8.6 0 0 1-3.8-3.8c-.7-1.4-.5-2.4-.2-3z" fill="currentColor" stroke="none"/>']];
+const socialHTML=()=>SOCIAL.map(x=>'<li><a class="soc soc-'+x[0]+'" href="'+x[2]+'" target="_blank" rel="noopener" aria-label="'+x[1]+' (opens in a new tab)" title="'+x[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+x[3]+'</svg></a></li>').join('');
+{const fill=()=>document.querySelectorAll('[data-social]').forEach(el=>{el.innerHTML=socialHTML()});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill()}
+
 const CLUB={FEE:1999,MENTOR:3999,REF_REWARD:200,REF_DISCOUNT:100,WITHDRAW_MIN:500};
 /* Plans: Free is Rs 0. Member and Mentor are yearly. The rank discount is bigger for juniors (up to Rs 1,000). */
 const PLANS={member:{name:'Member',base:CLUB.FEE},mentor:{name:'Mentor',base:CLUB.MENTOR}};
