@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-page="jobs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs for you · Top Engineers Club</title>
+<meta name="description" content="Engineering jobs shared by club members, many with a referral.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/member.css">
+<style>
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.filters{padding:14px;display:grid;gap:12px}.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.frow input[type=search]{flex:1;min-width:200px}.frow select{width:auto}.ftog{display:none}.ftog .fn:not(:empty){background:var(--r1);border-radius:999px;padding:0 7px;font-size:13px}
+.lab{font-weight:700;font-size:14px;color:var(--mute);align-self:center}.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:600}
+.jl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.tabs{grid-auto-columns:auto;justify-content:start;width:max-content;max-width:100%}.tabs>*{padding:0 14px}.count{margin:12px 0;font-size:14px;color:var(--mute)}.jlist{display:grid;gap:14px}
+.jc{padding:18px 20px 14px;display:grid;gap:10px}.jh{display:flex;gap:14px;justify-content:space-between}.jh h3{font-size:19px}.jco,.jt,.ago{font-size:14px;color:var(--mute)}.jco{margin-top:3px}.jco b{color:var(--ink)}.rd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px}.lg{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 17px var(--hd)}
+.jm{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.jm li{display:flex;gap:6px;align-items:center}.jm .i,.jd .i{width:18px;height:18px;color:var(--mute)}.jd{display:flex;gap:8px;font-size:15px}.jt span+span::before{content:" · "}.jt .ref{color:var(--ok);font-weight:700}
+.jf{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ago{margin-right:auto}.new,.match{background:var(--r4);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:var(--ink);margin-left:6px}.match{background:var(--yl);margin:0;justify-self:start}.lnk3{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;font-weight:600;font-size:14px}.lnk3:hover{background:var(--soft)}.lnk3[aria-pressed=true] .i{fill:currentColor}
+.prefs{position:sticky;top:20px;padding:20px;display:grid;gap:14px}.prefs h2{font-size:18px}.pl{display:flex;align-items:center;gap:4px;font-size:15px;color:var(--mute)}.pen{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:none}.pen:hover{background:var(--soft)}.pchips{display:flex;flex-wrap:wrap;gap:6px}.pchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px}.pchip .x{width:28px;height:28px;border:0;border-radius:50%;background:var(--card);margin-right:-8px}.pempty{font-size:14px;color:var(--mute)}.padd{display:flex;gap:8px;width:100%;margin-top:6px}.padd input{flex:1}.padd button{border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;padding:0 16px}.psug{display:flex;flex-wrap:wrap;gap:6px}.psug button{min-height:40px;padding:0 12px;border:1px dashed #B9B2A3;border-radius:999px;background:none;font-size:14px}.ptog{display:none}
+#share{width:min(820px,100% - 28px)}.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px}.fg .w,.sfoot{grid-column:1/-1}.fg .w2{grid-column:span 2}.shic{display:none}.shd p,.sfoot p,.or{font-size:14px;color:var(--mute)}.shd p{margin-top:4px}.req{color:var(--bad)}.f.bad input,.f.bad .rkc{border-color:var(--bad)}.rkc{display:flex;flex-wrap:wrap;gap:4px 16px}.rkc label,.refc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:600}.upl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.sfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.del{border:0;background:none;color:var(--bad);font-weight:700;min-height:40px}#imgD img{border-radius:14px;margin-top:40px}
+@media(max-width:980px){.jl{grid-template-columns:1fr}.prefs{position:static;order:-1;padding:14px 18px;gap:10px;grid-template-columns:1fr auto;align-items:center}.prefs h2{font-size:16px}.prefs .pg{grid-column:1/-1}.ptog{display:inline-flex}.prefs:not(.open) .pg{display:none}}
+@media(max-width:700px){.ftog{display:inline-flex}.filters{padding:10px}.filters:not(.open) .mf{display:none}.frow input[type=search]{min-width:0}.frow select{flex:1}.tabs{width:100%;grid-auto-columns:1fr}.tabs>*{padding:0 4px;font-size:14px}.jc{padding:16px}.jf .btn{flex:1 1 40%;white-space:nowrap}.hero .btn{width:100%}.fg{grid-template-columns:1fr}.fg .w2{grid-column:auto}.sfoot .btn{width:100%}}
+</style>
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/sample/data.js" defer></script>
+<script src="assets/club.js" defer></script>
+<script src="assets/member.js" defer></script>
+<script src="assets/jobs.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<main class="pg"><div class="wrap">
+<div class="hero">
+<div><h1>Jobs for you</h1><p class="mute">Openings shared by club members. Many come with a referral from a senior.</p></div>
+<button type="button" class="btn b" id="shareBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share a job</button>
+</div>
+
+<section class="box filters" id="filters" aria-label="Filter jobs">
+<div class="frow"><input type="search" id="q" placeholder="Search jobs or skills" aria-label="Search jobs">
+<button type="button" class="btn ftog" id="fTog" aria-expanded="false" aria-controls="fType fLoc fRef fRank"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg> Filters <span class="fn" id="fN"></span></button>
+<select id="fType" class="mf" aria-label="Job type"><option value="">All job types</option><option>Full-time</option><option>Internship</option><option>Contract</option><option>Part-time</option></select>
+<select id="fLoc" class="mf" aria-label="Location"><option value="">All locations</option></select>
+<label class="tog mf"><input type="checkbox" id="fRef"> With referral only</label></div>
+<div class="chips mf" role="group" aria-label="For rank" id="fRank"><span class="lab">For:</span></div>
+</section>
+<div class="jl">
+<div class="jmain">
+<div class="tabs jtabs" role="tablist" aria-label="Which jobs">
+<button type="button" role="tab" data-tab="all" aria-selected="true">All jobs</button>
+<button type="button" role="tab" data-tab="match" aria-selected="false">Matching <span class="tn" id="nMatch"></span></button>
+<button type="button" role="tab" data-tab="saved" aria-selected="false">Saved <span class="tn" id="nSaved"></span></button>
+<button type="button" role="tab" data-tab="hidden" aria-selected="false" id="tabHidden" hidden>Hidden <span class="tn" id="nHidden"></span></button>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="jlist" id="list"></div>
+</div>
+<aside class="box prefs" id="prefs" aria-labelledby="prefH">
+<h2 id="prefH">What are you looking for?</h2>
+<button type="button" class="btn sm ptog" id="pTog" aria-expanded="false" aria-controls="prefs"><span id="pTogT">Show preferences</span></button>
+<p class="pg hint">Filled from <a href="profile.html#s-prefs">My profile</a>. Changes here are only for this visit.</p>
+<div class="pg" data-k="roles"><p class="pl">Preferred job role <button type="button" class="pen" data-edit="roles" aria-label="Edit preferred job roles"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pRoles"></div></div>
+<div class="pg" data-k="locs"><p class="pl">Preferred work location <button type="button" class="pen" data-edit="locs" aria-label="Edit preferred work locations"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pLocs"></div></div>
+<div class="pg" data-k="sal"><p class="pl">Preferred salary <button type="button" class="pen" data-edit="sal" aria-label="Edit preferred salary"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button></p><div class="pchips" id="pSal"></div></div>
+</aside>
+</div>
+</div></main>
+<dialog id="share" aria-labelledby="sT"><div class="dlg">
+<button type="button" class="x" data-close aria-label="Close">×</button>
+<div class="shd"><span class="shic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#megaphone"/></svg></span><div><h2 id="sT">Share a job</h2><p>Help a fellow engineer land their next role. Add a link, or a photo or document of the job post.</p></div></div>
+<form id="sf" novalidate class="fg">
+<div class="f w2"><label for="jT">Job title <span class="req">*</span></label><input id="jT" placeholder="For example: Data Analyst"><p class="err"></p></div>
+<div class="f"><label for="jC">Company <span class="req">*</span></label><input id="jC" placeholder="Company name"><p class="err"></p></div>
+<div class="f"><label for="jL">Location <span class="req">*</span></label><input id="jL" placeholder="Mumbai or Remote"><p class="err"></p></div>
+<div class="f"><label for="jType">Job type</label><select id="jType"><option>Full-time</option><option>Internship</option><option>Contract</option><option>Part-time</option></select></div>
+<div class="f"><label for="jSal">Salary (CTC, lakhs a year)</label><input id="jSal" placeholder="For example: 6 to 9"><p class="err"></p></div>
+<div class="f w2"><span class="lb">Who is it for? <span class="req">*</span></span><div class="rkc" id="jR">
+<label><input type="checkbox" value="1"> Rank 1</label><label><input type="checkbox" value="2"> Rank 2</label><label><input type="checkbox" value="3"> Rank 3</label><label><input type="checkbox" value="4"> Rank 4</label></div><p class="err" id="e-jR"></p></div>
+<div class="f"><span class="lb">Referral</span><label class="refc"><input type="checkbox" id="jRef" checked> I can refer members</label></div>
+<div class="f w2"><label for="jLink">Apply link</label><input id="jLink" type="url" placeholder="https://company.com/careers/…"><p class="err"></p></div>
+<div class="f"><span class="lb">Or photo / document</span><div class="upl"><label class="btn" for="jFile" style="margin:0"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clip"/></svg> Add image or document</label><input type="file" id="jFile" accept="image/png,image/jpeg,image/webp,.pdf,.doc,.docx" hidden><span class="fn" id="jFn" hidden></span><button type="button" class="del" id="jFdel" hidden>Remove</button></div><p class="or">JPG, PNG, PDF or Word, up to 5 MB.</p><p class="err" id="e-jFile"></p></div>
+<div class="f w"><label for="jD">About the job</label><textarea id="jD" placeholder="Skills needed, experience, how to reach you"></textarea></div>
+<div class="sfoot"><p>Fields with <span class="req">*</span> are required. Add a link, a file, or both.</p><button type="submit" class="btn b"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share this job</button></div>
+</form>
+</div></dialog>
+<dialog id="imgD" aria-label="Job post image"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button><img id="iImg" alt="Job post"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans and pricing · Top Engineers Club</title>
+<meta name="description" content="Join Top Engineers Club free, or pick the Member or Mentor plan. Your rank takes up to ₹1,000 off.">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pp{padding:36px 0 56px;display:grid;gap:20px}.pph{text-align:center;display:grid;justify-items:center;gap:8px}.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.pc{padding:22px;display:flex;flex-direction:column;gap:12px}.pc h2{font-size:17px}.pt{font:700 23px/1.15 var(--hd)}.pr{color:var(--mute)}.pr b{font:700 38px/1 var(--hd);color:var(--ink);letter-spacing:-.03em}.pc .btn{width:100%}.btn.cur{background:var(--soft);border-color:transparent;pointer-events:none}.pc.rec{border:2px solid var(--ink)}.pc.rec h2::after{content:"Recommended";background:var(--yl);border-radius:999px;padding:3px 10px;font:700 12px var(--f);margin-left:8px;letter-spacing:0}.pc .hint{margin-top:-4px}.pc .h{font-weight:700;margin-top:4px}.pc ul{display:grid;gap:10px}.pc li{display:flex;gap:10px;line-height:1.35;font-size:15px}.pc li .i{width:19px;height:19px}
+#mine{padding:22px;display:grid;gap:12px;justify-items:start}#mine dl{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#mine dt{color:var(--mute);font-size:14px}#mine dd{font-weight:700}.fine{text-align:center;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.pp{padding-top:24px}.pcs{grid-template-columns:1fr}.pc.rec{order:-1}.pc.free{order:1}.pc.men{order:0}#mine dl{grid-template-columns:1fr 1fr}}
+</style>
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/club.js" defer></script>
+<script src="assets/plans.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a><div class="tbar" role="navigation" aria-label="Site" data-cur="plans"></div></div></header>
+<main class="wrap pp">
+<div class="pph"><h1>Pick your plan</h1><p class="mute">Joining is free. Join first, then get your rank discount.</p><a class="btn sm" id="goDash" href="onboarding.html" hidden>Go to dashboard</a></div>
+<section class="box" id="mine" hidden aria-label="Your plan"></section>
+<section class="pcs" id="plans" aria-label="Plans"></section>
+<p class="fine">Prices are for one year. Your rank takes ₹250 to ₹1,000 off: <a href="index.html#find">find your rank</a> in 5 seconds. Full refund in the first 7 days.</p>
+</main>
+</body>
+</html>

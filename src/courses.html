@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-page="courses">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses · Top Engineers Club</title>
+<meta name="description" content="Courses for club members, each with its own price and a certificate.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/member.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/sample/data.js" defer></script>
+<script src="assets/club.js" defer></script>
+<script src="assets/member.js" defer></script>
+<script src="assets/courses.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<main class="pg"><div class="wrap">
+<div><h1>Courses</h1><p class="mute" id="cIntro"></p></div>
+<div class="box cwal" id="cWal" hidden></div>
+<div class="chips" id="seg" role="group" aria-label="Show courses"></div>
+<div class="grid" id="all"></div>
+<p class="hint">Demo: videos, payments and certificates are examples. Nothing is charged or sent.</p>
+</div></main>
+<dialog id="vid" aria-labelledby="vT"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button><h2 id="vT"></h2><div class="player"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg><p>Sample: the real lesson video plays here.</p></div><p class="mute" id="vD"></p><button type="button" class="btn b" id="vDone"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Mark as finished</button></div></dialog>
+<dialog id="buy" aria-labelledby="buyT"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button><div id="buyB" style="display:grid;gap:16px"></div></div></dialog>
+<dialog id="certDlg" aria-label="Certificate"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button>
+<p class="state ok" id="cOk" hidden><svg class="i" aria-hidden="true"><use href="assets/icons.svg#checkc"/></svg> Claimed. Print it or save it as a PDF below.</p>
+<div class="cert" style="margin-top:34px"><p class="hint">Sample certificate of completion</p><p>This certifies that</p><p class="cn" id="cName"></p><p>has completed the course</p><h3 id="cCourse"></h3><p class="hint">Top Engineers Club · An initiative by Nanda’s Engineering Classes</p><dl><div><dt>Date</dt><dd id="cDate"></dd></div><div><dt>Member ID</dt><dd id="cMid"></dd></div><div><dt>Certificate no.</dt><dd id="cNo"></dd></div></dl></div>
+<button type="button" class="btn b" id="cPrint"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#print"/></svg> Print or save as PDF</button></div></dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-page="earn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earn · Top Engineers Club</title>
+<meta name="description" content="Your club wallet, and the ways to earn by helping other engineers.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/member.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/sample/data.js" defer></script>
+<script src="assets/club.js" defer></script>
+<script src="assets/member.js" defer></script>
+<script src="assets/earn.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<main class="pg"><div class="wrap">
+<div><h1>Earn</h1><p class="mute">Your wallet, and the ways to earn in the club by helping other engineers.</p></div>
+
+<section class="box wal" id="wallet" aria-labelledby="wH">
+ <div class="wal-h"><div><h2 id="wH">Wallet balance</h2><p id="wBal"></p></div><div id="wSplit"></div>
+ <div class="acts"><button type="button" class="btn y" id="wOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg> Withdraw to UPI</button><a class="btn" href="courses.html" data-qs><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Courses</a><a class="btn" href="meetup.html" data-qs><svg class="i" aria-hidden="true"><use href="assets/icons.svg#handshake"/></svg> Book a 1-to-1</a></div></div>
+ <div class="wal-a"><h2>Recent activity</h2>
+ <div class="chips" role="group" aria-label="Show"><button type="button" class="chip on" data-wf="" aria-pressed="true">All</button><button type="button" class="chip" data-wf="in" aria-pressed="false">Money in</button><button type="button" class="chip" data-wf="out" aria-pressed="false">Money out</button></div>
+ <ul class="list" id="wTx"></ul><button type="button" class="lnk" id="wMore" hidden></button></div>
+</section>
+
+<section aria-labelledby="eoH"><h2 id="eoH">Ways to earn</h2><div id="eoSum"></div></section>
+<div class="eo">
+<article class="box eo-c" id="refer" style="--ac:var(--r1)"><header><h3>Refer friends</h3><span class="pay"><span data-rupee="REF_REWARD">₹200</span><small>per friend</small></span><p>Free for everyone. Your friend gets <span data-rupee="REF_DISCOUNT">₹100</span> off a paid plan, and you get <span data-rupee="REF_REWARD">₹200</span> in your wallet when they join it.</p></header>
+<div><div class="code"><div><small>Your referral code</small><b id="rCode"></b></div><button type="button" class="btn sm" data-cp="rCode" aria-label="Copy your referral code">Copy</button></div>
+<div class="code"><div><small>Your invite link</small><span id="rLink"></span></div><button type="button" class="btn sm" data-cp="rLink" aria-label="Copy your invite link">Copy</button></div>
+<a class="btn b" id="rWa" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Share on WhatsApp</a></div>
+<div id="rList"></div></article>
+<article class="box eo-c" id="give" style="--ac:var(--r2)"><header><h3>Give 1-to-1s</h3><span class="pay"><span data-rupee="ONE">₹500</span><small>each</small></span><p>Any member can book you for an hour of guidance. Member plan, Rank 1, 2 and 3.</p></header><div id="oneB"></div></article>
+<article class="box eo-c" id="teach" style="--ac:var(--r3)"><header><h3>Teach a course</h3><span class="pay">You set<small>the fee</small></span><p>Run a live class or share a recorded course. Every student’s fee goes to your wallet. Mentor plan.</p></header><div id="teachB"></div></article>
+</div>
+</div></main>
+
+<dialog id="wD" aria-labelledby="wT"><form class="dlg" id="wF" novalidate><button type="button" class="x" data-close aria-label="Close">×</button>
+<h2 id="wT">Withdraw to UPI</h2><p class="mute" id="wAvail"></p>
+<div><label for="wUpi">UPI ID</label><input id="wUpi" autocomplete="off" placeholder="yourname@okbank"><p class="err" id="e-wUpi"></p></div>
+<div><label for="wAmt">Amount (₹)</label><input id="wAmt" inputmode="numeric" placeholder="For example 1000"><p class="err" id="e-wAmt"></p></div>
+<button type="submit" class="btn y">Request withdrawal</button><p class="hint">Demo website: no money moves. On the live site it reaches your UPI ID within 2 working days.</p></form></dialog>
+
+<dialog id="cD" aria-labelledby="cTt"><form class="dlg" id="cF" novalidate><button type="button" class="x" data-close aria-label="Close">×</button>
+<h2 id="cTt">Offer a course</h2><p class="mute">The club team checks every course before members see it.</p>
+<div><label for="cT">What will you teach?</label><input id="cT" maxlength="80" placeholder="For example: SQL for beginners"><p class="err" id="e-cT"></p></div>
+<div class="two"><div><label for="cFmt">Format</label><select id="cFmt"><option>Live class</option><option>Recorded course</option></select></div><div><label for="cFor">For members of</label><select id="cFor"><option value="1">Rank 1</option><option value="2">Rank 2</option><option value="3">Rank 3</option><option value="4">Rank 4</option></select></div></div>
+<div id="cDtW"><label for="cDt">Date of the first class</label><input id="cDt" type="date"><p class="err" id="e-cDt"></p></div>
+<div class="two"><div><label for="cFee">Fee per student (₹)</label><input id="cFee" type="number" inputmode="numeric" min="0" step="50" placeholder="499"><p class="err" id="e-cFee"></p></div><div><label for="cCap">Seats <span class="mute">(optional)</span></label><input id="cCap" type="number" inputmode="numeric" min="0" placeholder="20"></div></div>
+<button class="btn b" type="submit">Send for review</button></form></dialog>
+</body>
+</html>

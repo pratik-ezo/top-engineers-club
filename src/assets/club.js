@@ -1,0 +1,129 @@
+/* Top Engineers Club: accounts, profile, wallet, notifications and payments.
+   Loaded by login.html, plans.html and every members' page, after config.js and site.js
+   (and after sample/data.js on the pages that use it).
+   Demo: everything is kept in this browser. On the real site the server does this work. */
+
+/* ---------- member ID: 9 letters and numbers, worked out from the login, so it is the same on every device ---------- */
+const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const idFrom=seed=>{let h1=0x811c9dc5,h2=0x1b873593,out='';for(let i=0;i<seed.length;i++){const c=seed.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
+  for(let i=0;i<9;i++){h1=Math.imul(h1^(h2>>>13),16777619)>>>0;h2=Math.imul(h2^(h1>>>11),2246822519)>>>0;out+=ID_CHARS[((h1^h2)>>>0)%32]}
+  if(!/[A-Z]/.test(out))out='K'+out.slice(1);if(!/[0-9]/.test(out))out=out.slice(0,8)+'7';return out};
+const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return '';if(v.includes('@'))return 'mail:'+v;const d=v.replace(/\D/g,'');return d?'wa:'+d.slice(-10):''};
+const memberId=acct=>{const s=acct==='me'?seedOf(load('tec-login-id','')):'sample-member-rank-'+acct,id=s?idFrom(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
+
+/* ---------- accounts: each login keeps its own data; switching login puts the last member's data aside ---------- */
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me'];
+const putAside=()=>{const a=seedOf(load('tec-login-id',''));if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});save('tec-stash-'+a,keep)}ME_KEYS.forEach(k=>localStorage.removeItem(k))};
+const switchMe=login=>{try{const b=seedOf(login);if(seedOf(load('tec-login-id',''))===b)return;putAside();const back=load('tec-stash-'+b);if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
+const signOut=()=>{try{putAside();['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
+const loginStamp=()=>{try{localStorage.setItem('tec-login-at',String(Date.now()))}catch(e){}};
+try{if(load('tec-login-id','')){if(!localStorage.getItem('tec-login-at'))loginStamp();else if(sessionLeft()<=0)signOut()}}catch(e){}
+
+/* what a free member typed when joining */
+const exGet=()=>load('tec-explorer'),exSave=o=>save('tec-explorer',o);
+const phone10=v=>String(v||'').replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+const phoneOk=v=>/^[6-9]\d{9}$/.test(v),mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const phonePretty=v=>{const d=phone10(v);return phoneOk(d)?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v||'')};
+const planOf=acct=>load(acct==='me'?'tec-onboard':'tec-onboard-'+acct,{});
+const hasPaid=acct=>{const s=planOf(acct);return !!(s.paid||s.rankDone)};
+/* the member's own rank, or 0 while it isn't known: profile, then plan, then the home page quiz */
+const myRank=()=>{const ok=k=>k>=1&&k<=4,p=+load('tec-profile-me',{}).rank,s=planOf('me');return ok(p)?p:s.rankDone&&ok(+s.rank)?+s.rank:quizRankGet()};
+const mentorOk=r=>r>=1&&r<=3;
+/* price = plan price - rank discount. Rank 0 means not known yet: no discount */
+const planPrice=(plan,rank)=>PLANS[plan].base-(RANK_DISC[rank]||0);
+
+/* ---------- which account this page is about ----------
+   The logged-in member ("me"), or one of the team's sample members (?rank=1 to 4, after the team passcode). */
+const TEAM_SAMPLE={1:['Rajesh','Kulkarni','Mulund'],2:['Anita','Patil','Thane'],3:['Priya','Shah','Mulund'],4:['Rohan','More','Mulund']};
+const PQ=new URLSearchParams(location.search),SAMPLE_R=!PQ.get('me')&&+PQ.get('rank')>=1&&+PQ.get('rank')<=4?+PQ.get('rank'):0;
+const isMe=!SAMPLE_R,ACCT=isMe?'me':String(SAMPLE_R),QS=isMe?'?me=1':'?rank='+SAMPLE_R;
+const FREE=isMe&&!hasPaid('me'),MENTOR=!FREE&&planOf(ACCT).plan==='mentor';
+const KNOWN_RANK=SAMPLE_R||myRank();/* 0 = not known yet */
+const RANK=KNOWN_RANK||(FREE?4:3);/* the rank whose content we show meanwhile */
+const PROFILE=load('tec-profile-'+ACCT,{});
+const MY=(()=>{const ex=isMe?exGet()||{}:{},s=TEAM_SAMPLE[SAMPLE_R]||[],exn=String(ex.name||'').trim().split(/\s+/);
+  const first=PROFILE.name||ex.first||exn[0]||s[0]||'',last=PROFILE.name?PROFILE.last||'':ex.last||exn.slice(1).join(' ')||s[1]||'',l=((PROFILE.profile||{}).location||{}).parsed||{};
+  return{first,last,full:[first,last].filter(Boolean).join(' '),city:l.city||s[2]||'',photo:/^data:image\//.test(PROFILE.photo||'')?PROFILE.photo:''}})();
+/* members' pages (<html data-page="…">) are only for people who have joined. Real site: the server checks first. */
+const PAGE=document.documentElement.dataset.page||'';
+if(PAGE){const go=!isMe?(demoOn()?'':'login.html?team=1'):loginGet()?'':'login.html';if(go)location.replace(go)}
+
+/* ---------- profile: 4 steps, 25% each. Photo, address and pincode never block completion ---------- */
+const profileSections=()=>{const pf=load('tec-profile-'+ACCT,{}),P=pf.profile||{},pre=pf.prefs||{},y=pf.years;
+  return [
+   ['basic','Basic details',[['First name',pf.name],['Last name',pf.last],['Gender',pf.gender],['Headline',P.headline],['Email',pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
+   ['work','Fill from LinkedIn',[['Years of work',y!=null&&y!==''],['Work experience',+y===0||(P.experience||[]).length],['Education',(P.education||[]).length],['About you',P.about],['3+ skills',(P.skills||[]).length>=3],['Resume',pre.resume]]],
+   ['prefs','Job preferences',[['Preferred role',pre.role],['Preferred location',pre.locations],['Preferred salary',pre.expected]]],
+   ['rank','Your rank',[['Rank',+pf.rank>=1&&+pf.rank<=4]]]
+  ].map(([key,title,c])=>({key,title,done:c.every(x=>x[1]),missing:c.filter(x=>!x[1]).map(x=>x[0])}))};
+const profilePct=()=>profileSections().filter(s=>s.done).length*25;
+const prefsGet=()=>Object.assign({notify:true,wa:true},load('tec-settings-me',{})),prefsSet=p=>save('tec-settings-me',p);
+
+/* ---------- learning record: courses and the 1-to-1s this member booked ---------- */
+const LKEY='tec-learn-'+ACCT;
+const LEARN=Object.assign({completed:isMe?[]:['excel','sql'],claimed:isMe?[]:['excel'],bought:SAMPLE_R===3?['powerbi']:[],unlocked:[],sessions:[],rsvp:false},load(LKEY,{}));
+const saveLearn=()=>save(LKEY,LEARN);
+
+/* ---------- dates ---------- */
+const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=isoOf(new Date());
+const asDate=x=>typeof x==='string'?new Date(x.length===10?x+'T12:00':x):x;
+const dayF=x=>asDate(x).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const dateF=x=>asDate(x).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<60)return m<=1?'just now':m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const d=Math.round(h/24);return d===1?'yesterday':d<7?d+' days ago':d<14?'1 week ago':Math.round(d/7)+' weeks ago'};
+
+/* ---------- notifications: kept per account, the menu shows how many are unread ---------- */
+const NOTES='tec-notes-'+ACCT;
+const notesSeed=()=>[
+   ['briefcase','Welcome! Your jobs are ready','See the openings members shared for your rank this week.','jobs.html'+QS,2],
+   ['calendar','Free online seminars','See what is coming up and save your seat.','onboarding.html'+QS+'#events',20],
+   FREE?['star','Get more from the club','Member adds introductions, 1-to-1s with mentors and paid courses.','plans.html',30]
+       :['star','Your membership is active','Your rank’s WhatsApp group, 1-to-1s and courses are open.','onboarding.html'+QS+'#home',30],
+   ['user','Finish your profile','Employers and referrers see it when you apply or ask for a referral.','profile.html'+QS,50]
+  ].map((x,i)=>({id:'s'+i,ic:x[0],t:x[1],m:x[2],href:x[3],at:Date.now()-x[4]*36e5,read:i>1}));
+const notesSave=n=>save(NOTES,n.slice(0,60));
+const notesGet=()=>{let n=load(NOTES);if(!Array.isArray(n)){n=notesSeed();notesSave(n)}
+  /* the welcome note used to open Grow network: it now opens Jobs for you */
+  const w=n.find(x=>x.id==='s0');if(w&&/^network/.test(w.href||'')){Object.assign(w,notesSeed()[0],{at:w.at,read:w.read});notesSave(n)}return n};
+const noteAdd=(icon,t,m,href)=>{const n=notesGet();n.unshift({id:'n'+Date.now().toString(36)+n.length,ic:icon,t,m,href:href||'',at:Date.now(),read:false});notesSave(n);if(window.tecNotesRefresh)window.tecNotesRefresh()};
+const notesUnread=()=>notesGet().filter(x=>!x.read).length;
+
+/* ---------- wallet ----------
+   Plan credit (the price of the plan) can be spent on courses and 1-to-1s but not withdrawn.
+   Money earned (1-to-1s, teaching, referrals) can be spent or withdrawn. Spending uses the credit first. */
+const refCode='TEC'+idFrom('ref:'+memberId(ACCT)).slice(0,6);
+const HAS_SAMPLE=typeof SAMPLE!=='undefined';
+const WKEY='tec-wallet-'+ACCT;
+const wallet=()=>{let w=load(WKEY);if(!w){const s=!isMe&&HAS_SAMPLE&&SAMPLE.wallets[ACCT];w={tx:(s?s.tx:[]).map((t,i)=>({id:'s'+i,date:t[0],dir:t[1],amt:t[2],label:t[3],status:'done'})),friends:(s?s.friends:[]).map(f=>({name:f[0],date:f[1],status:f[2]}))};if(isMe||s)save(WKEY,w)}return w};
+const walletAdd=(dir,amt,label,extra)=>{const w=wallet();w.tx.push(Object.assign({id:'t'+Date.now().toString(36),date:TODAY,dir,amt,label,status:'done'},extra));save(WKEY,w)};
+const sum=(l,f)=>l.reduce((a,t)=>a+(f(t)?t.amt:0),0);
+const walletBalance=()=>{const x=wallet().tx;return sum(x,t=>t.dir==='in')-sum(x,t=>t.dir==='out'&&t.status!=='failed')};
+/* a cancelled booking that was paid from the wallet goes back to where it came from, so credit stays credit */
+const isRefund=t=>t.kind==='refund'||(!t.kind&&/^Refund/.test(t.label));
+const walletCredit=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
+const walletEarned=()=>Math.max(0,walletBalance()-walletCredit());
+if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=planPrice(plan,KNOWN_RANK);
+  walletAdd('in',amt,PLANS[plan].name+' plan credit: spend it on courses and 1-to-1s',{kind:'plan'});
+  noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+PLANS[plan].name+' plan price is in your wallet. Spend it on courses and 1-to-1s.','earn.html'+QS)}}
+
+/* ---------- paying: from the wallet or through the payment gateway ----------
+   payOptions(amount) is the choice shown in a popup; takePayment(popup, amount, what) closes it and
+   returns 'wallet', 'gateway', or '' when the member did not pay. Demo: no money moves. */
+const payOptions=amt=>{const b=walletBalance(),ok=b>=amt;
+  return '<fieldset class="pick"><legend>Pay '+rupee(amt)+' with</legend><label><input type="radio" name="pm" value="wallet"'+(ok?' checked':' disabled')+'><span><b>My wallet</b><small>Balance '+rupee(b)+(ok?'':', not enough for this')+'</small></span></label>'
+   +'<label><input type="radio" name="pm" value="gateway"'+(ok?'':' checked')+'><span><b>UPI, card or net banking</b><small>Opens the payment page</small></span></label></fieldset>'};
+const takePayment=async(d,amt,what)=>{const viaW=(d.querySelector('[name=pm]:checked')||{}).value==='wallet'&&walletBalance()>=amt;d.close();
+  if(viaW){walletAdd('out',amt,what);return 'wallet'}return await payGateway(amt,what)?'gateway':''};
+const payGateway=(amt,what)=>new Promise(res=>{let d=$('payGw'),paid=false;
+  if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="payGw" aria-labelledby="pgT"><div class="dlg"></div></dialog>');d=$('payGw')}
+  d.firstChild.innerHTML='<button type="button" class="x" data-close aria-label="Close">×</button><h2 id="pgT">Pay '+rupee(amt)+'</h2><p class="mute">'+esc(what)+'</p>'
+   +'<fieldset class="pick"><legend>Pay with</legend>'+['UPI app','Debit or credit card','Net banking'].map((m,i)=>'<label><input type="radio" name="pgM"'+(i?'':' checked')+'><span><b>'+m+'</b></span></label>').join('')+'</fieldset>'
+   +'<button type="button" class="btn y" id="pgGo">Pay '+rupee(amt)+'</button><p class="hint" id="pgOk" role="status">Demo: no money moves. The real payment page opens here at launch.</p>';
+  d.onclose=()=>res(paid);
+  $('pgGo').onclick=e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Paying…';setTimeout(()=>{paid=true;$('pgOk').textContent='Paid ✓';setTimeout(()=>d.close(),700)},900)};
+  openD(d)});
+
+/* ---------- small pieces of page ---------- */
+const rpill=k=>'<span class="rk" style="--rc:'+RANK_COL[k]+'">Rank '+k+'</span>';
+/* a member-only button: free members see a lock and get the upgrade popup */
+const btn=(cls,attrs,label,icon)=>'<button type="button" class="btn '+cls+'" '+(FREE?'data-member':attrs)+'>'+ic(FREE?'lock':icon)+' '+label+'</button>';

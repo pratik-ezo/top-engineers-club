@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-page="settings">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Top Engineers Club</title>
+<meta name="description" content="Your profile, messages, help and log out.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/member.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/club.js" defer></script>
+<script src="assets/member.js" defer></script>
+<script src="assets/settings.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<main class="pg"><div class="wrap" style="max-width:760px">
+<div><h1>Settings</h1><p class="mute">Changes save right away.</p></div>
+<a class="box st-who" id="setWho" href="profile.html"></a>
+<section class="box st" aria-labelledby="hMsg"><h2 id="hMsg">Messages</h2>
+<label class="sw-row"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#bell"/></svg></span><span><b>Notifications</b><small>Job alerts, seminar reminders and replies from members, in this browser.</small><small id="sNot" role="status"></small></span><input type="checkbox" role="switch" class="sw" id="swNot"></label>
+<label class="sw-row"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg></span><span><b>WhatsApp messages</b><small>Job alerts, seminar reminders and club news on WhatsApp.</small><small id="sWa" role="status"></small></span><input type="checkbox" role="switch" class="sw" id="swWa"></label>
+<p class="hint">Messages about your account and payments always reach you, whatever you choose here.</p></section>
+<section class="box st" aria-labelledby="hAcc"><h2 id="hAcc">Help and account</h2>
+<div class="sw-row"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg></span><span><b>Help</b><small>Ask the club team anything on WhatsApp. We reply in a few hours.</small></span><a class="btn sm" data-help href="#" aria-label="Chat with the club team on WhatsApp">Chat</a></div>
+<div class="sw-row"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg></span><span><b>Club website</b><small>The public home page, plans and partners.</small></span><a class="btn sm" href="index.html" aria-label="Open the club website">Open</a></div>
+<div class="sw-row"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg></span><span><b>Log out</b><small>Do this on a shared computer.</small></span><button type="button" class="btn sm" id="msOut">Log out</button></div>
+</section>
+</div></main>
+</body>
+</html>

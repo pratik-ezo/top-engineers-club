@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-page="profile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My profile · Top Engineers Club</title>
+<meta name="description" content="Your club profile in 4 steps.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/member.css">
+<style>
+.prog{padding:20px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}.ring{grid-row:1/span 3;width:92px;height:92px}.ring text{font:700 22px var(--hd)}.unl0,.unl{font-size:14px;color:var(--mute)}.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.segs a{display:grid;gap:6px;align-content:start;min-height:44px;color:var(--ink);text-decoration:none;font-size:13px}.segs i{height:8px;border-radius:999px;background:#EFE7D8}.segs .on i{background:var(--ok)}
+.sec>summary{display:flex;align-items:center;gap:14px;padding:16px 20px;min-height:64px;cursor:pointer;list-style:none}.sec>summary::-webkit-details-marker{display:none}.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 16px var(--hd)}.done .num,.done .st{background:#D2F3E5}.sti{flex:1;display:grid;gap:2px}.sti h2{font-size:19px}.sec .st{display:block;padding:4px 12px;border-radius:999px;background:#FFE9B8;font-size:13px;font-weight:700;white-space:nowrap}.chev{width:22px;height:22px;flex:none;transition:transform .2s}[open]>summary .chev{transform:rotate(180deg)}
+.sbody{padding:18px 20px 20px;border-top:1px solid var(--edge)}.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.f.w,.add .w{grid-column:1/-1}.opt{font-weight:400;color:var(--mute)}.req{color:var(--bad)}.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--bad)}.sv{margin-top:18px}.subh{margin:20px 0 12px}
+.photo,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.photo .btn,.row .btn{margin:0}.row input{flex:1 1 240px}.pv{width:84px;height:84px;border-radius:50%;background:var(--soft) center/cover;display:grid;place-items:center;font:700 28px var(--hd)}
+.li{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:10px}.lih{display:flex;gap:10px;align-items:center}.inb{width:28px;height:28px;border-radius:6px;background:#0A66C2;color:#fff;display:grid;place-items:center;font:800 15px Arial,sans-serif}
+.its{display:grid;gap:8px;margin-bottom:8px}.it{display:flex;gap:12px;border:1px solid var(--edge);border-radius:14px;padding:10px 10px 10px 14px}.it div{flex:1}.it b{display:block}.it span{font-size:14px;color:var(--mute)}.x{width:40px;height:40px;border:0;border-radius:10px;background:none;font-size:20px}.x:hover{background:var(--soft)}.add{border:1px dashed #B9B2A3;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.f .chips{margin-bottom:8px}.f .chip{display:inline-flex;align-items:center;gap:4px;padding:0 4px 0 14px}.chip button{width:32px;height:32px;border:0;border-radius:50%;background:none}
+.rkopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.rkopts label{display:flex;gap:10px;margin:0;border:1.5px solid var(--edge);border-radius:14px;padding:12px;font-weight:400;cursor:pointer}.rkopts b{display:block}.rkopts label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:640px){.prog{grid-template-columns:auto 1fr;padding:16px}.ring{width:70px;height:70px;grid-row:1/span 2}.segs{grid-column:1/-1}.segs a{font-size:12px}.fg,.add,.rkopts{grid-template-columns:1fr}.sec>summary{padding:14px 16px;gap:10px}.sec .st{padding:3px 9px;font-size:12px}.unl{display:none}.sbody{padding:16px}.sv .btn{width:100%}}
+</style>
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/club.js" defer></script>
+<script src="assets/member.js" defer></script>
+<script src="assets/profile.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<main class="pg"><div class="wrap" style="max-width:860px">
+<h1>My profile</h1>
+
+<section class="box prog" aria-labelledby="progH">
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#EFE7D8" stroke-width="11"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#0B7A4B" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="ringT" x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#16181F">0%</text></svg>
+<h2 id="progH">Profile 0% complete</h2>
+<p class="unl0">Finish all 4 steps to apply for jobs and ask for referrals.</p>
+<ol class="segs" id="segs"></ol>
+</section>
+
+<details class="box sec" id="s-basic" data-sec="basic"><summary><span class="num">1</span><span class="sti"><h2>Basic details</h2><small class="unl">So members and the club team know who you are.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<form class="sbody" novalidate data-form="basic">
+<div class="fg">
+<div class="f w"><span class="lb">Photo <span class="opt">(optional)</span></span><div class="photo"><span class="pv" id="pv"></span><label class="btn" for="phFile">Upload a photo</label><input type="file" id="phFile" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="btn" id="phDel" hidden>Remove</button></div><p class="err" id="e-photo"></p></div>
+<div class="f"><label for="fFirst">First name <span class="req" aria-hidden="true">*</span></label><input id="fFirst" autocomplete="given-name"><p class="err"></p></div>
+<div class="f"><label for="fLast">Last name <span class="req" aria-hidden="true">*</span></label><input id="fLast" autocomplete="family-name"><p class="err"></p></div>
+<div class="f"><label for="fGen">Gender <span class="req" aria-hidden="true">*</span></label><select id="fGen" autocomplete="sex"><option value="">Choose</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select><p class="err"></p></div>
+<div class="f w"><label for="fHead">Headline <span class="req" aria-hidden="true">*</span></label><input id="fHead" placeholder="For example: Final-year civil engineering student"><p class="err"></p></div>
+<div class="f"><label for="fCity">Address <span class="opt">(optional)</span></label><input id="fCity" autocomplete="street-address" placeholder="Area, city"><p class="err"></p></div>
+<div class="f"><label for="fPin">Pincode <span class="opt">(optional)</span></label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"><p class="err"></p></div>
+<div class="f"><label for="fMail">Email <span class="req" aria-hidden="true">*</span></label><input id="fMail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com"><p class="err"></p></div>
+<div class="f"><label for="fPh">Phone number <span class="req" aria-hidden="true">*</span></label><div class="cc"><span aria-hidden="true">+91</span><input id="fPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number"></div><p class="err"></p></div>
+</div>
+<p class="hint" style="margin-top:12px"><span class="req">*</span> Required</p>
+<div class="sv"><button class="btn b" type="submit">Save basic details</button></div>
+</form></details>
+
+<details class="box sec" id="s-work" data-sec="work"><summary><span class="num">2</span><span class="sti"><h2>Fill from LinkedIn</h2><small class="unl">Your work and skills, shown when you apply or ask for a referral.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="sbody">
+<div class="li" id="liBox"><p class="lih"><span class="inb" aria-hidden="true">in</span><b>Paste your LinkedIn profile link</b></p>
+<p class="hint">We fill your work, education, about you and skills. If LinkedIn can’t be read, fill the boxes below yourself.</p>
+<form class="row" id="liF" novalidate><input id="liIn" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name" aria-label="LinkedIn profile link"><button class="btn b" type="submit">Fill from LinkedIn</button></form>
+<p class="err" id="liErr" role="status"></p></div>
+<form novalidate data-form="work">
+<h3 class="subh">Work &amp; education</h3>
+<div class="fg">
+<div class="f"><label for="fYrs">Total years of full-time work</label><input id="fYrs" type="number" min="0" max="50" inputmode="numeric" placeholder="0 if you are a student"><p class="err"></p></div>
+<div class="f w"><span class="lb">Work experience <span class="opt" id="workOpt"></span></span><div class="its" id="workL"></div>
+<div class="add"><input id="wRole" placeholder="Job title" aria-label="Job title"><input id="wCo" placeholder="Company" aria-label="Company"><input id="wFrom" inputmode="numeric" maxlength="4" placeholder="From year" aria-label="From year"><input id="wTo" inputmode="numeric" maxlength="4" placeholder="To year (empty if current)" aria-label="To year"><button type="button" class="btn w" id="wAdd">+ Add this job</button></div><p class="err" id="e-work"></p></div>
+<div class="f w"><span class="lb">Education</span><div class="its" id="eduL"></div>
+<div class="add"><input id="eDeg" placeholder="Degree, like B.E." aria-label="Degree"><input id="eField" placeholder="Branch, like Mechanical" aria-label="Branch"><input id="eSch" class="w" placeholder="College" aria-label="College"><input id="eYr" inputmode="numeric" maxlength="4" placeholder="Year of passing" aria-label="Year of passing"><button type="button" class="btn" id="eAdd">+ Add education</button></div><p class="err" id="e-edu"></p></div>
+</div>
+<h3 class="subh">Skills &amp; resume</h3>
+<div class="fg">
+<div class="f w"><label for="fAbout">About you</label><textarea id="fAbout" placeholder="A few lines about your work and what you want next"></textarea><p class="err"></p></div>
+<div class="f w"><span class="lb">Skills <span class="opt">(add at least 3)</span></span><div class="chips" id="skC"></div><div class="row"><input id="skIn" placeholder="For example: AutoCAD" aria-label="Add a skill"><button type="button" class="btn" id="skAdd">Add</button></div><p class="err" id="e-sk"></p></div>
+<div class="f w"><span class="lb">Resume</span><div class="row" style="align-items:center"><label class="btn" for="cvFile">Upload resume</label><input type="file" id="cvFile" accept=".pdf,.doc,.docx" hidden><span class="hint" id="cvName">PDF or Word, up to 5 MB</span><button type="button" class="x" id="cvDel" aria-label="Remove resume" hidden>×</button></div><p class="err" id="e-cv"></p></div>
+<div class="f w"><label for="fLi">LinkedIn profile link</label><input id="fLi" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/your-name"><p class="err"></p></div>
+</div>
+<div class="sv"><button class="btn b" type="submit">Save</button></div>
+</form></div></details>
+
+<details class="box sec" id="s-prefs" data-sec="prefs"><summary><span class="num">3</span><span class="sti"><h2>Job preferences</h2><small class="unl">Turns on “Matching” jobs on the Jobs page.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<form class="sbody" novalidate data-form="prefs">
+<div class="fg">
+<div class="f"><label for="fRole">Preferred job role <span class="req" aria-hidden="true">*</span></label><input id="fRole" placeholder="For example: Design Engineer"><p class="err"></p></div>
+<div class="f"><label for="fLocs">Preferred work location <span class="req" aria-hidden="true">*</span></label><input id="fLocs" placeholder="For example: Thane, Navi Mumbai"><p class="err"></p></div>
+<div class="f"><label for="fCtc">Current salary <span class="req" aria-hidden="true">*</span> <span class="opt">(lakhs a year)</span></label><input id="fCtc" inputmode="decimal" placeholder="For example: 4.5, or 0 if a student"><p class="err"></p></div>
+<div class="f"><label for="fExp">Preferred salary <span class="req" aria-hidden="true">*</span> <span class="opt">(lakhs a year)</span></label><input id="fExp" inputmode="decimal" placeholder="For example: 6"><p class="err"></p></div>
+</div>
+<p class="hint" style="margin-top:12px"><span class="req">*</span> Required</p>
+<div class="sv"><button class="btn b" type="submit">Save job preferences</button></div>
+</form></details>
+
+<details class="box sec" id="s-rank" data-sec="rank"><summary><span class="num">4</span><span class="sti"><h2>Your rank</h2><small class="unl">Sets your rank group and your discount on paid plans.</small></span><span class="st"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<form class="sbody" novalidate data-form="rank">
+<div class="fg"><div class="f w"><span class="lb">Your rank</span><p class="hint" id="rkHint"></p><div class="rkopts" id="rkOpts" role="radiogroup" aria-label="Your rank"></div><p class="err" id="e-rk"></p></div>
+</div>
+<div class="sv"><button class="btn b" type="submit">Save my rank</button></div>
+</form></details>
+</div></main>
+</body>
+</html>
