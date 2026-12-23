@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow network · Top Engineers Club</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
+<meta name="description" content="Grow your network: book a 1-to-1 with a mentor who is free this week, and connect with engineers above, beside and below your rank.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/member.css">
+<script src="assets/member.js"></script>
+<script>gateMember('network')</script>
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 var(--f);overflow-x:clip}
+h1,h2,h3{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk',sans-serif;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--edge);background:var(--card)}
+main{padding:20px 0 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px var(--f);border:1px solid var(--edge);cursor:pointer;color: var(--ink);background:var(--card);box-shadow: var(--sh);text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow: var(--sh)}
+.btn:active{transform:translate(2px,2px);box-shadow: var(--sh)}
+.btn.b{background: var(--grad);color:#fff}
+.btn.done{background:#E9E4D8;box-shadow:none;cursor:default}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--edge);border-radius:22px;box-shadow: var(--sh)}
+.mute{color: var(--mute)}
+.okin{padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.okic{width:56px;height:56px;border-radius:50%;background: var(--grad);color:#fff;display:grid;place-items:center;font-size:28px;border:1px solid var(--edge)}
+.okin h2{font-size:26px}
+.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#0A0A1F;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:15px;z-index:40;transition:transform .3s;max-width:90vw}
+.toast{visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+dialog{border:1px solid var(--edge);border-radius:22px;padding:0;width:min(460px,92vw);background:var(--card);color: var(--ink);box-shadow: var(--sh)}
+dialog::backdrop{background:rgba(22,24,31,.55)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
+.dlg label{font-size:14px;font-weight:700}
+.dlg input,.dlg select{font:16px var(--f);min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color: var(--ink);width:100%}
+.x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color: var(--ink)}
+.err{color:#C0261B;font-size:14px;font-weight:600;min-height:1em}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/network.css">
+<link rel="stylesheet" href="assets/light.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F6F7FB">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
+<div class="tbar" role="navigation" aria-label="Site" data-cur="member"></div>
+</div></header>
+
+<main><div class="wrap">
+<section id="v-network" class="nw" data-view="network" aria-labelledby="nwH">
+<div class="nw-head">
+ <div><h2 id="nwH"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#network"/></svg> Grow your network</h2>
+ <p class="mute" id="nwS">Book a 1-to-1 with a mentor who is free this week, and connect with engineers above, beside and below your rank.</p></div>
+ <label class="nw-search"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span class="sr">Search people</span><input id="nwQ" type="search" placeholder="Search name, company or skill" autocomplete="off"></label>
+</div>
+<div class="nw-free" id="nwFree" hidden></div>
+<div class="nw-grid">
+ <div class="nw-main">
+  <section class="box nw-sec" aria-labelledby="nwAvH">
+   <div class="nw-sh"><div><h3 id="nwAvH"><span class="nw-live" aria-hidden="true"></span> Available for 1-to-1</h3><p class="mute" id="nwAvS"></p></div><span class="nw-count" id="nwAvN"></span></div>
+   <div class="nw-mentors" id="nwMentors"></div>
+  </section>
+  <section class="box nw-sec" aria-labelledby="nwPpH">
+   <div class="nw-sh"><div><h3 id="nwPpH">People to connect with</h3><p class="mute">Seniors guide you, peers grow with you, juniors learn from you.</p></div></div>
+   <div class="nw-chips" id="nwChips" role="group" aria-label="Show"></div>
+   <div class="nw-people" id="nwPeople"></div>
+  </section>
+ </div>
+ <aside class="nw-side" aria-label="Your network">
+  <section class="box nw-sec nw-stats" id="nwStats" aria-label="Your network in numbers"></section>
+  <section class="box nw-sec" aria-labelledby="nwSeH"><div class="nw-sh"><div><h3 id="nwSeH">Your 1-to-1 sessions</h3><p class="mute" id="nwSeS"></p></div></div><ul class="nw-list" id="nwSessions"></ul></section>
+  <section class="box nw-sec" id="nwInBox" aria-labelledby="nwInH" hidden><div class="nw-sh"><div><h3 id="nwInH">Requests for you</h3><p class="mute">Juniors who want to connect with you.</p></div></div><ul class="nw-list" id="nwIn"></ul></section>
+ </aside>
+</div>
+</section>
+</div></main>
+<dialog id="nbD" class="nw-dlg" aria-labelledby="nbT"><form class="dlg" id="nbF" novalidate>
+<button type="button" class="x" id="nbX" aria-label="Close">×</button>
+<div class="nw-who" id="nbWho"></div>
+<h3 id="nbT">Book a 1-to-1 session</h3>
+<fieldset class="nw-slots"><legend>Pick a time (1 hour)</legend><div id="nbSlots"></div><span class="err" id="e-nbSlot"></span></fieldset>
+<fieldset class="nw-mode"><legend>How do you want to meet?</legend><label><input type="radio" name="nbMode" value="Video call" checked> Video call</label><label><input type="radio" name="nbMode" value="In person"> <span id="nbCity">In person</span></label></fieldset>
+<div><label for="nbTopic">What do you want to talk about?</label><textarea id="nbTopic" rows="3" maxlength="300" placeholder="For example: moving from site work into planning"></textarea><span class="err" id="e-nbTopic"></span></div>
+<p class="nw-cost" id="nbCost"></p>
+<fieldset class="nw-pay" id="nbPay" hidden><legend>Pay ₹500 with</legend><label><input type="radio" name="nbPm" value="wallet" id="nbPmW"> <span>Wallet <small id="nbPmWs"></small></span></label><label><input type="radio" name="nbPm" value="gw" id="nbPmG"> <span>UPI, card or net banking</span></label></fieldset>
+<button class="btn b" type="submit" id="nbGo">Request this session</button>
+</form></dialog>
+<dialog id="npD" class="nw-dlg" aria-labelledby="npT"><div class="dlg">
+<button type="button" class="x" id="npX" aria-label="Close">×</button>
+<div id="npBody"></div>
+</div></dialog>
+<dialog id="okD" aria-labelledby="okT"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><h2 id="okT"></h2><p id="okM"></p><ul id="okL"></ul><button type="button" class="btn b" id="okX">Done</button></div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/faces.js"></script>
+<script src="assets/network.js"></script>
+</body>
+</html>

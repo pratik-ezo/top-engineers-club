@@ -260,7 +260,6 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 .memexp.soon{border-color:rgba(255,194,51,.6)!important}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/network.css">
 <link rel="stylesheet" href="assets/light.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F7FB">
@@ -273,7 +272,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <body>
 <header><div class="wrap">
 <a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
-<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="#network">Grow network</a><a href="#events">Seminars</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a><a href="#wallet">Wallet</a></nav>
+<nav aria-label="Dashboard"><a href="#home" class="on" aria-current="true">Home</a><a href="network.html">Grow network</a><a href="#events">Seminars</a><a href="#jobs">Jobs</a><a href="#earn">Earn</a><a href="#wallet">Wallet</a></nav>
 <div class="me"><button type="button" class="avbtn" id="avBtn" aria-haspopup="true" aria-expanded="false" aria-controls="avMenu" aria-label="My profile: edit details"><span class="im" id="hAv"></span></button>
 <div class="menu" id="avMenu" hidden>
 <p class="who" id="avWho"></p>
@@ -322,32 +321,6 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section class="sum" id="sum" data-view="old" aria-label="Your club at a glance"></section>
 
-<section id="v-network" class="nw" data-view="network" aria-labelledby="nwH">
-<div class="nw-head">
- <div><h2 id="nwH"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#network"/></svg> Grow your network</h2>
- <p class="mute" id="nwS">Book a 1-to-1 with a mentor who is free this week, and connect with engineers above, beside and below your rank.</p></div>
- <label class="nw-search"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span class="sr">Search people</span><input id="nwQ" type="search" placeholder="Search name, company or skill" autocomplete="off"></label>
-</div>
-<div class="nw-free" id="nwFree" hidden></div>
-<div class="nw-grid">
- <div class="nw-main">
-  <section class="box nw-sec" aria-labelledby="nwAvH">
-   <div class="nw-sh"><div><h3 id="nwAvH"><span class="nw-live" aria-hidden="true"></span> Available for 1-to-1</h3><p class="mute" id="nwAvS"></p></div><span class="nw-count" id="nwAvN"></span></div>
-   <div class="nw-mentors" id="nwMentors"></div>
-  </section>
-  <section class="box nw-sec" aria-labelledby="nwPpH">
-   <div class="nw-sh"><div><h3 id="nwPpH">People to connect with</h3><p class="mute">Seniors guide you, peers grow with you, juniors learn from you.</p></div></div>
-   <div class="nw-chips" id="nwChips" role="group" aria-label="Show"></div>
-   <div class="nw-people" id="nwPeople"></div>
-  </section>
- </div>
- <aside class="nw-side" aria-label="Your network">
-  <section class="box nw-sec nw-stats" id="nwStats" aria-label="Your network in numbers"></section>
-  <section class="box nw-sec" aria-labelledby="nwSeH"><div class="nw-sh"><div><h3 id="nwSeH">Your 1-to-1 sessions</h3><p class="mute" id="nwSeS"></p></div></div><ul class="nw-list" id="nwSessions"></ul></section>
-  <section class="box nw-sec" id="nwInBox" aria-labelledby="nwInH" hidden><div class="nw-sh"><div><h3 id="nwInH">Requests for you</h3><p class="mute">Juniors who want to connect with you.</p></div></div><ul class="nw-list" id="nwIn"></ul></section>
- </aside>
-</div>
-</section>
 
 <section class="evjobs">
 <div class="box panel meetp" id="v-meet" data-view="events" aria-labelledby="meetH"></div>
@@ -419,21 +392,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <p class="mute" style="font-size:14px">Demo website: no money moves. On the live site the club sends it to your UPI ID within 2 working days.</p>
 <div class="acts"><button type="submit" class="btn b">Request withdrawal</button><button type="button" class="btn" id="wX">Cancel</button></div>
 </form></dialog>
-<dialog id="nbD" class="nw-dlg" aria-labelledby="nbT"><form class="dlg" id="nbF" novalidate>
-<button type="button" class="x" id="nbX" aria-label="Close">×</button>
-<div class="nw-who" id="nbWho"></div>
-<h3 id="nbT">Book a 1-to-1 session</h3>
-<fieldset class="nw-slots"><legend>Pick a time (1 hour)</legend><div id="nbSlots"></div><span class="err" id="e-nbSlot"></span></fieldset>
-<fieldset class="nw-mode"><legend>How do you want to meet?</legend><label><input type="radio" name="nbMode" value="Video call" checked> Video call</label><label><input type="radio" name="nbMode" value="In person"> <span id="nbCity">In person</span></label></fieldset>
-<div><label for="nbTopic">What do you want to talk about?</label><textarea id="nbTopic" rows="3" maxlength="300" placeholder="For example: moving from site work into planning"></textarea><span class="err" id="e-nbTopic"></span></div>
-<p class="nw-cost" id="nbCost"></p>
-<fieldset class="nw-pay" id="nbPay" hidden><legend>Pay ₹500 with</legend><label><input type="radio" name="nbPm" value="wallet" id="nbPmW"> <span>Wallet <small id="nbPmWs"></small></span></label><label><input type="radio" name="nbPm" value="gw" id="nbPmG"> <span>UPI, card or net banking</span></label></fieldset>
-<button class="btn b" type="submit" id="nbGo">Request this session</button>
-</form></dialog>
-<dialog id="npD" class="nw-dlg" aria-labelledby="npT"><div class="dlg">
-<button type="button" class="x" id="npX" aria-label="Close">×</button>
-<div id="npBody"></div>
-</div></dialog>
+
 <dialog id="logD" aria-labelledby="lgT"><div class="dlg">
 <button type="button" class="x" id="lgX" aria-label="Close">×</button>
 <h3 id="lgT">Log a 1-to-1 mentoring session</h3>
@@ -451,7 +410,6 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <script src="assets/jobs-data.js"></script>
 <script src="assets/faces.js"></script>
 <script src="assets/onboarding.js"></script>
-<script src="assets/network.js"></script>
 
 <style>@media(max-width:980px){.wa{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}.wa a{width:48px;height:48px}.wa svg{width:26px;height:26px}}</style>
 </body>

@@ -1,15 +1,32 @@
-/* Grow network (onboarding.html#network)
+/* Grow network page (network.html)
    Who is free for a 1-to-1, people to connect with, your sessions and requests.
-   Runs after onboarding.js and uses its shared values: $, esc, toast, done, r (your rank), ACCT, isMe, FREE,
-   L / saveL (your 1-to-1 sessions, also used by Home), me (your name), COL (rank colours).
+   Your 1-to-1 sessions are saved under tec-learn-<account>, the same place the dashboard's Home reads them.
    Free members can see everyone; connecting and 1-to-1 sessions come with Member, so those buttons carry
    data-member and open the upgrade popup (site.js).
    The people are sample members. On the real site they come from the server, with real photos. */
 {
-const {$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL}=window.TEC_DASH||{};
-const note=(ic,t,m)=>{try{noteAdd(ic,t,m,'onboarding.html'+(isMe?'?me=1':'?rank='+r)+'#network',ACCT==='me'?'me':ACCT);if(window.tecNotesRefresh)window.tecNotesRefresh()}catch(e){}};
-if(window.TEC_DASH&&$('v-network')){
-const drawEvents=window.TEC_DASH.drawEvents;
+const {$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL}=(()=>{
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const COL={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
+  /* your rank: a team sample (?rank=N), else the same rules as the dashboard */
+  const q=new URLSearchParams(location.search);let r=+q.get('rank');const isMe=!!q.get('me')||!(r>=1&&r<=4);
+  const FREE=isFree();
+  if(isMe){r=NaN;try{r=+localStorage.getItem('tec-rank')}catch(e){}if(FREE){const qr=quizRankGet();if(qr)r=qr}if(!(r>=1&&r<=4))r=FREE?4:3}
+  const ACCT=isMe?'me':String(r),LKEY='tec-learn-'+ACCT;
+  let L=null;try{L=JSON.parse(localStorage.getItem(LKEY))}catch(e){}
+  if(!L){L={completed:[],claimed:[],bought:[],rsvp:false,sessions:isMe?[]:[{who:'Senior member',date:'2026-08-09',time:'6:00 pm',topic:'Planning my next career move',done:true}]};try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}
+  L.sessions=L.sessions||[];
+  const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
+  const me={name:isMe?((typeof exGet==='function'&&exGet()||{}).first||''):{1:'Rajesh',2:'Anita',3:'Priya',4:'Rohan'}[r]};
+  const toast=t=>{const el=$('toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
+  const okD=$('okD');if(okD){$('okX').addEventListener('click',()=>okD.close());okD.addEventListener('click',e=>{if(e.target===okD)okD.close()})}
+  const done=(t,m,list)=>{$('okT').textContent=t;$('okM').textContent=m;$('okL').innerHTML=(list||[]).map(x=>'<li>'+x+'</li>').join('');try{okD.showModal()}catch(e){okD.setAttribute('open','')}};
+  return {$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL}})();
+const QS=isMe?'?me=1':'?rank='+r;
+const note=(ic,t,m)=>{try{noteAdd(ic,t,m,'network.html'+QS,ACCT==='me'?'me':ACCT);if(window.tecNotesRefresh)window.tecNotesRefresh()}catch(e){}};
+if($('v-network')){
+const drawEvents=()=>{};
 /* ---------- sample people ----------
    [id, name, rank, role, company / field, years, city, skills, why-connect line, face index (odd = woman), open for 1-to-1] */
 const PEOPLE=[

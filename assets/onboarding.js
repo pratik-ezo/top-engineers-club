@@ -313,10 +313,8 @@ $('evList').addEventListener('click',e=>{if(e.target.closest('[data-evlock]')&&w
   else{on=!evGo.includes(id);evGo=on?evGo.concat(id):evGo.filter(x=>x!==id);try{localStorage.setItem(EVGO,JSON.stringify(evGo))}catch(e){};drawEvents()}
   toast(on?'Seat saved for '+b.dataset.t+'.':'Seat cancelled.')});
 /* 1-to-1 booking lives on Grow network (assets/network.js); Home's "Book a session" goes there */
-const openBook=()=>{location.hash='#network';setTimeout(()=>{const m=$('nwMentors');if(m)m.scrollIntoView({block:'start'})},80)};
+const openBook=()=>{location.href='network.html'+location.search};
 drawOffers();
-/* shared with assets/network.js (Grow network): your rank, account, sessions and the dialog helpers */
-window.TEC_DASH={$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL,drawEvents:()=>{try{drawEvents()}catch(e){}}};
 
 /* ---------- wallet and referrals ---------- */
 {let wf='';const W=()=>wallet(ACCT);
@@ -351,8 +349,8 @@ window.TEC_DASH={$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL,drawEvents:()=
 }
 
 /* ---------- one view at a time: Home, Learn, Events, Jobs, Earn, Wallet ---------- */
-const links=[...document.querySelectorAll('nav a')],VIEWS=['home','network','events','jobs','earn','wallet'];
-const show=(v,first)=>{if(v==='learn'){v='network';history.replaceState(null,'','#network')}/* old links */
+const links=[...document.querySelectorAll('nav a')],VIEWS=['home','events','jobs','earn','wallet'];
+const show=(v,first)=>{if(v==='learn'||v==='network'){location.replace('network.html'+location.search);return}/* Grow network has its own page; old links go there */
   let sub='';if(v==='wallet'){v='earn';sub='v-wallet'}/* the wallet sits under Earn; old #wallet links scroll to it */
   if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
@@ -390,7 +388,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
   ['bot','#F1ECFF','AI career tools','Resume check, career roadmap and mock interviews.','soon','','']];
  const MEM_C=[
   ['cert','#E3EBFF','Courses with certificates','Unlock any 5 industry-demand courses free, each with a certificate.','mem','See courses','courses.html?'+(isMe?'me=1':'rank='+r)],
-  ['handshake','#FFF1CC','1-to-1 with mentors','Unlock any 2 free one-hour sessions a year with mentors above your rank.','mem','Book a session','#network'],
+  ['handshake','#FFF1CC','1-to-1 with mentors','Unlock any 2 free one-hour sessions a year with mentors above your rank.','mem','Book a session','network.html'+location.search],
   ['users','#F1ECFF',DR?'Rank '+DR+' meetups':'Rank meetups','4 meetups a year with engineers at your rank.'+(nextMeet?' Next: '+d(nextMeet.d)+' · '+nextMeet.place:''),'mem','See meetups','#events'],
   ['chat','#DDF6EA',DR?'Rank '+DR+' WhatsApp group':'Your rank’s WhatsApp group','Your rank’s private group for jobs, referrals and help.','mem','Open group','grp'],
   ['sparkle','#F1ECFF','AI community builder','A personal AI that suggests you to the right peers, and them to you.','soon','',''],
@@ -401,7 +399,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
   ['rupee','#FFF1CC','Teach & earn','Teach paid classes and give paid 1-to-1s to juniors. Earnings go to your wallet.','men','Open Earn','#earn'],
   ['medal','#FFE3DB','Mentor badge','Get the Mentor badge and a place on the club’s mentor list.','men','See how','#earn'],
   ['mic','#F1ECFF','Speaker slots','Speak at club seminars and meetups.','men','See events','#events'],
-  ['star','#DDF6EA','Priority introductions','Get introduced first to companies and senior engineers.','men','Learn more','#network'],
+  ['star','#DDF6EA','Priority introductions','Get introduced first to companies and senior engineers.','men','Learn more','network.html'+location.search],
   ['trend','#F1ECFF','AI mentor builder','A personal AI that helps you build mentoring into a career: your topics, sessions and next steps.','soon','','']];
  const card=c=>{const mlock=c[4]==='men'&&!MENTOR;if(c[4]==='men')c=c.slice(),c[4]=mlock?'menl':'inc';const locked=FREE&&c[4]==='mem',soon=c[4]==='soon',act=c[6]==='wa'||c[6]==='grp';
    const inner='<span class="oi" style="background:'+c[1]+'"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+c[0]+'"/></svg></span>'+tag(c[4])+'<h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p>'+(soon?'':'<span class="og">'+(locked?'Unlock with Member':c[5])+' →</span>');
