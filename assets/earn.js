@@ -104,30 +104,20 @@ const REQ={1:[['ap','Anita Patil',2,'Wants guidance on moving into a delivery he
 const SLOTS=['Weekday evenings','Saturday morning','Saturday evening','Sunday morning','Sunday evening'];
 const G=(()=>{const g=load(GKEY,null)||{open:!isMe,slots:isMe?[]:['Weekday evenings','Saturday morning'],mode:'Both',req:{},up:[]};g.req=g.req||{};g.up=g.up||[];return g})();
 const saveG=()=>save(GKEY,G);
-/* Mentor badge: 10 hours of recorded 1-to-1 mentoring, reviewed by a Rank 1 expert (Rank 2 and 3) */
-const MKEY='tec-mentor-'+ACCT,NEED=10;
-const M=(()=>{const m=load(MKEY,null);if(m)return m;const s=isMe?{sessions:[],status:'none'}:{sessions:[{who:'Junior member (Rank '+down+')',date:'2026-10-11',hrs:2,rec:'https://example.com/rec/1'},{who:'Junior member (Rank '+down+')',date:'2026-11-08',hrs:1.5,rec:'https://example.com/rec/2'}],status:'none'};save(MKEY,s);return s})();
-const hrs=()=>M.sessions.reduce((a,b)=>a+(+b.hrs||0),0);
 const drawGive=()=>{const box=$('oneBody');
   if(!GIVE){box.innerHTML='<div class="ea-lock">'+lockI+'<div><b>Unlocks at Rank 3</b><p>After 1 year of full-time work you move to Rank 3 and can give paid 1-to-1 sessions to students. For now, book a 1-to-1 with someone above you.</p><a class="btn k" href="network.html'+QS+'">'+ic('network')+' Find a mentor</a></div></div>';
     $('oneCard').classList.add('locked');return}
   const pend=(REQ[r]||[]).filter(x=>!G.req[x[0]]);
   box.innerHTML=
    /* open for sessions */
-   '<label class="ea-sw"><input type="checkbox" id="gOpen"'+(G.open?' checked':'')+(FREE?' disabled':'')+'><span class="ea-tr" aria-hidden="true"></span><span><b>Open to 1-to-1 meets</b><small>'+(G.open?'Rank '+down+' members can book you on Grow network':'You’re hidden from the booking list')+'</small></span></label>'
+   '<label class="ea-sw"><input type="checkbox" id="gOpen"'+(G.open?' checked':'')+(FREE?' disabled':'')+'><span class="ea-tr" aria-hidden="true"></span><span><b>Open to 1-to-1 meets</b><small>'+(G.open?'Any member can book you on Grow network':'You’re hidden from the booking list')+'</small></span></label>'
    +'<fieldset class="ea-slots"'+(G.open&&!FREE?'':' disabled')+'><legend>When are you usually free?</legend><div class="ea-chips">'+SLOTS.map(s=>'<button type="button" class="ea-chip'+(G.slots.includes(s)?' on':'')+'" aria-pressed="'+G.slots.includes(s)+'" data-slot="'+s+'">'+s+'</button>').join('')+'</div></fieldset>'
    /* requests */
    +'<div class="ea-sub"><h4>Requests from Rank '+down+'</h4><span>'+pend.length+' new</span></div>'
    +(pend.length?'<ul class="ea-list">'+pend.map(x=>'<li><span class="ea-av" style="background:'+COL[x[2]]+'">'+x[1].split(' ').map(w=>w[0]).join('')+'</span><div><b>'+esc(x[1])+' · Rank '+x[2]+'</b><small>'+esc(x[3])+'</small></div><div class="ea-acts">'+btn('k sm','data-acc="'+x[0]+'"','Accept')+'<button type="button" class="btn sm" data-dec="'+x[0]+'">Not now</button></div></li>').join('')+'</ul>':'<p class="ea-none">No new requests. '+(G.open?'Members can find you on Grow network.':'Turn on “Open to 1-to-1 meets” to get requests.')+'</p>')
    /* upcoming */
-   +(G.up.length?'<div class="ea-sub"><h4>Upcoming sessions</h4><span>'+G.up.length+'</span></div><ul class="ea-list">'+G.up.map((u,i)=>'<li><span class="ea-ic" style="--kc:#FFC233">'+ic('calendar')+'</span><div><b>'+esc(u.who)+'</b><small>'+esc(u.topic)+' · you earn '+rupee(FEE_1TO1)+'</small></div><div class="ea-acts"><button type="button" class="btn k sm" data-done="'+i+'">'+ic('check')+' Mark done</button></div></li>').join('')+'</ul>':'')
-   /* Mentor badge (Rank 2 and 3; Rank 1 experts review the badges) */
-   +(r===1?'<div class="ea-badge"><span>'+ic('medal')+'</span><div><b>You review Mentor badges</b><small>As a Rank 1 expert you check members’ recorded sessions. We’ll send you the ones waiting on WhatsApp.</small></div></div>'
-     :(()=>{const h=hrs(),pct=Math.min(100,h/NEED*100);
-       return '<div class="ea-badge"><span>'+ic('medal')+'</span><div><b>Mentor badge: '+h.toFixed(1)+' of '+NEED+' hours</b><small>'+(M.status==='approved'?'You’re a certified Mentor. The badge shows on your photo.':M.status==='review'?'A Rank 1 expert is reviewing your recordings.':h>=NEED?'10 hours done. Send your recordings for review.':'Record each 1-to-1 (with the junior’s OK). A Rank 1 expert reviews 10 hours.')+'</small>'
-        +'<span class="ea-bar"><i style="width:'+pct+'%"></i></span></div>'
-        +(M.status==='none'||M.status==='changes'?(h>=NEED?btn('sm','data-mreview','Send for review','up'):btn('sm','data-mlog','Log a session','plus')):'')+'</div>'})())};
-$('oneBody').addEventListener('change',e=>{if(e.target.id==='gOpen'){G.open=e.target.checked;saveG();drawGive();toast(G.open?'You’re open to 1-to-1 meets. Rank '+down+' members can book you.':'You’re hidden from the booking list.')}});
+   +(G.up.length?'<div class="ea-sub"><h4>Upcoming sessions</h4><span>'+G.up.length+'</span></div><ul class="ea-list">'+G.up.map((u,i)=>'<li><span class="ea-ic" style="--kc:#FFC233">'+ic('calendar')+'</span><div><b>'+esc(u.who)+'</b><small>'+esc(u.topic)+' · you earn '+rupee(FEE_1TO1)+'</small></div><div class="ea-acts"><button type="button" class="btn k sm" data-done="'+i+'">'+ic('check')+' Mark done</button></div></li>').join('')+'</ul>':'')};
+$('oneBody').addEventListener('change',e=>{if(e.target.id==='gOpen'){G.open=e.target.checked;saveG();drawGive();toast(G.open?'You’re open to 1-to-1 meets. Any member can book you.':'You’re hidden from the booking list.')}});
 
 /* ---------- C. teach courses ---------- */
 const TKEY='tec-teach-'+ACCT;
@@ -155,17 +145,6 @@ $('cF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=(
   note('cap','Course sent for review: '+t,'We check it and reply within 2 working days.');
   done('Course sent for review','“'+t+'” goes to the club team first.',['We check it and reply on WhatsApp within 2 working days','Then members of Rank '+$('cFor').value+' can join from the Courses page','You get '+rupee(+fee)+' in your wallet for each student'])});
 
-/* ---------- log a mentoring session (Mentor badge) ---------- */
-const lgD=$('lgD');
-$('lgX').addEventListener('click',()=>lgD.close());
-$('lgF').addEventListener('submit',e=>{e.preventDefault();let ok=true;const bad=(i,m)=>{$('e-'+i).textContent=m;ok=false};['lgWho','lgDate','lgRec'].forEach(i=>$('e-'+i).textContent='');
-  if($('lgWho').value.trim().length<2)bad('lgWho','Add the junior’s name');
-  const d=$('lgDate').value;if(!d)bad('lgDate','Pick the date');else if(d>today())bad('lgDate','Can’t be in the future');
-  if(!/^https?:\/\/\S+\.\S+/.test($('lgRec').value.trim()))bad('lgRec','Paste the full recording link, starting with https://');
-  if(!ok)return;
-  M.sessions.push({who:$('lgWho').value.trim()+' (Rank '+down+')',date:d,hrs:+$('lgHrs').value,rec:$('lgRec').value.trim()});if(M.status==='changes')M.status='none';
-  save(MKEY,M);lgD.close();drawGive();toast('Session added. '+Math.max(0,NEED-hrs()).toFixed(1)+' hours to go for the Mentor badge.')});
-
 /* ---------- clicks on the opportunity cards ---------- */
 $('eo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.hasAttribute('data-member'))return;const d=b.dataset;
   if(d.slot){const i=G.slots.indexOf(d.slot);i<0?G.slots.push(d.slot):G.slots.splice(i,1);saveG();drawGive();return}
@@ -173,9 +152,7 @@ $('eo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
     note('calendar','1-to-1 with '+x[1],'We’ve shared your WhatsApp number so you can fix a time.');toast('Accepted. We’ll connect you with '+x[1].split(' ')[0]+' on WhatsApp to fix a time.');return}
   if(d.dec){const x=(REQ[r]||[]).find(y=>y[0]===d.dec);G.req[x[0]]='no';saveG();drawGive();toast('Okay. '+x[1].split(' ')[0]+' isn’t told you said no.');return}
   if(d.done){const u=G.up[+d.done];G.up.splice(+d.done,1);saveG();walletAdd(ACCT,'in',FEE_1TO1,'Paid 1-to-1 session: '+u.who.replace(/ \(Rank \d\)/,''));drawAll();
-    note('rupee',rupee(FEE_1TO1)+' added to your wallet','For your 1-to-1 with '+u.who+'.');toast(rupee(FEE_1TO1)+' added to your wallet. Log it for your Mentor badge too.');return}
-  if('mlog' in d){$('lgF').reset();['lgWho','lgDate','lgRec'].forEach(i=>$('e-'+i).textContent='');$('lgDate').max=today();openD(lgD);return}
-  if('mreview' in d){M.status='review';M.submittedAt=today();save(MKEY,M);drawGive();toast('Sent! A Rank 1 expert will review your recordings.');return}
+    note('rupee',rupee(FEE_1TO1)+' added to your wallet','For your 1-to-1 with '+u.who+'.');toast(rupee(FEE_1TO1)+' added to your wallet.');return}
   if('offer' in d)return openOffer()});
 
 /* ---------- draw ---------- */

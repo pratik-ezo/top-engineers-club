@@ -93,7 +93,7 @@ const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<60)return m<=1?'just n
 const shared=p=>{const a=[];if(myCity&&p.city===myCity)a.push('Both from '+p.city);if(p.common)a.push(p.common+' in common');return a.join(' · ')||p.ind+' · '+p.city};
 
 /* 1-to-1 mentors for you: ranks above you (Rank 1 meets other Rank 1 experts) */
-const mentorFor=p=>p.open&&(r===1?p.rank===1:p.rank<r&&p.rank<=3);
+const mentorFor=p=>p.open&&p.rank<=3;/* any member can book anyone open to 1-to-1s (Rank 1, 2 and 3 give them) */
 /* each mentor's next three free hours, counted from today */
 /* dates as local YYYY-MM-DD (toISOString would shift to the day before in India) */
 const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
