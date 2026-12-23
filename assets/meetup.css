@@ -1,8 +1,8 @@
 /* 1-to-1 meetup (meetup.html). Uses Grow network's portraits, rank pills and booking popup (network.css);
    this file is the page layout: three tabs, mentor and mentee cards, upcoming and done sessions. */
 .mu{--k:#F1F5F9;--kt:#0B0B1E;--ok:#4ADE80;--vt:#A78BFA}
-html[data-theme=light] .mu{--k:#16181F;--kt:#fff;--ok:#15803D;--vt:#6D28D9}
-html[data-theme=light]:has(.mu),html[data-theme=light]:has(.mu) body{background-color:#FFF8EE!important}
+.mu{--k:#16181F;--kt:#fff;--ok:#15803D;--vt:#6D28D9}
+html:has(.mu),html:has(.mu) body{background-color:#FFF8EE!important}
 .mu{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .mu .i{width:18px;height:18px;flex:none}
 .mu h2{font:700 clamp(24px,3vw,30px)/1.15 'Space Grotesk',sans-serif;margin:0}
@@ -11,7 +11,7 @@ html[data-theme=light]:has(.mu),html[data-theme=light]:has(.mu) body{background-
 .mu a{color:inherit}
 .mu .btn.sm{min-height:40px;padding:0 13px;font-size:14px}
 .mu .btn .i{width:17px;height:17px}
-html[data-theme=light] #mu .btn.k,#mu .btn.k{background:var(--k)!important;color:var(--kt)!important;border:1px solid var(--k)!important}
+#mu .btn.k,#mu .btn.k{background:var(--k)!important;color:var(--kt)!important;border:1px solid var(--k)!important}
 
 /* three tabs */
 .mu-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--edge);position:sticky;top:8px;z-index:5}
@@ -69,7 +69,7 @@ html[data-theme=light] #mu .btn.k,#mu .btn.k{background:var(--k)!important;color
 .mu-earn{color:var(--ok)!important;font-size:13px!important}
 .mu-stars{display:flex;align-items:center;gap:2px;margin-top:4px}
 .mu-stars button{border:0;background:none;padding:0 2px;font-size:22px;line-height:1;cursor:pointer;color:var(--edge);min-height:32px;min-width:28px}
-html[data-theme=light] .mu-stars button{color:#D6D2C8}
+.mu-stars button{color:#D6D2C8}
 .mu-stars button[aria-pressed=true]{color:#F5A623!important}
 .mu-stars button:focus-visible{outline:2px solid var(--vt);outline-offset:1px;border-radius:4px}
 .mu-stars small{margin-left:6px}

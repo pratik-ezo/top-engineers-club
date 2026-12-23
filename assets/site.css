@@ -69,7 +69,7 @@
 .socs .soc-instagram:hover{background:radial-gradient(circle at 30% 110%,#FDCB52 0,#F2533B 45%,#C92BB7 65%,#4C5FD7 100%)!important}
 .socs .soc-linkedin:hover{background:#0A66C2!important}.socs .soc-youtube:hover{background:#FF0000!important}.socs .soc-facebook:hover{background:#1877F2!important}
 .socs .soc-x:hover{background:#000!important}.socs .soc-whatsapp:hover{background:#25D366!important}
-html[data-theme=light] .soc{border-color:var(--edge);color:var(--ink)!important;background:#fff}
-html[data-theme=light] .socs .soc:hover{color:#fff!important;border-color:transparent}
+.soc{border-color:var(--edge);color:var(--ink)!important;background:#fff}
+.socs .soc:hover{color:#fff!important;border-color:transparent}
 .fsoc-h{margin:18px 0 0!important;font:700 15px var(--f)!important}
 @media(min-width:861px){.socs{gap:6px}.soc{width:40px;height:40px;min-height:40px!important}.soc svg{width:19px;height:19px}}

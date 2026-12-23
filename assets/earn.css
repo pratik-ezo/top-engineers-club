@@ -2,8 +2,8 @@
    cream page in the light theme, white cards, rank colours as accents. Theme colours only (var(--card), --ink,
    --mute, --edge), plus --k / --kt for the dark button, which switch with the light theme. */
 .ea,.ea-dlg{--k:#F1F5F9;--kt:#0B0B1E;--ok:#4ADE80;--vt:#A78BFA}
-html[data-theme=light] .ea,html[data-theme=light] .ea-dlg{--k:#16181F;--kt:#fff;--ok:#15803D;--vt:#6D28D9}
-html[data-theme=light]:has(.ea),html[data-theme=light]:has(.ea) body{background-color:#FFF8EE!important}
+.ea,.ea-dlg{--k:#16181F;--kt:#fff;--ok:#15803D;--vt:#6D28D9}
+html:has(.ea),html:has(.ea) body{background-color:#FFF8EE!important}
 .ea{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .ea .i{width:18px;height:18px;flex:none}
 .ea h2{font:700 clamp(24px,3vw,30px)/1.15 'Space Grotesk',sans-serif;margin:0}
@@ -130,6 +130,6 @@ small+.ea-pend,div>.ea-pend:first-child{margin:4px 0 0;align-self:flex-start}
  .ea-two{grid-template-columns:1fr}
 }
 /* the light theme turns every plain button white (light.css); keep Earn's dark, see-through and WhatsApp buttons */
-html[data-theme=light] #eo .btn.k,html[data-theme=light] .ea-dlg .btn.k:not(.b):not(.y):not(.blue):not(.done){background:#16181F!important;color:#fff!important;border:1px solid #16181F!important}
-html[data-theme=light] #wallet .btn.gh{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
-html[data-theme=light] #refCard .btn.wab{background:#25D366!important;color:#0B2E17!important;border:1px solid #25D366!important}
+#eo .btn.k,.ea-dlg .btn.k:not(.b):not(.y):not(.blue):not(.done){background:#16181F!important;color:#fff!important;border:1px solid #16181F!important}
+#wallet .btn.gh{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+#refCard .btn.wab{background:#25D366!important;color:#0B2E17!important;border:1px solid #25D366!important}

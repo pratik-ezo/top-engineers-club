@@ -2,8 +2,8 @@
    plus a few of its own that switch with the light theme: --vt (violet text), --ok (green), --k (dark button) and --kt (its text).
    Member cards are tinted with their rank colour (--rc) mixed into the card colour, so they work on both themes. */
 .nw,.nw-dlg{--vt:#A78BFA;--ok:#4ADE80;--k:#F1F5F9;--kt:#0B0B1E}
-html[data-theme=light] .nw,html[data-theme=light] .nw-dlg{--vt:#6D28D9;--ok:#15803D;--k:#16181F;--kt:#fff}
-html[data-theme=light]:has(#v-network),html[data-theme=light]:has(#v-network) body{background-color:#FFF8EE!important}
+.nw,.nw-dlg{--vt:#6D28D9;--ok:#15803D;--k:#16181F;--kt:#fff}
+html:has(#v-network),html:has(#v-network) body{background-color:#FFF8EE!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nw{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .nw>div{display:flex;flex-direction:column;gap:16px}
