@@ -32,7 +32,7 @@ const hasPaid=acct=>{try{const st=JSON.parse(localStorage.getItem(acct==='me'?'t
 const dashFor=acct=>'onboarding.html'+(acct==='me'?'?me=1':'?rank='+acct)+'#home';
 /* demo: one browser can hold several member accounts. Each login keeps its own setup, profile and wallet:
    switching login puts the previous member's data aside and brings back the new member's data. */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req','tec-li'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-mentor-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-xevents','tec-ai-wait','tec-plan-req','tec-li','tec-net-me'];
 const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return'';if(v.includes('@'))return'mail:'+v;const d=v.replace(/\D/g,'');return d?'wa:'+d.slice(-10):''};
 const switchMe=newLogin=>{try{let old='';try{old=JSON.parse(localStorage.getItem('tec-login-id'))||''}catch(e){}
   const a=seedOf(old),b=seedOf(newLogin);if(a===b)return;

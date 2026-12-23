@@ -64,29 +64,24 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <main><div class="wrap">
 <section id="v-network" class="nw" data-view="network" aria-labelledby="nwH">
-<div class="nw-head">
- <div><h2 id="nwH"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#network"/></svg> Grow your network</h2>
- <p class="mute" id="nwS">Book a 1-to-1 with a mentor who is free this week, and connect with engineers above, beside and below your rank.</p></div>
- <label class="nw-search"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span class="sr">Search people</span><input id="nwQ" type="search" placeholder="Search name, company or skill" autocomplete="off"></label>
-</div>
-<div class="nw-free" id="nwFree" hidden></div>
-<div class="nw-grid">
- <div class="nw-main">
-  <section class="box nw-sec" aria-labelledby="nwAvH">
-   <div class="nw-sh"><div><h3 id="nwAvH"><span class="nw-live" aria-hidden="true"></span> Available for 1-to-1</h3><p class="mute" id="nwAvS"></p></div><span class="nw-count" id="nwAvN"></span></div>
-   <div class="nw-mentors" id="nwMentors"></div>
-  </section>
-  <section class="box nw-sec" aria-labelledby="nwPpH">
-   <div class="nw-sh"><div><h3 id="nwPpH">People to connect with</h3><p class="mute">Seniors guide you, peers grow with you, juniors learn from you.</p></div></div>
-   <div class="nw-chips" id="nwChips" role="group" aria-label="Show"></div>
-   <div class="nw-people" id="nwPeople"></div>
-  </section>
+<!-- home: your numbers, find people, recommended members -->
+<div id="nwHome">
+ <div class="nw-top"><h2 id="nwH">Grow network</h2><p class="mute">Connect with engineers above, beside and below your rank, and book a 1-to-1 with someone who is free.</p></div>
+ <div class="nw-free" id="nwFree" hidden></div>
+ <nav class="nw-tiles" id="nwTiles" aria-label="Your network"></nav>
+ <div class="nw-find">
+  <label class="nw-search"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span class="sr">Search members</span><input id="nwQ" type="search" placeholder="Search by name, ID, rank or industry" autocomplete="off"></label>
+  <button type="button" class="nw-fbtn" id="nwFb" aria-label="Filters" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b id="nwFn" hidden></b></button>
  </div>
- <aside class="nw-side" aria-label="Your network">
-  <section class="box nw-sec nw-stats" id="nwStats" aria-label="Your network in numbers"></section>
-  <section class="box nw-sec" aria-labelledby="nwSeH"><div class="nw-sh"><div><h3 id="nwSeH">Your 1-to-1 sessions</h3><p class="mute" id="nwSeS"></p></div></div><ul class="nw-list" id="nwSessions"></ul></section>
-  <section class="box nw-sec" id="nwInBox" aria-labelledby="nwInH" hidden><div class="nw-sh"><div><h3 id="nwInH">Requests for you</h3><p class="mute">Juniors who want to connect with you.</p></div></div><ul class="nw-list" id="nwIn"></ul></section>
- </aside>
+ <div class="nw-act" id="nwAct" hidden></div>
+ <div class="nw-sh"><h3 id="nwRecH">Recommended for you</h3><span class="mute" id="nwCount"></span></div>
+ <div class="nw-recs" id="nwRecs"></div>
+ <section class="nw-sess" aria-labelledby="nwSeH"><div class="nw-sh"><h3 id="nwSeH">Your 1-to-1 sessions</h3></div><p class="mute" id="nwSeS"></p><ul class="nw-list" id="nwSessions"></ul></section>
+</div>
+<!-- Connections, Requested and Received (opened from the three tiles) -->
+<div id="nwSub" hidden>
+ <div class="nw-subh"><button type="button" class="nw-back" id="nwBack" aria-label="Back to Grow network"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="nwSubT"></h2></div>
+ <div id="nwSubB"></div>
 </div>
 </section>
 </div></main>
@@ -101,9 +96,21 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <fieldset class="nw-pay" id="nbPay" hidden><legend>Pay ₹500 with</legend><label><input type="radio" name="nbPm" value="wallet" id="nbPmW"> <span>Wallet <small id="nbPmWs"></small></span></label><label><input type="radio" name="nbPm" value="gw" id="nbPmG"> <span>UPI, card or net banking</span></label></fieldset>
 <button class="btn b" type="submit" id="nbGo">Request this session</button>
 </form></dialog>
-<dialog id="npD" class="nw-dlg" aria-labelledby="npT"><div class="dlg">
+<dialog id="npD" class="nw-dlg nw-pd" aria-labelledby="npT"><div class="dlg">
 <button type="button" class="x" id="npX" aria-label="Close">×</button>
 <div id="npBody"></div>
+</div></dialog>
+<dialog id="ncD" class="nw-dlg" aria-labelledby="ncT"><form class="dlg" id="ncF" novalidate>
+<button type="button" class="x" id="ncX" aria-label="Close">×</button>
+<div class="nw-who" id="ncWho"></div>
+<h3 id="ncT">Send a request</h3>
+<div><label for="ncNote">Add a note <span class="mute">(optional)</span></label><textarea id="ncNote" rows="3" maxlength="200" placeholder="Say why you want to connect. For example: I want to move into data roles."></textarea><small class="mute">People reply faster when you add a note.</small></div>
+<button class="btn b" type="submit">Send request</button>
+</form></dialog>
+<dialog id="nfD" class="nw-dlg nw-sheet" aria-labelledby="nfT"><div class="dlg">
+<div class="nw-sheet-h"><h3 id="nfT">Search &amp; filter</h3><button type="button" class="nw-clear" data-clear>Clear all</button></div>
+<div id="nfBody"></div>
+<button type="button" class="btn b" id="nfGo">Show members</button>
 </div></dialog>
 <dialog id="okD" aria-labelledby="okT"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><h2 id="okT"></h2><p id="okM"></p><ul id="okL"></ul><button type="button" class="btn b" id="okX">Done</button></div></dialog>
 

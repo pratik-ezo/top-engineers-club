@@ -2,7 +2,7 @@
 // Pages: network first, fall back to the saved copy when offline.
 // Files in assets/: saved copy first, refreshed in the background.
 // Change VERSION when you want every phone to drop its old saved files.
-const VERSION = 'tec-v6';
+const VERSION = 'tec-v7';
 const CORE = [
   './', 'index.html', 'login.html', 'plans.html', 'legal.html', 'onboarding.html',
   'profile.html', 'jobs.html', 'courses.html', 'settings.html', 'notifications.html', 'network.html', 'offline.html',
