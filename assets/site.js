@@ -139,7 +139,7 @@ const walletPlanCredit=()=>{const acct=pageAcct();if(acct==='me'&&!hasPaid('me')
   const w=wallet(acct);if(w.tx.some(t=>t.kind==='plan'))return;
   const plan=st.plan==='mentor'?'mentor':'member',rank=acct==='me'?myRank():+acct,amt=planPrice(plan,rank,0).total;
   w.tx.push({id:'p'+Date.now().toString(36),date:new Date().toISOString().slice(0,10),dir:'in',amt,label:(plan==='mentor'?'Mentor':'Member')+' plan credit: spend it on courses and 1-to-1s',status:'done',kind:'plan'});
-  walletSave(acct,w);noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+(plan==='mentor'?'Mentor':'Member')+' plan price is in your wallet. Use it for courses and 1-to-1 sessions.','onboarding.html'+(acct==='me'?'?me=1':'?rank='+acct)+'#wallet',acct)};
+  walletSave(acct,w);noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+(plan==='mentor'?'Mentor':'Member')+' plan price is in your wallet. Use it for courses and 1-to-1 sessions.','earn.html'+(acct==='me'?'?me=1':'?rank='+acct)+'#wallet',acct)};
 /* plan credit not yet spent (spending uses the credit first) and what can be withdrawn */
 const walletCreditLeft=w=>{const c=w.tx.filter(t=>t.kind==='plan').reduce((a,t)=>a+t.amt,0),sp=w.tx.filter(t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label)).reduce((a,t)=>a+t.amt,0);return Math.max(0,c-sp)};
 const walletWithdrawable=w=>Math.max(0,walletBalance(w)-walletCreditLeft(w));
@@ -173,7 +173,7 @@ const notesSeed=acct=>{const qs=acct==='me'?'?me=1':'?rank='+acct,h=36e5,now=Dat
    ['users','Welcome to Top Engineers Club','Start with Grow network: see who is free for a 1-to-1 this week.','network.html'+qs,2*h],
    ['briefcase','New jobs for your rank','3 openings were shared by members this week.','jobs.html'+qs,20*h],
    ['calendar','Seminar on Saturday','“Cracking your first interview” is online at 11 am. Save your seat.','onboarding.html'+qs+'#events',30*h],
-   paid?['star','Your membership is active','Your rank group, 1-to-1 sessions and courses are open.','onboarding.html'+qs+'#earn',50*h]
+   paid?['star','Your membership is active','Your rank group, 1-to-1 sessions and courses are open.','earn.html'+qs,50*h]
        :['star','Get more from the club','Member adds introductions, 1-to-1s with mentors and courses.','plans.html',50*h],
    ['user','Finish your profile','Employers and referrers see it when you apply or ask for a referral.','profile.html'+qs,70*h]
   ].map((x,i)=>({id:'s'+i,ic:x[0],t:x[1],m:x[2],href:x[3],at:now-x[4],read:i>2}))};

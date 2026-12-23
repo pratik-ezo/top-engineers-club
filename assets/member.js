@@ -9,7 +9,7 @@ const page=(location.pathname.split('/').pop()||'onboarding.html').replace('.htm
 const D='onboarding.html'+qs;
 const ITEMS=[
  ['home','Home','home',D+'#home'],['alerts','Notifications','bell','notifications.html'+qs],['jobs','Jobs','briefcase','jobs.html'+qs],['courses','Courses','cap','courses.html'+qs],['network','Grow network','network','network.html'+qs],['events','Seminars','calendar',D+'#events'],
- ['earn','Earn','rupee',D+'#earn'],['settings','Settings','tool','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
+ ['earn','Earn','rupee','earn.html'+qs],['settings','Settings','gear','settings.html'+qs]].concat(free?[['upgrade','Upgrade','star','plans.html']]:[]);
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const LOGO='<svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg>';
 
@@ -22,7 +22,7 @@ const build=()=>{
  sb.innerHTML='<button type="button" class="ms-logo" id="msLogo" aria-controls="msNv" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu"><i>'+LOGO+'</i><span class="ms-ln">Top Engineers Club</span><span class="ms-hb">'+icon('menu')+'</span></button>'
   +'<div class="ms-top"><b id="msCur">Home</b><button type="button" class="ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+icon('menu')+'Menu</button></div>'
   +'<div class="ms-id" id="msIdRow"><b class="ms-nm" id="msNm" hidden></b><span id="msIdT">Your ID <b id="msId"></b></span><button type="button" class="ms-cp" id="msCp" aria-label="Copy your member ID">Copy ID</button><span class="ms-rp" id="msRp"></span></div>'
-  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs','courses','settings','alerts','network'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+' title="'+i[1]+'">'+icon(i[2])+'<span class="ms-lb">'+i[1]+'</span>'+(i[0]==='alerts'?'<span class="ms-nb" id="msNb" hidden></span>':'')+'</a>').join('')+'</div>'
+  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs','courses','settings','alerts','network','earn'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+' title="'+i[1]+'">'+icon(i[2])+'<span class="ms-lb">'+i[1]+'</span>'+(i[0]==='alerts'?'<span class="ms-nb" id="msNb" hidden></span>':'')+'</a>').join('')+'</div>'
   +'<div class="ms-sp"></div>'
   ;
   /* the Website link lives on the Settings page (Account section) */
@@ -72,10 +72,10 @@ const build=()=>{
  /* Log out lives on the Settings page (#msOut there) */
  {const out=document.getElementById('msOut');if(out)out.addEventListener('click',()=>{if(!sample)signOut();location.href='login.html'})}
  /* D29 phones: a tab bar at the bottom (Home, Learn, Jobs, Profile, Help on WhatsApp) instead of opening the menu for everything */
- const tabHref=v=>v==='network'?'network.html'+qs:v==='jobs'?'jobs.html'+qs:v==='profile'?'profile.html'+qs:(page==='onboarding'?'#'+v:D+'#'+v);
+ const tabHref=v=>v==='earn'?'earn.html'+qs:v==='network'?'network.html'+qs:v==='jobs'?'jobs.html'+qs:v==='profile'?'profile.html'+qs:v==='courses'?'courses.html'+qs:(page==='onboarding'?'#'+v:D+'#'+v);
  document.body.insertAdjacentHTML('beforeend','<nav class="mtab" id="mTab" aria-label="Quick menu">'
-  +[['home','Home','home'],['jobs','Jobs','briefcase'],['network','Network','network'],['profile','Profile','user']].map(t=>'<a href="'+tabHref(t[0])+'" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></a>').join('')
-  +'<a href="https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.')+'" target="_blank" rel="noopener" data-v="help">'+icon('chat')+'<span>Help</span></a></nav>');
+  +[['home','Home','home'],['courses','Courses','cap'],['network','Network','network'],['earn','Earn','rupee'],['jobs','Jobs','briefcase']].map(t=>'<a href="'+tabHref(t[0])+'" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></a>').join('')
+  +'</nav>');
  /* which item is open */
  const nv=document.getElementById('msNv'),btn=document.getElementById('msMenu');
  const setMenu=o=>{sb.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.innerHTML=icon(o?'x':'menu')+(o?'Close':'Menu')};
@@ -86,11 +86,11 @@ const build=()=>{
  {let m0=false;try{m0=localStorage.getItem('tec-menu-mini')==='1'}catch(e){}setMini(m0)}
  lg.addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)setMenu(!sb.classList.contains('open'));else setMini(!document.body.classList.contains('ms-mini'))});
  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
- const mark=()=>{let v=page==='onboarding'?((location.hash.slice(1)==='learn'?'network':location.hash.slice(1))||'home'):page==='jobs'?'jobs':page==='courses'?'courses':page==='profile'?'profile':page==='settings'?'settings':page==='notifications'?'alerts':page==='network'?'network':'home';
+ const mark=()=>{let v=page==='onboarding'?((location.hash.slice(1)==='learn'?'network':location.hash.slice(1))||'home'):page==='jobs'?'jobs':page==='courses'?'courses':page==='profile'?'profile':page==='settings'?'settings':page==='notifications'?'alerts':page==='network'?'network':page==='earn'?'earn':'home';
   if(v==='wallet')v='earn';/* the wallet is part of Earn */
   if(v!=='profile'&&!ITEMS.some(i=>i[0]===v))v='home';
   nv.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(['events','earn','wallet'].includes(v)?'':v==='courses'?'':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelectorAll('#mTab a').forEach(a=>{const on=a.dataset.v===(v==='events'?'':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.getElementById('msCur').textContent=v==='profile'?'My profile':(ITEMS.find(i=>i[0]===v)||ITEMS[0])[1];setMenu(false)};
  addEventListener('hashchange',mark);mark();
  nv.addEventListener('click',()=>setMenu(false));
