@@ -21,8 +21,13 @@ const build=()=>{
  const sb=document.createElement('aside');sb.className='msb';sb.setAttribute('aria-label','My club menu');
  sb.innerHTML='<button type="button" class="ms-logo" id="msLogo" aria-controls="msNv" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu"><i>'+LOGO+'</i><span class="ms-ln">Top Engineers Club</span><span class="ms-hb">'+icon('menu')+'</span></button>'
   +'<div class="ms-top"><b id="msCur">Home</b><button type="button" class="ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+icon('menu')+'Menu</button></div>'
+<<<<<<< assets/member.js
   +'<div class="ms-id" id="msIdRow"><span id="msIdT">Your ID <b id="msId"></b></span><button type="button" class="ms-cp" id="msCp" aria-label="Copy your member ID">Copy ID</button><span class="ms-rp" id="msRp"></span></div>'
   +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs','courses','settings','alerts','network'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+' title="'+i[1]+'">'+icon(i[2])+'<span class="ms-lb">'+i[1]+'</span>'+(i[0]==='alerts'?'<span class="ms-nb" id="msNb" hidden></span>':'')+'</a>').join('')+'</div>'
+=======
+  +'<div class="ms-id" id="msIdRow"><b class="ms-nm" id="msNm" hidden></b><span id="msIdT">Your ID <b id="msId"></b></span><button type="button" class="ms-cp" id="msCp" aria-label="Copy your member ID">Copy ID</button><span class="ms-rp" id="msRp"></span></div>'
+  +'<div class="ms-nv" id="msNv" role="navigation" aria-label="My club">'+ITEMS.map(i=>'<a href="'+(page==='onboarding'&&!['profile','upgrade','jobs','courses','settings','alerts'].includes(i[0])?'#'+i[0]:i[3])+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+' title="'+i[1]+'">'+icon(i[2])+'<span class="ms-lb">'+i[1]+'</span>'+(i[0]==='alerts'?'<span class="ms-nb" id="msNb" hidden></span>':'')+'</a>').join('')+'</div>'
+>>>>>>> /tmp/theirs.js
   +'<div class="ms-sp"></div>'
   ;
   /* the Website link lives on the Settings page (Account section) */
@@ -31,7 +36,8 @@ const build=()=>{
  /* who is logged in */
  const wt=document.getElementById('msWt');if(wt)wt.textContent=sample?'Sample rank '+rk:free?'Free plan':'Member';
  const drawWho=()=>{const acct=sample?String(rk):'me';let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}const ex=sample?null:exGet();
-  const n=(pf&&pf.name)||(ex&&ex.name)||'';const wn=document.getElementById('msWn');if(n&&wn)wn.textContent=n.split(' ')[0];
+  const n=(pf&&pf.name)||(ex&&ex.name)||'';
+  {const full=(pf&&pf.name?[pf.name,pf.last].filter(Boolean).join(' '):(ex&&ex.name)||'')||(sample?{1:'Rajesh Kulkarni',2:'Anita Patil',3:'Priya Shah',4:'Rohan More'}[rk]:'');const nm=document.getElementById('msNm');if(nm){nm.textContent=full;nm.title=full;nm.hidden=!full}}const wn=document.getElementById('msWn');if(n&&wn)wn.textContent=n.split(' ')[0];
   const ini=n?n.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase():'E';
   const R=sample?rk:myRank();
   let mentor=false;try{mentor=(JSON.parse(localStorage.getItem('tec-mentor-'+acct))||{}).status==='approved'}catch(e){}
