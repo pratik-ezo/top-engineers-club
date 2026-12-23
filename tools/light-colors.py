@@ -14,7 +14,7 @@ MAP = {  # dark-theme text colour -> light-theme text colour
  '#22d3ee':'#0E7490','#67e8f9':'#0E7490','#4ade80':'#15803D','#34d399':'#047857',
  '#fde68a':'#92400E','#fcd34d':'#92400E','#f0abfc':'#A21CAF','#f87171':'#DC2626',
 }
-SKIP_SEL = re.compile(r'::selection|svg|\bdialog::backdrop|\.btn\.b\b|\.tb-b|\.pb-go|\.ms-go|\.btn\.y|\.btn\.blue|\.up\b|\.ot\.|\.lvb|\.rkp|\.rdt|\.wh\b|\[aria-selected=true\]|\.sw|\.toast|\.knob|\.ab\b|\.live\b|\.d\b|\.hand|\.soc\b|\.ea-|\.ea \.btn')
+SKIP_SEL = re.compile(r'::selection|svg|\bdialog::backdrop|\.btn\.b\b|\.tb-b|\.pb-go|\.ms-go|\.btn\.y|\.btn\.blue|\.up\b|\.ot\.|\.lvb|\.rkp|\.rdt|\.wh\b|\[aria-selected=true\]|\.sw|\.toast|\.knob|\.ab\b|\.live\b|\.d\b|\.hand|\.soc\b|\.ea-|\.ea \.btn|\.mu-')
 def css_sources():
     for f in sorted((ROOT/'assets').glob('*.css')):
         if f.name != 'light.css': yield f.name, f.read_text()

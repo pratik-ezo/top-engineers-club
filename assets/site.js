@@ -206,7 +206,7 @@ const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchPara
 g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
 /* phones, public pages: a slim bar at the bottom with the main action and WhatsApp, so the round button never covers a card's button
    (member pages have their own tab bar, see member.js) */
-if(!/\/(onboarding|jobs|courses|profile|settings|notifications|network|earn)\.html$/.test(location.pathname)){const li=!!loginGet(),onLogin=/\/login\.html$/.test(location.pathname);
+if(!/\/(onboarding|jobs|courses|profile|settings|notifications|network|earn|meetup)\.html$/.test(location.pathname)){const li=!!loginGet(),onLogin=/\/login\.html$/.test(location.pathname);
  const main=onLogin?'':li?'<a class="pb-go" href="onboarding.html#home">My dashboard</a>':'<a class="pb-go" href="login.html?explorer=1">Join free</a>';
  document.body.insertAdjacentHTML('beforeend','<div class="pbar'+(onLogin?' solo':'')+'" id="pBar">'+main+'<a class="pb-wa" href="'+g('waBtn').href+'" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span>'+(onLogin?'Need help? Chat with us':'WhatsApp')+'</span></a></div>')}
 const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}
@@ -236,7 +236,7 @@ const gateMember=page=>{const q=new URLSearchParams(location.search),r=+q.get('r
    Change this list to decide what is for members. Add data-member to any button to lock it too. */
 const MEMBER_ONLY='[data-member],#grpBtn,#bookBtn,#offerBtn,#wOut,#rsvp,#wSpend,#coursesShort,#mSend,#mLog,#shareLink';
 const isFree=()=>{const q=new URLSearchParams(location.search),r=+q.get('rank');return !(!q.get('me')&&r>=1&&r<=4)&&!hasPaid('me')};
-try{if(/\/(onboarding|jobs|courses|network|earn)\.html$/.test(location.pathname)&&isFree()){
+try{if(/\/(onboarding|jobs|courses|network|earn|meetup)\.html$/.test(location.pathname)&&isFree()){
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(MEMBER_ONLY);if(!t)return;e.preventDefault();e.stopImmediatePropagation();if(window.tecAskUpgrade)window.tecAskUpgrade()},true);
   /* a small lock after each member-only button, so free members know before they click */
   const lk="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2.5'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E\")";
