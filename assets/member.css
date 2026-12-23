@@ -34,6 +34,7 @@ body.mshell>header,body.mshell header.top,body.mshell>.top,body.mshell .back,bod
 .ms-who:hover .ms-cta{background:#1D47B3}
 .ms-id{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;border:1px dashed #CFC8B8;border-radius:14px;font:600 13px system-ui,sans-serif;color: var(--mute);margin-bottom:6px}
 .ms-id{flex-wrap:wrap;row-gap:8px}
+.ms-nm{flex-basis:100%;font:700 16px/1.2 'Space Grotesk',sans-serif;color:var(--ink);letter-spacing:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ms-rp{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap}
 .ms-rp span{font:700 12.5px system-ui,sans-serif;border-radius:999px;padding:3px 10px;border:1px solid var(--edge);white-space:nowrap}
 .ms-rk{color:#16181F!important}
