@@ -30,10 +30,10 @@ const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?waAsk(p):'login.h
      li('briefcase','Job portal and alerts')+li('mic','Free online seminar')+li('chat','WhatsApp channel')+li('target','Find your rank'))
   +card('Member','A senior to guide you',price(PLANS.member.base,'member'),
      paid?'<span class="btn cur">'+(cur==='member'?'Your plan':'Included')+'</span>':go('member','blue','Ask for a discount'),
-     '<li class="h">Everything in Free, plus</li>'+li('network','Unlimited networking with club members')+li('compass','Unlock 1-to-1 sessions with mentors')+li('handshake','Introductions and job referrals')+li('cert','Unlock paid courses, with certificates')+li('users','Your rank’s WhatsApp group')+li('pin','4 meetups a year')+li('rupee','Referral code and club wallet')+li('sparkle','AI career tools when they launch'),true)
+     '<li class="h">Everything in Free, plus</li>'+li('network','Unlimited networking with club members')+li('compass','Unlock 1-to-1 sessions with mentors')+li('rupee','Give paid 1-to-1 sessions (Rank 1, 2 and 3)')+li('handshake','Introductions and job referrals')+li('cert','Unlock paid courses, with certificates')+li('users','Your rank’s WhatsApp group')+li('pin','4 meetups a year')+li('rupee','Referral code and club wallet')+li('sparkle','AI career tools when they launch'),true)
   +card('Mentor','Teach and earn',price(PLANS.mentor.base,'mentor'),
      paid?'<span class="btn cur">'+(cur==='mentor'?'Your plan':'Member can upgrade below')+'</span>':go('mentor','dark','Ask for a discount'),
-     '<li class="h">Everything in Member, plus</li>'+li('medal','Mentor badge and mentor list')+li('rupee','Teach paid classes and 1-to-1 sessions')+li('mic','Speaker slots at seminars')+li('star','Priority introductions'))};
+     '<li class="h">Everything in Member, plus</li>'+li('medal','Mentor badge and mentor list')+li('cap','Teach paid classes and courses')+li('mic','Speaker slots at seminars')+li('star','Priority introductions'))};
 $('plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;plan=b.dataset.plan==='free'?'member':b.dataset.plan;save()});
 /* billing view for people who have paid */
 const drawMine=()=>{const m=$('mine');m.hidden=!paid;if(!paid)return;

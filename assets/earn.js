@@ -1,7 +1,7 @@
 /* Earn page (earn.html)
    1. Wallet at the top: balance, plan credit vs. money you can withdraw, actions, and recent activity.
-   2. Earning opportunities: refer friends (everyone), give paid 1-to-1 sessions (Rank 1, 2 and 3 only)
-      and teach courses (members). Free members see the 1-to-1 and teaching actions locked (data-member,
+   2. Earning opportunities: refer friends (everyone), give paid 1-to-1 sessions (Member, Rank 1, 2 and 3)
+      and teach courses (Mentor plan only, which is for Rank 1, 2 and 3). Free members see the 1-to-1 and teaching actions locked (data-member,
       upgrade popup from site.js).
    Saved per account: wallet (site.js), 1-to-1 settings tec-give-<acct>, courses you teach tec-teach-<acct>,
    Mentor badge hours tec-mentor-<acct> (same shape the dashboard used). Demo: no money moves. */
@@ -16,6 +16,8 @@ const ACCT=isMe?'me':String(r),QS=isMe?'?me=1':'?rank='+r;
 const GIVE=r<=3;/* paid 1-to-1s: Rank 1, 2 and 3 only */
 const down=r===1?2:r+1;/* who you help: one rank below (Rank 1 helps Rank 2) */
 const FEE_1TO1=500;
+/* teaching needs the Mentor plan (same check as the dashboard's mentor cards) */
+const MENTOR=!FREE&&(()=>{try{return (JSON.parse(localStorage.getItem(ACCT==='me'?'tec-onboard':'tec-onboard-'+ACCT))||{}).plan==='mentor'}catch(e){return false}})();
 
 /* ---------- small helpers ---------- */
 const ic=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
@@ -128,6 +130,9 @@ const TSEED={1:[{t:'Masterclass: leading a plant team',fmt:'Live class',date:'20
 const T=load(TKEY,null)||(isMe?[]:(TSEED[r]||[]));
 const saveT=()=>save(TKEY,T);
 const drawTeach=()=>{
+  if(!MENTOR){$('teachSteps').hidden=true;$('teachMine').hidden=true;
+    $('teachBody').innerHTML='<div class="ea-lock">'+lockI+'<div><b>Teaching comes with the Mentor plan</b><p>'+(r<=3?'Upgrade to Mentor to run paid classes and courses for members. Our team approves Mentors first.':'The Mentor plan is for Rank 1, 2 and 3. After 1 year of full-time work you move to Rank 3 and can apply.')+'</p>'+(r<=3?'<button type="button" class="btn k" data-upmentor>'+ic('star')+' See the Mentor plan</button>':'')+'</div></div>';
+    $('teachCard').classList.add('locked');return}
   $('teachBody').innerHTML=(T.length?'<ul class="ea-list">'+T.map(c=>'<li><span class="ea-ic" style="--kc:#7C3AED">'+ic(c.fmt==='Recorded course'?'play':'cap')+'</span><div><b>'+esc(c.t)+'</b><small>'+esc(c.fmt)+(c.date?' · '+fd(c.date):'')+' · '+rupee(c.fee)+' per student · for Rank '+esc(c.for||down)+'</small>'
      +(c.status==='review'?'<em class="ea-pend">In review: we reply within 2 working days</em>':'<small class="ea-seats"><b>'+c.seats+(c.cap?' of '+c.cap:'')+'</b> students joined · you’ve earned <b>'+rupee(c.seats*c.fee)+'</b></small>')+'</div></li>').join('')+'</ul>'
      :'<p class="ea-none">You haven’t offered a course yet. Share what you know: a tool, a skill or how you got your job.</p>')};
@@ -153,14 +158,15 @@ $('eo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
   if(d.dec){const x=(REQ[r]||[]).find(y=>y[0]===d.dec);G.req[x[0]]='no';saveG();drawGive();toast('Okay. '+x[1].split(' ')[0]+' isn’t told you said no.');return}
   if(d.done){const u=G.up[+d.done];G.up.splice(+d.done,1);saveG();walletAdd(ACCT,'in',FEE_1TO1,'Paid 1-to-1 session: '+u.who.replace(/ \(Rank \d\)/,''));drawAll();
     note('rupee',rupee(FEE_1TO1)+' added to your wallet','For your 1-to-1 with '+u.who+'.');toast(rupee(FEE_1TO1)+' added to your wallet.');return}
-  if('offer' in d)return openOffer()});
+  if('offer' in d)return openOffer();
+  if('upmentor' in d){if(window.tecAskUpgrade)window.tecAskUpgrade('mentor');return}});
 
 /* ---------- draw ---------- */
 const drawAll=()=>{drawWallet();drawSummary();drawRef();drawGive();drawTeach()};
 drawAll();
 /* lock badges on the cards free members can't use yet */
-if(FREE){$('teachBtnW').innerHTML=btn('k','','Offer a course');$('oneCard').classList.add('free')}
-else $('teachBtnW').innerHTML='<button type="button" class="btn k" data-offer>'+ic('plus')+' Offer a course</button>';
+if(FREE)$('oneCard').classList.add('free');
+if(MENTOR)$('teachBtnW').innerHTML='<button type="button" class="btn k" data-offer>'+ic('plus')+' Offer a course</button>';
 /* #wallet (from notifications and old links) */
 if(location.hash==='#wallet'){const go=()=>$('wallet').scrollIntoView({block:'start'});addEventListener('load',go);setTimeout(go,60)}
 }

@@ -15,7 +15,7 @@ const stories=[['I asked a senior one rank above me three questions about my fir
 const day=s=>{const d=new Date(s+'T00:00:00');return{n:d.getDate(),m:d.toLocaleString('en-US',{month:'short'})}};
 const events=(window.TEC_EVENTS||[]).slice().sort((a,b)=>a.d<b.d?-1:1);
 const jobs=(window.TEC_SAMPLE_JOBS||[]).slice(0,8);
-const earn=[['Teach a paid class','Rank 3, 2 and 1 · Mentor plan','A weekend SQL or Excel class for juniors. The money goes to your club wallet.','rupee'],['Give paid 1-to-1 sessions','Rank 3, 2 and 1 · Mentor plan','Guide one junior at a time, at a time that suits you.','handshake'],['Speak at a seminar','Rank 3, 2 and 1 · Mentor plan','Mentors get speaker slots at club seminars.','mic'],['Refer a friend','Every paid member','Your friend gets ₹100 off. You get ₹200 in your club wallet.','users'],['Share a job opening','Every member','Post a vacancy from your company and refer the people you trust.','briefcase']];
+const earn=[['Teach a paid class','Rank 3, 2 and 1 · Mentor plan','A weekend SQL or Excel class for juniors. The money goes to your club wallet.','rupee'],['Give paid 1-to-1 sessions','Rank 3, 2 and 1 · Member plan','Guide one junior at a time, at a time that suits you.','handshake'],['Speak at a seminar','Rank 3, 2 and 1 · Mentor plan','Mentors get speaker slots at club seminars.','mic'],['Refer a friend','Every paid member','Your friend gets ₹100 off. You get ₹200 in your club wallet.','users'],['Share a job opening','Every member','Post a vacancy from your company and refer the people you trust.','briefcase']];
 
 /* Our partners (sample names; the logos are drawn here, not taken from any company):
    recruitment agencies (rounded square), training institutes (circle), companies (hexagon) */

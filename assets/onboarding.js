@@ -271,7 +271,7 @@ document.getElementById('mOut').addEventListener('click',()=>{signOut();location
  /* mentors use this page too: mentor-plan cards, locked for Free and Member, open for the Mentor plan */
  let MENTOR=false;try{MENTOR=(JSON.parse(localStorage.getItem(ACCT==='me'?'tec-onboard':'tec-onboard-'+ACCT))||{}).plan==='mentor'}catch(e){}
  const MEN_C=[
-  ['rupee','#FFF1CC','Teach & earn','Teach paid classes and give paid 1-to-1s to juniors. Earnings go to your wallet.','men','Open Earn','earn.html'+location.search],
+  ['rupee','#FFF1CC','Teach & earn','Teach paid classes and courses. Earnings go to your wallet.','men','Open Earn','earn.html'+location.search],
   ['medal','#FFE3DB','Mentor badge','Get the Mentor badge and a place on the club’s mentor list.','men','See how','earn.html'+location.search],
   ['mic','#F1ECFF','Speaker slots','Speak at club seminars and meetups.','men','See events','#events'],
   ['star','#DDF6EA','Priority introductions','Get introduced first to companies and senior engineers.','men','Learn more','network.html'+location.search],
