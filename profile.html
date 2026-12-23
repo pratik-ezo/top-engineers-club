@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -98,7 +98,7 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16181F">
+<meta name="theme-color" content="#F6F7FB">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -127,6 +127,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="f w"><span class="lb">Photo <span class="opt">(optional)</span></span><div class="photo"><span class="pv" id="pv"></span><label class="btn" for="phFile" style="margin:0">Upload a photo</label><input type="file" id="phFile" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="btn" id="phDel" hidden>Remove</button></div><p class="err" id="e-photo"></p></div>
 <div class="f"><label for="fFirst">First name <span class="req" aria-hidden="true">*</span></label><input id="fFirst" autocomplete="given-name"><p class="err"></p></div>
 <div class="f"><label for="fLast">Last name <span class="req" aria-hidden="true">*</span></label><input id="fLast" autocomplete="family-name"><p class="err"></p></div>
+<div class="f"><label for="fGen">Gender <span class="req" aria-hidden="true">*</span></label><select id="fGen" autocomplete="sex"><option value="">Choose</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select><p class="err"></p></div>
 <div class="f w"><label for="fHead">Headline <span class="req" aria-hidden="true">*</span></label><input id="fHead" placeholder="For example: Final-year civil engineering student"><p class="err"></p></div>
 <div class="f"><label for="fCity">Address <span class="opt">(optional)</span></label><input id="fCity" autocomplete="street-address" placeholder="Area, city"><p class="err"></p></div>
 <div class="f"><label for="fPin">Pincode <span class="opt">(optional)</span></label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"><p class="err"></p></div>

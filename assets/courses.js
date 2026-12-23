@@ -71,10 +71,13 @@ document.addEventListener('click',e=>{const u=e.target.closest('[data-unlock]');
     const bal=walletBalance(wallet(ACCT)),can=bal>=500;$('pmW').disabled=!can;$('pmWs').textContent='Balance '+rupee(bal)+(can?'':' · not enough for this course');$(can?'pmW':'pmU').checked=true;show($('buy'))}
   if(c){cur=byId(c.dataset.cert);openCert(cur)}});
 $('vDone').addEventListener('click',()=>{if(!L.completed.includes(cur.id))L.completed.push(cur.id);save();$('vid').close();draw();toast('Course completed! You can claim your certificate now.')});
-$('buyOk').addEventListener('click',()=>{const viaW=$('pmW').checked;if(viaW&&walletBalance(wallet(ACCT))<500)return;
-  if(viaW)walletAdd(ACCT,'out',500,'Bought: '+cur.t);
-  if(!L.bought.includes(cur.id))L.bought.push(cur.id);save();$('buy').close();draw();
-  done('Course unlocked','“'+cur.t+'” is yours to keep.',['It’s open now in your courses',viaW?'₹500 was paid from your wallet. Balance now '+rupee(walletBalance(wallet(ACCT))):'Paid by UPI, card or net banking (demo: no money taken)','Finish it to claim your certificate'])});
+/* pay from the wallet (plan credit or earnings), or through the payment gateway */
+$('buyOk').addEventListener('click',async()=>{const viaW=$('pmW').checked;if(viaW&&walletBalance(wallet(ACCT))<500)return;const c=cur;
+  if(viaW)walletAdd(ACCT,'out',500,'Bought: '+c.t);
+  else{$('buy').close();const ok=await payGateway(500,'Course: '+c.t);if(!ok){toast('Payment not completed. The course is still locked.');return}}
+  if(!L.bought.includes(c.id))L.bought.push(c.id);save();if($('buy').open)$('buy').close();draw();
+  try{noteAdd('cap','Course unlocked: '+c.t,viaW?'₹500 paid from your wallet.':'₹500 paid.','courses.html'+location.search,ACCT==='me'?'me':ACCT);if(window.tecNotesRefresh)window.tecNotesRefresh()}catch(e){}
+  done('Course unlocked','“'+c.t+'” is yours to keep.',['It’s open now in your courses',viaW?'₹500 was paid from your wallet. Balance now '+rupee(walletBalance(wallet(ACCT))):'Paid by UPI, card or net banking','Finish it to claim your certificate'])});
 const certNo=id=>'TEC-'+(MID||'MEMBER').slice(0,5)+'-'+id.replace(/[^a-z]/g,'').slice(0,4).toUpperCase();
 const openCert=c=>{let fresh=false;if(!L.claimed.includes(c.id)){L.claimed.push(c.id);L['claimedAt_'+c.id]=new Date().toISOString();save();draw();fresh=true}
   $('cOk').hidden=!fresh;

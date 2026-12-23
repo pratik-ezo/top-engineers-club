@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -253,12 +253,17 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
  .oc .og{font-size:13.5px}
  .oc .ot{top:10px;right:10px;font-size:11.5px;padding:2px 8px}
 }
+.memexp{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:16px}
+.memexp .mic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--tint2);border:1px solid var(--edge);flex:none}
+.memexp .mtx{flex:1 1 260px;min-width:0}.memexp b{font:700 17px 'Space Grotesk',sans-serif}.memexp p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.memexp .mbar{height:8px;border-radius:99px;background:var(--edge);margin-top:8px;overflow:hidden}.memexp .mbar i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.memexp.soon{border-color:rgba(255,194,51,.6)!important}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/network.css">
 <link rel="stylesheet" href="assets/light.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16181F">
+<meta name="theme-color" content="#F6F7FB">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -352,6 +357,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 
 <section id="v-earn" class="learn" data-view="earn" aria-labelledby="earnH">
 <div class="ph"><div><h2 id="earnH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn: help juniors and grow</h2><p class="mute" id="earnS">Teach, mentor and earn the Mentor badge. Everything you earn goes to your <a href="#wallet">wallet</a>.</p></div></div>
+<div class="box memexp" id="memExp" aria-live="polite"></div>
 <div class="two">
 <div class="box panel">
 <div class="ph"><div><h2 id="eT"></h2><p class="mute" id="eS"></p></div><button type="button" class="btn b sm" id="offerBtn">+ Offer a class</button></div>
@@ -366,14 +372,14 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 </section>
 
 <section id="v-wallet" class="learn" data-view="earn" aria-labelledby="walletH">
-<div class="ph"><div><h2 id="walletH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Wallet</h2><p class="mute">Money you earn in the club: classes, paid sessions, talks and referral rewards.</p></div></div>
+<div class="ph"><div><h2 id="walletH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Wallet</h2><p class="mute">Your plan price comes back here as credit for courses and 1-to-1 sessions. Money you earn (classes, sessions, talks, referrals) lands here too.</p></div></div>
 <div class="wtop">
 <div class="box wbal">
 <p class="k">Wallet balance</p>
 <p class="big" id="wBal"></p>
 <p class="wsub" id="wSub"></p>
 <div class="acts"><button type="button" class="btn" id="wOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg> Withdraw to UPI</button><a class="btn ghost" id="wSpend" href="courses.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Spend on courses</a></div>
-<ul class="wuse"><li>Pay for advanced courses (₹500 each)</li><li>Pay your yearly renewal</li><li>Withdraw to any UPI ID, from <span data-rupee="WITHDRAW_MIN">₹500</span></li></ul>
+<ul class="wuse"><li>Buy courses (₹500 each)</li><li>Book paid 1-to-1 sessions (₹500 each)</li><li>Withdraw what you earn to any UPI ID, from <span data-rupee="WITHDRAW_MIN">₹500</span></li></ul>
 </div>
 <div class="box panel" id="refCard">
 <div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg> Invite friends</h2><p class="mute">Your friend gets <span data-rupee="REF_DISCOUNT">₹100</span> off their first year. You get <span data-rupee="REF_REWARD">₹200</span> in your wallet when they join.</p></div></div>
@@ -421,6 +427,7 @@ dialog::backdrop{background:rgba(22,24,31,.55)}
 <fieldset class="nw-mode"><legend>How do you want to meet?</legend><label><input type="radio" name="nbMode" value="Video call" checked> Video call</label><label><input type="radio" name="nbMode" value="In person"> <span id="nbCity">In person</span></label></fieldset>
 <div><label for="nbTopic">What do you want to talk about?</label><textarea id="nbTopic" rows="3" maxlength="300" placeholder="For example: moving from site work into planning"></textarea><span class="err" id="e-nbTopic"></span></div>
 <p class="nw-cost" id="nbCost"></p>
+<fieldset class="nw-pay" id="nbPay" hidden><legend>Pay ₹500 with</legend><label><input type="radio" name="nbPm" value="wallet" id="nbPmW"> <span>Wallet <small id="nbPmWs"></small></span></label><label><input type="radio" name="nbPm" value="gw" id="nbPmG"> <span>UPI, card or net banking</span></label></fieldset>
 <button class="btn b" type="submit" id="nbGo">Request this session</button>
 </form></dialog>
 <dialog id="npD" class="nw-dlg" aria-labelledby="npT"><div class="dlg">

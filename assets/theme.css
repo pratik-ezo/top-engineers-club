@@ -76,3 +76,7 @@ header .tb-b:hover,.ms-cta:hover,.jc .btn.b:hover,.course .acts .btn.b:hover{bac
 .side{background:radial-gradient(620px 420px at 25% 15%,rgba(124,58,237,.30),transparent 62%),radial-gradient(520px 420px at 85% 95%,rgba(6,182,212,.14),transparent 60%),var(--bg2)!important;border-right:1px solid rgba(167,139,250,.28)!important;border-bottom-color:rgba(167,139,250,.28)!important;color:var(--ink)!important}
 .side h1,.side h2,.side p{color:var(--ink)}
 .side em{background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:normal}
+
+/* wallet balance card keeps its gradient (white text on it) */
+.wbal{background:var(--grad)!important;color:#fff!important;border:0!important}
+.wbal .big{color:#fff!important}.wbal .k,.wbal .wsub{color:rgba(255,255,255,.85)!important}

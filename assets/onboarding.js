@@ -77,6 +77,14 @@ const pfAll=(()=>{try{return JSON.parse(localStorage.getItem('tec-profile-'+ACCT
 const START=isMe&&pfAll.profile&&pfAll.profile.club&&pfAll.profile.club.approvedAt?new Date(pfAll.profile.club.approvedAt):isMe?new Date():new Date(2026,2,10);
 const nx=new Date(START);nx.setFullYear(nx.getFullYear()+1);
 $('renew').textContent='Renews on '+nx.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'. We’ll remind you on WhatsApp.';
+/* membership end date, shown at the top of Earn */
+{const el=$('memExp');if(el){let plan='member';try{plan=(JSON.parse(localStorage.getItem(ACCT==='me'?'tec-onboard':'tec-onboard-'+ACCT))||{}).plan||'member'}catch(e){}
+ const ic=n=>'<span class="mic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+n+'"/></svg></span>';
+ if(FREE)el.innerHTML=ic('star')+'<div class="mtx"><b>Free plan · no expiry</b><p>With Member you can earn and mentor, and the plan price goes into your wallet to spend on courses and 1-to-1s.</p></div><a class="btn b sm" href="plans.html">See plans</a>';
+ else{const days=Math.ceil((nx-new Date())/864e5),used=Math.min(100,Math.max(0,Math.round((new Date()-START)/(nx-START)*100))),nm=plan==='mentor'?'Mentor':'Member';
+  el.classList.toggle('soon',days<=30);
+  el.innerHTML=ic('calendar')+'<div class="mtx"><b>'+nm+' plan · valid till '+nx.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'</b><p>'+(days>0?days+' day'+(days===1?'':'s')+' left. ':'Your plan has ended. ')+(days<=30?'Renew now to keep your rank group and 1-to-1s.':'We’ll remind you on WhatsApp a month before it ends.')+'</p><div class="mbar" aria-hidden="true"><i style="width:'+used+'%"></i></div></div>'
+   +'<a class="btn sm" href="https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I would like to renew my '+nm+' plan.')+'" target="_blank" rel="noopener">Renew</a>'}}}
 $('grpT').textContent='Your Rank '+r+' WhatsApp group';
 /* WhatsApp: the club channel is for everyone (free and paid); each rank's group is for paid members */
 $('chanBtn').addEventListener('click',()=>toast('This sample doesn’t open WhatsApp yet.'));
@@ -319,10 +327,11 @@ window.TEC_DASH={$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL,drawEvents:()=
  $('rCopy').addEventListener('click',e=>cp(code,e.currentTarget));$('rCopyL').addEventListener('click',e=>cp(link,e.currentTarget));
  const drawW=()=>{const w=W(),bal=walletBalance(w),yr=String(new Date().getFullYear());
   const inY=w.tx.filter(t=>t.dir==='in'&&t.date.startsWith(yr)).reduce((a,t)=>a+t.amt,0),outY=w.tx.filter(t=>t.dir==='out'&&t.status!=='failed'&&t.date.startsWith(yr)).reduce((a,t)=>a+t.amt,0);
-  $('wBal').textContent=rupee(bal);$('wSub').textContent='In '+yr+': '+rupee(inY)+' in · '+rupee(outY)+' out';
+  const cr=walletCreditLeft(w);
+  $('wBal').textContent=rupee(bal);$('wSub').textContent=(cr?'Includes '+rupee(cr)+' plan credit for courses and 1-to-1s. ':'')+'In '+yr+': '+rupee(inY)+' in · '+rupee(outY)+' out';
   $('wSpend').href='courses.html?'+(isMe?'me=1':'rank='+r);
   const tx=w.tx.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(t=>!wf||t.dir===wf);
-  $('wTx').innerHTML=tx.map(t=>{const ic=t.dir==='in'?(/Referral/.test(t.label)?'users':'rupee'):(/UPI/.test(t.label)?'arrow':'cap');
+  $('wTx').innerHTML=tx.map(t=>{const ic=t.dir==='in'?(t.kind==='plan'?'star':/Referral/.test(t.label)?'users':/Refund|1-to-1/.test(t.label)?'calendar':'rupee'):(/UPI/.test(t.label)?'arrow':/1-to-1/.test(t.label)?'calendar':'cap');
     return '<li class="item"><span class="wic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+ic+'"/></svg></span><div class="tx"><b>'+esc(t.label)+(t.status==='pending'?'<span class="st-chip">Pending</span>':'')+'</b><span>'+fmt(new Date(t.date+'T12:00'))+'</span></div><span class="'+(t.dir==='in'?'amt-in':'amt-out')+'">'+(t.dir==='in'?'+':'−')+rupee(t.amt)+'</span></li>'}).join('')||'<li class="empty">Nothing here yet. Teach a class, give a paid session or invite a friend to start earning.</li>';
   $('wHistS').textContent=w.tx.length+' transaction'+(w.tx.length===1?'':'s');
   const fr=w.friends.slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -330,13 +339,13 @@ window.TEC_DASH={$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL,drawEvents:()=
  drawW();
  document.querySelectorAll('[data-wf]').forEach(b=>b.addEventListener('click',()=>{wf=b.dataset.wf;document.querySelectorAll('[data-wf]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawW()}));
  const wD=$('wD');
- $('wOut').addEventListener('click',()=>{const bal=walletBalance(W());$('wAvail').textContent='Available: '+rupee(bal)+'. You can withdraw from '+rupee(CLUB.WITHDRAW_MIN)+'.';$('wUpi').value='';$('wAmt').value='';$('e-wUpi').textContent='';$('e-wAmt').textContent='';try{wD.showModal()}catch(e){wD.setAttribute('open','')}$('wUpi').focus()});
+ $('wOut').addEventListener('click',()=>{const bal=walletWithdrawable(W());$('wAvail').textContent='You can withdraw '+rupee(bal)+' (plan credit is for courses and 1-to-1s only). You can withdraw from '+rupee(CLUB.WITHDRAW_MIN)+'.';$('wUpi').value='';$('wAmt').value='';$('e-wUpi').textContent='';$('e-wAmt').textContent='';try{wD.showModal()}catch(e){wD.setAttribute('open','')}$('wUpi').focus()});
  $('wX').addEventListener('click',()=>wD.close());
- $('wF').addEventListener('submit',e=>{e.preventDefault();const upi=$('wUpi').value.trim(),amt=+$('wAmt').value.replace(/[^\d]/g,''),bal=walletBalance(W());let ok=true;
+ $('wF').addEventListener('submit',e=>{e.preventDefault();const upi=$('wUpi').value.trim(),amt=+$('wAmt').value.replace(/[^\d]/g,''),bal=walletWithdrawable(W());let ok=true;
   $('e-wUpi').textContent='';$('e-wAmt').textContent='';
   if(!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(upi)){$('e-wUpi').textContent='Enter a UPI ID like yourname@okbank';ok=false}
   if(!amt||amt<CLUB.WITHDRAW_MIN){$('e-wAmt').textContent='The smallest withdrawal is '+rupee(CLUB.WITHDRAW_MIN);ok=false}
-  else if(amt>bal){$('e-wAmt').textContent='You have '+rupee(bal)+' in your wallet';ok=false}
+  else if(amt>bal){$('e-wAmt').textContent='You can withdraw up to '+rupee(bal);ok=false}
   if(!ok)return;walletAdd(ACCT,'out',amt,'Withdrawn to UPI '+upi,'pending');wD.close();drawW();drawSide();
   done('Withdrawal requested',rupee(amt)+' is on its way to '+upi+'.',['It reaches your UPI within 2 working days','You get a WhatsApp message when it’s sent','Demo website: no money moves'])});
 }

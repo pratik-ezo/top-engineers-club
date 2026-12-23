@@ -105,3 +105,7 @@ body.mshell>header,body.mshell header.top,body.mshell>.top,body.mshell .back,bod
  body.mshell .wa{display:none!important}
  body.mshell .toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
+/* unread notifications count on the Notifications menu item */
+.ms-nv a{position:relative}
+.ms-nb{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:#EF4444;color:#fff;font:700 12.5px/1 system-ui,sans-serif}
+body.ms-mini .ms-nb{position:absolute;top:4px;right:6px;min-width:18px;height:18px;font-size:11px;padding:0 4px}

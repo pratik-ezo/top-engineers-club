@@ -21,7 +21,7 @@ const suggest=y=>y===''||y==null||isNaN(+y)?0:+y>=10?1:+y>=5?2:+y>=1?3:4;
 
 /* ---------- fill the forms from what we have ---------- */
 const fill=()=>{const L=loc();
-  $('fFirst').value=pf.name||ex.first||'';$('fLast').value=pf.last||ex.last||'';$('fHead').value=P().headline||'';
+  $('fFirst').value=pf.name||ex.first||'';$('fLast').value=pf.last||ex.last||'';$('fGen').value=pf.gender||'';$('fHead').value=P().headline||'';
   $('fCity').value=L.city||'';$('fPin').value=L.postalCode||'';$('fMail').value=PR().email||ex.email||'';$('fPh').value=PR().whatsapp||ex.phone||'';
   $('fYrs').value=pf.years??'';$('fAbout').value=P().about||'';$('fLi').value=P().linkedinUrl||'';
   $('fRole').value=PR().role||'';$('fLocs').value=PR().locations||'';$('fCtc').value=PR().ctc||'';$('fExp').value=PR().expected||'';
@@ -99,12 +99,13 @@ document.querySelectorAll('[data-form]').forEach(form=>form.addEventListener('su
   if(k==='basic'){const pin=$('fPin').value.trim(),mail=$('fMail').value.trim().toLowerCase(),ph=$('fPh').value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
     if($('fFirst').value.trim().length<2)B.push(bad('fFirst','Add your first name'));
     if(!$('fLast').value.trim())B.push(bad('fLast','Add your last name'));
+    if(!$('fGen').value)B.push(bad('fGen','Choose your gender (or Prefer not to say)'));
     if($('fHead').value.trim().length<3)B.push(bad('fHead','Add a headline, like Final-year civil engineering student'));
     if(pin&&!/^\d{6}$/.test(pin))B.push(bad('fPin','Pincode has 6 digits'));
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))B.push(bad('fMail',mail?'Check the email, like name@gmail.com':'Add your email'));
     if(!/^[6-9]\d{9}$/.test(ph))B.push(bad('fPh',ph?'Enter a 10-digit mobile number':'Add your phone number'));
     if(B.length){B[0].focus();return}
-    pf.name=$('fFirst').value.trim();pf.last=$('fLast').value.trim();P().headline=$('fHead').value.trim();pf.role=P().headline;
+    pf.name=$('fFirst').value.trim();pf.last=$('fLast').value.trim();pf.gender=$('fGen').value;P().headline=$('fHead').value.trim();pf.role=P().headline;
     const L=loc();L.city=$('fCity').value.trim();L.postalCode=pin;PR().email=mail;PR().whatsapp=ph;
     if(ACCT==='me'){const e2=exGet()||{};Object.assign(e2,{first:pf.name||e2.first,last:pf.last||e2.last,name:[pf.name,pf.last].filter(Boolean).join(' ')||e2.name,email:mail||e2.email,phone:ph||e2.phone});exSave(e2)}}
   if(k==='work'){const y=$('fYrs').value.trim(),li=$('fLi').value.trim();

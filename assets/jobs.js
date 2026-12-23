@@ -1,3 +1,4 @@
+const REF_LOCK=(()=>{try{return typeof isFree==='function'&&isFree()}catch(e){return false}})(),LOCK_I='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>';
 /* jobs.html page script */
 {
 /* support WhatsApp number (country code + number, digits only) */
@@ -68,7 +69,8 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('fType').value,l=$
     const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),bg=LGC[(j.company.length+ix)%LGC.length];
     const I=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
     const att=j.file?'<p class="att2">'+I('file')+' '+esc(j.file.name)+(j.file.thumb?' · <button type="button" data-img="'+j.id+'">View image</button>':'')+'</p>':'';
-    const act=mine?'':ap?'<button type="button" class="btn done jbtn" disabled>Applied ✓</button>':(j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>')+(j.ref&&j.link?'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral</button>':'');
+    /* referrals (Ask for referral, Apply via a member) are for Member and Mentor plans; free members get the upgrade popup */
+    const act=mine?'':ap?'<button type="button" class="btn done jbtn" disabled>Applied ✓</button>':(j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':(REF_LOCK?'<button type="button" class="btn b jbtn" data-member>'+LOCK_I+' Apply via '+esc(j.by.split(' ')[0])+'</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>'))+(j.ref&&j.link?(REF_LOCK?'<button type="button" class="btn jbtn" data-member>'+LOCK_I+' Ask for referral</button>':'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral</button>'):'');
     return '<article class="jc'+(mine?' mine':'')+'">'+(tab!=='match'&&matches(j)?'<span class="match">Matches your preferences</span>':'')
      +'<div class="jh"><div><h3>'+esc(j.title)+'</h3><p class="jco">'+esc(j.company)+' · shared by <b>'+esc(j.by)+'</b><span class="rd" style="background:'+COL[j.byRank]+'"></span>Rank '+j.byRank+(mine?' · <b>you</b>':'')+'</p></div><span class="lg" style="background:'+bg+'" aria-hidden="true">'+esc(ini)+'</span></div>'
      +'<ul class="jm"><li>'+I('briefcase')+expOf(j.ranks)+'</li><li>'+I('rupee')+esc(salOf(j.sal))+'</li><li>'+I('pin')+esc(j.loc)+'</li></ul>'

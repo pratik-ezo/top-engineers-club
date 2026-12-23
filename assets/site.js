@@ -21,7 +21,7 @@ const memberId=acct=>{const k='tec-id-'+acct;const seed=acct==='me'?loginSeed():
 const profileSections=acct=>{let pf=null;try{pf=JSON.parse(localStorage.getItem('tec-profile-'+acct))}catch(e){}
   pf=pf||{};const P=pf.profile||{},pre=pf.prefs||{},loc=(P.location&&P.location.parsed)||{},yrs=pf.years;
   const S=[
-   ['basic','Basic details',[['First name',!!pf.name],['Last name',!!pf.last],['Headline',!!P.headline],['Email',!!pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
+   ['basic','Basic details',[['First name',!!pf.name],['Last name',!!pf.last],['Gender',!!pf.gender],['Headline',!!P.headline],['Email',!!pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
    ['work','Fill from LinkedIn',[['Years of work',yrs!==undefined&&yrs!==null&&yrs!==''],['Work experience',+yrs===0||!!(P.experience||[]).length],['Education',!!(P.education||[]).length],['About you',!!P.about],['3+ skills',(P.skills||[]).length>=3],['Resume',!!pre.resume]]],
    ['prefs','Job preferences',[['Preferred role',!!pre.role],['Preferred location',!!pre.locations],['Preferred salary',!!pre.expected]]],
    ['rank','Your rank',[['Rank',+pf.rank>=1&&+pf.rank<=4]]]];
@@ -79,11 +79,12 @@ const liSave=o=>{try{localStorage.setItem('tec-li',JSON.stringify(o))}catch(e){}
 const liOk=v=>/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i.test(String(v||'').trim());
 /* ---------- referral codes and wallet (demo: kept in this browser; the server takes over later) ---------- */
 /* Rules, all in one place: change the numbers here */
-/* ===== Theme: dark (default) or light, chosen on settings.html; kept per device ===== */
-const themeGet=()=>{try{return localStorage.getItem('tec-theme')==='light'?'light':'dark'}catch(e){return 'dark'}};
+/* ===== Theme: light (default) or dark, chosen on settings.html; kept per device ===== */
+const themeGet=()=>{try{return localStorage.getItem('tec-theme')==='dark'?'dark':'light'}catch(e){return 'light'}};
 const themeSet=t=>{try{localStorage.setItem('tec-theme',t)}catch(e){}document.documentElement.dataset.theme=t;
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F6F7FB':'#04040F'};
 document.documentElement.dataset.theme=themeGet();
+document.addEventListener('DOMContentLoaded',()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=themeGet()==='light'?'#F6F7FB':'#04040F'});
 /* member settings (settings.html): notifications and WhatsApp messages, both on unless turned off */
 const prefsGet=()=>{try{return Object.assign({notify:true,wa:true},JSON.parse(localStorage.getItem('tec-settings-me'))||{})}catch(e){return{notify:true,wa:true}}};
 const prefsSet=p=>{try{localStorage.setItem('tec-settings-me',JSON.stringify(p))}catch(e){}};
@@ -128,6 +129,54 @@ const wallet=acct=>{const k='tec-wallet-'+acct;let w=null;try{w=JSON.parse(local
 const walletSave=(acct,w)=>{try{localStorage.setItem('tec-wallet-'+acct,JSON.stringify(w))}catch(e){}};
 const walletBalance=w=>w.tx.reduce((s,t)=>s+(t.dir==='in'?t.amt:t.status==='failed'?0:-t.amt),0);
 const walletAdd=(acct,dir,amt,label,status)=>{const w=wallet(acct);w.tx.push({id:'t'+Date.now().toString(36),date:new Date().toISOString().slice(0,10),dir,amt,label,status:status||'done'});walletSave(acct,w);return w};
+/* which account the open page is about: a team sample (?rank=N) or this device's member ('me') */
+const pageAcct=()=>{const q=new URLSearchParams(location.search),sr=+q.get('rank');return !q.get('me')&&sr>=1&&sr<=4?String(sr):'me'};
+/* ---------- plan credit ----------
+   A paid member gets the price of their plan in the wallet, to spend on courses and 1-to-1 sessions.
+   It can be spent but not withdrawn; money earned (teaching, referrals) can be withdrawn. */
+const walletPlanCredit=()=>{const acct=pageAcct();if(acct==='me'&&!hasPaid('me'))return;
+  let st={};try{st=JSON.parse(localStorage.getItem(acct==='me'?'tec-onboard':'tec-onboard-'+acct))||{}}catch(e){}
+  const w=wallet(acct);if(w.tx.some(t=>t.kind==='plan'))return;
+  const plan=st.plan==='mentor'?'mentor':'member',rank=acct==='me'?myRank():+acct,amt=planPrice(plan,rank,0).total;
+  w.tx.push({id:'p'+Date.now().toString(36),date:new Date().toISOString().slice(0,10),dir:'in',amt,label:(plan==='mentor'?'Mentor':'Member')+' plan credit: spend it on courses and 1-to-1s',status:'done',kind:'plan'});
+  walletSave(acct,w);noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+(plan==='mentor'?'Mentor':'Member')+' plan price is in your wallet. Use it for courses and 1-to-1 sessions.','onboarding.html'+(acct==='me'?'?me=1':'?rank='+acct)+'#wallet',acct)};
+/* plan credit not yet spent (spending uses the credit first) and what can be withdrawn */
+const walletCreditLeft=w=>{const c=w.tx.filter(t=>t.kind==='plan').reduce((a,t)=>a+t.amt,0),sp=w.tx.filter(t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label)).reduce((a,t)=>a+t.amt,0);return Math.max(0,c-sp)};
+const walletWithdrawable=w=>Math.max(0,walletBalance(w)-walletCreditLeft(w));
+
+/* ---------- payment gateway (demo) ----------
+   payGateway(amount, what) shows a payment step and resolves true when paid, false when closed.
+   Demo only: no money moves. The real site hands this to a payment gateway (UPI, cards, net banking). */
+const payGateway=(amt,what)=>new Promise(res=>{let d=document.getElementById('payGw');
+  if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="payGw" class="paygw" aria-labelledby="pgT"><div class="pg-in">'
+   +'<button type="button" class="pg-x" aria-label="Close">×</button><p class="pg-k"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Secure payment</p>'
+   +'<h2 id="pgT"></h2><p class="pg-w" id="pgW"></p><div class="pg-m" role="radiogroup" aria-label="Pay with">'
+   +['UPI app','Debit or credit card','Net banking'].map((m,i)=>'<label><input type="radio" name="pgM" value="'+m+'"'+(i?'':' checked')+'><span>'+m+'</span></label>').join('')
+   +'</div><button type="button" class="btn b pg-go" id="pgGo"></button><p class="pg-n">Demo: no money moves. On the real site this is the payment gateway.</p><p class="pg-ok" id="pgOk" role="status"></p></div></dialog>');d=document.getElementById('payGw')}
+  const go=d.querySelector('#pgGo');let paid=false;
+  d.querySelector('#pgT').textContent='Pay '+rupee(amt);d.querySelector('#pgW').textContent=what;go.textContent='Pay '+rupee(amt);go.disabled=false;d.querySelector('#pgOk').textContent='';
+  const close=()=>{d.close()};d.querySelector('.pg-x').onclick=close;d.onclick=e=>{if(e.target===d)close()};
+  d.onclose=()=>res(paid);
+  go.onclick=()=>{go.disabled=true;go.textContent='Paying…';setTimeout(()=>{paid=true;d.querySelector('#pgOk').textContent='Paid ✓ Reference TEC'+Date.now().toString(36).toUpperCase().slice(-6);setTimeout(close,700)},900)};
+  try{d.showModal()}catch(e){d.setAttribute('open','')}});
+
+/* ---------- notifications ----------
+   Kept per account on this device; the menu shows how many are unread. noteAdd() is called when something happens
+   (a request, a booking, a payment). The first visit gets a few starting notes. */
+const notesKey=acct=>'tec-notes-'+(acct||pageAcct());
+const notesGet=acct=>{let n=null;try{n=JSON.parse(localStorage.getItem(notesKey(acct)))}catch(e){}if(!Array.isArray(n)){n=notesSeed(acct||pageAcct());notesSave(n,acct)}return n};
+const notesSave=(n,acct)=>{try{localStorage.setItem(notesKey(acct),JSON.stringify(n.slice(0,60)))}catch(e){}};
+const noteAdd=(ic,t,m,href,acct)=>{const n=notesGet(acct);n.unshift({id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),ic,t,m,href:href||'',at:Date.now(),read:false});notesSave(n,acct)};
+const notesUnread=acct=>notesGet(acct).filter(x=>!x.read).length;
+const notesSeed=acct=>{const qs=acct==='me'?'?me=1':'?rank='+acct,h=36e5,now=Date.now(),paid=acct!=='me'||hasPaid('me');
+  return [
+   ['users','Welcome to Top Engineers Club','Start with Grow network: see who is free for a 1-to-1 this week.','onboarding.html'+qs+'#network',2*h],
+   ['briefcase','New jobs for your rank','3 openings were shared by members this week.','jobs.html'+qs,20*h],
+   ['calendar','Seminar on Saturday','“Cracking your first interview” is online at 11 am. Save your seat.','onboarding.html'+qs+'#events',30*h],
+   paid?['star','Your membership is active','Your rank group, 1-to-1 sessions and courses are open.','onboarding.html'+qs+'#earn',50*h]
+       :['star','Get more from the club','Member adds introductions, 1-to-1s with mentors and courses.','plans.html',50*h],
+   ['user','Finish your profile','Employers and referrers see it when you apply or ask for a referral.','profile.html'+qs,70*h]
+  ].map((x,i)=>({id:'s'+i,ic:x[0],t:x[1],m:x[2],href:x[3],at:now-x[4],read:i>2}))};
 /* passwords for the email login: only a salted hash is stored, never the password itself */
 const hashPw=async(pw,salt)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 
@@ -143,7 +192,7 @@ const g=id=>document.getElementById(id);let mid='';try{const q=new URLSearchPara
 g('waBtn').href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I need help with Top Engineers Club.'+(mid?' My member ID: '+mid:''));
 /* phones, public pages: a slim bar at the bottom with the main action and WhatsApp, so the round button never covers a card's button
    (member pages have their own tab bar, see member.js) */
-if(!/\/(onboarding|jobs|courses|profile|settings)\.html$/.test(location.pathname)){const li=!!loginGet(),onLogin=/\/login\.html$/.test(location.pathname);
+if(!/\/(onboarding|jobs|courses|profile|settings|notifications)\.html$/.test(location.pathname)){const li=!!loginGet(),onLogin=/\/login\.html$/.test(location.pathname);
  const main=onLogin?'':li?'<a class="pb-go" href="onboarding.html#home">My dashboard</a>':'<a class="pb-go" href="login.html?explorer=1">Join free</a>';
  document.body.insertAdjacentHTML('beforeend','<div class="pbar'+(onLogin?' solo':'')+'" id="pBar">'+main+'<a class="pb-wa" href="'+g('waBtn').href+'" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span>'+(onLogin?'Need help? Chat with us':'WhatsApp')+'</span></a></div>')}
 const tip=g('waTip');let hidden=false;try{hidden=sessionStorage.getItem('tec-wa-hide')==='1'}catch(e){}

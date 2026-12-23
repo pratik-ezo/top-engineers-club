@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications · Top Engineers Club</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
+<meta name="description" content="Your Top Engineers Club notifications: requests, sessions, jobs, seminars and wallet.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/member.css">
+<script src="assets/member.js"></script>
+<script>gateMember('notifications')</script>
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 var(--f);overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header .wrap{max-width:1240px;display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk',sans-serif;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--edge);background:var(--card)}
+main{padding:20px 0 60px}
+h1{font:700 clamp(32px,5vw,44px)/1.1 'Space Grotesk',sans-serif;margin:8px 0 6px}
+.lead{margin:0 0 22px;color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--edge);border-radius:22px;box-shadow:var(--sh);padding:6px 22px;margin-bottom:16px}
+.box h2{font:700 13px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 4px}
+.set{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--edge)}
+.box h2+.set{border-top:0}
+.set .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--tint2);border:1px solid var(--edge)}
+.set .ic .i{width:22px;height:22px}
+.set .tx{flex:1}
+.set b{display:block;font:700 17px 'Space Grotesk',sans-serif}
+.set p{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
+.set .st{display:block;margin-top:6px;font-size:13.5px;font-weight:600}
+/* switch */
+.sw{flex:none;position:relative;width:56px;height:32px;border-radius:999px;border:1px solid var(--edge);background:rgba(127,127,140,.35);cursor:pointer;padding:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--grad);border-color:transparent}
+.sw[aria-checked=true]::after{transform:translateX(24px)}
+.sw:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+.set .btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:700 15px var(--f);cursor:pointer;white-space:nowrap}
+.note{font-size:13.5px;color:var(--mute);margin:6px 2px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--f);border:1px solid var(--edge);border-radius:999px;padding:3px 12px}.tag .i{width:15px;height:15px}
+/* profile card (built by member.js into #setWho) */
+.pwho .ms-who{display:grid!important;grid-template-columns:104px 1fr;column-gap:20px;row-gap:2px;align-items:center;text-align:left;padding:18px 22px;margin:0 0 16px;border-radius:22px}
+.pwho .ms-ph{grid-row:1/span 3;margin:0}
+.pwho .ms-pc{margin-top:6px;max-width:420px}
+.pwho .ms-cta{align-self:flex-start}
+@media(max-width:520px){.pwho .ms-who{grid-template-columns:80px 1fr;column-gap:14px;padding:14px 16px}.pwho .ms-ph{width:80px;height:80px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;border-radius:14px;padding:12px 18px;font-weight:600;z-index:80;transition:transform .25s,visibility .25s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){.sw,.sw::after,.toast{transition:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;font:700 14px var(--f);cursor:pointer;text-decoration:none}.btn:disabled{opacity:.5;cursor:default}
+.nt-it,.nt-it b{color:var(--ink)!important}
+.nt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nt-tabs{display:flex;gap:8px;margin:0 0 14px}
+.nt-tab{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:none;color:var(--ink);font:700 14px var(--f);cursor:pointer}
+.nt-tab.on{background:rgba(124,58,237,.16);border-color:rgba(124,58,237,.5)}
+.nt-tab span{color:var(--mute);font-weight:600}
+.nt-box{padding:6px 8px}
+.nt-list{list-style:none;margin:0;padding:0}
+.nt-list li+li{border-top:1px solid var(--edge)}
+.nt-day{padding:12px 14px 4px;font:700 13px var(--f);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.nt-day+li{border-top:0!important}
+.nt-it{display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;border-radius:14px;font:inherit;text-decoration:none}
+.nt-it:hover{background:var(--tint2)}
+.nt-it .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--tint2);border:1px solid var(--edge)}
+.nt-it .ic .i{width:20px;height:20px}
+.nt-it .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nt-it b{font-size:15.5px}.nt-it .m{font-size:14px;color:var(--mute)}.nt-it .t{font-size:13px;color:var(--mute)}
+.nt-it .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#7C3AED;margin-top:6px}
+.nt-it.read .dot{visibility:hidden}.nt-it.read b{font-weight:600}
+.nt-empty{padding:28px 14px;text-align:center;color:var(--mute)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/light.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F6F7FB">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEC">
+<script src="assets/pwa.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html"><i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" y="0" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect x="0" y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i><span>Top Engineers Club</span></a>
+<div class="tbar" role="navigation" aria-label="Site" data-cur="member"></div>
+</div></header>
+
+<main><div class="wrap">
+<div class="nt-head"><div><h1>Notifications</h1><p class="lead" id="ntS">Requests, sessions, jobs, seminars and your wallet.</p></div>
+<button type="button" class="btn sm" id="ntAll">Mark all as read</button></div>
+<div class="nt-tabs" role="group" aria-label="Show"><button type="button" class="nt-tab on" data-f="all" aria-pressed="true">All</button><button type="button" class="nt-tab" data-f="unread" aria-pressed="false">Unread <span id="ntU"></span></button></div>
+<section class="box nt-box" aria-label="Your notifications"><ul class="nt-list" id="ntList"></ul></section>
+<p class="note">Turn alerts in this browser or on WhatsApp on or off in <a href="settings.html" id="ntSet">Settings</a>.</p>
+</div></main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/notifications.js"></script>
+</body>
+</html>

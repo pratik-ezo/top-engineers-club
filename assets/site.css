@@ -47,3 +47,15 @@
  body:has(.pbar){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
  body:has(.pbar) .wa{display:none!important}
 }
+/* demo payment gateway step (payGateway in site.js) */
+.paygw{border:0;border-radius:22px;padding:0;width:min(420px,calc(100vw - 32px));background:var(--card,#fff);color:var(--ink,#16181F);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.paygw::backdrop{background:rgba(4,4,15,.6)}
+.pg-in{position:relative;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pg-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge,#ddd);background:none;color:inherit;font-size:22px;cursor:pointer}
+.pg-k{display:flex;align-items:center;gap:6px;margin:0;font:700 13px system-ui,sans-serif;color:var(--mute,#555);text-transform:uppercase;letter-spacing:.06em}.pg-k .i{width:15px;height:15px}
+.paygw h2{margin:0;font:700 28px 'Space Grotesk',sans-serif}.pg-w{margin:0;color:var(--mute,#555)}
+.pg-m{display:flex;flex-direction:column;gap:8px}
+.pg-m label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--edge,#ddd);cursor:pointer;font-weight:600}
+.pg-m input{width:18px;height:18px;accent-color:#7C3AED}
+.pg-m label:has(input:checked){border-color:#8B5CF6;box-shadow:0 0 0 1px #8B5CF6}
+.pg-go{min-height:52px}.pg-n{margin:0;font-size:13px;color:var(--mute,#555)}.pg-ok{margin:0;font-weight:700;color:#16A34A}.pg-ok:empty{display:none}

@@ -80,9 +80,13 @@ html[data-theme=light] .aistrip .i,html[data-theme=light] .bens .i,html[data-the
 html[data-theme=light] .draft,html[data-theme=light] .draft b,html[data-theme=light] .ptag.t-c,html[data-theme=light] .shead .tag.sample,html[data-theme=light] p.draft{color:#92400E!important}
 html[data-theme=light] .ptag.t-a{color:#A21CAF!important}
 html[data-theme=light] .err,html[data-theme=light] .req{color:#DC2626!important}
-html[data-theme=light] .chan,html[data-theme=light] .mtab a.on,html[data-theme=light] .past b,html[data-theme=light] .wbal .btn.ghost,html[data-theme=light] footer .fl,html[data-theme=light] footer .tagl,html[data-theme=light] footer a,html[data-theme=light] footer h4{color:var(--ink)!important}
+html[data-theme=light] .chan,html[data-theme=light] .mtab a.on,html[data-theme=light] .past b,html[data-theme=light] .wbal .big,html[data-theme=light] .wbal .btn.ghost,html[data-theme=light] footer .fl,html[data-theme=light] footer .tagl,html[data-theme=light] footer a,html[data-theme=light] footer h4{color:var(--ink)!important}
 html[data-theme=light] .cmp-b .sub,html[data-theme=light] .lv .mute,html[data-theme=light] .past,html[data-theme=light] .player small,html[data-theme=light] .pr s,html[data-theme=light] .whyN .tg,html[data-theme=light] footer .bot,html[data-theme=light] footer li,html[data-theme=light] footer p{color:var(--mute)!important}
 /* GENERATED END */
 html[data-theme=light] footer .bot{border-top-color:var(--edge)!important}
 html[data-theme=light] .fl i{border-color:var(--edge)!important}
 html[data-theme=light] .knob{color:#16181F!important}
+
+html[data-theme=light] .wbal{background:var(--grad)!important;color:#fff!important;border:0!important}
+html[data-theme=light] .wbal .big{color:#fff!important}html[data-theme=light] .wbal .k,html[data-theme=light] .wbal .wsub{color:rgba(255,255,255,.88)!important}
+html[data-theme=light] .wbal .btn:not(.b){background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.45)!important}

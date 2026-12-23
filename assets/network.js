@@ -7,6 +7,7 @@
    The people are sample members. On the real site they come from the server, with real photos. */
 {
 const {$,esc,toast,done,r,ACCT,isMe,FREE,L,saveL,me,COL}=window.TEC_DASH||{};
+const note=(ic,t,m)=>{try{noteAdd(ic,t,m,'onboarding.html'+(isMe?'?me=1':'?rank='+r)+'#network',ACCT==='me'?'me':ACCT);if(window.tecNotesRefresh)window.tecNotesRefresh()}catch(e){}};
 if(window.TEC_DASH&&$('v-network')){
 const drawEvents=window.TEC_DASH.drawEvents;
 /* ---------- sample people ----------
@@ -153,17 +154,25 @@ const openBooking=id=>{const p=byId(id);if(!p)return;bookFor=p;const s=slots(p);
   $('nbSlots').innerHTML=s.map((x,i)=>'<label class="nw-slot"><input type="radio" name="nbSlot" value="'+x.iso+'|'+x.time+'"'+(i===0?' checked':'')+'><span>'+dayF(x.d)+'<b>'+x.time+'</b></span></label>').join('');
   $('nbCity').textContent='In person, '+p.city;
   $('nbTopic').value='';$('e-nbTopic').textContent='';$('e-nbSlot').textContent='';
-  const left=freeLeft();$('nbCost').innerHTML=left?ic('checkc')+' Free: this uses 1 of your 2 free sessions ('+left+' left).':ic('rupee')+' Paid session: ₹500, paid to '+esc(p.name.split(' ')[0])+' after they confirm.';
+  const left=freeLeft();$('nbCost').innerHTML=left?ic('checkc')+' Free: this uses 1 of your 2 free sessions ('+left+' left).':ic('rupee')+' Paid session: ₹500. You’ve used your 2 free sessions this year.';
   $('nbGo').textContent=left?'Request free session':'Request paid session · ₹500';
+  /* paid session: pay from the wallet (plan credit or earnings) or through the payment gateway */
+  const bal=walletBalance(wallet(ACCT)),can=bal>=500;$('nbPay').hidden=!!left;$('nbPmW').disabled=!can;
+  $('nbPmWs').textContent='· balance '+rupee(bal)+(can?'':', not enough');$(can?'nbPmW':'nbPmG').checked=true;
   npD.open&&npD.close();openD(nbD);setTimeout(()=>$('nbTopic').focus(),50)};
-$('nbF').addEventListener('submit',e=>{e.preventDefault();const p=bookFor;if(!p)return;let ok=true;
+$('nbF').addEventListener('submit',async e=>{e.preventDefault();const p=bookFor;if(!p)return;let ok=true;
   const sl=(document.querySelector('input[name=nbSlot]:checked')||{}).value;if(!sl){$('e-nbSlot').textContent='Pick a time';ok=false}
   const t=$('nbTopic').value.trim();if(t.length<3){$('e-nbTopic').textContent='Add a short topic, so your mentor can prepare';ok=false}else $('e-nbTopic').textContent='';
   if(!ok)return;const [iso,time]=sl.split('|'),mode=(document.querySelector('input[name=nbMode]:checked')||{}).value||'Video call',wasFree=freeLeft()>0;
+  let paidBy='';
+  if(!wasFree){const viaW=$('nbPmW').checked&&walletBalance(wallet(ACCT))>=500;
+    if(viaW){walletAdd(ACCT,'out',500,'1-to-1 with '+p.name);paidBy='wallet'}
+    else{nbD.close();const okPay=await payGateway(500,'1-to-1 session with '+p.name);if(!okPay){toast('Payment not completed. Your session was not booked.');return}paidBy='gateway'}}
   L.sessions.push({who:p.name,pid:p.id,date:iso,time,mode,topic:t,done:false,paid:!wasFree});saveL();
   const k=slotIdx(p,iso,time);if(k>=0){(N.taken[p.id]=N.taken[p.id]||[]).push(k);saveN()}
-  nbD.close();draw();drawEvents();
-  done('Session requested','Your request has gone to '+p.name+' for '+dayF(new Date(iso+'T12:00'))+', '+time+'.',[p.name.split(' ')[0]+' confirms the time with you on WhatsApp','We remind you one day before',wasFree?'This uses 1 of your 2 free sessions':'You pay ₹500 after they confirm'])});
+  if(nbD.open)nbD.close();draw();drawEvents();
+  note('calendar','1-to-1 requested with '+p.name,dayF(new Date(iso+'T12:00'))+', '+time+' · '+mode+(paidBy==='wallet'?' · ₹500 paid from your wallet':paidBy==='gateway'?' · ₹500 paid':' · free session'));
+  done('Session requested','Your request has gone to '+p.name+' for '+dayF(new Date(iso+'T12:00'))+', '+time+'.',[p.name.split(' ')[0]+' confirms the time with you on WhatsApp','We remind you one day before',wasFree?'This uses 1 of your 2 free sessions':paidBy==='wallet'?'₹500 was paid from your wallet. Balance now '+rupee(walletBalance(wallet(ACCT))):'₹500 was paid. If they can’t make it, you get it back in your wallet'])});
 $('nbX').addEventListener('click',()=>nbD.close());$('npX').addEventListener('click',()=>npD.close());
 [nbD,npD].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
@@ -173,12 +182,12 @@ function handle(e){const b=e.target.closest('button');if(!b||b.hasAttribute('dat
   if(d.prof)return openProf(d.prof);
   if(d.book)return openBooking(d.book);
   if(d.f){filt=d.f;drawChips();drawPeople();return}
-  if(d.conn){const p=byId(d.conn);N.sent[p.id]=1;saveN();draw();if(npD.open)openProf(p.id);toast('Request sent to '+p.name.split(' ')[0]+'. We’ll tell you when they accept.');return}
+  if(d.conn){const p=byId(d.conn);N.sent[p.id]=1;saveN();draw();if(npD.open)openProf(p.id);toast('Request sent to '+p.name.split(' ')[0]+'. We’ll tell you when they accept.');note('users','Request sent to '+p.name,'We’ll tell you when they accept.');return}
   if(d.unsend){const p=byId(d.unsend);delete N.sent[p.id];saveN();draw();if(npD.open)openProf(p.id);toast('Request to '+p.name.split(' ')[0]+' cancelled.');return}
   if(d.cancel){const x=L.sessions[+d.cancel];if(!x)return;L.sessions.splice(+d.cancel,1);saveL();
     const p=byId(x.pid);if(p&&N.taken[p.id]){const k=slotIdx(p,x.date,x.time);N.taken[p.id]=N.taken[p.id].filter(v=>v!==k);saveN()}
-    draw();drawEvents();toast('Session with '+x.who.split(' ')[0]+' cancelled. Your free session is back.');return}
-  if(d.acc){const p=byId(d.acc);N.inc[p.id]='yes';N.conn[p.id]=1;saveN();draw();toast('You’re now connected with '+p.name.split(' ')[0]+'.');return}
+    draw();drawEvents();if(x.paid)walletAdd(ACCT,'in',500,'Refund: 1-to-1 with '+x.who);toast('Session with '+x.who.split(' ')[0]+' cancelled. '+(x.paid?'₹500 is back in your wallet.':'Your free session is back.'));return}
+  if(d.acc){const p=byId(d.acc);N.inc[p.id]='yes';N.conn[p.id]=1;saveN();draw();toast('You’re now connected with '+p.name.split(' ')[0]+'.');note('checkc','You’re connected with '+p.name,'Say hello and ask how you can help.');return}
   if(d.dec){const p=byId(d.dec);N.inc[p.id]='no';saveN();draw();toast('Okay. We’ll let '+p.name.split(' ')[0]+' know you’re busy right now.');return}}
 $('nwQ').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawMentors();drawChips();drawPeople()});
 

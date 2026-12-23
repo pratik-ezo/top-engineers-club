@@ -149,3 +149,8 @@ html[data-theme=light] .nw,html[data-theme=light] .nw-dlg{--vt:#6D28D9;--ok:#158
 .nw-mc .btn.b,.nw-pc .btn.b,.nw-li .btn.b{background:rgba(124,58,237,.18)!important;border:1px solid rgba(167,139,250,.6)!important;color:#fff!important;box-shadow:none!important}
 .nw-mc .btn.b:hover,.nw-pc .btn.b:hover,.nw-li .btn.b:hover{background:rgba(124,58,237,.32)!important}
 html[data-theme=light] .nw-mc .btn.b,html[data-theme=light] .nw-pc .btn.b,html[data-theme=light] .nw-li .btn.b{background:rgba(109,40,217,.08)!important;border-color:rgba(109,40,217,.45)!important;color:#4C1D95!important}
+.nw-pay{display:flex;flex-direction:column;gap:8px}
+.nw-pay label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--edge);cursor:pointer;font-weight:600}
+.nw-pay label:has(input:checked){border-color:var(--vt);box-shadow:0 0 0 1px var(--vt)}
+.nw-pay label:has(input:disabled){opacity:.55;cursor:not-allowed}
+.nw-pay input{width:18px;height:18px;accent-color:#7C3AED}.nw-pay small{color:var(--mute);font-weight:500}

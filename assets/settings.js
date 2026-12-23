@@ -11,9 +11,9 @@ const notState=()=>{const s=$('sNot');if(!P.notify){s.textContent='Off. You will
   s.textContent=Notification.permission==='granted'?'On. Alerts are allowed in this browser.':Notification.permission==='denied'?'On, but this browser blocks alerts. Allow them in your browser settings.':'On. Your browser will ask once before showing alerts.'};
 const waState=()=>{$('sWa').textContent=P.wa?'On'+(phone?' · sent to '+phone:''):'Off. You will still get messages about your account and payments.'};
 /* draw */
-sw('swTheme',themeGet()==='light');sw('swNot',P.notify);sw('swWa',P.wa);notState();waState();
+sw('swTheme',themeGet()==='dark');sw('swNot',P.notify);sw('swWa',P.wa);notState();waState();
 /* theme */
-$('swTheme').addEventListener('click',()=>{const t=isOn('swTheme')?'dark':'light';themeSet(t);sw('swTheme',t==='light');toast(t==='light'?'Light theme on':'Dark theme on')});
+$('swTheme').addEventListener('click',()=>{const t=isOn('swTheme')?'light':'dark';themeSet(t);sw('swTheme',t==='dark');toast(t==='dark'?'Dark theme on':'Light theme on')});
 /* notifications: turning on asks the browser once */
 $('swNot').addEventListener('click',()=>{P.notify=!isOn('swNot');sw('swNot',P.notify);prefsSet(P);notState();toast(P.notify?'Notifications on':'Notifications off');
   if(P.notify&&'Notification' in window&&Notification.permission==='default'){try{const r=Notification.requestPermission();if(r&&r.then)r.then(notState)}catch(e){}}});
