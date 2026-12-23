@@ -19,7 +19,7 @@ $('goDash').href=login?'onboarding.html#home':'login.html';$('goDash').textConte
 const drawPlans=()=>{const cur=paid?(ST.plan||'member'):'free';
   const card=(name,tag,pr,btn,feat,rec)=>'<article class="pc'+(rec?' rec':'')+'"><div class="pn"><h2>'+name+'</h2>'+(rec?'<span class="rb">Recommended</span>':'')+'</div><p class="pt">'+tag+'</p>'+btn+pr+'<ul>'+feat+'</ul></article>';
   const price=(n,pl)=>{let r=pl?myRank():0;if(pl==='mentor'&&r&&!mentorOk(r))r=0;const p=pl?planPrice(pl,r,0):null;
-    return p&&p.rank?'<p class="pr"><b>'+R(p.total)+'</b> <small>/ year</small> <s>'+R(p.base)+'</s><small style="flex-basis:100%">Your Rank '+r+' price'+(login?'':', after you join free')+'</small></p>':'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>'};
+    return p&&p.rank?'<p class="pr"><b>'+R(p.base)+'</b> <small>/ year</small></p>':'<p class="pr"><b>'+R(n)+'</b> <small>/ year</small></p>'};
   /* logged in: ask the team for the rank discount on WhatsApp (payment is not on the site yet) */
 const waAsk=p=>'https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent('Hi, I would like the '+(p==='mentor'?'Mentor':'Member')+' plan with my rank discount.');
 const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?waAsk(p):'login.html?explorer=1')+'"'+(login?' target="_blank" rel="noopener"':'')+' data-plan="'+p+'">'+(login?label:'Join free first')+'</a>'
@@ -27,10 +27,10 @@ const go=(p,cls,label)=>'<a class="btn '+cls+'" href="'+(login?waAsk(p):'login.h
   $('plans').innerHTML=
    card('Free','Try the club',price(0),
      paid?'<span class="btn cur">Included</span>':login?'<a class="btn cur" href="onboarding.html">Your current plan</a>':'<a class="btn dark" href="login.html?explorer=1" data-plan="free">Join free</a>',
-     li('briefcase','Job portal and alerts')+li('mic','Free online seminar')+li('chat','WhatsApp channel')+li('target','Find your rank')+li('sparkle','AI career tools when they launch'))
+     li('briefcase','Job portal and alerts')+li('mic','Free online seminar')+li('chat','WhatsApp channel')+li('target','Find your rank'))
   +card('Member','A senior to guide you',price(PLANS.member.base,'member'),
      paid?'<span class="btn cur">'+(cur==='member'?'Your plan':'Included')+'</span>':go('member','blue','Ask for a discount'),
-     '<li class="h">Everything in Free, plus</li>'+li('users','Your rank’s WhatsApp group')+li('pin','4 meetups a year')+li('handshake','Introductions and job referrals')+li('compass','Unlock any 2 1-to-1 sessions with mentors')+li('cert','Unlock any 5 paid courses, with certificates')+li('rupee','Referral code and club wallet'),true)
+     '<li class="h">Everything in Free, plus</li>'+li('network','Unlimited networking with club members')+li('compass','Unlock 1-to-1 sessions with mentors')+li('handshake','Introductions and job referrals')+li('cert','Unlock paid courses, with certificates')+li('users','Your rank’s WhatsApp group')+li('pin','4 meetups a year')+li('rupee','Referral code and club wallet')+li('sparkle','AI career tools when they launch'),true)
   +card('Mentor','Teach and earn',price(PLANS.mentor.base,'mentor'),
      paid?'<span class="btn cur">'+(cur==='mentor'?'Your plan':'Member can upgrade below')+'</span>':go('mentor','dark','Ask for a discount'),
      '<li class="h">Everything in Member, plus</li>'+li('medal','Mentor badge and mentor list')+li('rupee','Teach paid classes and 1-to-1 sessions')+li('mic','Speaker slots at seminars')+li('star','Priority introductions'))};

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earn · Top Engineers Club</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%2316181F'/%3E%3Crect x='24' y='13' width='16' height='7' rx='3' fill='%23FF6B4A'/%3E%3Crect x='19' y='23' width='26' height='7' rx='3' fill='%23FFC233'/%3E%3Crect x='14' y='33' width='36' height='7' rx='3' fill='%23B9A8FF'/%3E%3Crect x='9' y='43' width='46' height='7' rx='3' fill='%2335C78E'/%3E%3C/svg%3E">
-<meta name="description" content="Earn in Top Engineers Club: teach juniors, give paid 1-to-1s, get the Mentor badge, invite friends, and see your wallet.">
+<meta name="description" content="Your club wallet, and three ways to earn: refer friends, give paid 1-to-1 sessions and teach courses.">
 <meta name="robots" content="noindex">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -13,14 +13,40 @@
 <link rel="stylesheet" href="assets/member.css">
 <script src="assets/member.js"></script>
 <script>gateMember('earn')</script>
-<link rel="stylesheet" href="assets/dashboard.css">
 <style>
-/* Earn on its own page: one column of sections (the dashboard's grid sits inside its own page) */
-.earnp{padding-top:20px;padding-bottom:60px;display:flex;flex-direction:column;gap:22px}
-.earnp>section[hidden]{display:block!important}
-#v-wallet{scroll-margin-top:84px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 var(--f);overflow-x:clip}
+h1,h2,h3{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk',sans-serif;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--edge);background:var(--card)}
+main{padding:20px 0 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px var(--f);border:1px solid var(--edge);cursor:pointer;color: var(--ink);background:var(--card);box-shadow: var(--sh);text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow: var(--sh)}
+.btn:active{transform:translate(2px,2px);box-shadow: var(--sh)}
+.btn.b{background: var(--grad);color:#fff}
+.btn.done{background:#E9E4D8;box-shadow:none;cursor:default}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--edge);border-radius:22px;box-shadow: var(--sh)}
+.mute{color: var(--mute)}
+.okin{padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.okic{width:56px;height:56px;border-radius:50%;background: var(--grad);color:#fff;display:grid;place-items:center;font-size:28px;border:1px solid var(--edge)}
+.okin h2{font-size:26px}
+.okin ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#0A0A1F;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:15px;z-index:40;transition:transform .3s;max-width:90vw}
+.toast{visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+dialog{border:1px solid var(--edge);border-radius:22px;padding:0;width:min(460px,92vw);background:var(--card);color: var(--ink);box-shadow: var(--sh)}
+dialog::backdrop{background:rgba(22,24,31,.55)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
+.dlg label{font-size:14px;font-weight:700}
+.dlg input,.dlg select{font:16px var(--f);min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color: var(--ink);width:100%}
+.x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color: var(--ink)}
+.err{color:#C0261B;font-size:14px;font-weight:600;min-height:1em}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/earn.css">
 <link rel="stylesheet" href="assets/light.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F7FB">
@@ -36,85 +62,89 @@
 <div class="tbar" role="navigation" aria-label="Site" data-cur="member"></div>
 </div></header>
 
-<main id="top"><div class="wrap earnp">
+<main><div class="wrap"><div class="ea">
+<div class="ea-top"><h2 id="eaH">Earn</h2><p class="mute">Your wallet, and the ways you can earn in the club by helping other engineers.</p></div>
 
-<section id="v-earn" class="learn" aria-labelledby="earnH">
-<div class="ph"><div><h2 id="earnH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Earn: help juniors and grow</h2><p class="mute" id="earnS">Teach, mentor and earn the Mentor badge. Everything you earn goes to your <a href="#wallet">wallet</a>.</p></div></div>
-<div class="box memexp" id="memExp" aria-live="polite"></div>
-<div class="two">
-<div class="box panel">
-<div class="ph"><div><h2 id="eT"></h2><p class="mute" id="eS"></p></div><button type="button" class="btn b sm" id="offerBtn">+ Offer a class</button></div>
-<div id="eBody"></div>
-</div>
-<div class="box panel" id="mentor"></div>
-</div>
-<div class="box panel" id="shareJobs" style="margin-top:22px">
-<div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share a job</h2><p class="mute">Know an opening? Share it with members: add the details and drop a link, a photo or a document. If you can refer people, say so.</p></div><a class="btn b sm" id="shareLink" href="jobs.html?share=1">+ Share a job</a></div>
-<ul class="list" id="myJobs"></ul>
-</div>
+<!-- 1. wallet -->
+<section id="wallet" class="ea-wallet" aria-labelledby="wH">
+ <div class="ea-hero">
+  <p class="k" id="wH">Wallet balance</p>
+  <p class="big" id="wBal"></p>
+  <div class="ea-split" id="wSplit"></div>
+  <div class="ea-hacts"><button type="button" class="btn y" id="wOutBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg> Withdraw to UPI</button><a class="btn gh" id="wCourses" href="courses.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Spend on courses</a><a class="btn gh" id="wBook" href="network.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg> Book a 1-to-1</a></div>
+ </div>
+ <div class="ea-activity">
+  <div class="ea-sh"><h3>Recent activity</h3><span class="mute" id="wCount"></span></div>
+  <div class="ea-chips" role="group" aria-label="Show"><button type="button" class="ea-chip" data-wf="" aria-pressed="true">All</button><button type="button" class="ea-chip" data-wf="in" aria-pressed="false">Money in</button><button type="button" class="ea-chip" data-wf="out" aria-pressed="false">Money out</button></div>
+  <ul class="ea-tx" id="wTx"></ul>
+  <button type="button" class="ea-link" id="wMore" hidden></button>
+ </div>
 </section>
 
-<section id="v-wallet" class="learn" aria-labelledby="walletH">
-<div class="ph"><div><h2 id="walletH" style="font-size:26px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#rupee"/></svg> Wallet</h2><p class="mute">Your plan price comes back here as credit for courses and 1-to-1 sessions. Money you earn (classes, sessions, talks, referrals) lands here too.</p></div></div>
-<div class="wtop">
-<div class="box wbal">
-<p class="k">Wallet balance</p>
-<p class="big" id="wBal"></p>
-<p class="wsub" id="wSub"></p>
-<div class="acts"><button type="button" class="btn" id="wOut"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg> Withdraw to UPI</button><a class="btn ghost" id="wSpend" href="courses.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Spend on courses</a></div>
-<ul class="wuse"><li>Buy courses (₹500 each)</li><li>Book paid 1-to-1 sessions (₹500 each)</li><li>Withdraw what you earn to any UPI ID, from <span data-rupee="WITHDRAW_MIN">₹500</span></li></ul>
-</div>
-<div class="box panel" id="refCard">
-<div class="ph"><div><h2><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg> Invite friends</h2><p class="mute">Your friend gets <span data-rupee="REF_DISCOUNT">₹100</span> off their first year. You get <span data-rupee="REF_REWARD">₹200</span> in your wallet when they join.</p></div></div>
-<div class="refcode"><div><small>Your referral code</small><b id="rCode"></b></div><button type="button" class="btn sm" id="rCopy">Copy code</button></div>
-<div class="refcode"><div style="min-width:0"><small>Your invite link</small><span class="rlink" id="rLink"></span></div><button type="button" class="btn sm" id="rCopyL">Copy link</button></div>
-<a class="btn b" id="rWa" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Share on WhatsApp</a>
-<h3 style="font-size:17px;margin-top:4px">Friends you invited</h3>
-<ul class="list" id="rList"></ul>
-</div>
-</div>
-<div class="box panel" style="margin-top:22px">
-<div class="ph"><div><h2>History</h2><p class="mute" id="wHistS"></p></div><div class="chips2" role="group" aria-label="Show"><button type="button" data-wf="" aria-pressed="true">All</button><button type="button" data-wf="in" aria-pressed="false">Money in</button><button type="button" data-wf="out" aria-pressed="false">Money out</button></div></div>
-<ul class="list" id="wTx"></ul>
-</div>
+<!-- 2. earning opportunities -->
+<section id="eo" class="ea-eo" aria-labelledby="eoH">
+ <div class="ea-eoh"><h2 id="eoH">Earning opportunities</h2><p id="eoTotal"></p><div class="ea-bar2" id="eoBar" aria-hidden="true"></div><div class="ea-key" id="eoKey"></div></div>
+
+ <article class="ea-card" id="refCard" style="--ac:#FF6B4A" aria-labelledby="refH">
+  <div class="ea-ch"><span class="ea-ci"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span><div><h3 id="refH">Refer friends</h3><p>Your friend gets <span data-rupee="REF_DISCOUNT">₹100</span> off their first year. You get <span data-rupee="REF_REWARD">₹200</span> in your wallet when they join.</p></div><span class="ea-pay">₹200<small>per friend</small></span></div>
+  <div class="ea-stats" id="rStats"></div>
+  <div class="ea-code"><div><small>Your referral code</small><b id="rCode"></b></div><button type="button" class="btn sm" id="rCopy">Copy code</button></div>
+  <div class="ea-code"><div><small>Your invite link</small><span id="rLink"></span></div><button type="button" class="btn sm" id="rCopyL">Copy link</button></div>
+  <a class="btn wab" id="rWa" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg> Share on WhatsApp</a>
+  <div class="ea-sub"><h4>Friends you invited</h4></div>
+  <ul class="ea-list" id="rList"></ul>
+ </article>
+
+ <article class="ea-card" id="oneCard" style="--ac:#FFC233" aria-labelledby="oneH">
+  <div class="ea-ch"><span class="ea-ci"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg></span><div><h3 id="oneH">Give 1-to-1 sessions</h3><p>Guide engineers one rank below you. Each paid session goes to your wallet. <span class="ea-rk">For Rank 1, 2 and 3</span></p></div><span class="ea-pay">₹500<small>per session</small></span></div>
+  <div id="oneBody"></div>
+ </article>
+
+ <article class="ea-card" id="teachCard" style="--ac:#7C3AED" aria-labelledby="teachH">
+  <div class="ea-ch"><span class="ea-ci"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span><div><h3 id="teachH">Teach a course</h3><p>Run a live class or share a recorded course. You set the fee, and every student’s fee goes to your wallet.</p></div><span class="ea-pay">You set<small>the fee</small></span></div>
+  <ol class="ea-steps"><li><b>1</b>Offer a course: title, format, fee</li><li><b>2</b>The club team checks it within 2 working days</li><li><b>3</b>Members join from the Courses page and you get paid</li></ol>
+  <div id="teachBtnW"></div>
+  <div class="ea-sub"><h4>Your courses</h4></div>
+  <div id="teachBody"></div>
+ </article>
 </section>
+</div></div></main>
 
-</div></main>
-
-<dialog id="dlg" aria-labelledby="dT"><div class="dlg">
-<button type="button" class="x" id="dX" aria-label="Close">×</button>
-<h3 id="dT">Offer a class</h3>
-<p style="font-size:14px;color:#4B4F5C" id="dS"></p>
-<form id="of" novalidate style="display:flex;flex-direction:column;gap:10px">
-<div><label for="cT">What will you teach?</label><input id="cT" placeholder="For example: SQL for beginners"><span class="err" id="e-cT"></span></div>
-<div><label for="cD">When?</label><input id="cD" type="date"><span class="err" id="e-cD"></span></div>
-<div><label for="cF">Fee per student (₹)</label><input id="cF" type="number" inputmode="numeric" min="0" step="50" placeholder="499"><span class="err" id="e-cF"></span></div>
-<button class="btn b" type="submit">Add my class</button>
-</form>
-</div></dialog>
-
-<dialog id="okD" aria-labelledby="okT"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><h2 id="okT"></h2><p id="okM"></p><ul id="okL"></ul><button type="button" class="btn b" id="okX">Done</button></div></dialog>
-<dialog id="wD" aria-labelledby="wT"><form class="dlg" id="wF" novalidate>
-<h2 id="wT">Withdraw to UPI</h2>
+<dialog id="wD" class="ea-dlg" aria-labelledby="wT"><form class="dlg" id="wF" novalidate>
+<button type="button" class="x" id="wX" aria-label="Close">×</button>
+<h3 id="wT">Withdraw to UPI</h3>
 <p class="mute" id="wAvail"></p>
-<label for="wUpi">UPI ID</label><input id="wUpi" autocomplete="off" placeholder="yourname@okbank"><span class="err" id="e-wUpi"></span>
-<label for="wAmt">Amount (₹)</label><input id="wAmt" inputmode="numeric" placeholder="For example 1000"><span class="err" id="e-wAmt"></span>
-<p class="mute" style="font-size:14px">Demo website: no money moves. On the live site the club sends it to your UPI ID within 2 working days.</p>
-<div class="acts"><button type="submit" class="btn b">Request withdrawal</button><button type="button" class="btn" id="wX">Cancel</button></div>
+<div><label for="wUpi">UPI ID</label><input id="wUpi" autocomplete="off" placeholder="yourname@okbank"><span class="err" id="e-wUpi"></span></div>
+<div><label for="wAmt">Amount (₹)</label><input id="wAmt" inputmode="numeric" placeholder="For example 1000"><span class="err" id="e-wAmt"></span></div>
+<p class="mute" style="font-size:14px;margin:0">Demo website: no money moves. On the live site the club sends it to your UPI ID within 2 working days.</p>
+<button type="submit" class="btn b">Request withdrawal</button>
 </form></dialog>
 
-<dialog id="logD" aria-labelledby="lgT"><div class="dlg">
+<dialog id="cD" class="ea-dlg" aria-labelledby="cTt"><form class="dlg" id="cF" novalidate>
+<button type="button" class="x" id="cX" aria-label="Close">×</button>
+<h3 id="cTt">Offer a course</h3>
+<p class="mute" style="margin:0;font-size:14px">The club team checks every course before members see it.</p>
+<div><label for="cT">What will you teach?</label><input id="cT" maxlength="80" placeholder="For example: SQL for beginners"><span class="err" id="e-cT"></span></div>
+<div class="ea-two"><div><label for="cFmt">Format</label><select id="cFmt"><option>Live class</option><option>Recorded course</option></select></div>
+<div><label for="cFor">For members of</label><select id="cFor"><option value="1">Rank 1</option><option value="2">Rank 2</option><option value="3">Rank 3</option><option value="4">Rank 4</option></select></div></div>
+<div id="cDtW"><label for="cDt">Date of the first class</label><input id="cDt" type="date"><span class="err" id="e-cDt"></span></div>
+<div class="ea-two"><div><label for="cFee">Fee per student (₹)</label><input id="cFee" type="number" inputmode="numeric" min="0" step="50" placeholder="499"><span class="err" id="e-cFee"></span></div>
+<div><label for="cCap">Seats <span class="mute">(optional)</span></label><input id="cCap" type="number" inputmode="numeric" min="0" step="1" placeholder="20"></div></div>
+<button class="btn b" type="submit">Send for review</button>
+</form></dialog>
+
+<dialog id="lgD" class="ea-dlg" aria-labelledby="lgT"><form class="dlg" id="lgF" novalidate>
 <button type="button" class="x" id="lgX" aria-label="Close">×</button>
-<h3 id="lgT">Log a 1-to-1 mentoring session</h3>
-<p style="font-size:14px;color:#4B4F5C">Record the session (with the junior’s OK) and share the link. A Rank 1 expert reviews your recordings for the Mentor badge.</p>
-<form id="lgF" novalidate style="display:flex;flex-direction:column;gap:10px">
+<h3 id="lgT">Log a 1-to-1 session</h3>
+<p class="mute" style="margin:0;font-size:14px">Record the session (with the junior’s OK) and share the link. A Rank 1 expert reviews 10 hours for your Mentor badge.</p>
 <div><label for="lgWho">Junior you mentored</label><input id="lgWho" placeholder="Name, for example Rohan More"><span class="err" id="e-lgWho"></span></div>
-<div><label for="lgDate">Date</label><input id="lgDate" type="date"><span class="err" id="e-lgDate"></span></div>
-<div><label for="lgHrs">Length</label><select id="lgHrs"><option value="0.5">30 minutes</option><option value="1" selected>1 hour</option><option value="1.5">1.5 hours</option><option value="2">2 hours</option></select></div>
+<div class="ea-two"><div><label for="lgDate">Date</label><input id="lgDate" type="date"><span class="err" id="e-lgDate"></span></div>
+<div><label for="lgHrs">Length</label><select id="lgHrs"><option value="0.5">30 minutes</option><option value="1" selected>1 hour</option><option value="1.5">1.5 hours</option><option value="2">2 hours</option></select></div></div>
 <div><label for="lgRec">Recording link</label><input id="lgRec" type="url" placeholder="Google Drive or unlisted YouTube link"><span class="err" id="e-lgRec"></span></div>
 <button class="btn b" type="submit">Add session</button>
-</form>
-</div></dialog>
+</form></dialog>
+<dialog id="okD" aria-labelledby="okT"><div class="okin"><span class="okic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><h2 id="okT"></h2><p id="okM"></p><ul id="okL"></ul><button type="button" class="btn b" id="okX">Done</button></div></dialog>
+
 <div class="toast" id="toast" role="status"></div>
 <script src="assets/earn.js"></script>
 </body>
