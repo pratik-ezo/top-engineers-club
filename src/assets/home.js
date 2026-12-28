@@ -45,8 +45,22 @@ const levelOf=()=>A.who==='exp'?1:A.who!=='work'?4:A.yrs==='0'?4:(A.yrs==='1'||A
 const whyOf=k=>A.who==='study'?'You’re still studying, so seniors a few years ahead of you will guide you.':A.who==='fresh'?'You’re just starting out, so seniors who were in your place a few years ago will guide you.':A.who==='exp'?'You run a business or you’re a consultant, so you fit with our industry experts.':A.yrs==='0'?'You have worked less than a year. You start at Rank 4 and move up after your first full year.':(A.yrs==='1'||A.yrs==='3')?'You have worked 1 to 4 years.':A.yrs==='5'?'You have worked 5 or more years.':'You have worked 10 or more years.';
 const above={1:'other Rank 1 experts',2:'a Rank 1 expert',3:'a Rank 2 senior',4:'a Rank 3 senior'};
 const firstOf=(g,k)=>({mentor:k===1?'Join a meeting with other Rank 1 experts.':'Ask to connect with '+above[k]+' who guides juniors.',ref:k===1?'Share job openings from your company with members.':'Look at the job openings and ask '+above[k]+' to refer you.',cert:k<=2?'Start or join a PMP, SAP or ERP study group.':'Join a PMP, SAP or ERP study group.',earn:k===4?'You can start earning at Rank 3. For now, get guidance so you’re ready.':k===1?'Give a paid talk to members.':'Teach a weekend class or give paid 1-to-1 guidance to Rank '+(k+1)+'.',hire:'Share your job openings and meet checked Rank 2 and Rank 3 members.'})[g];
+/* first question: a "Click here" hand glides from answer to answer and taps each one. It goes to the answer under the mouse or keyboard, and rests while off screen */
+const HAND='<span class="cue" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="4" r="5" fill="none" stroke="#5A35C8" stroke-width="1.8"/><g fill="#FFC94D" stroke="#1B1140" stroke-width="1.6"><path d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"/><path d="M10 9v3M14 10v2M18 11v1.5"/></g></svg><b>Click here</b></span>';
+let cueT,cueFit=()=>{};
+const cue=()=>{clearTimeout(cueT);cueFit=()=>{};const c=$('quiz').querySelector('.cue');if(!c)return;
+  const bs=[...$('quiz').querySelectorAll('.opts button')];let n=0;
+  const fit=()=>{const b=bs[n];c.style.transform='translate('+(b.offsetLeft+b.offsetWidth-c.offsetWidth-8)+'px,'+(b.offsetTop+b.offsetHeight-c.offsetHeight+11)+'px)'};
+  const to=k=>{n=k;c.classList.remove('tap');bs.forEach(b=>b.classList.remove('at'));fit()},tap=()=>{c.classList.add('tap');bs[n].classList.add('at')};
+  cueFit=fit;fit();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const go=k=>{clearTimeout(cueT);if(!c.isConnected)return;if(document.hidden||$('find').classList.contains('paused')){cueT=setTimeout(()=>go(k),500);return}
+    to(k);cueT=setTimeout(()=>{tap();cueT=setTimeout(()=>go((k+1)%bs.length),1100)},650)};
+  const hold=k=>{clearTimeout(cueT);to(k);cueT=setTimeout(tap,450)},free=k=>{clearTimeout(cueT);cueT=setTimeout(()=>go((k+1)%bs.length),600)};
+  bs.forEach((b,k)=>{b.addEventListener('mouseenter',()=>hold(k));b.addEventListener('mouseleave',()=>free(k));b.addEventListener('focus',()=>hold(k));b.addEventListener('blur',()=>free(k))});
+  go(0)};
+addEventListener('resize',()=>cueFit());if(document.fonts)document.fonts.ready.then(()=>cueFit());
 const ask=()=>{const st=steps(),i=hist.length,key=st[i];if(!key)return result();const q=Q[key];
-  $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+(i?'<button type="button" class="lnk" id="qBack" >Back</button>':'')+'</div>'};
+  $('quiz').innerHTML='<div class="pop"><div class="qtop"><span>'+(i===st.length-1?'Last question':'Question '+(i+1))+'</span><span class="dots">'+st.map((_,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</span></div>'+'<p class="q">'+q.q+'</p><div class="opts'+(i===0?' hint':'')+'">'+q.o.map(o=>'<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+(i?'':HAND)+'</div>'+(i?'<button type="button" class="lnk" id="qBack" >Back</button>':'')+'</div>';cue()};
 const mark=()=>{};
 const result=()=>{const k=levelOf(),l=LV[k];pickedSt=l.st;mark(k);quizRank=k;quizRankSet(k);pickWho(k);if(window.tecWhyPick)tecWhyPick(k);
   $('quiz').innerHTML='<div class="pop res"><p><b>This is your rank</b></p><span class="lvb" style="background:'+l.c+'">'+l.n+' · '+l.d+'</span><p>'+whyOf(k)+(k===1?' Our team verifies every Rank 1 application.':'')+'</p><div class="le"><div><h3>'+l.lh+'</h3><ul>'+l.learn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div><h3>How you can earn</h3><ul>'+l.earn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div><p><b>Your first step:</b> '+firstOf(A.goal,k)+'</p><a class="btn" href="login.html?explorer=1&rank='+k+'" id="goApply">Join free as '+l.n+'</a><button type="button" class="lnk" id="qAgain">Start again</button></div>'};
@@ -76,18 +90,23 @@ const T=window.TECF;if(!T)return;
 const face=T.face,RC=T.RC,HD='font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="700"';
 const pic=(r,i,s,o)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true">'+face(50,50,47,r,i,o||{})+'</svg>';
 
-/* hero, first picture: one engineer alone, asking and getting no answer */
-function alone(){const P=[[28,34],[92,20],[258,20],[322,34],[60,92],[290,92]],c='#9A90C4';
- return '<svg viewBox="0 0 350 118" role="img" aria-label="One engineer on their own, with no one to ask.">'+P.map(([x,y])=>'<path d="M'+x+' '+y+'L175 60" stroke="'+c+'" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>').join('')
-  +P.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="14" fill="#1B1140" stroke="'+c+'" stroke-width="1.6"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" '+HD+' fill="'+c+'">?</text>').join('')+face(175,60,40,3,0,{sad:true,grey:true})+'</svg>'}
-/* hero, second picture: the four ranks. Gold lines are seniors helping you, green lines are juniors you help */
-function network(){const Y=[34,102,178,256],N=[2,3,4,5],X=(r,i)=>204+(i-(N[r]-1)/2)*[104,84,68,57][r],you=[X(2,2),Y[2]];let L='',H='',F='';
+/* hero, first picture: one engineer alone. A question goes out to one person at a time, lights up, then fades with no answer (.ask, .noa and .sigh in home.css) */
+function alone(){const P=[[28,34],[92,20],[258,20],[322,34],[60,92],[290,92]],c='#9A90C4',wait=i=>'animation-delay:'+[0,2,5,3,4,1][i]*1.5+'s';
+ return '<svg class="alone" viewBox="0 0 350 118" role="img" aria-label="One engineer on their own, with no one to ask.">'+P.map(([x,y])=>'<path d="M'+x+' '+y+'L175 60" stroke="'+c+'" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>').join('')
+  +P.map(([x,y],i)=>'<circle class="ask" cx="175" cy="60" r="4.5" fill="#fff" style="--x:'+(x-175)+'px;--y:'+(y-60)+'px;'+wait(i)+'"/>').join('')
+  +P.map(([x,y],i)=>'<g class="noa" style="color:'+c+';'+wait(i)+'"><circle cx="'+x+'" cy="'+y+'" r="14" fill="#1B1140" stroke="currentColor" stroke-width="1.6"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" '+HD+' fill="currentColor">?</text></g>').join('')+'<g class="sigh">'+face(175,60,40,3,0,{sad:true,grey:true})+'</g></svg>'}
+/* hero, second picture: the four ranks. Gold lines are seniors helping you, green lines are juniors you help.
+   It builds up around "You" once, then repeats: help travels down from the seniors, reaches you, and goes on to the juniors (.hn in home.css) */
+function network(){const Y=[34,102,178,256],N=[2,3,4,5],X=(r,i)=>204+(i-(N[r]-1)/2)*[104,84,68,57][r],you=[X(2,2),Y[2]];let L='',H='',B='',F='';
  for(let r=0;r<3;r++)for(let i=0;i<N[r];i++)for(let j=0;j<N[r+1];j++)if(Math.abs(X(r,i)-X(r+1,j))<75)L+='<path d="M'+X(r,i)+' '+Y[r]+'L'+X(r+1,j)+' '+Y[r+1]+'" stroke="#4A3C85" stroke-width="1.6"/>';
- const to=(r,i,c,up)=>{const a=[X(r,i),Y[r]],[s,e]=up?[a,you]:[you,a],d='M'+s[0]+' '+s[1]+'L'+e[0]+' '+e[1];H+='<path d="'+d+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/><path class="flow" d="'+d+'" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'};
- to(1,1,'#FFC94D',1);to(1,2,'#FFC94D',1);to(0,1,'#FFC94D',1);to(3,2,'#35C78E');to(3,3,'#35C78E');
- N.forEach((n,r)=>{for(let i=0;i<n;i++)if(!(r===2&&i===2))F+=face(X(r,i),Y[r],24,r+1,i+(r===3?0:r))});
- return '<svg viewBox="0 0 350 292" role="img" aria-label="A network of four ranks of engineers. Seniors above help you, and you help juniors below.">'+L+H+F+face(you[0],you[1],35,3,0)
-  +'<rect x="'+(you[0]-24)+'" y="'+(you[1]+22)+'" width="48" height="24" rx="12" fill="#FFC94D" stroke="#17181F" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+39)+'" text-anchor="middle" font-size="15" '+HD+' fill="#17181F">You</text>'
+ const NOD={'1,1':0,'1,2':.3,'0,1':.6,'3,2':3.4,'3,3':3.7},
+  man=(x,y,d,t,s)=>{const o='transform-origin:'+x+'px '+y+'px;';return '<g class="pop" style="'+o+'--d:'+d.toFixed(2)+'s">'+(t==null?s:'<g class="nod" style="'+o+'--t:'+t+'s">'+s+'</g>')+'</g>'};
+ const to=(r,i,c,up,t)=>{const a=[X(r,i),Y[r]],[s,e]=up?[a,you]:[you,a],d='M'+s[0]+' '+s[1]+'L'+e[0]+' '+e[1];H+='<path class="draw" pathLength="1" d="'+d+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>';
+  B+='<circle class="bead" cx="'+s[0]+'" cy="'+s[1]+'" r="6.5" fill="#fff" stroke="'+c+'" stroke-width="3" style="--x:'+(e[0]-s[0])+'px;--y:'+(e[1]-s[1])+'px;--t:'+t+'s"/>'};
+ to(1,1,'#FFC94D',1,0);to(1,2,'#FFC94D',1,.3);to(0,1,'#FFC94D',1,.6);to(3,2,'#35C78E',0,2.2);to(3,3,'#35C78E',0,2.5);
+ N.forEach((n,r)=>{for(let i=0;i<n;i++)if(!(r===2&&i===2))F+=man(X(r,i),Y[r],.25+Math.hypot(X(r,i)-you[0],Y[r]-you[1])*.003,NOD[r+','+i],face(X(r,i),Y[r],24,r+1,i+(r===3?0:r)))});
+ return '<svg class="hn" viewBox="0 0 350 292" role="img" aria-label="A network of four ranks of engineers. Seniors above help you, and you help juniors below."><g class="fade">'+L+'</g>'+H+B+'<circle class="ring" cx="'+you[0]+'" cy="'+you[1]+'" r="36" fill="none" stroke="#FFC94D" stroke-width="4" style="transform-origin:'+you[0]+'px '+you[1]+'px"/>'+F+man(you[0],you[1],0,1.4,face(you[0],you[1],35,3,0)
+  +'<rect x="'+(you[0]-24)+'" y="'+(you[1]+22)+'" width="48" height="24" rx="12" fill="#FFC94D" stroke="#17181F" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+39)+'" text-anchor="middle" font-size="15" '+HD+' fill="#17181F">You</text>')
   +[1,2,3,4].map(k=>'<text x="0" y="'+(Y[k-1]+5)+'" font-size="15" '+HD+' fill="#fff">Rank '+k+'</text>').join('')+'</svg>'}
 
 /* ---------- why join: for each rank, the pain on the left and who in the network helps on the right ---------- */
@@ -112,7 +131,10 @@ let wk=4;const TABS=[4,3,2,1],NAME={4:'Students',3:'Working',2:'Seniors',1:'Expe
 const showRank=()=>{document.querySelectorAll('#wtabs button').forEach(b=>{const on=+b.dataset.k===wk;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
  document.querySelectorAll('#stairs .step,#wgrid .wc').forEach(c=>c.classList.toggle('on',+c.dataset.k===wk))};
 function init(){
- $('heroAlone').innerHTML=alone();$('heroNet').innerHTML=network();$('semFaces').innerHTML=[[4,2],[3,1],[2,0],[1,3]].map(f=>pic(f[0],f[1],34)).join('');
+ $('heroAlone').innerHTML=alone();$('heroNet').innerHTML=network();
+ /* the network picture plays only while it is on screen, so phones see it build up when they scroll to it */
+ {const n=$('heroNet').firstChild;if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>n.classList.toggle('on',e.isIntersecting)),{threshold:.25}).observe($('heroNet'));else n.classList.add('on')}
+ $('semFaces').innerHTML=[[4,2],[3,1],[2,0],[1,3]].map(f=>pic(f[0],f[1],34)).join('');
  $('wtabs').innerHTML=TABS.map(k=>'<button type="button" role="tab" data-k="'+k+'" aria-controls="ranks"><b>Rank '+k+'</b>'+NAME[k]+'</button>').join('');
  $('wgrid').innerHTML=TABS.map(whyCard).join('');
  document.querySelectorAll('#stairs .step').forEach(c=>{const k=+c.className.match(/\bs([1-4])\b/)[1];c.dataset.k=k;c.querySelector('.top').insertAdjacentHTML('afterbegin',pic(k,{4:2,3:1,2:0,1:3}[k],68))});

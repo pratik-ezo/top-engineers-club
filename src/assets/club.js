@@ -12,7 +12,7 @@ const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return '';if(v.inclu
 const memberId=acct=>{const s=acct==='me'?seedOf(load('tec-login-id','')):'sample-member-rank-'+acct,id=s?idFrom(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
 
 /* ---------- accounts: each login keeps its own data; switching login puts the last member's data aside ---------- */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me'];
 const putAside=()=>{const a=seedOf(load('tec-login-id',''));if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});save('tec-stash-'+a,keep)}ME_KEYS.forEach(k=>localStorage.removeItem(k))};
 const switchMe=login=>{try{const b=seedOf(login);if(seedOf(load('tec-login-id',''))===b)return;putAside();const back=load('tec-stash-'+b);if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
 const signOut=()=>{try{putAside();['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
@@ -48,10 +48,10 @@ const MY=(()=>{const ex=isMe?exGet()||{}:{},s=TEAM_SAMPLE[SAMPLE_R]||[],exn=Stri
 const PAGE=document.documentElement.dataset.page||'';
 if(PAGE){const go=!isMe?(demoOn()?'':'login.html?team=1'):loginGet()?'':'login.html';if(go)location.replace(go)}
 
-/* ---------- profile: 4 steps, 25% each. Photo, address and pincode never block completion ---------- */
+/* ---------- profile: 4 steps, 25% each. Photo and address never block completion ---------- */
 const profileSections=()=>{const pf=load('tec-profile-'+ACCT,{}),P=pf.profile||{},pre=pf.prefs||{},y=pf.years;
   return [
-   ['basic','Basic details',[['First name',pf.name],['Last name',pf.last],['Gender',pf.gender],['Headline',P.headline],['Email',pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
+   ['basic','Basic details',[['First name',pf.name],['Last name',pf.last],['Gender',pf.gender],['Headline',P.headline],['Pincode',/^\d{6}$/.test(((P.location||{}).parsed||{}).postalCode||'')],['Email',pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
    ['work','Fill from LinkedIn',[['Years of work',y!=null&&y!==''],['Work experience',+y===0||(P.experience||[]).length],['Education',(P.education||[]).length],['About you',P.about],['3+ skills',(P.skills||[]).length>=3],['Resume',pre.resume]]],
    ['prefs','Job preferences',[['Preferred role',pre.role],['Preferred location',pre.locations],['Preferred salary',pre.expected]]],
    ['rank','Your rank',[['Rank',+pf.rank>=1&&+pf.rank<=4]]]
@@ -71,6 +71,11 @@ const asDate=x=>typeof x==='string'?new Date(x.length===10?x+'T12:00':x):x;
 const dayF=x=>asDate(x).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 const dateF=x=>asDate(x).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<60)return m<=1?'just now':m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const d=Math.round(h/24);return d===1?'yesterday':d<7?d+' days ago':d<14?'1 week ago':Math.round(d/7)+' weeks ago'};
+
+/* ---------- coupon for free members (COUPON in config.js). Home saves the time they first saw it (tasks.js) ---------- */
+const couponEnds=()=>{const o=load('tec-tasks-free-me',{}).offer;return o?o+COUPON.DAYS*864e5:0};
+const couponOn=()=>couponEnds()>Date.now();
+const couponLink=()=>waLink('Hi, I would like the Member plan with coupon code '+COUPON.CODE+' (₹'+COUPON.OFF+' off, valid until '+dateF(new Date(couponEnds()))+').');
 
 /* ---------- notifications: kept per account, the menu shows how many are unread ---------- */
 const NOTES='tec-notes-'+ACCT;

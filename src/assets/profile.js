@@ -96,7 +96,7 @@ document.querySelectorAll('[data-form]').forEach(form=>form.addEventListener('su
     if(!$('fLast').value.trim())B.push(bad('fLast','Add your last name'));
     if(!$('fGen').value)B.push(bad('fGen','Choose your gender (or Prefer not to say)'));
     if($('fHead').value.trim().length<3)B.push(bad('fHead','Add a headline, like Final-year civil engineering student'));
-    if(pin&&!/^\d{6}$/.test(pin))B.push(bad('fPin','Pincode has 6 digits'));
+    if(!/^\d{6}$/.test(pin))B.push(bad('fPin',pin?'Pincode has 6 digits':'Add your pincode'));
     if(!mailOk(mail))B.push(bad('fMail',mail?'Check the email, like name@gmail.com':'Add your email'));
     if(!phoneOk(ph))B.push(bad('fPh',ph?'Enter a 10-digit mobile number':'Add your phone number'));
     if(B.length){B[0].focus();return}

@@ -62,10 +62,10 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const id=phone10(
   if(!c){say(pm,'No account with this number. Check it, or join free.');return}
   if(await sha(c.s+':'+pw)!==c.h){say(pm,'Wrong password. Try again.');$('pp').select();return}
   finish(id,'password',pm,false)});
-/* team login: sample member previews (hidden from visitors; open it with login.html?team=1) */
+/* team login: sample member previews, behind the team passcode. The link shows on the log in page on every device */
 const td=$('teamD');
 $('teamBtn').addEventListener('click',()=>{$('pass').value='';say($('tmsg'),'');teamView();openD(td);if(!demoOn())$('pass').focus()});
-const teamView=()=>{const on=demoOn();$('teamP').hidden=!on;$('teamIn').hidden=on;$('teamOk').hidden=!on;$('sampleBox').hidden=!on};
+const teamView=()=>{const on=demoOn();$('teamP').hidden=XMODE&&!on;$('teamIn').hidden=on;$('teamOk').hidden=!on;$('sampleBox').hidden=!on};
 $('tf').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim()==='2026'){try{localStorage.setItem('tec-demo','1')}catch(x){}teamView()}else say($('tmsg'),'Wrong passcode.')});
 document.querySelectorAll('[data-free]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
   const r=a.dataset.free,id='900000000'+r,nm=r==='4'?'Rohan':'Anita';

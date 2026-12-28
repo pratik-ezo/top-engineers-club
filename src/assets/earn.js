@@ -36,6 +36,8 @@ const drawSummary=()=>{const ks=['ref','one','teach'],v=ks.map(earnedBy),tot=v.r
 const link=new URL('index.html?ref='+refCode,location.href).href;
 $('rCode').textContent=refCode;$('rLink').textContent=link;
 $('rWa').href='https://wa.me/?text='+encodeURIComponent('Join me in Top Engineers Club: engineers helping each other grow. Joining is free. Use my code '+refCode+' to get '+rupee(CLUB.REF_DISCOUNT)+' off a paid plan: '+link);
+/* sharing from here also ticks "Invite a friend" on a free member's Home */
+if(FREE)$('rWa').addEventListener('click',()=>{const k='tec-tasks-free-'+ACCT;save(k,Object.assign(load(k,{}),{invite:true}))});
 document.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',async()=>{const o=b.textContent;try{await navigator.clipboard.writeText($(b.dataset.cp).textContent);b.textContent='Copied ✓'}catch(e){b.textContent='Select it'}setTimeout(()=>b.textContent=o,1500)}));
 const drawRef=()=>{const fr=wallet().friends.slice().sort((a,b)=>b.date.localeCompare(a.date)),j=fr.filter(f=>f.status==='joined').length;
   $('rList').innerHTML=fr.length?'<div class="nums"><div><b>'+fr.length+'</b><span>invited</span></div><div><b>'+j+'</b><span>joined</span></div><div><b>'+rupee(earnedBy('ref'))+'</b><span>earned</span></div></div><ul class="list">'+fr.map(f=>'<li><span class="ic">'+esc(f.name.split(' ').map(x=>x[0]).join('').slice(0,2))+'</span><div class="tx"><b>'+esc(f.name)+'</b><small>Invited '+dateF(f.date)+'</small></div>'+(f.status==='joined'?'<b class="in">+'+rupee(CLUB.REF_REWARD)+'</b>':'<small>Not joined yet</small>')+'</li>').join('')+'</ul>':'<p class="hint">Friends you invite show here.</p>'};
