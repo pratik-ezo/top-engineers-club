@@ -29,8 +29,6 @@ const hasPaid=acct=>{const s=planOf(acct);return !!(s.paid||s.rankDone)};
 /* the member's own rank, or 0 while it isn't known: profile, then plan, then the home page quiz */
 const myRank=()=>{const ok=k=>k>=1&&k<=4,p=+load('tec-profile-me',{}).rank,s=planOf('me');return ok(p)?p:s.rankDone&&ok(+s.rank)?+s.rank:quizRankGet()};
 const mentorOk=r=>r>=1&&r<=3;
-/* price = plan price - rank discount. Rank 0 means not known yet: no discount */
-const planPrice=(plan,rank)=>PLANS[plan].base-(RANK_DISC[rank]||0);
 
 /* ---------- which account this page is about ----------
    The logged-in member ("me"), or one of the team's sample members (?rank=1 to 4, after the team passcode). */
@@ -107,7 +105,7 @@ const walletBalance=()=>{const x=wallet().tx;return sum(x,t=>t.dir==='in')-sum(x
 const isRefund=t=>t.kind==='refund'||(!t.kind&&/^Refund/.test(t.label));
 const walletCredit=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
 const walletEarned=()=>Math.max(0,walletBalance()-walletCredit());
-if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=planPrice(plan,KNOWN_RANK);
+if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=(isMe&&(load('tec-onboard',{})||{}).paidAmt)||PLANS[plan].base;
   walletAdd('in',amt,PLANS[plan].name+' plan credit: spend it on courses and 1-to-1s',{kind:'plan'});
   noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+PLANS[plan].name+' plan price is in your wallet. Spend it on courses and 1-to-1s.','earn.html'+QS)}}
 

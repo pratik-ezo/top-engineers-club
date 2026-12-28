@@ -14,7 +14,7 @@ A static demo: every login, wallet and booking is kept in the visitor's own brow
 
 Everything still made up is in two places:
 
-- **`src/assets/config.js`**: WhatsApp number, channel and group links, social pages, prices, rank discounts, referral
+- **`src/assets/config.js`**: WhatsApp number, channel and group links, social pages, prices, coupon, referral
   amounts and the 1-to-1 fee. An empty link shows "opens when the club launches" instead of a wrong page.
 - **`src/assets/sample/`**: example members, jobs, seminars, courses (with their prices), partners, stories and wallets.
 

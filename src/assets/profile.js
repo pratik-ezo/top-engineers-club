@@ -1,7 +1,7 @@
 /* profile.html page script: the member's profile in 4 steps, 25% each
    (1 Basic details, 2 Fill from LinkedIn, 3 Job preferences, 4 Your rank).
    Saved in this browser as tec-profile-<account>, in the same shape the dashboard reads:
-   {name,last,role,years,rank,photo,profile:{headline,about,experience,education,skills,location,linkedinUrl},prefs:{role,locations,ctc,expected,email,whatsapp,resume}}
+   {name,last,gender,branch,role,years,rank,photo,profile:{headline,about,experience,education,skills,location,linkedinUrl},prefs:{role,locations,ctc,expected,email,whatsapp,resume}}
    Completion rules live in club.js (profileSections), so every page counts the same way. */
 {
 const PKEY='tec-profile-'+ACCT,q=PQ;
@@ -16,7 +16,7 @@ const suggest=y=>y===''||y==null||isNaN(+y)?0:+y>=10?1:+y>=5?2:+y>=1?3:4;
 
 /* ---------- fill the forms from what we have ---------- */
 const fill=()=>{const L=loc();
-  $('fFirst').value=pf.name||ex.first||'';$('fLast').value=pf.last||ex.last||'';$('fGen').value=pf.gender||'';$('fHead').value=P().headline||'';
+  $('fFirst').value=pf.name||ex.first||'';$('fLast').value=pf.last||ex.last||'';$('fGen').value=pf.gender||'';$('fBranch').value=pf.branch||'';$('fHead').value=P().headline||'';
   $('fCity').value=L.city||'';$('fPin').value=L.postalCode||'';$('fMail').value=PR().email||ex.email||'';$('fPh').value=PR().whatsapp||ex.phone||'';
   $('fYrs').value=pf.years??'';$('fAbout').value=P().about||'';$('fLi').value=P().linkedinUrl||'';
   $('fRole').value=PR().role||'';$('fLocs').value=PR().locations||'';$('fCtc').value=PR().ctc||'';$('fExp').value=PR().expected||'';
@@ -100,7 +100,7 @@ document.querySelectorAll('[data-form]').forEach(form=>form.addEventListener('su
     if(!mailOk(mail))B.push(bad('fMail',mail?'Check the email, like name@gmail.com':'Add your email'));
     if(!phoneOk(ph))B.push(bad('fPh',ph?'Enter a 10-digit mobile number':'Add your phone number'));
     if(B.length){B[0].focus();return}
-    pf.name=$('fFirst').value.trim();pf.last=$('fLast').value.trim();pf.gender=$('fGen').value;P().headline=$('fHead').value.trim();pf.role=P().headline;
+    pf.name=$('fFirst').value.trim();pf.last=$('fLast').value.trim();pf.gender=$('fGen').value;pf.branch=$('fBranch').value;P().headline=$('fHead').value.trim();pf.role=P().headline;
     const L=loc();L.city=$('fCity').value.trim();L.postalCode=pin;PR().email=mail;PR().whatsapp=ph;
     if(ACCT==='me'){const e2=exGet()||{};Object.assign(e2,{first:pf.name||e2.first,last:pf.last||e2.last,name:[pf.name,pf.last].filter(Boolean).join(' ')||e2.name,email:mail||e2.email,phone:ph||e2.phone});exSave(e2)}}
   if(k==='work'){const y=$('fYrs').value.trim(),li=$('fLi').value.trim();
