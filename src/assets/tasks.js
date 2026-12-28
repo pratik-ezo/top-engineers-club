@@ -32,7 +32,7 @@ const board=(T,n)=>{const all=T.length,next=T.findIndex(t=>!t.ok),C=2*Math.PI*38
    +'<ul class="tk-gr">'+T.map((t,i)=>'<li class="'+(t.ok?'ok':i===next?'nx':'')+'"><span>'+ic(t.icon)+'</span>'+t.short+(t.ok?'<em class="sr">, done</em>':i===next?'<em class="sr">, next</em>':'')+'</li>').join('')+'</ul></section>'};
 const bill=T=>{const todo=T.filter(t=>!t.ok),ok=T.filter(t=>t.ok),left=walletCredit();
   return '<section class="tk-bill" aria-label="Your bill"><div class="tk-in"><div class="tk-hd"><span>Unused credit</span><b>'+rupee(left)+'</b><span>of the '+rupee(PAID)+' you paid</span><em class="tk-st">'+todo.length+(todo.length>1?' tasks':' task')+'<br>pending</em></div>'
-   +'<ul>'+todo.map((t,i)=>'<li class="tk'+(i?'':' first')+'"><i aria-hidden="true"></i><h3>'+(t.act||!i?t.t:'<a href="'+t.href+'">'+t.t+'</a>')+'</h3><em>'+(t.part||t.cost)+'</em><p><strong>Why?</strong> '+t.why+'</p>'+(i?t.act?'<button type="button" class="lnk" data-task="'+t.act+'">'+t.go+'</button>':'':goBtn(t,'b'))+'</li>').join('')+'</ul>'
+   +'<ul>'+todo.map((t,i)=>'<li class="tk'+(i?'':' first')+'"><i aria-hidden="true"></i><h3>'+(!i?t.t:t.act?'<button type="button" data-task="'+t.act+'">'+t.t+'</button>':'<a href="'+t.href+'">'+t.t+'</a>')+'</h3><em>'+(t.part||t.cost)+(i?ic('arrow'):'')+'</em><p><strong>Why?</strong> '+t.why+'</p>'+(i?'':goBtn(t,'b'))+'</li>').join('')+'</ul>'
    +(ok.length?'<div class="tk-ok"><h3>Done</h3><ul>'+ok.map(t=>'<li>'+ic('check')+'<b>'+t.t+'</b><span>'+t.how+'</span></li>').join('')+'</ul></div>':'')
    +'<p class="tk-ft"><span>Credit used</span><span>'+rupee(PAID-left)+' of '+rupee(PAID)+'</span></p></div></section>'};
 
@@ -68,7 +68,7 @@ const quick=()=>{const p=profilePct(),q=(i,t,m,tag)=>'<li>'+tag[0]+' class="tk-q
 const draw=()=>{const T=tasks(),n=T.filter(t=>t.ok).length;
   if(n===T.length&&!S.allOn&&!PEEK){S.allOn=TODAY;keep();noteAdd('checkc','All 8 tasks done!','See the jobs, seminars and seniors picked for you.','onboarding.html'+QS+'#home')}
   const fin=PEEK||!!S.allOn;
-  $('hub').className='tk-pg'+(fin?' fin':'');$('hub').innerHTML=(fin?doneBill()+picks():'<div class="tk-side">'+board(T,n)+'</div>'+bill(T))+quick();
+  $('hub').className='tk-pg'+(fin?' fin':'');$('hub').innerHTML=(fin?doneBill()+picks():board(T,n)+bill(T))+quick();
   /* say well done when a task was finished since the last visit */
   const ids=T.map((t,i)=>t.ok?i:-1).filter(i=>i>=0),fresh=S.seen?ids.filter(i=>!S.seen.includes(i)):[];
   if(!S.seen||fresh.length||S.seen.length!==ids.length){S.seen=ids;keep()}
