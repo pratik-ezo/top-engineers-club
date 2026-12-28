@@ -1,4 +1,4 @@
-/* Members and 1-to-1s, shared by Grow network (network.html) and 1-to-1 meetup (meetup.html):
+/* Members and 1-to-1s, shared by Grow network (network.html), 1-to-1 meetup (meetup.html) and Home (tasks.js):
    the people list, their photos and free hours, connections, and one booking flow for both pages.
    Saved per account: connections and booked hours tec-net-<acct>, booked 1-to-1s tec-learn-<acct>.sessions. */
 const r=RANK,FEE=CLUB.ONE;

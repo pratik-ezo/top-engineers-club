@@ -1,5 +1,7 @@
 /* Dashboard (onboarding.html): Home (#home) and Seminars (#events). Jobs, Grow network, Earn and Courses have
-   their own pages; old links to them here are sent on. */
+   their own pages; old links to them here are sent on. Member plans get their tasks and bill on Home instead of the
+   cards: tasks.js, which uses HUB below. */
+const HUB={refresh(){}};
 {
 const OLD={'#jobs':'jobs.html','#learn':'network.html','#network':'network.html','#earn':'earn.html','#wallet':'earn.html'};
 const r=KNOWN_RANK,d=x=>asDate(x).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
@@ -38,7 +40,7 @@ const card=([icon,bg,t,m,need,go,to])=>{const lock=need==='member'&&FREE||need==
 const group=(t,p,l)=>'<section><div class="sh"><h2>'+t+'</h2></div>'+(p?'<p class="mute">'+p+'</p>':'')+'<div class="hubgrid">'+l.map(card).join('')+'</div></section>';
 /* paying members see what they paid for first */
 const G={all:group(FREE?'Free for you':'Free for everyone','',ALL),mem:group(FREE?'With the Member plan':'Your member benefits',FREE?'A senior to guide you. Unlock all of these with Member.':'',MEM),men:group(MENTOR?'Your mentor benefits':'With the Mentor plan',MENTOR?'':'For Rank 1 to 3 who want to teach and earn.',MEN)};
-$('hub').innerHTML=(FREE?[G.all,G.mem,G.men]:MENTOR?[G.men,G.mem,G.all]:[G.mem,G.all,G.men]).join('');
+if(FREE||MENTOR)$('hub').innerHTML=(FREE?[G.all,G.mem,G.men]:MENTOR?[G.men,G.mem,G.all]:[G.mem,G.all,G.men]).join('');
 $('hub').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)b.dataset.act==='wa'?openSoon(SITE.WHATSAPP_CHANNEL,'The WhatsApp channel'):openSoon(SITE.WHATSAPP_GROUP[r],'Your WhatsApp group')});
 
 /* ---------- Seminars ---------- */
@@ -49,12 +51,14 @@ const drawEvents=()=>{
   const row=e=>{const on=going.includes(e.id),lock=FREE&&!e.open;return '<li><span class="dt"><b>'+asDate(e.d).getDate()+'</b>'+asDate(e.d).toLocaleDateString('en-IN',{month:'short'})+'</span><div class="tx"><b>'+esc(e.t)+'</b><small>'+esc(e.place)+' · '+esc(e.who)+'</small></div><button type="button" class="btn sm'+(on||lock?'':' b')+'" '+(lock?'data-member':'data-ev="'+e.id+'" aria-pressed="'+on+'"')+'>'+(lock?ic('lock')+' Unlock':on?'Going ✓':'Save my seat')+'</button></li>'},
    list=(t,p,l)=>'<h3>'+t+'</h3>'+(p?'<p class="mute">'+p+'</p>':'')+'<ul class="list">'+(l.map(row).join('')||'<li class="empty">Nothing for your rank right now. New dates come every month.</li>')+'</ul>';
   $('evs').innerHTML='<div class="sh"><h2>Upcoming seminars</h2></div>'+list('Free for everyone','',EVENTS.filter(e=>e.open))+list('For members',FREE?'Unlock these with Member.':'',EVENTS.filter(e=>!e.open))};
-$('v-events').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev,ev=id==='meet'?{t:'Meetup '+next.n,d:next.d,place:next.place+' · 6 pm'}:EVENTS.find(x=>x.id===id);let on;
+const seat=id=>{const ev=id==='meet'?{t:'Meetup '+next.n,d:next.d,place:next.place+' · 6 pm'}:EVENTS.find(x=>x.id===id);let on;
   if(id==='meet'){on=LEARN.rsvp=!LEARN.rsvp;saveLearn()}else{on=!going.includes(id);going=on?going.concat(id):going.filter(x=>x!==id);save(EKEY,going)}
-  drawEvents();if(!on)return toast('Seat cancelled.');
-  noteAdd('calendar','Seat saved: '+ev.t,dayF(ev.d)+' · '+ev.place,'onboarding.html'+QS+'#events');toast('Seat saved. It’s marked “Going” here, and we remind you a day before.')});
+  drawEvents();HUB.refresh();if(!on)return toast('Seat cancelled.');
+  noteAdd('calendar','Seat saved: '+ev.t,dayF(ev.d)+' · '+ev.place,'onboarding.html'+QS+'#events');toast('Seat saved. It’s marked “Going” here, and we remind you a day before.')};
+$('v-events').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)seat(b.dataset.ev)});
 drawEvents();
+Object.assign(HUB,{start:isoOf(START),events:EVENTS,going:()=>going,seat});
 
-const show=()=>{const old=OLD[location.hash];if(old)return location.replace(old+QS+(location.hash==='#wallet'?'#wallet':''));const ev=location.hash==='#events';$('v-home').hidden=ev;$('v-events').hidden=!ev;document.title=(ev?'Seminars':'My dashboard')+' · Top Engineers Club';scrollTo(0,0)};
+const show=()=>{const old=OLD[location.hash];if(old)return location.replace(old+QS+(location.hash==='#wallet'?'#wallet':''));const ev=location.hash==='#events';$('v-home').hidden=ev;$('v-events').hidden=!ev;document.title=(ev?'Seminars':'My dashboard')+' · Top Engineers Club';if(!ev)HUB.refresh();scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 }

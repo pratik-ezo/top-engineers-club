@@ -91,7 +91,7 @@ $('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),
   
   if((a||rf)&&profilePct()<100)return tecAskProfile('Employers and referrers see it, so finish it before you apply or ask for a referral.');
   if(a){const j=job(a.dataset.apply);if(j.link!=='sample')window.open(j.link,'_blank','noopener');mark(j.id);draw();toast(j.link==='sample'?'This is an example job. Real ones open the company’s page here.':'Opened the job page. We’ve marked it as applied.')}
-  if(rf){const j=job(rf.dataset.refer);mark(j.id);draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
+  if(rf){const j=job(rf.dataset.refer);mark(j.id);LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;openD($('imgD'))}
   if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));fillLocs();draw();toast('Job removed.')}});
 
@@ -127,6 +127,8 @@ $('sf').addEventListener('submit',e=>{e.preventDefault();
   S.close();fillLocs();if(fr&&!ranks.includes(+fr)){fr='';$('fRank').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===''))}
   draw();window.scrollTo({top:$('count').offsetTop-90,behavior:'smooth'});done('Job shared','“'+job.title+'” is now on the board for '+job.ranks.map(k=>'Rank '+k).join(', ')+'.',['Members see it in Jobs for you'].concat(job.ref?['They can ask you for a referral']:[]).concat(['You can remove it any time']))});
 if(qs.get('share'))openShare();
+/* from the tasks on Home: only jobs that come with a referral */
+if(qs.get('refer')){$('fRef').checked=true;draw()}
 $('fTog').addEventListener('click',()=>$('fTog').setAttribute('aria-expanded',$('filters').classList.toggle('open')));
 }
 

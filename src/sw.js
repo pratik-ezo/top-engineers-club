@@ -6,7 +6,7 @@ const VERSION = 'dev';
 const CORE = [
   './', 'index.html', 'login.html', 'plans.html', 'legal.html', 'onboarding.html', 'network.html', 'meetup.html', 'earn.html',
   'jobs.html', 'courses.html', 'profile.html', 'notifications.html', 'settings.html', 'offline.html',
-  'assets/site.css', 'assets/member.css', 'assets/site.js', 'assets/club.js', 'assets/member.js', 'assets/icons.svg',
+  'assets/site.css', 'assets/member.css', 'assets/site.js', 'assets/club.js', 'assets/member.js', 'assets/tasks.js', 'assets/people.js', 'assets/faces.js', 'assets/onboarding.js', 'assets/icons.svg',
   'assets/icons/icon-192.png', 'assets/fonts/space-grotesk-latin-700-normal.woff2'
 ];
 

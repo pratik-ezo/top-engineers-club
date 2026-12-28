@@ -45,7 +45,7 @@ Confirm with Nanda's Engineering Classes:
 | `index.html` | Home: with and without a network, the ranks, 5-second quiz, free benefits, moving rows, FAQs |
 | `login.html` | Log in; `?explorer=1` joins free; `?team=1` is the club team's preview (passcode: ask the team) |
 | `plans.html`, `legal.html` | Plans and billing; privacy, terms and conduct (draft) |
-| `onboarding.html` | Dashboard (`#home`) and Seminars (`#events`) |
+| `onboarding.html` | Dashboard (`#home`) and Seminars (`#events`). On the Member plan, Home shows 8 tasks and the bill, then picks once all 8 are done (`src/assets/tasks.js`). Free and Mentor plans keep the cards |
 | `network.html` | Grow network: members, connections, requests |
 | `meetup.html` | 1-to-1 meetup: book mentors, guide mentees, finished sessions |
 | `earn.html` | Wallet, referrals, 1-to-1 earnings, teaching |

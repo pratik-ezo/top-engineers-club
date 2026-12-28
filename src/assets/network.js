@@ -20,6 +20,8 @@ const bookBtn=(p,label)=>canBook(p)?btn('b','data-book="'+p.id+'"',label,'calend
 
 /* ---------- search and filters ---------- */
 let q='';const F={by:'all',rank:new Set(),ind:new Set(),city:new Set(),open:new Set()};
+/* from the tasks on Home: ?see=up (above you), same (your rank) or down (one below) */
+({up:[1,2,3,4].filter(k=>k<r),same:[r],down:[r+1]}[PQ.get('see')]||[]).forEach(k=>F.rank.add(k));
 const BY={all:'Everything',name:'Name',id:'Member ID',company:'Company',skill:'Skill'};
 const hay=p=>({name:p.name,id:p.mid,company:p.org+' '+p.ind+' '+p.role,skill:p.skills.join(' ')}[F.by]||[p.name,p.mid,p.role,p.org,p.ind,p.city,'rank '+p.rank,p.skills.join(' ')].join(' ')).toLowerCase();
 const match=p=>(!q||hay(p).includes(q))&&(!F.rank.size||F.rank.has(p.rank))&&(!F.ind.size||F.ind.has(p.ind))&&(!F.city.size||F.city.has(p.city))&&(!F.open.size||canBook(p));
