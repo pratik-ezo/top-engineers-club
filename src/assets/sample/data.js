@@ -63,10 +63,19 @@ jobs:[
  {id:'s11',title:'Power BI Developer',company:'Retail analytics firm',loc:'Remote',ranks:[3,2],type:'Full-time',sal:'10 to 16',ref:true,by:'Pooja Shetty',byRank:3,at:daysAgo(2),link:'sample',desc:'DAX and data modelling. 3+ years.'},
  {id:'s12',title:'Design Engineer (CAD)',company:'Auto parts company',loc:'Thane',ranks:[4,3],type:'Full-time',sal:'4 to 6',ref:true,by:'Yash Pawar',byRank:4,at:daysAgo(3),link:'sample',desc:'AutoCAD and SolidWorks. Freshers with good projects welcome.'}],
 
-/* home page */
-stories:[['I asked a senior one rank above me three questions about my first job. He answered all of them and then referred me.',4,'Thane'],['Teaching a weekend SQL class paid for my club fee for the next three years.',3,'Mulund'],['I knew every person in the room was real. That changed the kind of help I got.',2,'Navi Mumbai'],['I now speak at the club seminar. Students ask me the same questions I once asked.',1,'Kalyan']],
-partners:[['BrightPath Recruiters','Recruitment agency','#7C3AED'],['SkillNest Academy','Training institute','#0891B2'],['Vertex Plant Systems','Company','#B45309'],['HireBridge Staffing','Recruitment agency','#BE185D'],['CADPro Training Centre','Training institute','#047857'],['Meridian Infra Projects','Company','#1D4ED8'],
- ['Northline Talent Partners','Recruitment agency','#6D28D9'],['DataWise Institute','Training institute','#0F766E'],['Orbitron Automation','Company','#C2410C'],['Sahyog Placements','Recruitment agency','#BE123C'],['Udaan Tech Classes','Training institute','#0369A1'],['Kalpa Software Labs','Company','#15803D']],
+/* home page rows */
+home:{
+members:[[1,'Rajesh','Plant operations head','Manufacturing · 22 yrs'],[2,'Anita','Project manager, PMP','IT services · 9 yrs'],[3,'Priya','Data analyst','E-commerce · 3 yrs'],[1,'Suresh','SAP consultant','Independent · 18 yrs'],[2,'Nikhil','Senior data engineer','Fintech · 7 yrs'],[3,'Kunal','Site engineer','Construction · 2 yrs'],[2,'Vandana','ERP lead','Manufacturing · 11 yrs'],[3,'Heena','QA engineer','Software · 4 yrs']],
+stories:[['I asked a senior one rank above me three questions about my first job. He answered all of them and then referred me.',4,'Thane'],['Teaching a weekend SQL class paid for my club fee for the next three years.',3,'Mulund'],['I knew every person in the room was real. That changed the kind of help I got.',2,'Navi Mumbai'],['My first interview went better because a Rank 2 member had already practised it with me.',4,'Dombivli'],['I now speak at the club seminar. Students ask me the same questions I once asked.',1,'Kalyan']],
+partners:[['BrightPath Recruiters','Recruitment agency','a','#7C3AED'],['SkillNest Academy','Training institute','t','#06B6D4'],['Vertex Plant Systems','Company','c','#F59E0B'],
+ ['HireBridge Staffing','Recruitment agency','a','#EC4899'],['CADPro Training Centre','Training institute','t','#10B981'],['Meridian Infra Projects','Company','c','#3B82F6'],
+ ['Northline Talent Partners','Recruitment agency','a','#8B5CF6'],['DataWise Institute','Training institute','t','#14B8A6'],['Orbitron Automation','Company','c','#F97316'],
+ ['Sahyog Placements','Recruitment agency','a','#E11D48'],['Udaan Tech Classes','Training institute','t','#0EA5E9'],['Kalpa Software Labs','Company','c','#22C55E']],
+events:[{id:'e1',d:'2027-01-16',t:'Rank meetups',place:'Mulund West · 11 am',who:'Your rank group: stories, questions and introductions',ranks:[1,2,3,4],seats:40,left:12,open:false,txt:'Each rank meets in its own group.'},
+ {id:'e2',d:'2027-01-24',t:'Ask an expert: how to become a manager',place:'Online · 7 pm',who:'A Rank 1 plant operations head',ranks:[2,3],seats:100,left:38,open:true,txt:'Online talk by a Rank 1 expert, for Ranks 2 and 3.'},
+ {id:'e3',d:'2027-01-30',t:'Interview practice evening',place:'Thane West · 5 pm',who:'Rank 2 and Rank 3 members',ranks:[2,3,4],seats:30,left:9,open:false,txt:'Rank 2 and 3 members take practice interviews for students and freshers.'},
+ {id:'e4',d:'2027-02-06',t:'PMP study group kickoff',place:'Online · 8 pm',who:'A Rank 2 project manager with PMP',ranks:[2,3],seats:60,left:21,open:true,txt:'Online, for Ranks 2 and 3. Seniors share how they cleared it.'},
+ {id:'e5',d:'2027-02-07',t:'Campus to first job: Q&A',place:'Mulund West · 11 am',who:'Rank 2 and Rank 3 seniors',ranks:[4],seats:50,left:27,open:true,txt:'Open Q&A for students and freshers on landing a first job.'}]},
 
 /* the team's sample members (login.html?team=1): wallets, invited friends and courses they teach */
 wallets:{

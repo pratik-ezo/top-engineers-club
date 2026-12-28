@@ -42,7 +42,7 @@ Confirm with Nanda's Engineering Classes:
 
 | Page | What it does |
 |---|---|
-| `index.html` | Home: what staying out costs each rank, 5-second quiz, a look inside, partners, FAQs |
+| `index.html` | Home: with and without a network, the ranks, 5-second quiz, free benefits, moving rows, FAQs |
 | `login.html` | Log in; `?explorer=1` joins free; `?team=1` is the club team's preview (passcode: ask the team) |
 | `plans.html`, `legal.html` | Plans and billing; privacy, terms and conduct (draft) |
 | `onboarding.html` | Dashboard (`#home`) and Seminars (`#events`) |
@@ -53,7 +53,7 @@ Confirm with Nanda's Engineering Classes:
 
 ## Files in `src/assets/`
 
-- `site.css` one look for every page; `member.css` members' pages; `home.css` home page
+- `site.css` one look for every page except the home page; `member.css` members' pages; `home.css` home page (it has its own look and doesn't load `site.css`)
 - `site.js` small script every page loads; `club.js` accounts, wallet, payments, notifications; `member.js` menu and popups
 - `people.js` members and booking, shared by Grow network and 1-to-1 meetup; `faces.js` the illustrated faces
 - one script for each page, named after it

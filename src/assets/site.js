@@ -53,6 +53,7 @@ onReady(()=>{
   document.querySelectorAll('[data-wa-num]').forEach(e=>{const n=SITE.WHATSAPP.replace(/^91/,'');e.textContent='+91 '+n.slice(0,5)+' '+n.slice(5)});
   document.querySelectorAll('[data-rupee]').forEach(e=>{e.textContent=rupee(CLUB[e.dataset.rupee])});
   /* the help button: a round one on laptops; on phones a bar with the main action (members' pages have their own tab bar, member.js) */
+  if(document.body.id==='home')return;/* the home page has its own (home.js) */
   const li=!!loginGet(),onLogin=/login\.html$/.test(location.pathname),member=document.body.classList.contains('mshell')||!!document.querySelector('[data-cur=member]');
   let mid='';try{const q=new URLSearchParams(location.search);mid=localStorage.getItem('tec-id-'+(q.get('rank')&&!q.get('me')?q.get('rank'):'me'))||''}catch(e){}
   const help=waLink('Hi, I need help with Top Engineers Club.'+(mid&&li?' My member ID: '+mid:''));
@@ -61,7 +62,7 @@ onReady(()=>{
    +(member?'':'<div class="pbar">'+(onLogin?'':li?'<a class="btn b" href="onboarding.html">My dashboard</a>':'<a class="btn b" href="login.html?explorer=1">Join free</a>')+'<a class="btn pb-wa" href="'+help+'" target="_blank" rel="noopener">'+WA_SVG+(onLogin?'Need help? Chat with us':'WhatsApp')+'</a></div>'))});
 
 /* ---------- one top bar for every public page: <div class="tbar" data-cur="home|plans|legal|login"></div> ---------- */
-onReady(()=>document.querySelectorAll('.tbar').forEach(el=>{const cur=el.dataset.cur||'';if(cur==='member')return;
+onReady(()=>document.querySelectorAll('.tbar').forEach(el=>{const cur=el.dataset.cur||'';if(cur==='member'||cur==='home')return;
   const li=!!loginGet(),join=cur==='login'&&new URLSearchParams(location.search).get('explorer'),a=(h,t,k,c)=>k===cur?'':'<a class="tb-l'+(c||'')+'" href="'+h+'">'+t+'</a>';
   el.innerHTML=a('index.html','Home','home',' tb-nav')+(cur==='home'?'<a class="tb-l tb-nav" href="#why">Why join</a>':'')+a('plans.html','Plans','plans',' tb-nav')+(cur==='home'?'<a class="tb-l tb-nav" href="#faq">FAQs</a>':'')
    +(li?'<a class="btn b" href="onboarding.html"><span class="tb-lg">My dashboard</span><span class="tb-sm">Dashboard</span></a>':join?'<a class="tb-l" href="login.html">Log in</a>':a('login.html','Log in','login')+(cur==='login'?'':'<a class="btn b" href="login.html?explorer=1">Join<span class="tb-lg"> free</span></a>'))}));
