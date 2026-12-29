@@ -1,5 +1,5 @@
 /* ==================== SAMPLE DATA ====================
-   Every made-up person, job, seminar, course, partner and wallet on the site is in this file.
+   Every made-up person, job, seminar, partner and wallet on the site is in this file.
    At launch these lists come from the server instead; nothing else on the site holds sample content
    (except sample-profiles.json in this folder, used by "Fill from LinkedIn"). */
 const SAMPLE=(()=>{
@@ -24,20 +24,6 @@ people:[
  ['pw','Pooja Sawant',4,'Final-year electrical engineering','Engineering college',0,'Navi Mumbai','PLC,Automation','Looking for automation jobs',5,0,'Breaking into automation jobs']],
 /* 1-to-1 requests waiting for a member of each rank */
 asks:{1:['ap','nj'],2:['ps','kt'],3:['rm','sn']},
-
-/* courses: id, title, icon, minutes, price in rupees, about, and (advanced ones) the course it follows */
-courses:[
- ['excel','Excel for engineers','chart',45,299,'Formulas, tables and charts for everyday engineering work: BOQs, test logs and reports.'],
- ['sql','SQL basics','database',50,399,'SELECT, WHERE, JOIN and GROUP BY on real plant and sales data.'],
- ['powerbi','Power BI dashboards','trend',55,499,'Connect data, build visuals and share a dashboard your manager will use.'],
- ['ai','AI tools for engineers','bot',40,349,'Use AI assistants for reports, code and research, and check their answers.'],
- ['pm','Project management basics','folder',50,399,'Scope, schedule, risks and stakeholders, the way PMP teaches it.'],
- ['excel-adv','Advanced Excel: Power Query and macros','chart',90,699,'Clean messy data automatically and record macros that save hours each week.','excel'],
- ['sql-adv','Advanced SQL: window functions and speed','database',95,799,'Running totals, rankings, CTEs and making slow queries fast.','sql'],
- ['powerbi-adv','Power BI advanced: DAX and data models','trend',100,899,'Star schemas, DAX measures and time intelligence for real reports.','powerbi'],
- ['ai-adv','AI automation: prompts and workflows','bot',85,749,'Build repeatable AI workflows for documents, data and email.','ai'],
- ['pm-adv','PMP exam preparation','folder',120,1299,'Exam structure, practice questions and a 6-week study plan.','pm']],
-trending:['ai','sql','powerbi-adv','pm-adv'],
 
 /* seminars. open: free for everyone; the rest are for members */
 events:[
@@ -83,7 +69,7 @@ wallets:{
     friends:[['Suresh Nair','2026-11-02','joined'],['Meena Joshi','2026-12-10','applied']]},
  2:{tx:[['2026-09-14','in',4800,'PMP prep class: 4 students'],['2026-10-12','in',4800,'PMP prep class: 4 students'],['2026-10-20','in',200,'Referral reward: Rahul Desai joined'],['2026-11-01','out',6000,'Withdrawn to UPI'],['2026-11-18','in',1500,'Paid 1-to-1 session: Priya Shah'],['2026-12-02','in',200,'Referral reward: Neha Kulkarni joined']],
     friends:[['Rahul Desai','2026-10-15','joined'],['Neha Kulkarni','2026-11-28','joined'],['Amit Shinde','2026-12-12','applied']]},
- 3:{tx:[['2026-10-25','in',200,'Referral reward: Karan Mehta joined'],['2026-11-15','out',499,'Bought: Power BI dashboards'],['2026-12-07','in',2400,'SQL class: 4 students']],
+ 3:{tx:[['2026-10-25','in',200,'Referral reward: Karan Mehta joined'],['2026-11-15','out',500,'Paid 1-to-1: Nikhil Rao'],['2026-12-07','in',2400,'SQL class: 4 students']],
     friends:[['Karan Mehta','2026-10-21','joined'],['Sneha Patil','2026-12-09','applied']]},
  4:{tx:[['2026-11-30','in',200,'Referral reward: Om Gawde joined']],
     friends:[['Om Gawde','2026-11-25','joined'],['Riya Sawant','2026-12-11','applied'],['Aditya More','2026-12-14','applied']]}},

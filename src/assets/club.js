@@ -57,9 +57,9 @@ const profileSections=()=>{const pf=load('tec-profile-'+ACCT,{}),P=pf.profile||{
 const profilePct=()=>profileSections().filter(s=>s.done).length*25;
 const prefsGet=()=>Object.assign({notify:true,wa:true},load('tec-settings-me',{})),prefsSet=p=>save('tec-settings-me',p);
 
-/* ---------- learning record: courses and the 1-to-1s this member booked ---------- */
+/* ---------- learning record: Udemy courses this member opened (the older lists are from the club’s first demo courses), and 1-to-1s booked ---------- */
 const LKEY='tec-learn-'+ACCT;
-const LEARN=Object.assign({completed:isMe?[]:['excel','sql'],claimed:isMe?[]:['excel'],bought:SAMPLE_R===3?['powerbi']:[],unlocked:[],sessions:[],rsvp:false},load(LKEY,{}));
+const LEARN=Object.assign({opened:isMe?[]:['generative-ai-for-beginners-b'],completed:[],claimed:[],bought:[],unlocked:[],sessions:[],rsvp:false},load(LKEY,{}));
 const saveLearn=()=>save(LKEY,LEARN);
 
 /* ---------- dates ---------- */
@@ -80,8 +80,8 @@ const NOTES='tec-notes-'+ACCT;
 const notesSeed=()=>[
    ['briefcase','Welcome! Your jobs are ready','See the openings members shared for your rank this week.','jobs.html'+QS,2],
    ['calendar','Free online seminars','See what is coming up and save your seat.','onboarding.html'+QS+'#events',20],
-   FREE?['star','Get more from the club','Member adds introductions, 1-to-1s with mentors and paid courses.','plans.html',30]
-       :['star','Your membership is active','Your rank’s WhatsApp group, 1-to-1s and courses are open.','onboarding.html'+QS+'#home',30],
+   FREE?['star','Get more from the club','Member adds introductions, job referrals and 1-to-1s with mentors.','plans.html',30]
+       :['star','Your membership is active','Your rank’s WhatsApp group, 1-to-1s and job referrals are open.','onboarding.html'+QS+'#home',30],
    ['user','Finish your profile','Employers and referrers see it when you apply or ask for a referral.','profile.html'+QS,50]
   ].map((x,i)=>({id:'s'+i,ic:x[0],t:x[1],m:x[2],href:x[3],at:Date.now()-x[4]*36e5,read:i>1}));
 const notesSave=n=>save(NOTES,n.slice(0,60));
@@ -92,7 +92,7 @@ const noteAdd=(icon,t,m,href)=>{const n=notesGet();n.unshift({id:'n'+Date.now().
 const notesUnread=()=>notesGet().filter(x=>!x.read).length;
 
 /* ---------- wallet ----------
-   Plan credit (the price of the plan) can be spent on courses and 1-to-1s but not withdrawn.
+   Plan credit (the price of the plan) can be spent on 1-to-1s but not withdrawn.
    Money earned (1-to-1s, teaching, referrals) can be spent or withdrawn. Spending uses the credit first. */
 const refCode='TEC'+idFrom('ref:'+memberId(ACCT)).slice(0,6);
 const HAS_SAMPLE=typeof SAMPLE!=='undefined';
@@ -106,8 +106,8 @@ const isRefund=t=>t.kind==='refund'||(!t.kind&&/^Refund/.test(t.label));
 const walletCredit=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
 const walletEarned=()=>Math.max(0,walletBalance()-walletCredit());
 if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=(isMe&&(load('tec-onboard',{})||{}).paidAmt)||PLANS[plan].base;
-  walletAdd('in',amt,PLANS[plan].name+' plan credit: spend it on courses and 1-to-1s',{kind:'plan'});
-  noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+PLANS[plan].name+' plan price is in your wallet. Spend it on courses and 1-to-1s.','earn.html'+QS)}}
+  walletAdd('in',amt,PLANS[plan].name+' plan credit: spend it on 1-to-1s',{kind:'plan'});
+  noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+PLANS[plan].name+' plan price is in your wallet. Spend it on 1-to-1s with seniors.','earn.html'+QS)}}
 
 /* ---------- paying: from the wallet or through the payment gateway ----------
    payOptions(amount) is the choice shown in a popup; takePayment(popup, amount, what) closes it and

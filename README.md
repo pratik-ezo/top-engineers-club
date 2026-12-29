@@ -16,7 +16,7 @@ Everything still made up is in two places:
 
 - **`src/assets/config.js`**: WhatsApp number, channel and group links, social pages, prices, coupon, referral
   amounts and the 1-to-1 fee. An empty link shows "opens when the club launches" instead of a wrong page.
-- **`src/assets/sample/`**: example members, jobs, seminars, courses (with their prices), partners, stories and wallets.
+- **`src/assets/sample/`**: example members, jobs, seminars, partners, stories and wallets.
 
 Confirm with Nanda's Engineering Classes:
 
@@ -27,15 +27,16 @@ Confirm with Nanda's Engineering Classes:
 
 | | Free | Member | Mentor (Rank 1 to 3) |
 |---|---|---|---|
-| Jobs, free seminars, WhatsApp channel, referral code | yes | yes | yes |
-| Connect, job referrals, 1-to-1s, courses, rank group, 4 meetups | | yes | yes |
+| Jobs, free seminars, WhatsApp channel, Udemy course list, referral code | yes | yes | yes |
+| Connect, job referrals, 1-to-1s, rank group, 4 meetups | | yes | yes |
 | Give paid 1-to-1s (Rank 1 to 3) | | yes | yes |
 | Teach courses, speaker slots, priority introductions | | | yes |
 
-- **Wallet:** a paid member's plan price goes in as plan credit. It pays for courses and 1-to-1s but can't be withdrawn.
+- **Wallet:** a paid member's plan price goes in as plan credit. It pays for 1-to-1s but can't be withdrawn.
   Money earned (referrals, 1-to-1s, teaching) can be spent or withdrawn. Spending uses credit first, and a cancelled
   booking paid from credit goes back to credit.
-- **Courses:** each has its own price. **1-to-1s:** one price for all (`CLUB.ONE`). Both can be paid from the wallet or the payment page.
+- **Courses:** links to Udemy, top 10 for each branch (`assets/courses-data.js`). Members pay Udemy. To change the list or add affiliate links,
+  edit the Excel file and run `python3 tools/courses.py list.xlsx`. **1-to-1s:** one price for all (`CLUB.ONE`), paid from the wallet or the payment page.
 - **Ranks:** 4 students and freshers, 3 one to four years, 2 five years or more, 1 experts and consultants.
 
 ## Pages

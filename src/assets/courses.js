@@ -1,31 +1,37 @@
-/* Courses (courses.html): every course has its own price (assets/sample/data.js). Members pay with their
-   wallet (plan credit or earnings) or through the payment gateway, keep the course, and claim a certificate. */
+/* Courses (courses.html): Udemy courses for each engineering branch, from assets/courses-data.js.
+   Opens on the member's own branch (set in the profile). Members pay Udemy, not the club, so there is no wallet
+   or certificate here. Opening a course is remembered in LEARN.opened: it fills My courses and ticks the task on Home. */
 {
-const L=LEARN,ALL=SAMPLE.courses.map(c=>({id:c[0],t:c[1],ic:c[2],min:c[3],fee:c[4],d:c[5],of:c[6]})),byId=id=>ALL.find(c=>c.id===id);
-const own=id=>['bought','unlocked','completed','claimed'].some(k=>L[k].includes(id));
-const NAME=MY.full||'Member',MID=memberId(ACCT)||'MEMBER';
-let F=FREE?'all':ALL.some(c=>own(c.id))?'mine':'all',cur=null;
-const card=c=>{const o=own(c.id)&&!FREE,dn=o&&L.completed.includes(c.id),cl=L.claimed.includes(c.id);
-  return '<article class="box course"><div class="thumb'+(c.of?' adv':'')+'">'+ic(c.ic)+'<span>'+(c.of?'Advanced':'Beginner')+'</span><span>'+c.min+' min</span></div><div class="cb"><h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p>'
-   +'<p class="fee">'+(o?'<b class="in">'+ic('checkc')+(dn?' Finished':' Yours')+'</b>':'<b>'+rupee(c.fee)+'</b>'+(c.of?' <small>after '+esc(byId(c.of).t)+'</small>':''))+'</p>'
-   +'<div class="acts">'+(!o?btn(FREE?'':'y','data-buy="'+c.id+'"',FREE?'Unlock with Member':'Get this course','plus'):'<button type="button" class="btn'+(dn?'':' b')+'" data-watch="'+c.id+'">'+ic('play')+(dn?' Watch again':' Watch')+'</button>'+(dn?'<button type="button" class="btn'+(cl?'':' b')+'" data-cert="'+c.id+'">'+ic('cert')+(cl?' Certificate':' Claim certificate')+'</button>':''))+'</div></div></article>'};
-const TABS={all:['All',()=>true],mine:['My courses',c=>own(c.id)&&!FREE],top:['Trending',c=>SAMPLE.trending.includes(c.id)],beg:['Beginner',c=>!c.of],adv:['Advanced',c=>c.of]};
-const draw=()=>{$('seg').innerHTML=Object.keys(TABS).filter(k=>k!=='mine'||F==='mine'||ALL.some(TABS.mine[1])).map(k=>'<button type="button" class="chip'+(k===F?' on':'')+'" data-f="'+k+'" aria-pressed="'+(k===F)+'">'+TABS[k][0]+' '+ALL.filter(TABS[k][1]).length+'</button>').join('');
-  $('all').innerHTML=ALL.filter(TABS[F][1]).map(card).join('')||'<div class="box empty"><b>No courses yet</b><p>Pick one that helps you move up a rank.</p><button type="button" class="btn b" data-f="all">See all courses</button></div>';
-  $('cWal').hidden=FREE;$('cWal').innerHTML=ic('rupee')+'<span><small>Wallet balance</small><b>'+rupee(walletBalance())+'</b></span><small>'+rupee(walletCredit())+' of it is plan credit</small>'};
-$('cIntro').textContent=FREE?'Paid members spend their plan credit here. Every course ends with a certificate.':'Spend your plan credit on any course. Prices vary by course, and each one ends with a certificate.';
+/* key: [name, short name, icon, colour, the option in the profile] */
+const BR={cse:['Computer Engineering','Computer','laptop','#DCE6FF','Computer Engineering / CSE'],ai:['AI, data science and ML','AI and data','bot','#EAE4FF','AI, Data Science, ML & Allied IT'],it:['Information Technology','IT','database','#D2F3E5','Information Technology (IT)'],
+ extc:['Electronics and telecom','EXTC','phone','#FFE3DB','Electronics & Telecom (EXTC) / Electronics'],mech:['Mechanical Engineering','Mechanical','gear','#FFE9B8','Mechanical Engineering'],civil:['Civil Engineering','Civil','home','#E9E2D3','Civil Engineering'],
+ eic:['Electrical, instrumentation and chemical','Electrical, chemical','zap','#FFE0EE','Electrical / Instrumentation / Chemical']},KEYS=Object.keys(BR);
+const idOf=u=>(u.match(/\/course\/([^/?]+)/)||[0,u])[1];
+const ALL=COURSES.map(c=>({b:c[0],url:c[1],id:idOf(c[1]),t:c[2],d:c[3],by:c[4],rate:c[5],n:c[6],lv:c[7],h:c[8],fee:c[9],ch:c[10],names:c[11],find:(c[2]+' '+c[3]+' '+c[4]+' '+c[11].join(' ')+' '+BR[c[0]].join(' ')).toLowerCase()}));
+const mine=PROFILE.branch,own=KEYS.find(k=>BR[k][4]===mine),opened=c=>LEARN.opened.includes(c.id);
+let F=PQ.get('branch') in BR?PQ.get('branch'):own||'all',q='';
+const hit=c=>q.split(/\s+/).every(w=>c.find.includes(w)),in_=(c,f)=>f==='all'||(f==='mine'?opened(c):c.b===f);
+const card=c=>{const b=BR[c.b],more=c.ch-c.names.length;
+  return '<article class="box course" style="--c:'+b[3]+'"><div class="co-h">'+ic(b[2])+'<span>'+b[1]+'</span>'+(opened(c)?'<em>'+ic('check')+'Opened</em>':'')+'</div><div class="cb"><h3>'+esc(c.t)+'</h3><p class="co-r"><b>'+ic('star')+c.rate+'</b> '+c.n.toLocaleString('en-IN')+' ratings</p><p>'+esc(c.d)+'</p>'
+   +'<p class="co-m">'+c.h+' hours of video, '+(c.lv==='Beginner'?'for beginners':'for all levels')+'<br>By '+esc(c.by)+'</p>'
+   +'<details><summary>'+c.ch+(c.ch===1?' chapter':' chapters')+ic('plus')+'</summary><ul>'+c.names.map(x=>'<li>'+esc(x)+'</li>').join('')+(more>0?'<li>and '+more+' more</li>':'')+'</ul></details>'
+   +'<div class="co-f"><p class="fee"><b>'+(c.fee?rupee(c.fee):'Free')+'</b></p><a class="btn y" target="_blank" rel="noopener" aria-label="Open on Udemy: '+esc(c.t)+' (new tab)" data-open="'+esc(c.id)+'" href="'+esc(c.url)+'">Open on Udemy '+ic('ext')+'</a></div></div></article>'};
+const grid=l=>'<div class="grid">'+l.map(card).join('')+'</div>',cnt=n=>n+(n===1?' course':' courses');
+const draw=()=>{const my=ALL.filter(opened).length;if(F==='mine'&&!my)F='all';
+  $('seg').innerHTML=(own?[own]:[]).concat('all',KEYS.filter(k=>k!==own),my?'mine':[]).map(k=>'<button type="button" class="chip" data-f="'+k+'" aria-pressed="'+(k===F)+'">'+(k==='all'?'All branches':k==='mine'?'My courses '+my:BR[k][1])+'</button>').join('');
+  const l=ALL.filter(c=>in_(c,F)&&hit(c)),other=q&&!l.length&&F!=='all'?ALL.filter(hit):[],where=F==='all'?'':F==='mine'?' in My courses':' in '+BR[F][0];
+  $('cCount').textContent=q?(l.length?cnt(l.length)+' for “'+q+'”'+where:other.length?'Nothing for “'+q+'”'+where+'. '+cnt(other.length)+' in other branches:':'No course matches “'+q+'”.'):F==='all'?'Top 10 for each branch':F==='mine'?'Courses you opened':'Top 10 for '+BR[F][0];
+  /* all branches, no search: three from each, so nobody has to scroll past 70 cards */
+  $('all').innerHTML=F==='all'&&!q?KEYS.map(k=>'<section class="co-g"><div class="sh"><h2>'+BR[k][0]+'</h2><button type="button" class="lnk" data-f="'+k+'" aria-label="See all 10 for '+BR[k][0]+'">See all 10</button></div>'+grid(ALL.filter(c=>c.b===k).slice(0,3))+'</section>').join('')
+   :l.length||other.length?grid(l.length?l:other):'<div class="box empty"><b>Try another word</b><p>Search by skill, software or teacher, for example AutoCAD, Python or PLC.</p><button type="button" class="btn b" data-clear>Clear search</button></div>';
+  $('cSet').hidden=!!own};
+const go=()=>{q=$('cQ').value.trim().toLowerCase().replace(/\s+/g,' ');draw()};
+$('cForm').addEventListener('submit',e=>{e.preventDefault();go();$('cQ').blur();$('cCount').scrollIntoView({block:'start'})});
+$('cQ').addEventListener('input',go);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open],[data-f],[data-clear]');if(!a)return;const d=a.dataset;
+  if(d.f){F=d.f;draw();const on=$('seg').querySelector('[aria-pressed=true]');$('seg').scrollTo({left:on.offsetLeft-20});if(!a.closest('#seg')){scrollTo(0,0);on.focus({preventScroll:true})}else on.focus({preventScroll:true})}
+  else if('clear' in d){$('cQ').value='';go();$('cQ').focus()}
+  else if(!LEARN.opened.includes(d.open)){LEARN.opened.push(d.open);saveLearn();setTimeout(draw,300)}});
+$('cSet').href='profile.html'+QS;$('cOn').textContent=dateF(COURSES_ON);
 draw();
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.f){F=d.f;return draw()}
-  if(d.watch){cur=byId(d.watch);$('vT').textContent=cur.t;$('vD').textContent=cur.d+' '+cur.min+' minutes.';$('vDone').hidden=L.completed.includes(cur.id);openD($('vid'))}
-  if(d.buy){cur=byId(d.buy);$('buyB').innerHTML='<h2 id="buyT">'+esc(cur.t)+'</h2><p class="mute">'+esc(cur.d)+' Yours to keep, with a certificate.</p>'+payOptions(cur.fee)+'<button type="button" class="btn y" id="buyOk">Pay '+rupee(cur.fee)+'</button>';openD($('buy'))}
-  if(d.cert)cert(byId(d.cert));
-  if(b.id==='buyOk')buy();
-  if(b.id==='vDone'){L.completed.push(cur.id);saveLearn();$('vid').close();F='mine';draw();toast('Finished! Your certificate is ready to claim.')}
-  if(b.id==='cPrint')print()});
-const buy=async()=>{const c=cur,by=await takePayment($('buy'),c.fee,'Course: '+c.t);if(!by)return toast('Payment not completed. The course is not added.');
-  L.bought.push(c.id);saveLearn();F='mine';draw();noteAdd('cap','Course added: '+c.t,rupee(c.fee)+(by==='wallet'?' paid from your wallet.':' paid.'),'courses.html'+QS);
-  done('Course added','“'+c.t+'” is yours to keep.',['Find it under My courses on this page',by==='wallet'?rupee(c.fee)+' was paid from your wallet. Balance now '+rupee(walletBalance()):rupee(c.fee)+' was paid','Finish it to claim your certificate'])};
-const cert=c=>{const fresh=!L.claimed.includes(c.id);if(fresh){L.claimed.push(c.id);L['claimedAt_'+c.id]=new Date().toISOString();saveLearn();draw()}
-  $('cOk').hidden=!fresh;$('cName').textContent=NAME;$('cCourse').textContent=c.t;$('cDate').textContent=dateF(L['claimedAt_'+c.id]||new Date());$('cMid').textContent=MID;$('cNo').textContent='TEC-'+MID.slice(0,5)+'-'+c.id.replace(/[^a-z]/g,'').slice(0,4).toUpperCase();openD($('certDlg'))};
 }

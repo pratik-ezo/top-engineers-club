@@ -8,6 +8,8 @@ const SITE={
  /* invite links */
  WHATSAPP_CHANNEL:'',
  WHATSAPP_GROUP:{1:'',2:'',3:'',4:''},
+ /* "Rate us on Google Maps" task: SAMPLE link, a Google Maps search. Put the club's own review link here */
+ GOOGLE_REVIEW:'https://www.google.com/maps/search/?api=1&query=Nanda%27s+Engineering+Classes+Mulund+West',
  /* the club's own pages, for example 'https://www.instagram.com/your-page/' */
  SOCIAL:{instagram:'',linkedin:'',youtube:'',facebook:'',x:''}
 };
@@ -17,4 +19,4 @@ const PLANS={member:{name:'Member',base:CLUB.FEE},mentor:{name:'Mentor',base:CLU
 /* coupon for free members, on their Home and the Plans page: OFF rupees off the Member plan,
    for DAYS days from the first time each member sees it */
 const COUPON={CODE:'MEMBER500',OFF:500,DAYS:7};
-/* course prices are with each course in assets/sample/data.js */
+/* courses are on Udemy: the list and prices are in assets/courses-data.js */

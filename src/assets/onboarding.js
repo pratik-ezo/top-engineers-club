@@ -24,11 +24,11 @@ const rank=r?'Rank '+r:'your rank',nJobs=SAMPLE.jobs.concat(load('tec-jobs',[]))
 const ALL=[['briefcase','#DCE6FF','Jobs',nJobs+' openings for '+rank+', shared by members.','','See jobs','jobs.html'+QS],
  ['mic','#FFE3DB','Seminars',EVENTS.length?'Next: '+EVENTS[0].t+' · '+d(EVENTS[0].d):'Talks and Q&As with senior engineers.','','See seminars','#events'],
  ['chat','#D2F3E5','WhatsApp channel','Jobs, tips and seminar news for every engineer.','','Open channel','wa'],
+ ['cap','#EAE4FF','Courses','The 10 most rated Udemy courses for each engineering branch.','','See courses','courses.html'+QS],
  ['users','#FFE9B8','Refer friends','Your friend gets '+rupee(CLUB.REF_DISCOUNT)+' off a paid plan. You get '+rupee(CLUB.REF_REWARD)+' in your wallet.','','Get your code','earn.html'+QS+'#refer'],
  ['bot','#EAE4FF','AI career tools','Resume check, career roadmap and mock interviews.','soon']];
 const MEM=[['handshake','#FFE9B8','1-to-1 meetup','An hour with someone who has done the job you want. '+rupee(CLUB.ONE)+' each, covered by your plan credit.','member','Find a mentor','meetup.html'+QS],
  ['network','#EAE4FF','Grow network','Connect with engineers above, beside and below your rank.','member','Meet members','network.html'+QS],
- ['cert','#DCE6FF','Courses','Spend your plan credit on courses. Each one ends with a certificate.','member','See courses','courses.html'+QS],
  ['pin','#FFE3DB','Rank meetups','4 a year with engineers at your rank.'+(next?' Next: '+d(next.d)+' · '+next.place:''),'member','See meetups','#events'],
  ['chat','#D2F3E5','Rank WhatsApp group','The private group of '+rank+' for jobs, referrals and help.','member','Open group','grp']];
 const MEN=[['cap','#FFE9B8','Teach a course','Run paid classes and courses. Earnings go to your wallet.','mentor','Offer a course','earn.html'+QS+'#teach'],

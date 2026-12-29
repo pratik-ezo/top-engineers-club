@@ -12,7 +12,7 @@ const earnedBy=k=>sum(wallet().tx,t=>t.dir==='in'&&kindOf(t)===k);
 let wf='',wAll=false;
 const drawWallet=()=>{const x=wallet().tx;
   $('wBal').textContent=rupee(walletBalance());
-  $('wSplit').innerHTML=[['Plan credit',walletCredit(),'For courses and mentors'],['Earnings',walletEarned(),'Spend it or withdraw it'],['Earned in '+yr,sum(x,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t))&&t.date.startsWith(yr)),'By helping others']].map(s=>'<div><span>'+s[0]+'</span><b>'+rupee(s[1])+'</b><small>'+s[2]+'</small></div>').join('');
+  $('wSplit').innerHTML=[['Plan credit',walletCredit(),'For 1-to-1s'],['Earnings',walletEarned(),'Spend it or withdraw it'],['Earned in '+yr,sum(x,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t))&&t.date.startsWith(yr)),'By helping others']].map(s=>'<div><span>'+s[0]+'</span><b>'+rupee(s[1])+'</b><small>'+s[2]+'</small></div>').join('');
   const tx=x.map((t,i)=>[t,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(o=>o[0]).filter(t=>!wf||t.dir===wf);
   $('wTx').innerHTML=(wAll?tx:tx.slice(0,4)).map(t=>{const k=KIND[kindOf(t)],o=t.dir==='out';return '<li><span class="ic" style="--c:'+(o?'#EFE7D8':k[2])+'">'+ic(o?(/UPI/.test(t.label)?'arrow':/1-to-1/.test(t.label)?'handshake':'cap'):k[0])+'</span><div class="tx"><b>'+esc(t.label)+'</b><small>'+dateF(t.date)+(t.status==='pending'?' · on its way':'')+'</small></div><b class="'+(o?'out':'in')+'">'+(o?'−':'+')+rupee(t.amt)+'</b></li>'}).join('')||'<li class="empty">Nothing here yet.</li>';
   $('wMore').hidden=tx.length<=4;$('wMore').textContent=wAll?'Show less':'See all '+tx.length};
@@ -20,7 +20,7 @@ document.querySelectorAll('[data-wf]').forEach(b=>b.addEventListener('click',()=
 $('wMore').addEventListener('click',()=>{wAll=!wAll;drawWallet()});
 /* withdraw to UPI: earnings only, plan credit stays */
 $('wOut').addEventListener('click',()=>{const can=walletEarned(),ok=can>=CLUB.WITHDRAW_MIN;
-  $('wAvail').textContent=ok?'You can withdraw up to '+rupee(can)+'. Plan credit stays for courses and 1-to-1s.':'You have '+rupee(can)+' of earnings. You can withdraw once it reaches '+rupee(CLUB.WITHDRAW_MIN)+'. Plan credit can’t be withdrawn.';
+  $('wAvail').textContent=ok?'You can withdraw up to '+rupee(can)+'. Plan credit stays for 1-to-1s.':'You have '+rupee(can)+' of earnings. You can withdraw once it reaches '+rupee(CLUB.WITHDRAW_MIN)+'. Plan credit can’t be withdrawn.';
   $('wF').reset();$('wAmt').value=ok?can:'';['e-wUpi','e-wAmt'].forEach(i=>$(i).textContent='');openD($('wD'))});
 $('wF').addEventListener('submit',e=>{e.preventDefault();const upi=$('wUpi').value.trim(),amt=+$('wAmt').value.replace(/\D/g,''),can=walletEarned();
   const e1=/^[\w.-]{2,}@[a-zA-Z]{2,}$/.test(upi)?'':'Enter a UPI ID like yourname@okbank',e2=amt<CLUB.WITHDRAW_MIN?'The smallest withdrawal is '+rupee(CLUB.WITHDRAW_MIN):amt>can?'You can withdraw up to '+rupee(can):'';
@@ -51,7 +51,7 @@ const drawGive=()=>{$('oneB').innerHTML=r>3?lockBox('Unlocks at Rank 3','After 1
 /* teach a course (Mentor plan) */
 const T=load('tec-teach-'+ACCT)||(isMe?[]:SAMPLE.teach[r]);
 const drawTeach=()=>{$('teachB').innerHTML=!MENTOR?lockBox('Teaching comes with the Mentor plan',r<=3?'Our team approves Mentors first, then you can offer courses to members.':'The Mentor plan is for Rank 1, 2 and 3. After 1 year of full-time work you move to Rank 3 and can apply.',r<=3?'<button type="button" class="btn" data-mentor>See the Mentor plan</button>':'')
-  :'<ol class="steps"><li>Offer a course: title, format and fee</li><li>The club team checks it within 2 working days</li><li>Members join from Courses, and you get paid</li></ol><button type="button" class="btn b" id="cNew">'+ic('plus')+' Offer a course</button>'
+  :'<ol class="steps"><li>Offer a course: title, format and fee</li><li>The club team checks it within 2 working days</li><li>Members join, and you get paid</li></ol><button type="button" class="btn b" id="cNew">'+ic('plus')+' Offer a course</button>'
    +(T.length?'<h4>Your courses</h4><ul class="list">'+T.map(c=>'<li><span class="ic" style="--c:#B9A8FF">'+ic(c.fmt==='Live class'?'cap':'play')+'</span><div class="tx"><b>'+esc(c.t)+'</b><small>'+esc(c.fmt)+(c.date?' · '+dateF(c.date):'')+' · '+rupee(c.fee)+' a student · Rank '+esc(c.for||down)+'</small><small>'+(c.status==='review'?'In review: we reply within 2 working days':c.seats+(c.cap?' of '+c.cap:'')+' students joined · you’ve earned '+rupee(c.seats*c.fee))+'</small></div></li>').join('')+'</ul>':'')};
 $('teachB').addEventListener('click',e=>{if(!e.target.closest('#cNew'))return;$('cF').reset();$('cDtW').hidden=false;['cT','cDt','cFee'].forEach(i=>$('e-'+i).textContent='');$('cFor').value=down;$('cDt').min=TODAY;openD($('cD'))});
 $('cFmt').addEventListener('change',e=>{$('cDtW').hidden=e.target.value!=='Live class'});
