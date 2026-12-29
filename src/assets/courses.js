@@ -15,7 +15,7 @@ const card=c=>{const b=BR[c.b],more=c.ch-c.names.length;
   return '<article class="box course" style="--c:'+b[3]+'"><div class="co-h">'+ic(b[2])+'<span>'+b[1]+'</span>'+(opened(c)?'<em>'+ic('check')+'Opened</em>':'')+'</div><div class="cb"><h3>'+esc(c.t)+'</h3><p class="co-r"><b>'+ic('star')+c.rate+'</b> '+c.n.toLocaleString('en-IN')+' ratings</p><p>'+esc(c.d)+'</p>'
    +'<p class="co-m">'+c.h+' hours of video, '+(c.lv==='Beginner'?'for beginners':'for all levels')+'<br>By '+esc(c.by)+'</p>'
    +'<details><summary>'+c.ch+(c.ch===1?' chapter':' chapters')+ic('plus')+'</summary><ul>'+c.names.map(x=>'<li>'+esc(x)+'</li>').join('')+(more>0?'<li>and '+more+' more</li>':'')+'</ul></details>'
-   +'<div class="co-f"><p class="fee"><b>'+(c.fee?rupee(c.fee):'Free')+'</b></p><a class="btn y" target="_blank" rel="noopener" aria-label="Open on Udemy: '+esc(c.t)+' (new tab)" data-open="'+esc(c.id)+'" href="'+esc(c.url)+'">Open on Udemy '+ic('ext')+'</a></div></div></article>'};
+   +'<div class="co-f"><p class="fee"><b>'+(c.fee?rupee(c.fee):'Free')+'</b></p><a class="btn y" target="_blank" rel="noopener" aria-label="Buy Now: '+esc(c.t)+' (opens Udemy in a new tab)" data-open="'+esc(c.id)+'" href="'+esc(c.url)+'">Buy Now '+ic('ext')+'</a></div></div></article>'};
 const grid=l=>'<div class="grid">'+l.map(card).join('')+'</div>',cnt=n=>n+(n===1?' course':' courses');
 const draw=()=>{const my=ALL.filter(opened).length;if(F==='mine'&&!my)F='all';
   $('seg').innerHTML=(own?[own]:[]).concat('all',KEYS.filter(k=>k!==own),my?'mine':[]).map(k=>'<button type="button" class="chip" data-f="'+k+'" aria-pressed="'+(k===F)+'">'+(k==='all'?'All branches':k==='mine'?'My courses '+my:BR[k][1])+'</button>').join('');

@@ -19,6 +19,7 @@
 <script src="assets/config.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/faces.js" defer></script>
+<script src="assets/sample/data.js" defer></script>
 <script src="assets/club.js" defer></script>
 <script src="assets/login.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -103,11 +104,13 @@
 <a href="onboarding.html?rank=1#home" style="background:var(--r1)"><b>Rank 1</b><span>Rajesh · industry expert</span></a>
 <a href="onboarding.html?rank=3&amp;tasks=done#home" style="background:#D2F3E5;grid-column:1/-1"><b>Rank 3, all 9 tasks done</b><span>Priya · the page members see after finishing</span></a>
 </div>
+<!-- the buttons below are drawn by login.js from SAMPLE.team in sample/data.js -->
+<p class="or" style="margin-top:16px">PREVIEW AS A MEMBER WHO JUST JOINED</p>
+<div class="demo" data-team="member"></div>
+<p class="or" style="margin-top:16px">PREVIEW AS A MENTOR</p>
+<div class="demo" data-team="mentor"></div>
 <p class="or" style="margin-top:16px">PREVIEW AS A FREE (UNPAID) MEMBER</p>
-<div class="demo">
-<a href="onboarding.html#home" data-free="4" style="background:var(--r4)"><b>Free · Rank 4</b><span>Rohan · not paid yet</span></a>
-<a href="onboarding.html#home" data-free="2" style="background:var(--r2)"><b>Free · Rank 2</b><span>Anita · not paid yet</span></a>
-</div></div>
+<div class="demo" data-team="free"></div></div>
 <p class="hint"><button type="button" class="lnk" id="teamEnd">End team access on this device</button></p>
 </div>
 </form></dialog>

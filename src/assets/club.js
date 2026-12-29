@@ -3,13 +3,16 @@
    (and after sample/data.js on the pages that use it).
    Demo: everything is kept in this browser. On the real site the server does this work. */
 
-/* ---------- member ID: 9 letters and numbers, worked out from the login, so it is the same on every device ---------- */
+/* ---------- member ID: 5 characters, at least 2 capital letters and 2 numbers, worked out from the login, so it is
+   the same on every device. Real site: the server must check that nobody else has the ID before giving it. ---------- */
 const ID_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const idFrom=seed=>{let h1=0x811c9dc5,h2=0x1b873593,out='';for(let i=0;i<seed.length;i++){const c=seed.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
   for(let i=0;i<9;i++){h1=Math.imul(h1^(h2>>>13),16777619)>>>0;h2=Math.imul(h2^(h1>>>11),2246822519)>>>0;out+=ID_CHARS[((h1^h2)>>>0)%32]}
   if(!/[A-Z]/.test(out))out='K'+out.slice(1);if(!/[0-9]/.test(out))out=out.slice(0,8)+'7';return out};
 const seedOf=v=>{v=String(v||'').trim().toLowerCase();if(!v)return '';if(v.includes('@'))return 'mail:'+v;const d=v.replace(/\D/g,'');return d?'wa:'+d.slice(-10):''};
-const memberId=acct=>{const s=acct==='me'?seedOf(load('tec-login-id','')):'sample-member-rank-'+acct,id=s?idFrom(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
+const shortId=seed=>{for(let i=0;i<200;i++){const id=idFrom(seed+'#'+i).slice(0,5);if(/[A-Z].*[A-Z]/.test(id)&&/\d.*\d/.test(id))return id}return 'K7'+'M4'+idFrom(seed)[0]};
+const idSeed=acct=>acct==='me'?seedOf(load('tec-login-id','')):'sample-member-rank-'+acct;
+const memberId=acct=>{const s=idSeed(acct),id=s?shortId(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
 
 /* ---------- accounts: each login keeps its own data; switching login puts the last member's data aside ---------- */
 const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me'];
@@ -94,7 +97,8 @@ const notesUnread=()=>notesGet().filter(x=>!x.read).length;
 /* ---------- wallet ----------
    Plan credit (the price of the plan) can be spent on 1-to-1s but not withdrawn.
    Money earned (1-to-1s, teaching, referrals) can be spent or withdrawn. Spending uses the credit first. */
-const refCode='TEC'+idFrom('ref:'+memberId(ACCT)).slice(0,6);
+/* made from the first, 9-character ID, so codes members already shared keep working */
+const refCode='TEC'+idFrom('ref:'+(idSeed(ACCT)?idFrom(idSeed(ACCT)):'')).slice(0,6);
 const HAS_SAMPLE=typeof SAMPLE!=='undefined';
 const WKEY='tec-wallet-'+ACCT;
 const wallet=()=>{let w=load(WKEY);if(!w){const s=!isMe&&HAS_SAMPLE&&SAMPLE.wallets[ACCT];w={tx:(s?s.tx:[]).map((t,i)=>({id:'s'+i,date:t[0],dir:t[1],amt:t[2],label:t[3],status:'done'})),friends:(s?s.friends:[]).map(f=>({name:f[0],date:f[1],status:f[2]}))};if(isMe||s)save(WKEY,w)}return w};

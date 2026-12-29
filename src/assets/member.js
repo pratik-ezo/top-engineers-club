@@ -4,7 +4,7 @@
 const D='onboarding.html'+QS;
 const ITEMS=[['home','Home','home',D+'#home'],['alerts','Notifications','bell','notifications.html'+QS],['jobs','Jobs','briefcase','jobs.html'+QS],['courses','Courses','cap','courses.html'+QS],
  ['network','Grow network','network','network.html'+QS],['events','Seminars','calendar',D+'#events'],['meetup','1-to-1 meetup','handshake','meetup.html'+QS],['earn','Earn','rupee','earn.html'+QS],['settings','Settings','gear','settings.html'+QS]]
- .concat(FREE?[['upgrade','Upgrade','star','plans.html']]:[]);
+ .concat([['upgrade','Upgrade','star','plans.html']]);
 const TABS=['home','earn','network','courses','jobs'].map(k=>ITEMS.find(i=>i[0]===k));
 const LOGO='<i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>';
 const b=document.body,mid=memberId(ACCT),plan=FREE?'Free plan':MENTOR?'Mentor plan':'Member plan';

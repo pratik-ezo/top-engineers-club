@@ -4,7 +4,7 @@
 const r=RANK,FEE=CLUB.ONE;
 const PEOPLE=SAMPLE.people.map(p=>{const h=[...p[0]+p[1]].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),[id,name,rank,role,org,yrs,city,sk,why,fi,open,ask]=p;
   return{id,name,rank,role,org,yrs,city,why,fi,ask,open:!!open,skills:sk.split(','),h,first:name.split(' ')[0],ind:org==='Engineering college'?'Student':org,li:'',/* a real member's LinkedIn link comes from their profile */
-   mid:name.split(' ').map(w=>w[0]).join('')+[0,1,2,3,4,5,6].map(i=>ID_CHARS[(h>>>(i*4))%32]).join(''),
+   mid:shortId('sample-person-'+id),
    conns:{1:140,2:60,3:24,4:8}[rank]+h%40,given:open?{1:30,2:12,3:4}[rank]+h%9:0,common:h%5}})
  /* the sample member you are viewing as is not shown to themselves */
  .filter(p=>isMe||p.name!==MY.full);

@@ -49,9 +49,9 @@ jobs:[
  {id:'s11',title:'Power BI Developer',company:'Retail analytics firm',loc:'Remote',ranks:[3,2],type:'Full-time',sal:'10 to 16',ref:true,by:'Pooja Shetty',byRank:3,at:daysAgo(2),link:'sample',desc:'DAX and data modelling. 3+ years.'},
  {id:'s12',title:'Design Engineer (CAD)',company:'Auto parts company',loc:'Thane',ranks:[4,3],type:'Full-time',sal:'4 to 6',ref:true,by:'Yash Pawar',byRank:4,at:daysAgo(3),link:'sample',desc:'AutoCAD and SolidWorks. Freshers with good projects welcome.'}],
 
-/* home page rows */
+/* home page rows. members: the same people as in the list above; the last number is their face */
 home:{
-members:[[1,'Rajesh','Plant operations head','Manufacturing · 22 yrs'],[2,'Anita','Project manager, PMP','IT services · 9 yrs'],[3,'Priya','Data analyst','E-commerce · 3 yrs'],[1,'Suresh','SAP consultant','Independent · 18 yrs'],[2,'Nikhil','Senior data engineer','Fintech · 7 yrs'],[3,'Kunal','Site engineer','Construction · 2 yrs'],[2,'Vandana','ERP lead','Manufacturing · 11 yrs'],[3,'Heena','QA engineer','Software · 4 yrs']],
+members:[[1,'Rajesh','Plant operations head','Manufacturing · 22 yrs',0],[2,'Anita','Project manager, PMP','IT services · 9 yrs',1],[3,'Priya','Data analyst','E-commerce · 3 yrs',1],[1,'Sunil','SAP consultant','Independent · 18 yrs',2],[2,'Neha','Senior data engineer','Fintech · 7 yrs',5],[3,'Kunal','Site engineer','Construction · 2 yrs',2],[2,'Vinod','ERP lead','Manufacturing · 11 yrs',4],[3,'Harsh','QA engineer','Software · 4 yrs',4]],
 stories:[['I asked a senior one rank above me three questions about my first job. He answered all of them and then referred me.',4,'Thane'],['Teaching a weekend SQL class paid for my club fee for the next three years.',3,'Mulund'],['I knew every person in the room was real. That changed the kind of help I got.',2,'Navi Mumbai'],['My first interview went better because a Rank 2 member had already practised it with me.',4,'Dombivli'],['I now speak at the club seminar. Students ask me the same questions I once asked.',1,'Kalyan']],
 partners:[['BrightPath Recruiters','Recruitment agency','a','#7C3AED'],['SkillNest Academy','Training institute','t','#06B6D4'],['Vertex Plant Systems','Company','c','#F59E0B'],
  ['HireBridge Staffing','Recruitment agency','a','#EC4899'],['CADPro Training Centre','Training institute','t','#10B981'],['Meridian Infra Projects','Company','c','#3B82F6'],
@@ -62,6 +62,23 @@ events:[{id:'e1',d:'2027-01-16',t:'Rank meetups',place:'Mulund West · 11 am',wh
  {id:'e3',d:'2027-01-30',t:'Interview practice evening',place:'Thane West · 5 pm',who:'Rank 2 and Rank 3 members',ranks:[2,3,4],seats:30,left:9,open:false,txt:'Rank 2 and 3 members take practice interviews for students and freshers.'},
  {id:'e4',d:'2027-02-06',t:'PMP study group kickoff',place:'Online · 8 pm',who:'A Rank 2 project manager with PMP',ranks:[2,3],seats:60,left:21,open:true,txt:'Online, for Ranks 2 and 3. Seniors share how they cleared it.'},
  {id:'e5',d:'2027-02-07',t:'Campus to first job: Q&A',place:'Mulund West · 11 am',who:'Rank 2 and Rank 3 seniors',ranks:[4],seats:50,left:27,open:true,txt:'Open Q&A for students and freshers on landing a first job.'}]},
+
+/* more sample members for the team login (login.html), besides the four in club.js (TEAM_SAMPLE).
+   Every full name on the site belongs to one person only, so check this file before adding one.
+   login number, plan, rank, first name, last name, what the button says, branch (as in the profile), years of work */
+team:[
+ ['9000000111','member',4,'Ishaan','Kale','third-year civil student','Civil Engineering',0],
+ ['9000000112','member',3,'Divya','Menezes','electronics engineer, 2 years','Electronics & Telecom (EXTC) / Electronics',2],
+ ['9000000113','member',2,'Farhan','Shaikh','maintenance manager, 8 years','Mechanical Engineering',8],
+ ['9000000114','member',1,'Leela','Krishnan','power plant consultant','Electrical / Instrumentation / Chemical',24],
+ ['9000000121','mentor',3,'Tanvi','Gokhale','software engineer, 4 years','Computer Engineering / CSE',4],
+ ['9000000122','mentor',2,'Girish','Bhosale','structural engineer, 9 years','Civil Engineering',9],
+ ['9000000123','mentor',2,'Zoya','Qureshi','machine learning lead, 7 years','AI, Data Science, ML & Allied IT',7],
+ ['9000000124','mentor',1,'Usha','Pillai','automation expert','Electrical / Instrumentation / Chemical',26],
+ ['9000000131','free',4,'Siddhi','Kadam','final-year IT student','Information Technology (IT)',0],
+ ['9000000132','free',3,'Manoj','Chavan','production engineer, 2 years','Mechanical Engineering',2],
+ ['9000000133','free',2,'Shreya','Bhat','telecom project lead, 6 years','Electronics & Telecom (EXTC) / Electronics',6],
+ ['9000000134','free',1,'Prakash','Deshmukh','plant safety consultant','Electrical / Instrumentation / Chemical',28]],
 
 /* the team's sample members (login.html?team=1): wallets, invited friends and courses they teach */
 wallets:{

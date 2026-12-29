@@ -17,6 +17,8 @@ const EKEY='tec-events-'+ACCT;let going=load(EKEY,[]);
 const hr=new Date().getHours(),pct=profilePct(),ini=((MY.first[0]||'E')+(MY.last[0]||'')).toUpperCase();
 $('hubH').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(MY.first?', '+MY.first:'');
 $('hubSub').innerHTML=rpill(r)+' '+(FREE?'Free plan':MENTOR?'Mentor plan':'Member plan')+(r?'':' · <a href="index.html#find">Find your rank</a>');
+/* paid plans: a gold badge in the right corner, a star medal for Member and a crown for Mentor */
+if(!FREE){const nm=MENTOR?'Mentor':'Member';$('hubMe').insertAdjacentHTML('beforebegin','<span class="hubbd'+(MENTOR?' men':'')+'" role="img" aria-label="'+nm+' badge"><img src="assets/badges/'+nm.toLowerCase()+'.svg" alt="" width="84" height="84"><b>'+nm+'</b></span>')}
 $('hubMe').href='profile.html'+QS;
 $('hubMe').innerHTML='<span class="ini" style="--rc:'+RANK_COL[r]+';--p:'+pct+'"><i>'+(MY.photo?'<img src="'+MY.photo+'" alt="">':esc(ini))+'</i></span><span><b>'+(pct<100?'Complete your profile':'My profile')+'</b><small>'+pct+'% complete</small></span>'+ic('arrow');
 /* one card for each thing the club offers. need: '' everyone, 'member', 'mentor' or 'soon' */

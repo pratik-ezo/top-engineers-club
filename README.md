@@ -56,7 +56,7 @@ Confirm with Nanda's Engineering Classes:
 
 - `site.css` one look for every page except the home page; `member.css` members' pages; `home.css` home page (deep violet and gold, its own fonts, doesn’t load `site.css`)
 - `site.js` small script every page loads; `club.js` accounts, wallet, payments, notifications; `member.js` menu and popups
-- `people.js` members and booking, shared by Grow network and 1-to-1 meetup; `faces.js` the illustrated faces
+- `people.js` members and booking, shared by Grow network and 1-to-1 meetup; `faces.js` the illustrated faces; `badges/` the Member medal and Mentor crown (Noto Emoji by Google, Apache License 2.0)
 - one script for each page, named after it
 
 ## For the real site

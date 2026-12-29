@@ -67,12 +67,17 @@ const td=$('teamD');
 $('teamBtn').addEventListener('click',()=>{$('pass').value='';say($('tmsg'),'');teamView();openD(td);if(!demoOn())$('pass').focus()});
 const teamView=()=>{const on=demoOn();$('teamP').hidden=XMODE&&!on;$('teamIn').hidden=on;$('teamOk').hidden=!on;$('sampleBox').hidden=!on};
 $('tf').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim()==='2026'){try{localStorage.setItem('tec-demo','1')}catch(x){}teamView()}else say($('tmsg'),'Wrong passcode.')});
-document.querySelectorAll('[data-free]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
-  const r=a.dataset.free,id='900000000'+r,nm=r==='4'?'Rohan':'Anita';
-  switchMe(id);try{localStorage.setItem('tec-login-id',JSON.stringify(id));localStorage.setItem('tec-login-via','password');
-   localStorage.removeItem('tec-onboard');localStorage.setItem('tec-quiz-rank',r);
-   exSave({name:nm,phone:id,since:TODAY});}catch(x){}
-  loginStamp();location.href='onboarding.html#home'}));
+/* the sample members in SAMPLE.team open as a normal login, each with its own saved data, so coming back keeps what was done */
+document.querySelectorAll('[data-team]').forEach(box=>{const plan=box.dataset.team;
+  box.innerHTML=SAMPLE.team.filter(s=>s[1]===plan).map(s=>'<a href="'+HOME+'" data-sample="'+s[0]+'" style="background:var(--r'+s[2]+')"><b>'+({mentor:'Mentor · ',free:'Free · '}[plan]||'')+'Rank '+s[2]+'</b><span>'+esc(s[3]+' · '+s[5])+'</span></a>').join('')});
+document.querySelectorAll('[data-sample]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  const [id,plan,rank,first,last,,branch,years]=SAMPLE.team.find(s=>s[0]===a.dataset.sample);
+  switchMe(id);try{localStorage.setItem('tec-login-id',JSON.stringify(id));localStorage.setItem('tec-login-via','password');localStorage.setItem('tec-quiz-rank',String(rank));
+   if(plan==='free')localStorage.removeItem('tec-onboard');
+   else save('tec-onboard',Object.assign({paidOn:TODAY},load('tec-onboard',{}),{plan,paid:true,rankDone:true,rank,paidAmt:PLANS[plan].base}));
+   if(!exGet())exSave({first,last,name:first+' '+last,email:(first+'.'+last).toLowerCase()+'@example.com',phone:id,since:TODAY});
+   if(!load('tec-profile-me'))save('tec-profile-me',{name:first,last,rank,branch,years})}catch(x){}
+  loginStamp();location.href=HOME}));
 $('teamEnd').addEventListener('click',()=>{try{localStorage.removeItem('tec-demo')}catch(x){}teamView();$('pass').value='';$('pass').focus()});
 teamView();
 /* a sample page opened without team access comes here with ?team=1 */
