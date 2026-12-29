@@ -1,10 +1,12 @@
-/* Jobs (jobs.html): search, filters, saved and hidden jobs, preferences for matching, and Share a job.
+/* Jobs (jobs.html): search, filters, saved, applied, asked-for-referral and hidden jobs, preferences for matching, and Share a job.
    Applying or asking for a referral needs a 100% profile; referrals are for Member and Mentor plans. */
 {
 const get=k=>load(k),put=save,COL=RANK_COL;
 const pf=PROFILE,r=RANK,noRank=!KNOWN_RANK,ME=MY.full||'A member',qs=PQ;
 const shared=()=>get('tec-jobs')||[],all=()=>shared().concat(SAMPLE.jobs);
 const AKEY='tec-applied-'+ACCT;let applied=get(AKEY)||[];
+/* jobs where the member asked for a referral. Before this list existed, those were kept with the applied jobs */
+const RKEY='tec-refasked-'+ACCT;let asked=get(RKEY)||[];
 
 /* filters: default to the member's rank */
 let fr=noRank?'':String(r);
@@ -37,15 +39,18 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('fType').value,l=$
   const base=all().filter(j=>(!fr||j.ranks.includes(+fr))&&(!t||j.type===t)&&(!l||j.loc===l)&&(!ref||j.ref)&&(!q||[j.title,j.company,j.desc,j.loc].join(' ').toLowerCase().includes(q)))
    .sort((a,b)=>new Date(b.at)-new Date(a.at));
   const vis=base.filter(j=>!hidden.includes(j.id));
-  const L=tab==='saved'?vis.filter(j=>saved.includes(j.id)):tab==='match'?vis.filter(matches):tab==='hidden'?base.filter(j=>hidden.includes(j.id)):vis;
-  $('nMatch').textContent=vis.filter(matches).length||'';$('nSaved').textContent=saved.length||'';$('nHidden').textContent=hidden.length||'';$('tabHidden').hidden=!hidden.length&&tab!=='hidden';
-  const what=tab==='saved'?'saved job':tab==='match'?'matching job':tab==='hidden'?'hidden job':'job';
-  $('count').textContent=L.length+' '+what+(L.length===1?'':'s')+(fr?' for Rank '+fr:' for all ranks')+(L.length?'':tab==='match'&&!(prefs.roles.length||prefs.locs.length||prefs.sal)?'. Add your preferences to see matching jobs.':'. Try another filter.');
-  $('list').innerHTML=L.map((j,ix)=>{const mine=j.acct===ACCT&&!j.id.startsWith('s'),ap=applied.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5,sv=saved.includes(j.id),hd=hidden.includes(j.id);
+  const L=tab==='saved'?vis.filter(j=>saved.includes(j.id)):tab==='match'?vis.filter(matches):tab==='applied'?base.filter(j=>applied.includes(j.id)):tab==='asked'?base.filter(j=>asked.includes(j.id)):tab==='hidden'?base.filter(j=>hidden.includes(j.id)):vis;
+  $('nMatch').textContent=vis.filter(matches).length||'';$('nSaved').textContent=saved.length||'';$('nHidden').textContent=hidden.length||'';
+  $('nApplied').textContent=base.filter(j=>applied.includes(j.id)).length||'';$('nAsked').textContent=base.filter(j=>asked.includes(j.id)).length||'';$('tabHidden').hidden=!hidden.length&&tab!=='hidden';
+  const what=tab==='saved'?'saved job':tab==='match'?'matching job':tab==='applied'?'applied job':tab==='asked'?'referral request':tab==='hidden'?'hidden job':'job';
+  /* on these two tabs: were there jobs that the filters are hiding? */
+  const mineL=tab==='applied'?applied:tab==='asked'?asked:[],away=!L.length&&all().some(j=>mineL.includes(j.id));
+  $('count').textContent=L.length+' '+what+(L.length===1?'':'s')+(fr?' for Rank '+fr:' for all ranks')+(L.length||tab==='applied'||tab==='asked'?'':tab==='match'&&!(prefs.roles.length||prefs.locs.length||prefs.sal)?'. Add your preferences to see matching jobs.':'. Try another filter.');
+  $('list').innerHTML=L.map((j,ix)=>{const mine=j.acct===ACCT&&!j.id.startsWith('s'),ap=applied.includes(j.id),rq=asked.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5,sv=saved.includes(j.id),hd=hidden.includes(j.id);
     const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),bg=LGC[(j.company.length+ix)%LGC.length];
     const att=j.file?'<p class="att2">'+ic('file')+' '+esc(j.file.name)+(j.file.thumb?' · <button type="button" data-img="'+j.id+'">View image</button>':'')+'</p>':'';
     /* referrals (Ask for referral, Apply via a member) are for Member and Mentor plans; free members get the upgrade popup */
-    const act=mine?'':ap?'<span class="state ok">'+ic('checkc')+' Applied</span>':(j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':(FREE?'<button type="button" class="btn b jbtn" data-member>'+ic('lock')+' Apply via '+esc(j.by.split(' ')[0])+'</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>'))+(j.ref&&j.link?(FREE?'<button type="button" class="btn jbtn" data-member>'+ic('lock')+' Ask for referral</button>':'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral</button>'):'');
+    const act=mine?'':(ap?'<span class="state ok">'+ic('checkc')+' Applied</span>':j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':(FREE?'<button type="button" class="btn b jbtn" data-member>'+ic('lock')+' Apply via '+esc(j.by.split(' ')[0])+'</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>'))+(rq?'<span class="state ok">'+ic('checkc')+' Referral asked</span>':j.ref&&j.link?(FREE?'<button type="button" class="btn jbtn" data-member>'+ic('lock')+' Ask for referral</button>':'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral</button>'):'');
     return '<article class="box jc'+(mine?' mine':'')+'">'+(tab!=='match'&&matches(j)?'<span class="match">Matches your preferences</span>':'')
      +'<div class="jh"><div><h3>'+esc(j.title)+'</h3><p class="jco">'+esc(j.company)+' · shared by <b>'+esc(j.by)+'</b><span class="rd" style="background:'+COL[j.byRank]+'"></span>Rank '+j.byRank+(mine?' · <b>you</b>':'')+'</p></div><span class="lg" style="background:'+bg+'" aria-hidden="true">'+esc(ini)+'</span></div>'
      +'<ul class="jm"><li>'+ic('briefcase')+expOf(j.ranks)+'</li><li>'+ic('rupee')+esc(salOf(j.sal))+'</li><li>'+ic('pin')+esc(j.loc)+'</li></ul>'
@@ -54,7 +59,7 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase(),t=$('fType').value,l=$
      +'<div class="jf"><span class="ago">'+since(j.at)+(fresh?'<span class="new">New</span>':'')+'</span>'
      +'<button type="button" class="lnk3" data-hide="'+j.id+'">'+ic('eyeoff')+(hd?'Unhide':'Hide')+'</button>'
      +'<button type="button" class="lnk3" data-save="'+j.id+'" aria-pressed="'+sv+'">'+ic('bookmark')+(sv?'Saved':'Save')+'</button>'
-     +(mine?'<button type="button" class="lnk3" data-del="'+j.id+'">Remove</button>':'')+act+'</div></article>'}).join('')||'<p class="empty box">'+(tab==='saved'?'No saved jobs yet. Tap Save on a job to keep it here.':tab==='match'?'No matching jobs yet. Change your preferences to see more.':'No jobs match these filters yet.')+'</p>'};
+     +(mine?'<button type="button" class="lnk3" data-del="'+j.id+'">Remove</button>':'')+act+'</div></article>'}).join('')||'<p class="empty box">'+(away?'Your '+(tab==='asked'?'referral requests':'applied jobs')+' are outside these filters. Choose All ranks to see them.':tab==='applied'?'No applied jobs yet. Tap Apply on a job and it shows here.':tab==='asked'?(FREE?'Asking for a referral comes with the Member plan.':'No referral requests yet. Tap Ask for referral on a job and it shows here.'):tab==='saved'?'No saved jobs yet. Tap Save on a job to keep it here.':tab==='match'?'No matching jobs yet. Change your preferences to see more.':'No jobs match these filters yet.')+'</p>'};
 /* preferences panel */
 const SUG={roles:()=>[...new Set(all().map(j=>j.title))].slice(0,6),locs:()=>locs()};
 const drawPrefs=()=>{const chip=(k,v)=>'<span class="pchip">'+esc(k==='sal'?'₹'+(+v).toLocaleString('en-IN'):v)+(editing===k?'<button type="button" class="x" data-rm="'+k+'" data-v="'+esc(v)+'" aria-label="Remove '+esc(v)+'">×</button>':'')+'</span>';
@@ -78,7 +83,9 @@ drawPrefs();
 $('pTog').addEventListener('click',()=>{const o=$('prefs').classList.toggle('open');$('pTog').setAttribute('aria-expanded',o);$('pTogT').textContent=o?'Hide preferences':'Show preferences'});
 /* tabs */
 document.querySelector('.jtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;
-  document.querySelectorAll('.jtabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
+  document.querySelectorAll('.jtabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));draw();
+  /* phones: the tabs slide, so bring the chosen one to the middle */
+  const bar=e.currentTarget;bar.scrollTo({left:b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'})});
 draw();
 $('fRank').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;fr=b.dataset.r;$('fRank').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 ['q','fType','fLoc','fRef'].forEach(id=>$(id).addEventListener('input',draw));
@@ -90,8 +97,8 @@ $('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),
   const job=id=>all().find(j=>j.id===id);
   
   if((a||rf)&&profilePct()<100)return tecAskProfile('Employers and referrers see it, so finish it before you apply or ask for a referral.');
-  if(a){const j=job(a.dataset.apply);if(j.link!=='sample')window.open(j.link,'_blank','noopener');mark(j.id);draw();toast(j.link==='sample'?'This is an example job. Real ones open the company’s page here.':'Opened the job page. We’ve marked it as applied.')}
-  if(rf){const j=job(rf.dataset.refer);mark(j.id);LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
+  if(a){const j=job(a.dataset.apply);if(j.link!=='sample')window.open(j.link,'_blank','noopener');mark(j.id);draw();toast(j.link==='sample'?'This is an example job, so no company page opens. Find it under Applied.':'Opened the job page. Find it under Applied.')}
+  if(rf){const j=job(rf.dataset.refer);if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;openD($('imgD'))}
   if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));fillLocs();draw();toast('Job removed.')}});
 

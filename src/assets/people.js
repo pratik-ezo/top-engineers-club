@@ -2,8 +2,8 @@
    the people list, their photos and free hours, connections, and one booking flow for both pages.
    Saved per account: connections and booked hours tec-net-<acct>, booked 1-to-1s tec-learn-<acct>.sessions. */
 const r=RANK,FEE=CLUB.ONE;
-const PEOPLE=SAMPLE.people.map(p=>{const h=[...p[0]+p[1]].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),[id,name,rank,role,org,yrs,city,sk,why,fi,open,ask]=p;
-  return{id,name,rank,role,org,yrs,city,why,fi,ask,open:!!open,skills:sk.split(','),h,first:name.split(' ')[0],ind:org==='Engineering college'?'Student':org,li:'',/* a real member's LinkedIn link comes from their profile */
+const PEOPLE=SAMPLE.people.map(p=>{const h=[...p[0]+p[1]].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),[id,name,rank,role,org,yrs,city,sk,why,fi,open,ask,branch]=p;
+  return{id,name,rank,role,org,yrs,city,why,fi,ask,branch:branch||'',open:!!open,skills:sk.split(','),h,first:name.split(' ')[0],ind:org==='Engineering college'?'Student':org,li:'',/* a real member's LinkedIn link comes from their profile */
    mid:shortId('sample-person-'+id),
    conns:{1:140,2:60,3:24,4:8}[rank]+h%40,given:open?{1:30,2:12,3:4}[rank]+h%9:0,common:h%5}})
  /* the sample member you are viewing as is not shown to themselves */

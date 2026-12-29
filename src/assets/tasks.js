@@ -36,7 +36,9 @@ const tasks=()=>{if(FREE)return freeTasks();const pct=profilePct(),s=LEARN.sessi
   {t:'Attend upcoming seminar',why:'Ask experts your questions live, and meet other engineers.',cost:'Included',icon:'mic',short:'Seminar',go:'See seminars',href:'#events',ok:HUB.going().length>0||LEARN.rsvp,how:'Seat saved'},
   {t:'Ask for a referral',why:'Your CV reaches the team with a name they trust.',cost:'Included',icon:'briefcase',short:'Referral',go:'See jobs with a referral',href:'jobs.html'+QS+'&refer=1',ok:LEARN.refs>0,how:'Asked'},
   rateTask()]};
-const goBtn=(t,cls)=>t.act?'<button type="button" class="btn '+cls+'" data-task="'+t.act+'">'+t.go+'</button>':'<a class="btn '+cls+'" href="'+t.href+'">'+t.go+'</a>';
+/* the "Click here" hand from the home page quiz: it taps the next task's button (.tk-tap in member.css) */
+const TAP='<span class="tk-tap" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="4" r="5" fill="none" stroke="#FFC233" stroke-width="1.8"/><g fill="#FFC233" stroke="#16181F" stroke-width="1.6"><path d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"/><path d="M10 9v3M14 10v2M18 11v1.5"/></g></svg><b>Click here</b></span>';
+const goBtn=(t,cls)=>t.act?'<button type="button" class="btn '+cls+'" data-task="'+t.act+'">'+t.go+TAP+'</button>':'<a class="btn '+cls+'" href="'+t.href+'">'+t.go+TAP+'</a>';
 const monthOver=()=>(asDate(TODAY)-asDate(S.start))/864e5>=30;
 
 /* ---------- page 1: dashboard and bill ---------- */
@@ -53,7 +55,7 @@ const bill=T=>{const todo=T.filter(t=>!t.ok),ok=T.filter(t=>t.ok),left=walletCre
 /* ---------- page 2: all done, and picks ---------- */
 const words=[...((PROFILE.profile||{}).skills||[]),(PROFILE.prefs||{}).role].filter(Boolean).map(x=>String(x.name||x).trim()).filter(x=>x.length>1);
 const has=(txt,w)=>(' '+txt.toLowerCase().replace(/[^a-z0-9+#]+/g,' ')+' ').includes(' '+w.toLowerCase().replace(/[^a-z0-9+#]+/g,' ').trim()+' ');
-const jobPicks=()=>{const applied=load('tec-applied-'+ACCT,[]),pre=PROFILE.prefs||{},want=parseFloat(pre.expected)||0;
+const jobPicks=()=>{const applied=load('tec-applied-'+ACCT,[]).concat(load('tec-refasked-'+ACCT,[])),pre=PROFILE.prefs||{},want=parseFloat(pre.expected)||0;
   return load('tec-jobs',[]).concat(SAMPLE.jobs).filter(j=>j.ranks.includes(RANK)&&!applied.includes(j.id)).map(j=>{const why=words.filter(w=>has(j.title+' '+(j.desc||''),w)).slice(0,2);
     if(pre.locations&&String(pre.locations).toLowerCase().includes(j.loc.toLowerCase()))why.push(j.loc);const top=Math.max(...(String(j.sal||'').match(/[\d.]+/g)||[0]).map(Number));if(want&&!/month/i.test(j.sal||'')&&top>=want)why.push('your salary');
     return{j,why,score:why.length*2+(j.ref?1:0)}}).sort((a,b)=>b.score-a.score)};
@@ -92,11 +94,19 @@ const unlock=()=>{const rows=(l,need)=>'<ul>'+l.map(([icon,bg,t,m])=>'<li><butto
   return '<section class="box tk-up"><div><h2>Waiting for you in Member</h2><p class="mute">A senior to guide you. Your plan price comes back as wallet credit for 1-to-1s.</p></div>'+rows(HUB.mem,'member')+'<a class="btn y" href="plans.html">See the Member plan</a></section>'
    +'<section class="box tk-up"><div><h2>Teach and earn with Mentor</h2><p class="mute">For Rank 1 to 3 who want to teach and earn.</p></div>'+rows(HUB.men,'mentor')+'</section>'};
 
+/* the progress ring fills and its number counts up: from 0 when the page opens, from the last count when a task is done */
+let shown=0,ringId=0;
+const ringIn=(from,to,all)=>{cancelAnimationFrame(ringId);const c=document.querySelector('.tk-top .on');if(!c||from===to||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const t=c.parentNode.querySelector('text'),C=2*Math.PI*38,t0=performance.now()+250;
+  const step=()=>{const k=Math.min(1,Math.max(0,(performance.now()-t0)/1300)),v=from+(to-from)*(1-Math.pow(1-k,3));
+    c.setAttribute('stroke-dasharray',(C*v/all).toFixed(1)+' '+C.toFixed(1));c.style.opacity=v?1:0;t.textContent=Math.round(v)+'/'+all;if(k<1)ringId=requestAnimationFrame(step)};
+  step()};
 const draw=()=>{const T=tasks(),n=T.filter(t=>t.ok).length;
   if(n===T.length&&!S.allOn&&!PEEK){S.allOn=TODAY;keep();noteAdd('checkc','All '+T.length+' tasks done!','See the jobs, seminars and seniors picked for you.','onboarding.html'+QS+'#home')}
   /* members who finished before the rating task was added see it once, then page 2 again */
   const fin=PEEK||!!(S.allOn&&S.review);
   $('hub').className='tk-pg'+(fin?' fin':'');$('hub').innerHTML=(fin?doneBill()+picks():board(T,n)+bill(T))+(FREE?coupon()+unlock():'')+quick();
+  ringIn(shown,n,T.length);shown=n;
   /* say well done when a task was finished since the last visit */
   const ids=T.map((t,i)=>t.ok?i:-1).filter(i=>i>=0),fresh=S.seen?ids.filter(i=>!S.seen.includes(i)):[];
   if(!S.seen||fresh.length||S.seen.length!==ids.length){S.seen=ids;keep()}
@@ -116,6 +126,8 @@ $('hub').addEventListener('click',async e=>{const b=e.target.closest('button');i
     /* until the real group link is in config.js, the demo ticks the task and says so */
     if(first){S.group=true;S.seen=null;keep();draw()}
     if(!url)toast(first?'Task ticked for this demo. The real group opens when the club launches.':'Your WhatsApp group opens when the club launches.');else if(first)toast('Task done: Join your '+mine+' group.')}});
+/* back on Home from Seminars: the ring fills again */
+addEventListener('hashchange',()=>{if(!$('v-home').hidden)ringIn(0,shown,tasks().length)});
 /* coming back with the phone's Back button shows the new state */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 draw();

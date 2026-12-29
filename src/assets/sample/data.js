@@ -5,23 +5,23 @@
 const SAMPLE=(()=>{
 const daysAgo=d=>new Date(Date.now()-d*864e5).toISOString();
 return{
-/* members: id, name, rank, role, field, years, city, skills, why connect, face (odd = woman), open to 1-to-1s, what they would like help with */
+/* members: id, name, rank, role, field, years, city, skills, why connect, face (odd = woman), open to 1-to-1s, what they would like help with, engineering branch (as in the profile) */
 people:[
- ['rk','Rajesh Kulkarni',1,'Plant operations head','Manufacturing',22,'Mulund','Plant operations,Leadership,Hiring','Has hired 200+ engineers for plant roles',0,1,''],
- ['sm','Sunil Mehta',1,'SAP consultant','Independent',18,'Thane','SAP,ERP,Consulting','Moved from plant work into consulting',2,1,''],
- ['vk','Vandana Kapoor',1,'Plant director','Chemicals',25,'Navi Mumbai','Process safety,Process design,Hiring','Mentors women engineers in plants',3,1,''],
- ['ap','Anita Patil',2,'Project manager, PMP','IT services',9,'Thane','PMP,Delivery,Job referrals','Can refer you at IT services companies',1,1,'Moving into a delivery head role'],
- ['nj','Neha Joshi',2,'Senior data engineer','Fintech',7,'Mulund','Data engineering,SQL,Interviews','Runs mock interviews for data roles',5,1,'Hiring and growing a data team'],
- ['vd','Vinod Desai',2,'ERP lead','Manufacturing',11,'Dombivli','ERP,SAP MM,Certification','Helps with SAP certification',4,1,'Moving from ERP lead to consulting'],
- ['si','Suresh Iyer',2,'Design manager','Automotive',12,'Kalyan','CAD,Product design,Team lead','Hires design engineers every year',0,0,'Building a design team'],
- ['ps','Priya Shah',3,'Data analyst','E-commerce',3,'Mulund','SQL,Power BI,Excel','Switched from mechanical to data',1,1,'Preparing for a senior analyst interview'],
- ['kt','Kunal Thakur',3,'Site engineer','Construction',2,'Thane','Site planning,AutoCAD,Billing','Knows site jobs around Thane',2,1,'Moving from site work into planning'],
- ['hm','Harsh Mehta',3,'QA engineer','Software',4,'Navi Mumbai','Testing,Selenium,Interview practice','Helps freshers crack QA interviews',4,1,'Growing from QA into a test lead role'],
- ['kn','Kavya Nair',3,'Junior design engineer','Automotive',1,'Kalyan','SolidWorks,GD&T','Got her first job through a referral',3,0,'Getting better at GD&T and design reviews'],
- ['rm','Rohan More',4,'Final-year mechanical student','Engineering college',0,'Mulund','CAD,Internships','Looking for a design internship',0,0,'A mock interview for a design internship'],
- ['sn','Sneha Naik',4,'Final-year computer engineering','Engineering college',0,'Thane','Python,SQL','Preparing for data analyst roles',1,0,'SQL basics and a data analyst CV'],
- ['ar','Aditya Rao',4,'Third-year civil engineering','Engineering college',0,'Dombivli','AutoCAD,Surveying','Wants site experience this summer',2,0,'Finding site work for the summer'],
- ['pw','Pooja Sawant',4,'Final-year electrical engineering','Engineering college',0,'Navi Mumbai','PLC,Automation','Looking for automation jobs',5,0,'Breaking into automation jobs']],
+ ['rk','Rajesh Kulkarni',1,'Plant operations head','Manufacturing',22,'Mulund','Plant operations,Leadership,Hiring','Has hired 200+ engineers for plant roles',0,1,'','Mechanical Engineering'],
+ ['sm','Sunil Mehta',1,'SAP consultant','Independent',18,'Thane','SAP,ERP,Consulting','Moved from plant work into consulting',2,1,'','Mechanical Engineering'],
+ ['vk','Vandana Kapoor',1,'Plant director','Chemicals',25,'Navi Mumbai','Process safety,Process design,Hiring','Mentors women engineers in plants',3,1,'','Electrical / Instrumentation / Chemical'],
+ ['ap','Anita Patil',2,'Project manager, PMP','IT services',9,'Thane','PMP,Delivery,Job referrals','Can refer you at IT services companies',1,1,'Moving into a delivery head role','Information Technology (IT)'],
+ ['nj','Neha Joshi',2,'Senior data engineer','Fintech',7,'Mulund','Data engineering,SQL,Interviews','Runs mock interviews for data roles',5,1,'Hiring and growing a data team','AI, Data Science, ML & Allied IT'],
+ ['vd','Vinod Desai',2,'ERP lead','Manufacturing',11,'Dombivli','ERP,SAP MM,Certification','Helps with SAP certification',4,1,'Moving from ERP lead to consulting','Mechanical Engineering'],
+ ['si','Suresh Iyer',2,'Design manager','Automotive',12,'Kalyan','CAD,Product design,Team lead','Hires design engineers every year',0,0,'Building a design team','Mechanical Engineering'],
+ ['ps','Priya Shah',3,'Data analyst','E-commerce',3,'Mulund','SQL,Power BI,Excel','Switched from mechanical to data',1,1,'Preparing for a senior analyst interview','Mechanical Engineering'],
+ ['kt','Kunal Thakur',3,'Site engineer','Construction',2,'Thane','Site planning,AutoCAD,Billing','Knows site jobs around Thane',2,1,'Moving from site work into planning','Civil Engineering'],
+ ['hm','Harsh Mehta',3,'QA engineer','Software',4,'Navi Mumbai','Testing,Selenium,Interview practice','Helps freshers crack QA interviews',4,1,'Growing from QA into a test lead role','Electronics & Telecom (EXTC) / Electronics'],
+ ['kn','Kavya Nair',3,'Junior design engineer','Automotive',1,'Kalyan','SolidWorks,GD&T','Got her first job through a referral',3,0,'Getting better at GD&T and design reviews','Mechanical Engineering'],
+ ['rm','Rohan More',4,'Final-year mechanical student','Engineering college',0,'Mulund','CAD,Internships','Looking for a design internship',0,0,'A mock interview for a design internship','Mechanical Engineering'],
+ ['sn','Sneha Naik',4,'Final-year computer engineering','Engineering college',0,'Thane','Python,SQL','Preparing for data analyst roles',1,0,'SQL basics and a data analyst CV','Computer Engineering / CSE'],
+ ['ar','Aditya Rao',4,'Third-year civil engineering','Engineering college',0,'Dombivli','AutoCAD,Surveying','Wants site experience this summer',2,0,'Finding site work for the summer','Civil Engineering'],
+ ['pw','Pooja Sawant',4,'Final-year electrical engineering','Engineering college',0,'Navi Mumbai','PLC,Automation','Looking for automation jobs',5,0,'Breaking into automation jobs','Electrical / Instrumentation / Chemical']],
 /* 1-to-1 requests waiting for a member of each rank */
 asks:{1:['ap','nj'],2:['ps','kt'],3:['rm','sn']},
 

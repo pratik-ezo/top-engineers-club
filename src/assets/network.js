@@ -19,12 +19,14 @@ const canBook=p=>slots(p).length>0;
 const bookBtn=(p,label)=>canBook(p)?btn('b','data-book="'+p.id+'"',label,'calendar'):'';
 
 /* ---------- search and filters ---------- */
-let q='';const F={by:'all',rank:new Set(),ind:new Set(),city:new Set(),open:new Set()};
+let q='';const F={by:'all',rank:new Set(),ind:new Set(),city:new Set(),branch:new Set(),open:new Set()};
+/* engineering branches: the option in the profile, and the short name shown on the chips (same as on Courses) */
+const BRANCH={'Computer Engineering / CSE':'Computer','AI, Data Science, ML & Allied IT':'AI and data','Information Technology (IT)':'IT','Electronics & Telecom (EXTC) / Electronics':'EXTC','Mechanical Engineering':'Mechanical','Civil Engineering':'Civil','Electrical / Instrumentation / Chemical':'Electrical, chemical'};
 /* from the tasks on Home: ?see=up (above you), same (your rank) or down (one below) */
 ({up:[1,2,3,4].filter(k=>k<r),same:[r],down:[r+1]}[PQ.get('see')]||[]).forEach(k=>F.rank.add(k));
-const BY={all:'Everything',name:'Name',id:'Member ID',company:'Company',skill:'Skill'};
-const hay=p=>({name:p.name,id:p.mid,company:p.org+' '+p.ind+' '+p.role,skill:p.skills.join(' ')}[F.by]||[p.name,p.mid,p.role,p.org,p.ind,p.city,'rank '+p.rank,p.skills.join(' ')].join(' ')).toLowerCase();
-const match=p=>(!q||hay(p).includes(q))&&(!F.rank.size||F.rank.has(p.rank))&&(!F.ind.size||F.ind.has(p.ind))&&(!F.city.size||F.city.has(p.city))&&(!F.open.size||canBook(p));
+const BY={all:'All',name:'Name',id:'Member ID',company:'Company',skill:'Skill'};
+const hay=p=>({name:p.name,id:p.mid,company:p.org+' '+p.ind+' '+p.role,skill:p.skills.join(' ')}[F.by]||[p.name,p.mid,p.role,p.org,p.ind,p.city,p.branch,'rank '+p.rank,p.skills.join(' ')].join(' ')).toLowerCase();
+const match=p=>(!q||hay(p).includes(q))&&(!F.rank.size||F.rank.has(p.rank))&&(!F.ind.size||F.ind.has(p.ind))&&(!F.city.size||F.city.has(p.city))&&(!F.branch.size||F.branch.has(p.branch))&&(!F.open.size||canBook(p));
 const ord=p=>p.rank===r-1?0:p.rank===r?1:p.rank<r?2:3;
 const recs=()=>PEOPLE.filter(match).sort((a,b)=>(!!NET.conn[a.id]-!!NET.conn[b.id])||(ord(a)-ord(b))||(canBook(b)-canBook(a)));
 const uniq=k=>[...new Set(PEOPLE.map(p=>p[k]))];
@@ -37,7 +39,7 @@ const drawTiles=()=>{const n=count();$('nwTiles').innerHTML=[['connections','Con
    .map(([k,t,c,max])=>'<a class="box nw-tile" href="#'+k+'" data-go aria-label="'+t+': '+n[k]+'">'+ring(n[k],c,max)+'<span>'+t+'</span>'+(k==='received'&&n[k]?'<i></i>':'')+'</a>').join('')};
 const state=p=>NET.conn[p.id]?'<em class="state ok">'+ic('checkc')+' Connected</em>':NET.sent[p.id]?'<em class="state">'+ic('clock')+' Request sent</em>':asksMe(p.id)?'<em class="state hot">Wants to connect with you</em>':canBook(p)&&soon(p)?'<em class="state ok">Free for a 1-to-1 this week</em>':'';
 const card=p=>'<button type="button" class="box nw-card" style="--rc:'+RANK_COL[p.rank]+'" data-prof="'+p.id+'">'+photo(p,52)+'<span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span><small>'+esc(p.ind)+' · '+esc(p.city)+'</small>'+state(p)+'</span>'+tile(p.rank)+'</button>';
-const drawRecs=()=>{const ps=recs(),chips=[...(F.by!=='all'?[['by','',BY[F.by]+' only']]:[]),...[...F.rank].map(k=>['rank',k,'Rank '+k]),...[...F.ind].map(v=>['ind',v,v]),...[...F.city].map(v=>['city',v,v]),...(F.open.size?[['open','','Open to 1-to-1s']]:[])],n=chips.length;
+const drawRecs=()=>{const ps=recs(),chips=[...(F.by!=='all'?[['by','',BY[F.by]+' only']]:[]),...[...F.rank].map(k=>['rank',k,'Rank '+k]),...[...F.branch].map(v=>['branch',v,BRANCH[v]]),...[...F.ind].map(v=>['ind',v,v]),...[...F.city].map(v=>['city',v,v]),...(F.open.size?[['open','','Open to 1-to-1s']]:[])],n=chips.length;
   $('nwRecH').textContent=q||n?'Results':'Recommended for you';$('nwCount').textContent=nMem(ps.length);
   $('nwRecs').innerHTML=ps.map(card).join('')||'<p class="empty">No one matches'+(q?' “'+esc(q)+'”':' these filters')+'. <button type="button" class="lnk" data-clear>Clear search and filters</button></p>';
   $('nwFn').hidden=!n;$('nwFn').textContent=n;$('nwAct').hidden=!n;
@@ -69,7 +71,7 @@ addEventListener('hashchange',()=>{draw();scrollTo(0,0)});afterBook=draw;
 /* ---------- profile ---------- */
 const openProf=id=>{const p=byId(id),s=slots(p),c=!!NET.conn[p.id],li=t=>LI+'<span><b>LinkedIn profile</b><small>'+t+'</small></span>';
   $('npB').innerHTML='<div class="nw-hero" style="--rc:'+RANK_COL[p.rank]+'">'+photo(p,88)+'<div><h2 id="npT">'+esc(p.name)+'</h2><p>'+esc(p.role)+'</p><span class="rk" style="--rc:'+RANK_COL[p.rank]+'">Rank '+p.rank+' · '+relTxt(p)+'</span></div></div>'
-   +'<p class="hint">'+ic('pin')+' '+esc(p.city)+' · '+esc(p.ind)+(p.yrs?' · '+p.yrs+(p.yrs>1?' years':' year'):'')+' · <button type="button" class="lnk" data-copy="'+p.mid+'" aria-label="Copy member ID '+p.mid+'">ID '+p.mid+' '+ic('clip')+'</button></p>'
+   +'<p class="hint">'+ic('pin')+' '+esc(p.city)+' · '+(BRANCH[p.branch]?BRANCH[p.branch]+' branch · ':'')+esc(p.ind)+(p.yrs?' · '+p.yrs+(p.yrs>1?' years':' year'):'')+' · <button type="button" class="lnk" data-copy="'+p.mid+'" aria-label="Copy member ID '+p.mid+'">ID '+p.mid+' '+ic('clip')+'</button></p>'
    +'<div class="nums"><div><b>'+p.conns+'</b><span>connections</span></div><div><b>'+p.given+'</b><span>1-to-1s given</span></div><div><b>'+p.common+'</b><span>in common</span></div></div>'
    +'<div><h3>About</h3><p>'+(p.yrs?p.yrs+(p.yrs>1?' years':' year')+' in '+esc(lowF(p.org))+'. ':'Studying at an engineering college. ')+esc(p.why)+'.</p><ul class="tags">'+p.skills.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
    +(s.length?'<p class="nw-in">'+ic('clock')+'<span><b>Open to 1-to-1s</b><small>Next free: '+s.map(x=>dayF(x.d)+', '+x.time).join(' · ')+'</small></span></p>':'')
@@ -82,11 +84,11 @@ $('ncF').addEventListener('submit',e=>{e.preventDefault();const p=connFor;NET.se
   toast('Request sent to '+p.first+'.',{href:'#requested',label:'See requests'});noteAdd('users','Request sent to '+p.name,'We’ll tell you when they accept.',HERE+'#requested')});
 
 /* ---------- filter sheet ---------- */
-const group=(t,k,list,label)=>'<fieldset><legend>'+t+'</legend><div class="chips">'+list.map(v=>{const on=k==='by'?F.by===v:F[k].has(v);return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-fk="'+k+'" data-fv="'+esc(v)+'">'+label(v)+'</button>'}).join('')+'</div></fieldset>';
-const drawSheet=()=>{$('nfB').innerHTML=group('Search by','by',Object.keys(BY),v=>BY[v])+group('Rank','rank',[1,2,3,4],k=>'Rank '+k+(k===r?' · you':k===r-1?' · above you':''))+group('Industry','ind',uniq('ind'),esc)+group('City','city',uniq('city'),esc)
+const group=(t,k,list,label)=>'<fieldset><legend>'+t+'</legend><div class="chips">'+(k==='by'?list:['',...list]).map(v=>{const on=k==='by'?F.by===v:v===''?!F[k].size:F[k].has(v);return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-fk="'+k+'" data-fv="'+esc(v)+'">'+(v===''?'All':label(v))+'</button>'}).join('')+'</div></fieldset>';
+const drawSheet=()=>{$('nfB').innerHTML=group('Search by','by',Object.keys(BY),v=>BY[v])+group('Rank','rank',[1,2,3,4],k=>'Rank '+k+(k===r?' · you':k===r-1?' · above you':''))+group('Engineering branch','branch',Object.keys(BRANCH),v=>BRANCH[v]+(v===PROFILE.branch?' · you':''))+group('Industry','ind',uniq('ind'),esc)+group('City','city',uniq('city'),esc)
    +group('1-to-1s','open',['1'],()=>'Open to 1-to-1s');$('nfGo').textContent='Show '+nMem(PEOPLE.filter(match).length)};
 $('nwFb').addEventListener('click',()=>{drawSheet();openD($('nfD'))});
-const clearAll=()=>{q='';$('nwQ').value='';F.by='all';['rank','ind','city','open'].forEach(k=>F[k].clear());drawSheet();drawRecs()};
+const clearAll=()=>{q='';$('nwQ').value='';F.by='all';['rank','branch','ind','city','open'].forEach(k=>F[k].clear());drawSheet();drawRecs()};
 $('nwQ').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawRecs()});
 
 /* ---------- clicks ---------- */
@@ -97,7 +99,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-go]')){fromHome
   if(d.copy){try{navigator.clipboard.writeText(d.copy)}catch(x){}return toast('Member ID '+d.copy+' copied.')}
   if('home' in d)return home();
   if('clear' in d)return clearAll();
-  if(d.fk){const v=d.fk==='rank'?+d.fv:d.fv;if(d.fk==='by')F.by=v;else F[d.fk].has(v)?F[d.fk].delete(v):F[d.fk].add(v);drawSheet();return drawRecs()}
+  if(d.fk){const v=d.fk==='rank'?+d.fv:d.fv;if(d.fk==='by')F.by=v;else if(d.fv==='')F[d.fk].clear();else F[d.fk].has(v)?F[d.fk].delete(v):F[d.fk].add(v);drawSheet();return drawRecs()}
   if(d.rm){const [k,v]=d.rm.split('|');k==='by'?F.by='all':k==='open'?F.open.clear():F[k].delete(k==='rank'?+v:v);return drawRecs()}
   if(d.all){const on=$('nwRow-'+d.all).classList.toggle('all');b.textContent=on?'Show less':'See all';return b.setAttribute('aria-expanded',on)}
   if('bookany' in d){const p=PEOPLE.filter(x=>NET.conn[x.id]&&x.rank<r&&canBook(x)).sort((a,b)=>slots(a)[0].d-slots(b)[0].d)[0];return p?openBooking(p.id):toast('No one above you has a free hour right now. New ones open every week.')}
