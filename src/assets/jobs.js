@@ -76,7 +76,7 @@ const draw=()=>{const q=low('q'),ds=low('fDes'),ex=low('fExp').map(years).filter
   const base=all().filter(j=>(!ref||j.ref)&&any(q,x=>textOf(j).includes(x))&&any(ds,x=>inTitle(j,x))&&any(ex,x=>j.exp?x[0]<=(j.exp[1]||99)&&x[1]>=j.exp[0]:j.ranks.some(k=>x[0]<YRS[k][1]&&x[1]>=YRS[k][0]))
    &&any(l,x=>inPlace(j,x))&&any(po,f=>f((Date.now()-new Date(j.at))/864e5))&&any(t,x=>flat(j.type).startsWith(flat(x)))&&mo.every(([v,k])=>any(v,x=>hasWords(j[k],x))))
    .sort((a,b)=>new Date(b.at)-new Date(a.at));
-  const vis=base.filter(j=>!hidden.includes(j.id)),fee=referFee(),price=fee?', '+rupee(fee):'';/* the first referral uses plan credit, so its button says how much */
+  const vis=base.filter(j=>!hidden.includes(j.id)),fee=referFee(),price=fee?' · '+coinH(fee):'';/* the first referral uses TEC coins, so its button says how many */
   const L=tab==='saved'?vis.filter(j=>saved.includes(j.id)):tab==='match'?vis.filter(matches):tab==='applied'?base.filter(j=>applied.includes(j.id)):tab==='asked'?base.filter(j=>asked.includes(j.id)):tab==='hidden'?base.filter(j=>hidden.includes(j.id)):vis;
   const nM=vis.filter(matches).length;$('nMatch').textContent=nM||'';
   $('nSaved').textContent=saved.length||'';/* jobs can no longer be saved: the tab shows only while a member still has saved ones */$('tabSaved').hidden=!saved.length&&tab!=='saved';$('nHidden').textContent=hidden.length||'';
@@ -151,7 +151,7 @@ $('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),
   
   if((a||rf)&&profilePct()<100)return tecAskProfile('Employers and referrers see it, so finish it before you apply or ask for a referral.');
   if(a){const j=job(a.dataset.apply);if(j.link!=='sample')window.open(j.link,'_blank','noopener');mark(j.id);draw();toast(j.link==='sample'?'This is an example job, so no company page opens. Find it under Applied.':'Opened the job page. Find it under Applied.')}
-  if(rf){const j=job(rf.dataset.refer),fee=referFee();if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}if(fee){walletAdd('out',fee,'Asked for a referral');LEARN.refFee=fee}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. '+(fee?rupee(fee)+' credit used. ':'')+'They reply on WhatsApp.',fee?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null);noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
+  if(rf){const j=job(rf.dataset.refer),fee=referFee();if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}if(fee){walletAdd('out',fee,'Asked for a referral');LEARN.refFee=fee}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. '+(fee?coins(fee)+' used. ':'')+'They reply on WhatsApp.',fee?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null);noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;openD($('imgD'))}
   if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));draw();toast('Job removed.')}});
 

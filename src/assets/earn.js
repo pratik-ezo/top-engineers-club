@@ -3,22 +3,24 @@
    Wallet rules are in club.js. Courses offered: tec-teach-<acct>. */
 {
 const r=RANK,yr=TODAY.slice(0,4),down=r===1?2:Math.min(4,r+1),FEE=CLUB.ONE;
-const KIND={ref:['users','Referrals','#FF6B4A'],one:['handshake','1-to-1s','#FFC233'],teach:['cap','Teaching','#B9A8FF'],plan:['star','Plan credit','#35C78E'],other:['rupee','Other','#D5CEE8']};
+const KIND={ref:['users','Referrals','#FF6B4A'],one:['handshake','1-to-1s','#FFC233'],teach:['cap','Teaching','#B9A8FF'],plan:['coin','TEC coins','#FFF0C9'],other:['rupee','Other','#D5CEE8']};
 const earnedBy=k=>sum(wallet().tx,t=>t.dir==='in'&&kindOf(t)===k);
 
 /* ---------- wallet ---------- */
 let wf='',wAll=false;
 const drawWallet=()=>{const x=wallet().tx;
-  $('wBal').textContent=rupee(walletBalance());
-  $('wSplit').innerHTML=[['Plan credit',walletCredit(),'Use inside the club'],['Earnings',walletEarned(),'Spend it or withdraw it'],['Earned in '+yr,sum(x,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t))&&t.date.startsWith(yr)),'By helping others']].map(s=>'<div><span>'+s[0]+'</span><b>'+rupee(s[1])+'</b><small>'+s[2]+'</small></div>').join('');
+  const c=walletCoins(),made=sum(x,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t))&&t.date.startsWith(yr));
+  $('wBal').innerHTML='<div class="wal-c"><img src="assets/badges/coin.svg" alt="" width="64" height="67"><div><span>TEC coins</span><b>'+coinN(c)+'</b><small>'+(FREE?'They come with the Member plan':'Use them inside the club')+'</small></div></div>'
+   +'<div class="wal-r"><span>Earnings</span><b>'+rupee(walletEarned())+'</b><small>Spend it or withdraw it</small></div>';
+  $('wSplit').textContent=made?'You earned '+rupee(made)+' in '+yr+' by helping others.':'';$('wSplit').hidden=!made;
   const tx=x.map((t,i)=>[t,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(o=>o[0]).filter(t=>!wf||t.dir===wf);
-  $('wTx').innerHTML=(wAll?tx:tx.slice(0,4)).map(t=>{const k=KIND[kindOf(t)],o=t.dir==='out';return '<li><span class="ic" style="--c:'+(o?'#E6E1F1':k[2])+'">'+ic(o?(/UPI/.test(t.label)?'arrow':/1-to-1/.test(t.label)?'handshake':/^Connected with /.test(t.label)?'network':/WhatsApp/.test(t.label)?'chat':/referral/i.test(t.label)?'briefcase':'cap'):k[0])+'</span><div class="tx"><b>'+esc(t.kind==='plan'?t.label.replace(/ credit:.*/,' credit'):t.label)+'</b><small>'+(t.kind==='plan'?creditUse+' · ':'')+dateF(t.date)+(t.status==='pending'?' · on its way':'')+'</small></div><b class="'+(o?'out':'in')+'">'+(o?'−':'+')+rupee(t.amt)+'</b></li>'}).join('')||'<li class="empty">Nothing here yet.</li>';
+  const parts=walletParts(x);$('wTx').innerHTML=(wAll?tx:tx.slice(0,4)).map(t=>{const k=KIND[kindOf(t)],o=t.dir==='out';return '<li><span class="ic" style="--c:'+(o?'#E6E1F1':k[2])+'">'+ic(o?(/UPI/.test(t.label)?'arrow':/1-to-1/.test(t.label)?'handshake':/^Connected with /.test(t.label)?'network':/WhatsApp/.test(t.label)?'chat':/referral/i.test(t.label)?'briefcase':'cap'):k[0])+'</span><div class="tx"><b>'+esc(t.kind==='plan'?t.label.replace(/^(\w+) plan credit.*/,'TEC coins with your $1 plan'):t.label)+'</b><small>'+(t.kind==='plan'?coinUse+' · ':'')+dateF(t.date)+(t.status==='pending'?' · on its way':'')+'</small></div><b class="'+(o?'out':'in')+'">'+(o?'−':'+')+(p=>[p.c?coinH(p.c):'',p.r||!p.c?rupee(p.r):''].filter(Boolean).join(' + '))(parts.get(t))+'</b></li>'}).join('')||'<li class="empty">Nothing here yet.</li>';
   $('wMore').hidden=tx.length<=4;$('wMore').textContent=wAll?'Show less':'See all '+tx.length};
 document.querySelectorAll('[data-wf]').forEach(b=>b.addEventListener('click',()=>{wf=b.dataset.wf;document.querySelectorAll('[data-wf]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});drawWallet()}));
 $('wMore').addEventListener('click',()=>{wAll=!wAll;drawWallet()});
-/* withdraw to UPI: earnings only, plan credit stays */
+/* withdraw to UPI: earnings only, TEC coins stay */
 $('wOut').addEventListener('click',()=>{const can=walletEarned(),ok=can>=CLUB.WITHDRAW_MIN;
-  $('wAvail').textContent=ok?'You can withdraw up to '+rupee(can)+'. Plan credit stays in your wallet.':'You have '+rupee(can)+' of earnings. You can withdraw once it reaches '+rupee(CLUB.WITHDRAW_MIN)+'. Plan credit can’t be withdrawn.';
+  $('wAvail').textContent=ok?'You can withdraw up to '+rupee(can)+'. TEC coins are for use inside the club, so they stay in your wallet.':'You have '+rupee(can)+' of earnings. You can withdraw once it reaches '+rupee(CLUB.WITHDRAW_MIN)+'. TEC coins are for use inside the club and can’t be withdrawn.';
   $('wF').reset();$('wAmt').value=ok?can:'';['e-wUpi','e-wAmt'].forEach(i=>$(i).textContent='');openD($('wD'))});
 $('wF').addEventListener('submit',e=>{e.preventDefault();const upi=$('wUpi').value.trim(),amt=+$('wAmt').value.replace(/\D/g,''),can=walletEarned();
   const e1=/^[\w.-]{2,}@[a-zA-Z]{2,}$/.test(upi)?'':'Enter a UPI ID like yourname@okbank',e2=amt<CLUB.WITHDRAW_MIN?'The smallest withdrawal is '+rupee(CLUB.WITHDRAW_MIN):amt>can?'You can withdraw up to '+rupee(can):'';

@@ -5,6 +5,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=n=>'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#'+n+'"/></svg>';
 const rupee=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+/* TEC coins: what members spend inside the club. coins(299) is plain text; coinT() puts the gold coin in front of every
+   "299 TEC coins" in a piece of HTML; coinH(299) is the short form, coin and number, for buttons and lists */
+const coinN=n=>Math.round(n).toLocaleString('en-IN');
+const coins=n=>coinN(n)+' TEC coin'+(Math.round(n)===1?'':'s');
+const coinT=h=>String(h).replace(/\d[\d,]* TEC coins?\b/g,m=>'<span class="tc">'+ic('coin')+m+'</span>');
+const coinH=n=>'<span class="tc">'+ic('coin')+coinN(n)+'<span class="sr"> TEC coins</span></span>';
 const load=(k,d=null)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const onReady=f=>document.readyState==='complete'?f():document.addEventListener('DOMContentLoaded',f);
@@ -13,10 +19,10 @@ const openD=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='DIALOG'&&!t.dataset.stay)t.close();else{const x=t.closest&&t.closest('[data-close]');if(x)x.closest('dialog').close()}});
 /* a short message at the bottom. link: {href,label} shows where to see it next */
 const toast=(t,link)=>{let el=$('toast');if(!el){document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast" role="status"></div>');el=$('toast')}
-  el.innerHTML=esc(t)+(link?' <a href="'+esc(link.href)+'">'+esc(link.label)+'</a>':'');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),link?5000:2800)};
+  el.innerHTML=coinT(esc(t))+(link?' <a href="'+esc(link.href)+'">'+esc(link.label)+'</a>':'');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),link?5000:2800)};
 /* a "done" popup. next: {href,label} is a button to the page where the member sees the result */
 const done=(title,msg,list,next)=>{let d=$('okD');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="okD" class="okdlg" aria-labelledby="okT"><div class="okin"></div></dialog>');d=$('okD')}
-  d.firstChild.innerHTML='<span class="okic">'+ic('check')+'</span><h2 id="okT">'+esc(title)+'</h2><p>'+esc(msg)+'</p>'+(list&&list.length?'<ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')
+  d.firstChild.innerHTML='<span class="okic">'+ic('check')+'</span><h2 id="okT">'+esc(title)+'</h2><p>'+esc(msg)+'</p>'+(list&&list.length?'<ul>'+list.map(x=>'<li>'+coinT(esc(x))+'</li>').join('')+'</ul>':'')
    +'<div class="acts">'+(next?'<a class="btn b" href="'+esc(next.href)+'">'+esc(next.label)+'</a>':'')+'<button type="button" class="btn'+(next?'':' b')+'" data-close>Done</button></div>';
   openD(d)};
 const RANK_COL={0:'#D5CEE8',1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
@@ -52,6 +58,7 @@ onReady(()=>{
   document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa);a.target='_blank';a.rel='noopener'});
   document.querySelectorAll('[data-wa-num]').forEach(e=>{const n=SITE.WHATSAPP.replace(/^91/,'');e.textContent='+91 '+n.slice(0,5)+' '+n.slice(5)});
   document.querySelectorAll('[data-rupee]').forEach(e=>{e.textContent=rupee(CLUB[e.dataset.rupee])});
+  document.querySelectorAll('[data-coins]').forEach(e=>{e.innerHTML=coinT(coins(CLUB[e.dataset.coins]))});
   /* the help button: a round one on laptops; on phones a bar with the main action (members' pages have their own tab bar, member.js) */
   if(document.body.id==='home')return;/* the home page has its own (home.js) */
   const li=!!loginGet(),onLogin=/login\.html$/.test(location.pathname),member=document.body.classList.contains('mshell')||!!document.querySelector('[data-cur=member]');

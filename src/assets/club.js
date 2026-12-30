@@ -76,6 +76,8 @@ const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<60)return m<=1?'just n
 /* ---------- coupon for free members (COUPON in config.js). Home saves the time they first saw it (tasks.js) ---------- */
 const couponEnds=()=>{const o=load('tec-tasks-free-me',{}).offer;return o?o+COUPON.DAYS*864e5:0};
 const couponOn=()=>couponEnds()>Date.now();
+/* TEC coins that come with the Member plan: 1 for every ₹1 paid, so fewer when the coupon is used */
+const memberCoins=()=>CLUB.FEE-(!hasPaid('me')&&couponOn()?COUPON.OFF:0);
 const couponLink=()=>waLink('Hi, I would like the Member plan with coupon code '+COUPON.CODE+' (₹'+COUPON.OFF+' off, valid until '+dateF(new Date(couponEnds()))+').');
 
 /* ---------- notifications: kept per account, the menu shows how many are unread ---------- */
@@ -90,15 +92,19 @@ const notesSeed=()=>[
 const notesSave=n=>save(NOTES,n.slice(0,60));
 const notesGet=()=>{let n=load(NOTES);if(!Array.isArray(n)){n=notesSeed();notesSave(n)}
   /* the welcome note used to open Grow network: it now opens Jobs for you */
-  n.forEach(x=>{if(x.ic==='rupee'&&/Spend it on 1-to-1s with seniors\.$/.test(x.m))x.m=x.m.replace(/Spend it on 1-to-1s with seniors\.$/,creditUse+'.')});
+  /* notes saved while TEC coins were still called credit, in rupees */
+  n.forEach(x=>{if(/plan price is in your wallet/.test(x.m||'')){x.ic='coin';x.t=x.t.replace(/₹([\d,]+)/,'$1 TEC coins');x.m=coinUse+'.'}x.m=String(x.m||'').replace(/₹([\d,]+) credit used/,'$1 TEC coins used')});
   const w=n.find(x=>x.id==='s0');if(w&&/^network/.test(w.href||'')){Object.assign(w,notesSeed()[0],{at:w.at,read:w.read});notesSave(n)}return n};
 const noteAdd=(icon,t,m,href)=>{const n=notesGet();n.unshift({id:'n'+Date.now().toString(36)+n.length,ic:icon,t,m,href:href||'',at:Date.now(),read:false});notesSave(n);if(window.tecNotesRefresh)window.tecNotesRefresh()};
 const notesUnread=()=>notesGet().filter(x=>!x.read).length;
 
 /* ---------- wallet ----------
-   Plan credit (the price of the plan) can be used inside the club, but not withdrawn. Member plan: 1-to-1s, joining the rank WhatsApp
-   group (tasks.js), the first job referral (jobs.js) and accepted connect requests (people.js). Mentor plan: 1-to-1s only; the rest uses none.
-   Money earned (1-to-1s, teaching, referrals) can be spent or withdrawn. Spending uses the credit first. */
+   Two things, never mixed on screen:
+   TEC coins   come with a paid plan, 1 coin for every ₹1 paid. For use inside the club, they can't be withdrawn. Member plan: 1-to-1s,
+               joining the rank WhatsApp group (tasks.js), the first job referral (jobs.js) and accepted connect requests (people.js).
+               Mentor plan: 1-to-1s only; the rest uses none.
+   Earnings    in rupees, from 1-to-1s, teaching and referrals. They can be spent on 1-to-1s or withdrawn.
+   Spending uses the coins first. */
 /* made from the first, 9-character ID, so codes members already shared keep working */
 const refCode='TEC'+idFrom('ref:'+(idSeed(ACCT)?idFrom(idSeed(ACCT)):'')).slice(0,6);
 const HAS_SAMPLE=typeof SAMPLE!=='undefined';
@@ -107,29 +113,36 @@ const wallet=()=>{let w=load(WKEY);if(!w){const s=!isMe&&HAS_SAMPLE&&SAMPLE.wall
 const walletAdd=(dir,amt,label,extra)=>{const w=wallet();w.tx.push(Object.assign({id:'t'+Date.now().toString(36),date:TODAY,dir,amt,label,status:'done'},extra));save(WKEY,w)};
 const sum=(l,f)=>l.reduce((a,t)=>a+(f(t)?t.amt:0),0);
 const walletBalance=()=>{const x=wallet().tx;return sum(x,t=>t.dir==='in')-sum(x,t=>t.dir==='out'&&t.status!=='failed')};
-/* a cancelled booking that was paid from the wallet goes back to where it came from, so credit stays credit */
+/* a cancelled booking that was paid from the wallet goes back to where it came from, so coins stay coins */
 const isRefund=t=>t.kind==='refund'||(!t.kind&&/^Refund/.test(t.label));
-const walletCredit=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
-/* a member's first referral uses CLUB.REFER of plan credit, once. Like the rank group, it never touches money they earned */
-const referFee=()=>FREE||MENTOR||LEARN.refs>0?0:Math.min(CLUB.REFER,walletCredit());
-/* each connect request someone accepts uses the sender's plan credit: CLUB.CONNECT_SAME for someone at their own rank, CLUB.CONNECT for any other rank (k). Sending, and accepting other people's requests, is free */
-const connFee=k=>FREE||MENTOR?0:Math.min(k===RANK?CLUB.CONNECT_SAME:CLUB.CONNECT,walletCredit());
+const walletCoins=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
+/* a member's first referral uses CLUB.REFER TEC coins, once. Like the rank group, it never touches money they earned */
+const referFee=()=>FREE||MENTOR||LEARN.refs>0?0:Math.min(CLUB.REFER,walletCoins());
+/* each connect request someone accepts uses the sender's TEC coins: CLUB.CONNECT_SAME for someone at their own rank, CLUB.CONNECT for any other rank (k). Sending, and accepting other people's requests, is free */
+const connFee=k=>FREE||MENTOR?0:Math.min(k===RANK?CLUB.CONNECT_SAME:CLUB.CONNECT,walletCoins());
 /* where each wallet entry came from, and everything earned so far by helping others */
 const kindOf=t=>t.kind==='plan'?'plan':t.kind==='back'||isRefund(t)?'other':/Referral/i.test(t.label)?'ref':/1-to-1/i.test(t.label)?'one':/class|course|talk|teach/i.test(t.label)?'teach':'other';
 const walletMade=()=>sum(wallet().tx,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t)));
-const walletEarned=()=>Math.max(0,walletBalance()-walletCredit());
-/* what plan credit is for, in one line: the same words everywhere */
-const creditUse=MENTOR?'Use it to book 1-to-1s':'Use it for 1-to-1s, connections, your WhatsApp group and your first job referral';
+const walletEarned=()=>Math.max(0,walletBalance()-walletCoins());
+/* what a payment from the wallet takes: coins first, then earnings. partT says it in words: "300 TEC coins and ₹199" */
+const payParts=amt=>{const c=Math.min(walletCoins(),amt);return{c,r:amt-c}};
+const partT=p=>[p.c?coins(p.c):'',p.r||!p.c?rupee(p.r):''].filter(Boolean).join(' and ');
+/* the same split for every wallet entry, for the activity list. The plan's coins count as there from the start */
+const walletParts=x=>{const pl=x.filter(t=>t.kind==='plan'),got=sum(pl,()=>true);let bal=got,spent=0,c=got;const out=new Map(pl.map(t=>[t,{c:t.amt,r:0}]));
+  x.filter(t=>t.kind!=='plan').forEach(t=>{const o=t.dir==='out',ok=t.status!=='failed';if(ok)bal+=o?-t.amt:t.amt;if(o&&ok&&!/UPI/.test(t.label))spent+=t.amt;if(isRefund(t))spent-=t.amt;
+    const now=Math.min(bal,Math.max(0,got-Math.max(0,spent))),d=Math.min(t.amt,Math.max(0,o?c-now:now-c));out.set(t,{c:d,r:t.amt-d});c=now});return out};
+/* what TEC coins are for, in one line: the same words everywhere */
+const coinUse=MENTOR?'Use them to book 1-to-1s':'Use them for 1-to-1s, connections, your WhatsApp group and your first job referral';
 if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=(isMe&&(load('tec-onboard',{})||{}).paidAmt)||PLANS[plan].base;
-  walletAdd('in',amt,PLANS[plan].name+' plan credit',{kind:'plan'});
-  noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+PLANS[plan].name+' plan price is in your wallet. '+creditUse+'.','earn.html'+QS)}}
+  walletAdd('in',amt,'TEC coins with your '+PLANS[plan].name+' plan',{kind:'plan'});
+  noteAdd('coin',coins(amt)+' added to your wallet','They come with your '+PLANS[plan].name+' plan. '+coinUse+'.','earn.html'+QS)}}
 
 /* ---------- paying: from the wallet or through the payment gateway ----------
    payOptions(amount) is the choice shown in a popup; takePayment(popup, amount, what) closes it and
    returns 'wallet', 'gateway', or '' when the member did not pay. Demo: no money moves. */
-const payOptions=amt=>{const b=walletBalance(),ok=b>=amt;
-  return '<fieldset class="pick"><legend>Pay '+rupee(amt)+' with</legend><label><input type="radio" name="pm" value="wallet"'+(ok?' checked':' disabled')+'><span><b>My wallet</b><small>Balance '+rupee(b)+(ok?'':', not enough for this')+'</small></span></label>'
-   +'<label><input type="radio" name="pm" value="gateway"'+(ok?'':' checked')+'><span><b>UPI, card or net banking</b><small>Opens the payment page</small></span></label></fieldset>'};
+const payOptions=amt=>{const p=payParts(amt),e=walletEarned(),ok=walletBalance()>=amt,have='You have '+coins(walletCoins())+(e?' and '+rupee(e)+' of earnings':'');
+  return '<fieldset class="pick"><legend>How do you want to pay?</legend><label><input type="radio" name="pm" value="wallet"'+(ok?' checked':' disabled')+'><span><b>'+(ok?coinT(partT(p))+(p.c?'':' from my earnings'):'My wallet')+'</b><small>'+(p.c&&!p.r&&ok?'You have '+coinN(walletCoins()):have)+(ok?'':'. Not enough for this')+'</small></span></label>'
+   +'<label><input type="radio" name="pm" value="gateway"'+(ok?'':' checked')+'><span><b>'+rupee(amt)+' by UPI, card or net banking</b><small>Opens the payment page</small></span></label></fieldset>'};
 const takePayment=async(d,amt,what)=>{const viaW=(d.querySelector('[name=pm]:checked')||{}).value==='wallet'&&walletBalance()>=amt;d.close();
   if(viaW){walletAdd('out',amt,what);return 'wallet'}return await payGateway(amt,what)?'gateway':''};
 const payGateway=(amt,what)=>new Promise(res=>{let d=$('payGw'),paid=false;

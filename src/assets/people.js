@@ -32,15 +32,15 @@ const soon=p=>{const s=slots(p)[0];return !!s&&s.d-Date.now()<7*DAY};
 const MEET_LINK={href:'meetup.html'+QS+'#mentors',label:'See it on 1-to-1 meetup'};
 
 /* ---------- requests that get accepted ----------
-   The credit is used here, when the other person says yes. Demo: sample members accept a new request (ask:true)
+   The coins are used here, when the other person says yes. Demo: sample members accept a new request (ask:true)
    after ACCEPT_MS. Real site: the server does this when the member taps Accept. */
 const ACCEPT_MS=2e4;let afterConn=()=>{};
 const settleSent=()=>{const ids=Object.keys(NET.sent).filter(id=>NET.sent[id].ask&&Date.now()-NET.sent[id].t>=ACCEPT_MS&&byId(id));if(!ids.length)return;let used=0;
   ids.forEach(id=>{const p=byId(id),label='Connected with '+p.name,fee=wallet().tx.some(t=>t.label===label)?0:connFee(p.rank);delete NET.sent[id];NET.conn[id]=Date.now();
     if(fee){walletAdd('out',fee,label);used+=fee}
-    noteAdd('checkc',p.name+' accepted your request','You can now see each other’s LinkedIn.'+(fee?' '+rupee(fee)+' credit used.':''),'network.html'+QS+'#connections')});
+    noteAdd('checkc',p.name+' accepted your request','You can now see each other’s LinkedIn.'+(fee?' '+coins(fee)+' used.':''),'network.html'+QS+'#connections')});
   saveNet();afterConn();
-  toast((ids.length>1?ids.length+' people':byId(ids[0]).first)+' accepted your request.'+(used?' '+rupee(used)+' credit used.':''),used?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:{href:'network.html'+QS+'#connections',label:'See connections'})};
+  toast((ids.length>1?ids.length+' people':byId(ids[0]).first)+' accepted your request.'+(used?' '+coins(used)+' used.':''),used?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:{href:'network.html'+QS+'#connections',label:'See connections'})};
 settleSent();setInterval(settleSent,3000);
 
 /* ---------- book a 1-to-1 ---------- */
@@ -51,16 +51,16 @@ const openBooking=id=>{const p=bookFor=byId(id),s=slots(p);if(!s.length)return t
    +'<fieldset class="pick three"><legend>Pick a time (1 hour)</legend>'+s.map((x,i)=>'<label><input type="radio" name="slot" value="'+i+'"'+(i?'':' checked')+'><span><small>'+dayF(x.d)+'</small><b>'+x.time+'</b></span></label>').join('')+'</fieldset>'
    +'<fieldset class="pick two"><legend>How do you want to meet?</legend>'+['Video call','In person'].map((m,i)=>'<label><input type="radio" name="mode" value="'+m+'"'+(i?'':' checked')+'><span><b>'+m+'</b>'+(i?'<small>'+esc(p.city)+'</small>':'<small>Link on WhatsApp</small>')+'</span></label>').join('')+'</fieldset>'
    +'<div><label for="nbTopic">What do you want to talk about?</label><textarea id="nbTopic" rows="3" maxlength="300" placeholder="For example: moving from site work into planning"></textarea><p class="err" id="nbE" role="status"></p></div>'
-   +payOptions(FEE)+'<button class="btn y" type="submit">Pay '+rupee(FEE)+' and request</button>';
+   +payOptions(FEE)+'<button class="btn y" type="submit">Pay and request</button>';
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());openD($('nbD'))};
 $('nbF').addEventListener('submit',async e=>{e.preventDefault();const p=bookFor,f=e.target,topic=$('nbTopic').value.trim();
   if(topic.length<3){$('nbE').textContent='Add a short topic, so '+p.first+' can prepare';$('nbTopic').focus();return}
-  const s=slots(p)[+f.elements.slot.value],mode=f.elements.mode.value,by=await takePayment($('nbD'),FEE,'1-to-1 with '+p.name);
+  const s=slots(p)[+f.elements.slot.value],mode=f.elements.mode.value,cost=partT(payParts(FEE)),by=await takePayment($('nbD'),FEE,'1-to-1 with '+p.name);
   if(!by)return toast('Payment not completed. Your 1-to-1 was not booked.');
   LEARN.sessions.push({who:p.name,pid:p.id,date:s.iso,time:s.time,mode,topic,done:false,paid:true,by,fee:FEE});saveLearn();
   (NET.taken[p.id]=NET.taken[p.id]||[]).push(s.iso);saveNet();afterBook();
-  noteAdd('calendar','1-to-1 requested with '+p.name,dayF(s.d)+', '+s.time+' · '+mode+' · '+rupee(FEE)+' paid','meetup.html'+QS+'#mentors');
-  done('1-to-1 requested',p.name+', '+dayF(s.d)+' at '+s.time+'.',[p.first+' confirms the time with you on WhatsApp','We remind you one day before',by==='wallet'?rupee(FEE)+' was paid from your wallet. Balance now '+rupee(walletBalance()):rupee(FEE)+' was paid. If '+p.first+' can’t make it, it goes to your wallet'],PAGE==='meetup'?null:MEET_LINK)});
+  noteAdd('calendar','1-to-1 requested with '+p.name,dayF(s.d)+', '+s.time+' · '+mode+' · '+(by==='wallet'?cost:rupee(FEE))+' paid','meetup.html'+QS+'#mentors');
+  done('1-to-1 requested',p.name+', '+dayF(s.d)+' at '+s.time+'.',[p.first+' confirms the time with you on WhatsApp','We remind you one day before',by==='wallet'?'You paid '+cost+'. You have '+(walletCoins()?coins(walletCoins()):rupee(walletEarned())+' of earnings')+' left':rupee(FEE)+' was paid. If '+p.first+' can’t make it, it goes to your wallet'],PAGE==='meetup'?null:MEET_LINK)});
 const cancelBooking=i=>{const x=LEARN.sessions.splice(i,1)[0];if(!x)return;const fee=x.fee||500;/* booked before the price was saved with it: ₹500 then */saveLearn();if(NET.taken[x.pid]){NET.taken[x.pid]=NET.taken[x.pid].filter(v=>v!==x.date);saveNet()}
-  if(x.paid)walletAdd('in',fee,'Refund: 1-to-1 with '+x.who,{kind:x.by==='gateway'?'back':'refund'});
-  toast('1-to-1 with '+x.who.split(' ')[0]+' cancelled.'+(x.paid?' '+rupee(fee)+' is back in your wallet.':''),x.paid?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null)};
+  const had=walletCoins();if(x.paid)walletAdd('in',fee,'Refund: 1-to-1 with '+x.who,{kind:x.by==='gateway'?'back':'refund'});
+  toast('1-to-1 with '+x.who.split(' ')[0]+' cancelled.'+(x.paid?' '+partT({c:walletCoins()-had,r:fee-walletCoins()+had})+(walletCoins()-had?' are':' is')+' back in your wallet.':''),x.paid?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null)};
