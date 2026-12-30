@@ -36,8 +36,12 @@ const nMem=n=>n+(n===1?' member':' members');
 /* ---------- home ---------- */
 const ring=(n,c,max)=>'<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="26"/>'+(n?'<circle cx="31" cy="31" r="26" stroke="'+c+'" stroke-linecap="round" stroke-dasharray="'+Math.max(Math.min(1,n/max)*163,10).toFixed(0)+' 163" transform="rotate(-90 31 31)"/>':'')+'<text x="31" y="38" text-anchor="middle">'+n+'</text></svg>';
 const count=()=>({connections:Object.keys(NET.conn).length,requested:Object.keys(NET.sent).length,received:pend().length});
-const drawTiles=()=>{const n=count();$('nwTiles').innerHTML=[['connections','Connections','#5A35C8',20],['requested','Requested','#FFC233',10],['received','Received','#FF6B4A',4]]
-   .map(([k,t,c,max])=>'<a class="box nw-tile" href="#'+k+'" data-go aria-label="'+t+': '+n[k]+'">'+ring(n[k],c,max)+'<span>'+t+'</span>'+(k==='received'&&n[k]?'<i></i>':'')+'</a>').join('')};
+/* the first time the three numbers show, the rings fill and the numbers count up (.go in member.css). Later redraws stay still */
+let shown=false;
+const countUp=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;$('nwTiles').querySelectorAll('text').forEach((el,i)=>{const to=+el.textContent;if(!to)return;let t0=0;
+  const step=t=>{t0=t0||t+i*180;const k=Math.min(1,Math.max(0,(t-t0)/1100));el.textContent=Math.round(to*(1-(1-k)*(1-k)));if(k<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)})};
+const drawTiles=()=>{const n=count();$('nwTiles').classList.toggle('go',!shown);$('nwTiles').innerHTML=[['connections','Connections','#5A35C8',20],['requested','Requested','#FFC233',10],['received','Received','#FF6B4A',4]]
+   .map(([k,t,c,max])=>'<a class="box nw-tile" href="#'+k+'" data-go aria-label="'+t+': '+n[k]+'">'+ring(n[k],c,max)+'<span>'+t+'</span>'+(k==='received'&&n[k]?'<i></i>':'')+'</a>').join('');if(!shown){shown=true;countUp()}};
 const state=p=>NET.conn[p.id]?'<em class="state ok">'+ic('checkc')+' Connected</em>':NET.sent[p.id]?'<em class="state">'+ic('clock')+' Request sent</em>':asksMe(p.id)?'<em class="state hot">Wants to connect with you</em>':canBook(p)&&soon(p)?'<em class="state ok">Free for a 1-to-1 this week</em>':'';
 const card=p=>'<button type="button" class="box nw-card" style="--rc:'+RANK_COL[p.rank]+'" data-prof="'+p.id+'">'+photo(p,52)+'<span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span><small>'+esc(p.ind)+' · '+esc(p.city)+'</small>'+(sameBranch(p)?'<em class="nw-yb">Your branch</em>':'')+state(p)+'</span>'+tile(p.rank)+'</button>';
 const drawRecs=()=>{const ps=recs(),chips=[...(F.by!=='all'?[['by','',BY[F.by]+' only']]:[]),...[...F.rank].map(k=>['rank',k,'Rank '+k]),...[...F.branch].map(v=>['branch',v,BRANCH[v]]),...[...F.ind].map(v=>['ind',v,v]),...[...F.city].map(v=>['city',v,v]),...(F.open.size?[['open','','Open to 1-to-1s']]:[])],n=chips.length;
@@ -114,5 +118,5 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-go]')){fromHome
   saveNet();draw();if($('npD').open)openProf(p.id)});
 draw();
 /* free plan: one invite to upgrade when they open Grow network (once a visit) */
-if(FREE)try{if(!sessionStorage.getItem('tec-nw-up')){sessionStorage.setItem('tec-nw-up','1');setTimeout(()=>tecAskUpgrade('network'),600)}}catch(e){}
+if(FREE)try{if(!sessionStorage.getItem('tec-nw-up')){sessionStorage.setItem('tec-nw-up','1');setTimeout(()=>tecAskUpgrade('network'),1900)}}catch(e){}
 }

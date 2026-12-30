@@ -60,7 +60,7 @@ $('nbF').addEventListener('submit',async e=>{e.preventDefault();const p=bookFor,
   LEARN.sessions.push({who:p.name,pid:p.id,date:s.iso,time:s.time,mode,topic,done:false,paid:true,by,fee:FEE});saveLearn();
   (NET.taken[p.id]=NET.taken[p.id]||[]).push(s.iso);saveNet();afterBook();
   noteAdd('calendar','1-to-1 requested with '+p.name,dayF(s.d)+', '+s.time+' · '+mode+' · '+(by==='wallet'?cost:rupee(FEE))+' paid','meetup.html'+QS+'#mentors');
-  done('1-to-1 requested',p.name+', '+dayF(s.d)+' at '+s.time+'.',[p.first+' confirms the time with you on WhatsApp','We remind you one day before',by==='wallet'?'You paid '+cost+'. You have '+(walletCoins()?coins(walletCoins()):rupee(walletEarned())+' of earnings')+' left':rupee(FEE)+' was paid. If '+p.first+' can’t make it, it goes to your wallet'],PAGE==='meetup'?null:MEET_LINK)});
+  done('1-to-1 requested',p.name+', '+dayF(s.d)+' at '+s.time+'.',[p.first+' confirms the time with you on WhatsApp','We remind you one day before',by==='wallet'?'You paid '+cost+'. You have '+coins(walletBalance())+' left':rupee(FEE)+' was paid. If '+p.first+' can’t make it, it goes to your wallet'],PAGE==='meetup'?null:MEET_LINK)});
 const cancelBooking=i=>{const x=LEARN.sessions.splice(i,1)[0];if(!x)return;const fee=x.fee||500;/* booked before the price was saved with it: ₹500 then */saveLearn();if(NET.taken[x.pid]){NET.taken[x.pid]=NET.taken[x.pid].filter(v=>v!==x.date);saveNet()}
-  const had=walletCoins();if(x.paid)walletAdd('in',fee,'Refund: 1-to-1 with '+x.who,{kind:x.by==='gateway'?'back':'refund'});
-  toast('1-to-1 with '+x.who.split(' ')[0]+' cancelled.'+(x.paid?' '+partT({c:walletCoins()-had,r:fee-walletCoins()+had})+(walletCoins()-had?' are':' is')+' back in your wallet.':''),x.paid?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null)};
+  if(x.paid)walletAdd('in',fee,'Refund: 1-to-1 with '+x.who,{kind:x.by==='gateway'?'back':'refund'});
+  toast('1-to-1 with '+x.who.split(' ')[0]+' cancelled.'+(x.paid?' '+coins(fee)+' are back in your wallet.':''),x.paid?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null)};

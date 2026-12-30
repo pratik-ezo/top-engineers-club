@@ -188,6 +188,26 @@ $('sf').addEventListener('submit',e=>{e.preventDefault();
   if(!put('tec-jobs',[job].concat(shared()))){if(job.file&&job.file.thumb){delete job.file.thumb;put('tec-jobs',[job].concat(shared()))}}
   S.close();setTab('all');
   draw();window.scrollTo({top:$('count').offsetTop-90,behavior:'smooth'});done('Job shared','“'+job.title+'” is now on the board for '+job.ranks.map(k=>'Rank '+k).join(', ')+'.',['Members see it in Jobs for you'].concat(job.ref?['They can ask you for a referral']:[]).concat(['You can remove it any time']))});
+/* "Use 249 coins to find more jobs for you": asks first, uses the coins, then rests for 7 days while the team searches.
+   Free members get the upgrade popup (data-member). Saved in tec-jobfind-<acct>: the time they asked.
+   Real site: the server must tell the club team about each request. */
+const FKEY='tec-jobfind-'+ACCT,finding=()=>{const t=+load(FKEY,0);return t&&Date.now()-t<7*864e5?t:0};
+const drawFind=()=>{const b=$('findBtn'),on=finding(),fee=findFee();b.className='btn fj'+(on?'':' y');b.toggleAttribute('data-member',FREE);
+  b.innerHTML=on?ic('clock')+'<span>Finding more jobs for you</span>':(fee?'<img src="assets/badges/coin.svg" alt="" width="26" height="27">':ic('search'))+'<span>'+(fee?'Use '+coinN(fee)+' coins to find more jobs for you':'Find more jobs for you')+'</span>'+(FREE?ic('lock'):'')};
+$('findBtn').addEventListener('click',()=>{const t=finding();if(t)return toast('You asked '+ago(t)+'. The club team sends what it finds on WhatsApp.');
+  if(profilePct()<100)return tecAskProfile('We search by your profile and job preferences, so finish it first.');
+  const p=pf.prefs||{},fee=findFee(),bal=walletBalance(),ok=bal>=fee;
+  $('fjP').innerHTML=[['Role',p.role],['Location',p.locations],['Rank',noRank?'':'Rank '+r]].filter(x=>x[1]).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
+  $('fjEd').href='profile.html'+QS+'#s-prefs';$('fjE').href='earn.html'+QS;
+  $('fjC').hidden=!fee;$('fjC').innerHTML=ok?'This uses '+coinT(coins(fee))+'. You have '+coinN(bal)+'.':'You need '+coinT(coins(fee))+' and you have '+coinN(bal)+'.';
+  $('fjGo').hidden=!ok;$('fjE').hidden=ok;$('fjGo').innerHTML=fee?'<span>Use '+coinH(fee)+' and find jobs</span>':'Find jobs for me';openD($('fjD'))});
+/* a tap on the "Click here" hand counts as a tap on the button */
+$('findTap').addEventListener('click',()=>$('findBtn').click());
+$('fjGo').addEventListener('click',()=>{const fee=findFee();if(finding()||walletBalance()<fee)return;
+  if(fee)walletAdd('out',fee,'Job search by the club team');save(FKEY,Date.now());$('fjD').close();drawFind();draw();
+  noteAdd('briefcase','Finding more jobs for you','The club team replies on WhatsApp within 2 working days.'+(fee?' '+coins(fee)+' used.':''),'jobs.html'+QS);
+  done('We’re on it','The club team is looking for more jobs for you.',['We reply on WhatsApp within 2 working days'].concat(fee?[coins(fee)+' used. You have '+coins(walletBalance())+' left']:[]))});
+drawFind();
 if(qs.get('share'))openShare();
 /* from the tasks on Home: only jobs that come with a referral */
 if(qs.get('refer')){$('fRef').checked=true;draw()}

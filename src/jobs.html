@@ -11,7 +11,11 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/member.css">
 <style>
-.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.hero .acts{align-items:flex-start}
+/* "Use 249 coins to find more jobs for you": the coin turns and a light runs across the button. It rests once the member has asked */
+.fj{position:relative;overflow:hidden;padding:8px 16px;text-wrap:balance}.fj img{flex:none;animation:fjcoin 3.2s ease-in-out infinite}.fj.y::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60px;width:30px;background:rgba(255,255,255,.55);transform:skewX(-20deg);pointer-events:none;animation:fjshine 3.2s ease-in-out infinite}@keyframes fjcoin{0%,45%{transform:perspective(200px) rotateY(0)}80%,100%{transform:perspective(200px) rotateY(360deg)}}@keyframes fjshine{0%,45%{left:-60px}85%,100%{left:calc(100% + 60px)}}
+/* the "Click here" hand from Home (.tk-tap in member.css), tapping the bottom edge so the words stay readable. It goes when the button rests */
+.fj-w{position:relative;display:flex}.fj-w:has(.fj.y){padding-bottom:28px}.fj-w .tk-tap{top:auto;bottom:0;flex-direction:row;gap:5px;cursor:pointer}.fj-w .tk-tap g{fill:#fff}.fj-w .tk-tap circle{stroke:var(--vt)}.fj:not(.y)+.tk-tap{display:none}@media(max-width:700px){.fj-w{width:100%}}
 .filters{position:relative;z-index:5;container-type:inline-size;padding:20px;display:grid;gap:16px}
 .fbh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
 /* one search bar: keyword, experience, location and the Search button */
@@ -29,7 +33,7 @@
 .jmore>summary,.smore>summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;list-style:none;font-weight:700;font-size:14px;color:var(--vt)}.jmore>summary::-webkit-details-marker,.smore>summary::-webkit-details-marker{display:none}.jmore>summary .i,.smore>summary .i{width:18px;height:18px;transition:transform .2s}[open]>summary .i{transform:rotate(45deg)}.jmore .ls,.jmore[open] .mr{display:none}.jmore[open] .ls{display:inline}
 .jbody{display:grid;gap:14px;margin-top:4px;padding:16px;background:var(--soft);border-radius:14px;font-size:15px}.jbody h4{font-size:15px;margin-bottom:4px}.jbody ul{list-style:disc;padding-left:18px;display:grid;gap:3px}.jfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 16px}.jfacts dt{font-size:13px;color:var(--mute)}.jfacts dd{font-weight:600}.smore .fg{margin-top:8px}
 #share{width:min(820px,100% - 28px)}.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px}.fg .w,.sfoot{grid-column:1/-1}.fg .w2{grid-column:span 2}.shic{display:none}.shd p,.sfoot p,.or{font-size:14px;color:var(--mute)}.shd p{margin-top:4px}.req{color:var(--bad)}.f.bad input,.f.bad .rkc{border-color:var(--bad)}.rkc{display:flex;flex-wrap:wrap;gap:4px 16px}.rkc label,.refc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:600}.upl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.sfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.del{border:0;background:none;color:var(--bad);font-weight:700;min-height:40px}#imgD img{border-radius:14px;margin-top:40px}
-@media(max-width:700px){.filters{padding:16px 14px;gap:12px}.qkr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:3px 14px}.qkr::-webkit-scrollbar{display:none}.tabs{width:100%}.tabs>*{padding:0 13px;font-size:14px}.jc{padding:16px}.jf .btn{flex:1 1 40%;white-space:nowrap}.hero .btn{width:100%}.fg{grid-template-columns:1fr}.fg .w2{grid-column:auto}.sfoot .btn{width:100%}}
+@media(max-width:700px){.filters{padding:16px 14px;gap:12px}.qkr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:3px 14px}.qkr::-webkit-scrollbar{display:none}.tabs{width:100%}.tabs>*{padding:0 13px;font-size:14px}.jc{padding:16px}.jf .btn{flex:1 1 40%;white-space:nowrap}.hero .acts,.hero .btn{width:100%}.fg{grid-template-columns:1fr}.fg .w2{grid-column:auto}.sfoot .btn{width:100%}}
 </style>
 <script src="assets/config.js" defer></script>
 <script src="assets/site.js" defer></script>
@@ -49,7 +53,8 @@
 <main class="pg"><div class="wrap">
 <div class="hero">
 <div><h1>Jobs for you</h1></div>
-<button type="button" class="btn b" id="shareBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share a job</button>
+<div class="acts"><div class="fj-w"><button type="button" class="btn fj y" id="findBtn"><img src="assets/badges/coin.svg" alt="" width="26" height="27"><span>Use 249 coins to find more jobs for you</span></button><span class="tk-tap" id="findTap" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="4" r="5" fill="none" stroke="#FFC233" stroke-width="1.8"/><g fill="#FFC233" stroke="#1B1140" stroke-width="1.6"><path d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"/><path d="M10 9v3M14 10v2M18 11v1.5"/></g></svg><b>Click here</b></span></div>
+<button type="button" class="btn b" id="shareBtn"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share a job</button></div>
 </div>
 
 <section class="box filters" id="filters" aria-label="Filter jobs">
@@ -119,6 +124,12 @@
 <div class="sfoot"><p>Fields with <span class="req">*</span> are required. Add a link, a file, or both.</p><button type="submit" class="btn b"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#megaphone"/></svg> Share this job</button></div>
 </form>
 </div></dialog>
+<dialog id="fjD" aria-labelledby="fjT"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button>
+<h2 id="fjT">Find more jobs for you</h2><p class="mute">The club team looks for openings that fit you and sends them on WhatsApp within 2 working days.</p>
+<div class="jbody" style="margin:0"><dl class="jfacts" id="fjP"></dl><a id="fjEd" href="profile.html">Edit preferences</a></div>
+<p id="fjC"></p>
+<button type="button" class="btn y" id="fjGo"></button><a class="btn b" id="fjE" href="earn.html" hidden>See ways to earn coins</a>
+<p class="hint">We can’t promise a job or a fixed number of openings.</p></div></dialog>
 <dialog id="imgD" aria-label="Job post image"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button><img id="iImg" alt="Job post"></div></dialog>
 </body>
 </html>

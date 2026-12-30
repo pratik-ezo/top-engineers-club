@@ -10,6 +10,13 @@
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/member.css">
+<style>
+/* the graduation cap beside the heading: it hops and its tassel swings, then it rests */
+.co-ttl{display:flex;align-items:center;gap:12px}.co-cap{flex:none;width:1.4em;height:1.4em;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.co-cap .hop{transform-origin:24px 36px;animation:cohop 3.2s ease-in-out infinite}.co-cap .tas{transform-origin:40px 21px;animation:cotas 3.2s ease-in-out infinite}}
+@keyframes cohop{0%,40%,100%{transform:none}48%{transform:translateY(2px) scale(1.05,.93)}62%{transform:translateY(-9px) rotate(-10deg)}76%{transform:translateY(0) scale(1.04,.95)}84%{transform:none}}
+@keyframes cotas{0%,46%,100%{transform:rotate(0)}58%{transform:rotate(26deg)}70%{transform:rotate(-24deg)}80%{transform:rotate(16deg)}90%{transform:rotate(-8deg)}}
+</style>
 <script src="assets/config.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/sample/data.js" defer></script>
@@ -27,7 +34,7 @@
 </head>
 <body>
 <main class="pg"><div class="wrap">
-<div><h1>Courses</h1><p class="mute">The 10 most rated beginner-friendly courses on Udemy for each engineering branch. You pay and learn on Udemy.</p></div>
+<div><h1 class="co-ttl"><svg class="co-cap" viewBox="0 0 48 48" aria-hidden="true"><g class="hop"><path d="M12 22v11c0 3.3 5.4 6 12 6s12-2.7 12-6V22z" fill="var(--vt)"/><path d="M24 8 45 18.5 24 29 3 18.5z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M24 18.5 40 21" fill="none" stroke="var(--yl)" stroke-width="2.4" stroke-linecap="round"/><g class="tas"><path d="M40 21v11" fill="none" stroke="var(--r1)" stroke-width="2.4" stroke-linecap="round"/><path d="M40 31l3 8h-6z" fill="var(--r1)" stroke="var(--r1)" stroke-width="1.5" stroke-linejoin="round"/></g></g></svg>Courses</h1></div>
 <form class="co-s" id="cForm" role="search"><label class="nw-search"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span class="sr">Search courses</span><input id="cQ" type="search" placeholder="Skill or software" autocomplete="off" enterkeyhint="search"></label><button class="btn b">Search</button></form>
 <div class="chips co-b" id="seg" role="group" aria-label="Choose your branch"></div>
 <div class="sh co-c"><p id="cCount" role="status"></p><a id="cSet" href="profile.html" hidden>Set my branch</a></div>

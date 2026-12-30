@@ -19,7 +19,7 @@ const card=(p,mid,foot,rec)=>'<article class="box mu-card" style="--rc:'+RANK_CO
 const mentors=()=>{const o=p=>p.rank<r?r-1-p.rank:p.rank===r?4:5;return PEOPLE.filter(p=>slots(p).length).sort((a,b)=>(a.rank>r)-(b.rank>r)||sameBranch(b)-sameBranch(a)||o(a)-o(b)||slots(a)[0].d-slots(b)[0].d)};
 const drawMentors=()=>{const up=LEARN.sessions.map((x,i)=>[x,i]).filter(o=>!o[0].done),ms=mentors();
   return (up.length?sect('Your upcoming 1-to-1s',up.length,up.map(([x,i])=>row(x.pid,esc(x.who),dayF(x.date)+', '+esc(x.time)+(x.mode?' · '+esc(x.mode):''),'<button type="button" class="btn sm" data-cancel="'+i+'">Cancel</button><button type="button" class="btn b sm" data-fin="'+i+'">'+ic('check')+' Mark as done</button>','<small>'+esc(x.topic)+'</small>')).join('')):'')
-   +'<p class="hint">'+(FREE?ic('lock')+' Booking comes with the Member plan. Each 1-to-1 is '+coinT(coins(FEE))+' or '+rupee(FEE)+'.':'One hour costs '+coinT(coins(FEE))+' or '+rupee(FEE)+'. You have '+(walletCoins()||!walletEarned()?coinT(coins(walletCoins())):'')+(walletEarned()?(walletCoins()?' and ':'')+rupee(walletEarned())+' of earnings':'')+'.')+'</p>'
+   +'<p class="hint">'+(FREE?ic('lock')+' Booking comes with the Member plan. Each 1-to-1 is '+coinT(coins(FEE))+' or '+rupee(FEE)+'.':'One hour costs '+coinT(coins(FEE))+' or '+rupee(FEE)+'.')+'</p>'
    +('<div class="mu-g">'+ms.map((p,k)=>{const s=slots(p);return card(p,'<p class="why">'+ic('sparkle')+' '+esc(p.why)+'</p><ul class="tags">'+p.skills.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>','<span>'+ic('clock')+' Next free: <b>'+dayF(s[0].d)+', '+s[0].time+'</b></span>'+btn('b','data-book="'+p.id+'"','Book a 1-to-1','calendar'),k<3)}).join('')+'</div>'+(ms.length?'':'<div class="box empty"><b>No mentors free right now</b><p>New free hours open every week. Check back soon.</p></div>'))};
 
 /* ---------- mentees ---------- */
@@ -31,8 +31,8 @@ const drawMentees=()=>{if(!GIVE)return '<div class="box empty">'+ic('lock')+'<b>
   return '<section class="box mu-s"><label class="sw-row"><span><b>Open to 1-to-1s</b><small>'+(G.open&&!FREE?'Any member can book you. You keep the full '+rupee(FEE)+' each time.':'Turn on, and any member can book you for '+rupee(FEE)+'. You keep all of it.')+'</small></span>'+(FREE?'<button type="button" class="btn sm" data-member>'+ic('lock')+' Unlock</button>':'<input type="checkbox" role="switch" class="sw" id="gOpen"'+(G.open?' checked':'')+'>')+'</label>'
    +(G.open&&!FREE?'<fieldset><legend>When are you usually free?</legend><div class="chips">'+TIMES.map(s=>{const on=G.slots.includes(s);return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-slot="'+s+'">'+s+'</button>'}).join('')+'</div></fieldset>':'')+'</section>'
    +(rq.length?sect('Requests for you',rq.length+' new',rq.map(p=>row(p.id,esc(p.name)+' '+rpill(p.rank),esc(p.ask),'<button type="button" class="btn sm" data-dec="'+p.id+'">Not now</button>'+btn('b sm','data-acc="'+p.id+'"','Accept','check'))).join('')):'')
-   +(G.up.length?sect('1-to-1s you’re giving',G.up.length,G.up.map((u,i)=>row(u.pid,esc(u.who),esc(u.topic)+' · you earn '+rupee(FEE),'<button type="button" class="btn b sm" data-given="'+i+'">'+ic('check')+' Mark as done</button>')).join('')):'')
-   +'<div class="sh"><h2>Members looking for guidance</h2></div><p class="hint">Offer to help. When they accept, you earn '+rupee(FEE)+' in your wallet.</p>'
+   +(G.up.length?sect('1-to-1s you’re giving',G.up.length,G.up.map((u,i)=>row(u.pid,esc(u.who),esc(u.topic)+' · you earn '+coinT(coins(FEE)),'<button type="button" class="btn b sm" data-given="'+i+'">'+ic('check')+' Mark as done</button>')).join('')):'')
+   +'<div class="sh"><h2>Members looking for guidance</h2></div><p class="hint">Offer to help. For each 1-to-1 you earn '+coinT(coins(FEE))+', worth '+rupee(FEE)+'.</p>'
    +'<div class="mu-g">'+mentees().map(p=>card(p,'<p class="why"><small>Looking for help with</small><b>'+esc(p.ask)+'</b></p>','<span>'+esc(p.skills.join(' · '))+'</span>'+(MT.offers[p.id]?'<button type="button" class="btn" data-unoffer="'+p.id+'">'+ic('clock')+' Offer sent · Withdraw</button>':btn('b','data-offer="'+p.id+'"','Offer to help','handshake')))).join('')+'</div>'};
 
 /* ---------- done ---------- */
@@ -47,7 +47,7 @@ const drawDone=()=>{const all=doneList(),L=all.filter(o=>o.role==='learned').len
   return '<div class="nums box"><div><b>'+all.length+'</b><span>1-to-1s done</span></div><div><b>'+L+'</b><span>as a mentee</span></div><div><b>'+(all.length-L)+'</b><span>as a mentor</span></div></div>'
    +'<div class="chips" role="group" aria-label="Show">'+[['','All'],['learned','I learned'],['mentored','I mentored']].map(c=>'<button type="button" class="chip'+(show===c[0]?' on':'')+'" aria-pressed="'+(show===c[0])+'" data-show="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'
    +'<section class="box mu-s"><ul class="list">'+ls.map(o=>{const n=MT.rate[o.key]||0,p=byId(o.pid),lr=o.role==='learned';
-     return row(o.pid,esc(o.who),(lr?'You learned':'You mentored')+' · '+dateF(o.date)+' · '+esc(o.topic)+(!lr&&o.paid?' · <b class="in">+'+rupee(o.amt||FEE)+'</b>':''),lr&&p&&slots(p).length?btn('sm','data-book="'+p.id+'"','Book again','calendar'):'',
+     return row(o.pid,esc(o.who),(lr?'You learned':'You mentored')+' · '+dateF(o.date)+' · '+esc(o.topic)+(!lr&&o.paid?' · <b class="in">+'+coinH(o.amt||FEE)+'</b>':''),lr&&p&&slots(p).length?btn('sm','data-book="'+p.id+'"','Book again','calendar'):'',
       lr?'<span class="stars" role="group" aria-label="Rate this 1-to-1">'+[1,2,3,4,5].map(k=>'<button type="button" data-rate="'+o.key+'|'+k+'" aria-label="'+k+(k>1?' stars':' star')+'" aria-pressed="'+(k<=n)+'">★</button>').join('')+'<small>'+(n?'Thanks for rating':'Rate it')+'</small></span>':'')}).join('')+'</ul></section>'};
 
 /* ---------- tabs ---------- */
@@ -66,7 +66,7 @@ $('muBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else if(d.acc){const p=byId(d.acc);G.req[p.id]='yes';G.up.push({who:p.name,pid:p.id,topic:p.ask});saveG();noteAdd('calendar','1-to-1 with '+p.name,'We’ve shared your WhatsApp number so you can fix a time.','meetup.html'+QS+'#mentees');toast('Accepted. '+p.first+' will message you on WhatsApp to fix a time.')}
   else if(d.dec){G.req[d.dec]='no';saveG();toast('Okay. '+byId(d.dec).first+' isn’t told you said no.')}
   else if(d.given){const u=G.up.splice(+d.given,1)[0],who=u.who.replace(/ \(Rank \d\)/,'');saveG();MT.mentored.unshift({who,pid:u.pid||(PEOPLE.find(p=>p.name===who)||{}).id,date:TODAY,topic:u.topic,paid:true});saveMT();walletAdd('in',FEE,'Paid 1-to-1: '+who);
-    noteAdd('rupee',rupee(FEE)+' added to your wallet','For your 1-to-1 with '+who+'.','earn.html'+QS+'#wallet');toast(rupee(FEE)+' added to your wallet.',EARN)}
+    noteAdd('coin',coins(FEE)+' added to your wallet','For your 1-to-1 with '+who+'.','earn.html'+QS+'#wallet');toast(coins(FEE)+' added to your wallet.',EARN)}
   else if(d.offer){const p=byId(d.offer);MT.offers[p.id]={t:Date.now()};saveMT();noteAdd('handshake','You offered to help '+p.name,'We’ll tell you when '+p.first+' accepts.','meetup.html'+QS+'#mentees');toast('Offer sent to '+p.first+'. We’ll tell you when they accept.')}
   else if(d.unoffer){delete MT.offers[d.unoffer];saveMT();toast('Offer withdrawn.')}
   else if('show' in d)show=d.show;

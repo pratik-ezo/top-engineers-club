@@ -10,6 +10,13 @@
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/member.css">
+<style>
+/* two gears beside the heading: they turn together two teeth, go a touch too far, settle, then rest */
+.se-ttl{display:flex;align-items:center;gap:12px}.se-gr{flex:none;width:1.4em;height:1.4em;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.se-gr .ga{transform-origin:17px 30px;animation:sega 3.2s ease-in-out infinite}.se-gr .gb{transform-origin:33.7px 13.3px;animation:segb 3.2s ease-in-out infinite}}
+@keyframes sega{0%,35%{transform:rotate(0)}80%{transform:rotate(96deg)}90%,100%{transform:rotate(90deg)}}
+@keyframes segb{0%,35%{transform:rotate(0)}80%{transform:rotate(-128deg)}90%,100%{transform:rotate(-120deg)}}
+</style>
 <script src="assets/config.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/club.js" defer></script>
@@ -25,7 +32,7 @@
 </head>
 <body>
 <main class="pg"><div class="wrap" style="max-width:760px">
-<div><h1>Settings</h1><p class="mute">Changes save right away.</p></div>
+<div><h1 class="se-ttl"><svg class="se-gr" viewBox="0 0 48 48" aria-hidden="true"><g class="ga"><path d="M17 14.5v31M1.5 30h31M6 19l22 22M28 19 6 41" fill="none" stroke="var(--vt)" stroke-width="5"/><circle cx="17" cy="30" r="11.5" fill="var(--vt)"/><circle cx="17" cy="30" r="4.6" fill="var(--yl)"/></g><g class="gb"><path d="M25.2 4.8l17 17M36.8 1.7l-6.2 23.2M45.3 10.2l-23.2 6.2" fill="none" stroke="var(--r1)" stroke-width="4.6"/><circle cx="33.7" cy="13.3" r="7.8" fill="var(--r1)"/><circle cx="33.7" cy="13.3" r="3" fill="var(--ink)"/></g></svg>Settings</h1><p class="mute">Changes save right away.</p></div>
 <a class="box st-who" id="setWho" href="profile.html"></a>
 <section class="box st" aria-labelledby="hMsg"><h2 id="hMsg">Messages</h2>
 <label class="sw-row"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#bell"/></svg></span><span><b>Notifications</b><small>Job alerts, seminar reminders and replies from members, in this browser.</small><small id="sNot" role="status"></small></span><input type="checkbox" role="switch" class="sw" id="swNot"></label>
