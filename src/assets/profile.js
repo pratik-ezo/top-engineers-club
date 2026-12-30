@@ -1,7 +1,7 @@
 /* profile.html page script: the member's profile in 4 steps, 25% each
    (1 Basic details, 2 Fill from LinkedIn, 3 Job preferences, 4 Your rank).
    Saved in this browser as tec-profile-<account>, in the same shape the dashboard reads:
-   {name,last,gender,branch,role,years,rank,photo,profile:{headline,about,experience,education,skills,location,linkedinUrl},prefs:{role,locations,ctc,expected,email,whatsapp,resume}}
+   {name,last,dob,gender,branch,role,years,rank,photo,profile:{headline,about,experience,education,skills,location,linkedinUrl},prefs:{role,locations,ctc,expected,email,whatsapp,resume}}
    Completion rules live in club.js (profileSections), so every page counts the same way. */
 {
 const PKEY='tec-profile-'+ACCT,q=PQ;
@@ -10,13 +10,13 @@ const ex=ACCT==='me'?(exGet()||{}):{};
 const store=()=>save(PKEY,pf)||(toast('Could not save: this browser’s storage is full. Try a smaller photo.'),false);
 const P=()=>pf.profile,PR=()=>pf.prefs;
 const loc=()=>{P().location=P().location||{};P().location.parsed=P().location.parsed||{};return P().location.parsed};
-const yr=new Date().getFullYear();
+const yr=new Date().getFullYear(),ADULT=(yr-CLUB.MIN_AGE)+TODAY.slice(4);/* the latest date of birth we accept */
 const RANKS={1:['Rank 1','Industry experts, 10+ years'],2:['Rank 2','Seniors, 5 to 9 years'],3:['Rank 3','Working engineers, 1 to 4 years'],4:['Rank 4','Students, freshers, interns']};
 const suggest=y=>y===''||y==null||isNaN(+y)?0:+y>=10?1:+y>=5?2:+y>=1?3:4;
 
 /* ---------- fill the forms from what we have ---------- */
 const fill=()=>{const L=loc();
-  $('fFirst').value=pf.name||ex.first||'';$('fLast').value=pf.last||ex.last||'';$('fGen').value=pf.gender||'';$('fBranch').value=pf.branch||'';$('fHead').value=P().headline||'';
+  $('fFirst').value=pf.name||ex.first||'';$('fLast').value=pf.last||ex.last||'';$('fDob').max=ADULT;$('fDob').value=pf.dob||'';$('fGen').value=pf.gender||'';$('fBranch').value=pf.branch||'';$('fHead').value=P().headline||'';
   $('fCity').value=L.city||'';$('fPin').value=L.postalCode||'';$('fMail').value=PR().email||ex.email||'';$('fPh').value=PR().whatsapp||ex.phone||'';
   $('fYrs').value=pf.years??'';$('fAbout').value=P().about||'';$('fLi').value=P().linkedinUrl||'';
   $('fRole').value=PR().role||'';$('fLocs').value=PR().locations||'';$('fCtc').value=PR().ctc||'';$('fExp').value=PR().expected||'';
@@ -26,6 +26,7 @@ const fill=()=>{const L=loc();
 const drawProg=()=>{const S=profileSections(),pct=S.filter(s=>s.done).length*25;
   $('ringT').textContent=pct+'%';$('ringArc').setAttribute('stroke-dasharray',(264*pct/100)+' 264');$('ringArc').style.opacity=pct?1:0;
   $('progH').textContent=pct===100?'Profile complete. Well done!':'Profile '+pct+'% complete';
+  $('progP').textContent=pct===100?'You can now apply for jobs and ask for referrals.':'Finish all 4 steps to apply for jobs and ask for referrals.';
   $('segs').innerHTML=S.map((s,i)=>'<li class="'+(s.done?'on':'')+'"><a href="#s-'+s.key+'"><i></i>'+(i+1)+'. '+esc(s.title)+(s.done?' ✓':'')+'</a></li>').join('');
   S.forEach(s=>{const d=$('s-'+s.key);d.classList.toggle('done',s.done);const st=d.querySelector('.st');
     st.textContent=s.done?'Done ✓':s.missing.length+' to add';st.title=s.done?'':'Still to add: '+s.missing.join(', ')});
@@ -94,13 +95,14 @@ document.querySelectorAll('[data-form]').forEach(form=>form.addEventListener('su
   if(k==='basic'){const pin=$('fPin').value.trim(),mail=$('fMail').value.trim().toLowerCase(),ph=phone10($('fPh').value);
     if($('fFirst').value.trim().length<2)B.push(bad('fFirst','Add your first name'));
     if(!$('fLast').value.trim())B.push(bad('fLast','Add your last name'));
+    const dob=$('fDob').value;if($('fDob').validity.badInput||dob&&(dob>=TODAY||dob<'1920-01-01'))B.push(bad('fDob','Check the date, like 15 Aug 2003'));else if(dob>ADULT)B.push(bad('fDob','Members must be '+CLUB.MIN_AGE+' or older'));
     if(!$('fGen').value)B.push(bad('fGen','Choose your gender (or Prefer not to say)'));
     if($('fHead').value.trim().length<3)B.push(bad('fHead','Add a headline, like Final-year civil engineering student'));
     if(!/^\d{6}$/.test(pin))B.push(bad('fPin',pin?'Pincode has 6 digits':'Add your pincode'));
     if(!mailOk(mail))B.push(bad('fMail',mail?'Check the email, like name@gmail.com':'Add your email'));
     if(!phoneOk(ph))B.push(bad('fPh',ph?'Enter a 10-digit mobile number':'Add your phone number'));
     if(B.length){B[0].focus();return}
-    pf.name=$('fFirst').value.trim();pf.last=$('fLast').value.trim();pf.gender=$('fGen').value;pf.branch=$('fBranch').value;P().headline=$('fHead').value.trim();pf.role=P().headline;
+    pf.name=$('fFirst').value.trim();pf.last=$('fLast').value.trim();pf.dob=dob;pf.gender=$('fGen').value;pf.branch=$('fBranch').value;P().headline=$('fHead').value.trim();pf.role=P().headline;
     const L=loc();L.city=$('fCity').value.trim();L.postalCode=pin;PR().email=mail;PR().whatsapp=ph;
     if(ACCT==='me'){const e2=exGet()||{};Object.assign(e2,{first:pf.name||e2.first,last:pf.last||e2.last,name:[pf.name,pf.last].filter(Boolean).join(' ')||e2.name,email:mail||e2.email,phone:ph||e2.phone});exSave(e2)}}
   if(k==='work'){const y=$('fYrs').value.trim(),li=$('fLi').value.trim();

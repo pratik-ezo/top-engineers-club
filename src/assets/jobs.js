@@ -1,5 +1,5 @@
 /* Jobs (jobs.html): search, filters, saved, applied, asked-for-referral and hidden jobs, preferences for matching, and Share a job.
-   Applying or asking for a referral needs a 100% profile; referrals are for Member and Mentor plans. */
+   Below a 100% profile the page opens with a popup to complete it, and applying or asking for a referral is blocked; referrals are for Member and Mentor plans. */
 {
 const get=k=>load(k),put=save,COL=RANK_COL;
 const pf=PROFILE,r=RANK,noRank=!KNOWN_RANK,ME=MY.full||'A member',qs=PQ;
@@ -39,11 +39,11 @@ const moreTxt=()=>{const n=['fDes','fPost','fType'].concat(MORE.map(m=>m[0])).fi
 const details=j=>{const list=(t,l)=>l&&l.length?'<div><h4>'+t+'</h4><ul>'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'';
   return '<details class="jmore" data-more="'+esc(j.id)+'"'+(openJ.has(j.id)?' open':'')+'><summary>'+ic('plus')+'<span class="mr">More details</span><span class="ls">Fewer details</span><span class="sr"> about '+esc(j.title)+'</span></summary><div class="jbody">'
    +list('Job highlights',j.hl)+list('Key responsibilities',j.resp)+list('Knowledge requirements',j.know)
-   +'<dl class="jfacts">'+[['Designation',j.title],['Role',j.role],['Role category',j.cat],['Department',j.dept],['Industry',j.ind],['Education',j.edu],['Experience',expOf(j.ranks)]].filter(x=>x[1]).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl></div></details>'};
+   +'<dl class="jfacts">'+[['Designation',j.title],['Role',j.role],['Role category',j.cat],['Department',j.dept],['Industry',j.ind],['Education',j.edu],['Experience',expOf(j)]].filter(x=>x[1]).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl></div></details>'};
 const since=iso=>{const d=Math.round((Date.now()-new Date(iso))/864e5);return d<=0?'Today':d===1?'1 day ago':d+' days ago'};
 /* experience shown for the ranks a job is for */
 const EXP={4:[0,1],3:[1,4],2:[5,9],1:[10,null]};
-const expOf=rs=>{const lo=Math.min(...rs.map(k=>EXP[k][0])),his=rs.map(k=>EXP[k][1]);return his.includes(null)?lo+'+ years':lo+'-'+Math.max(...his)+' years'};
+const expOf=j=>{if(j.exp)return j.exp.length>1?j.exp.join('-')+' years':j.exp[0]+'+ years';const rs=j.ranks,lo=Math.min(...rs.map(k=>EXP[k][0])),his=rs.map(k=>EXP[k][1]);return his.includes(null)?lo+'+ years':lo+'-'+Math.max(...his)+' years'};
 const salOf=s=>{if(!s)return 'Not disclosed';const n=String(s).match(/[\d.]+/g)||[];if(/month/i.test(s))return '₹'+Math.round(+n[0]*100000).toLocaleString('en-IN')+' a month';return '₹'+n.join('-')+' lakh a year'};
 const salMax=s=>{const n=(String(s||'').match(/[\d.]+/g)||[]).map(Number);if(!n.length)return null;return /month/i.test(s)?n[0]*12:Math.max(...n)};
 const LGC=['#E3EBFF','#FFE3DB','#DDF6EA','#F1ECFF','#FFF1CC'];
@@ -73,10 +73,10 @@ const drawOn=()=>{const l=FI.flatMap(id=>parts(id).map((x,i)=>[id,i,x])).concat(
 const toJobs=()=>{document.querySelector('.jtabs').scrollIntoView({block:'start'})};
 const draw=()=>{const q=low('q'),ds=low('fDes'),ex=low('fExp').map(years).filter(Boolean),l=low('fLoc'),po=low('fPost').map(postedIn).filter(Boolean),t=low('fType'),ref=$('fRef').checked,mo=MORE.map(m=>[low(m[0]),m[1]]);moreTxt();
   const any=(v,f)=>!v.length||v.some(f);drawQuick();drawOn();$('fRst').disabled=$('fOn').hidden;
-  const base=all().filter(j=>(!ref||j.ref)&&any(q,x=>textOf(j).includes(x))&&any(ds,x=>inTitle(j,x))&&any(ex,x=>j.ranks.some(k=>x[0]<YRS[k][1]&&x[1]>=YRS[k][0]))
+  const base=all().filter(j=>(!ref||j.ref)&&any(q,x=>textOf(j).includes(x))&&any(ds,x=>inTitle(j,x))&&any(ex,x=>j.exp?x[0]<=(j.exp[1]||99)&&x[1]>=j.exp[0]:j.ranks.some(k=>x[0]<YRS[k][1]&&x[1]>=YRS[k][0]))
    &&any(l,x=>inPlace(j,x))&&any(po,f=>f((Date.now()-new Date(j.at))/864e5))&&any(t,x=>flat(j.type).startsWith(flat(x)))&&mo.every(([v,k])=>any(v,x=>hasWords(j[k],x))))
    .sort((a,b)=>new Date(b.at)-new Date(a.at));
-  const vis=base.filter(j=>!hidden.includes(j.id));
+  const vis=base.filter(j=>!hidden.includes(j.id)),fee=referFee(),price=fee?', '+rupee(fee):'';/* the first referral uses plan credit, so its button says how much */
   const L=tab==='saved'?vis.filter(j=>saved.includes(j.id)):tab==='match'?vis.filter(matches):tab==='applied'?base.filter(j=>applied.includes(j.id)):tab==='asked'?base.filter(j=>asked.includes(j.id)):tab==='hidden'?base.filter(j=>hidden.includes(j.id)):vis;
   const nM=vis.filter(matches).length;$('nMatch').textContent=nM||'';
   $('nSaved').textContent=saved.length||'';/* jobs can no longer be saved: the tab shows only while a member still has saved ones */$('tabSaved').hidden=!saved.length&&tab!=='saved';$('nHidden').textContent=hidden.length||'';
@@ -89,10 +89,10 @@ const draw=()=>{const q=low('q'),ds=low('fDes'),ex=low('fExp').map(years).filter
     const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),bg=LGC[(j.company.length+ix)%LGC.length];
     const att=j.file?'<p class="att2">'+ic('file')+' '+esc(j.file.name)+(j.file.thumb?' · <button type="button" data-img="'+j.id+'">View image</button>':'')+'</p>':'';
     /* referrals (Ask for referral, Apply via a member) are for Member and Mentor plans; free members get the upgrade popup */
-    const act=mine?'':(ap?'<span class="state ok">'+ic('checkc')+' Applied</span>':j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':(FREE?'<button type="button" class="btn b jbtn" data-member>'+ic('lock')+' Apply via '+esc(j.by.split(' ')[0])+'</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>'))+(rq?'<span class="state ok">'+ic('checkc')+' Referral asked</span>':j.ref&&j.link?(FREE?'<button type="button" class="btn jbtn" data-member>'+ic('lock')+' Ask for referral</button>':'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral</button>'):'');
+    const act=mine?'':(ap?'<span class="state ok">'+ic('checkc')+' Applied</span>':j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':(FREE?'<button type="button" class="btn b jbtn" data-member>'+ic('lock')+' Apply via '+esc(j.by.split(' ')[0])+'</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+price+'</button>'))+(rq?'<span class="state ok">'+ic('checkc')+' Referral asked</span>':j.ref&&j.link?(FREE?'<button type="button" class="btn jbtn" data-member>'+ic('lock')+' Ask for referral</button>':'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral'+price+'</button>'):'');
     return '<article class="box jc'+(mine?' mine':'')+'">'+(tab!=='match'&&matches(j)?'<span class="match">Matches your preferences</span>':'')
      +'<div class="jh"><div><h3>'+esc(j.title)+'</h3><p class="jco">'+esc(j.company)+' · shared by <b>'+esc(j.by)+'</b><span class="rd" style="background:'+COL[j.byRank]+'"></span>Rank '+j.byRank+(mine?' · <b>you</b>':'')+'</p></div><span class="lg" style="background:'+bg+'" aria-hidden="true">'+esc(ini)+'</span></div>'
-     +'<ul class="jm"><li>'+ic('briefcase')+expOf(j.ranks)+'</li><li>'+ic('rupee')+esc(salOf(j.sal))+'</li><li>'+ic('pin')+esc(j.loc)+'</li></ul>'
+     +'<ul class="jm"><li>'+ic('briefcase')+expOf(j)+'</li><li>'+ic('rupee')+esc(salOf(j.sal))+'</li><li>'+ic('pin')+esc(j.loc)+'</li></ul>'
      +(j.desc?'<p class="jd">'+ic('file')+'<span><b>Job description:</b> '+esc(j.desc)+'</span></p>':'')
      +(j.skills&&j.skills.length?'<ul class="tags" aria-label="Key skills">'+j.skills.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')
      +'<p class="jt"><span>'+esc(j.type)+'</span>'+j.ranks.map(k=>'<span>Rank '+k+'</span>').join('')+(j.ref?'<span class="ref">Referral available</span>':'')+'</p>'+att+details(j)
@@ -151,7 +151,7 @@ $('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),
   
   if((a||rf)&&profilePct()<100)return tecAskProfile('Employers and referrers see it, so finish it before you apply or ask for a referral.');
   if(a){const j=job(a.dataset.apply);if(j.link!=='sample')window.open(j.link,'_blank','noopener');mark(j.id);draw();toast(j.link==='sample'?'This is an example job, so no company page opens. Find it under Applied.':'Opened the job page. Find it under Applied.')}
-  if(rf){const j=job(rf.dataset.refer);if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
+  if(rf){const j=job(rf.dataset.refer),fee=referFee();if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}if(fee){walletAdd('out',fee,'Asked for a referral');LEARN.refFee=fee}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. '+(fee?rupee(fee)+' credit used. ':'')+'They reply on WhatsApp.',fee?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null);noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;openD($('imgD'))}
   if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));draw();toast('Job removed.')}});
 
@@ -193,6 +193,8 @@ if(qs.get('share'))openShare();
 if(qs.get('refer')){$('fRef').checked=true;draw()}
 /* no matching jobs, or no preferences yet: open on All jobs instead of an empty list */
 if(!$('nMatch').textContent){setTab('all');draw()}
+/* profile not at 100% yet: the page still opens, with the "Complete your profile" popup over it (not on top of Share a job) */
+if(profilePct()<100&&!S.open)tecAskProfile('Finish it to apply for jobs and ask for referrals.');
 }
 
 

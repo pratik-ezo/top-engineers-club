@@ -1,6 +1,5 @@
 /* Dashboard (onboarding.html): Home (#home) and Seminars (#events). Jobs, Grow network, Earn and Courses have
-   their own pages; old links to them here are sent on. Free and Member plans get their tasks and bill on Home instead of the
-   cards: tasks.js, which uses HUB below. */
+   their own pages; old links to them here are sent on. What Home shows is drawn by tasks.js, which uses HUB below. */
 const HUB={refresh(){}};
 {
 const OLD={'#jobs':'jobs.html','#learn':'network.html','#network':'network.html','#earn':'earn.html','#wallet':'earn.html'};
@@ -14,21 +13,13 @@ const EVENTS=SAMPLE.events.filter(e=>(!r||e.ranks.includes(r))&&e.d>=TODAY).sort
 const EKEY='tec-events-'+ACCT;let going=load(EKEY,[]);
 
 /* ---------- Home ---------- */
-const hr=new Date().getHours(),pct=profilePct(),ini=((MY.first[0]||'E')+(MY.last[0]||'')).toUpperCase();
+const hr=new Date().getHours();
 $('hubH').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(MY.first?', '+MY.first:'');
 $('hubSub').innerHTML=rpill(r)+' '+(FREE?'Free plan':MENTOR?'Mentor plan':'Member plan')+(r?'':' · <a href="index.html#find">Find your rank</a>');
 /* paid plans: a gold badge in the right corner, a star medal for Member and a crown for Mentor */
-if(!FREE){const nm=MENTOR?'Mentor':'Member';$('hubMe').insertAdjacentHTML('beforebegin','<span class="hubbd" role="img" aria-label="'+nm+' badge"><img src="assets/badges/'+nm.toLowerCase()+'.svg" alt="" width="84" height="84"></span>')}
-$('hubMe').href='profile.html'+QS;
-$('hubMe').innerHTML='<span class="ini" style="--rc:'+RANK_COL[r]+';--p:'+pct+'"><i>'+(MY.photo?'<img src="'+MY.photo+'" alt="">':esc(ini))+'</i></span><span><b>'+(pct<100?'Complete your profile':'My profile')+'</b><small>'+pct+'% complete</small></span>'+ic('arrow');
-/* one card for each thing the club offers. need: '' everyone, 'member', 'mentor' or 'soon' */
+if(!FREE){const nm=MENTOR?'Mentor':'Member';document.querySelector('.hubtop').insertAdjacentHTML('beforeend','<span class="hubbd" role="img" aria-label="'+nm+' badge"><img src="assets/badges/'+nm.toLowerCase()+'.svg" alt="" width="84" height="84"></span>')}
+/* what Member and Mentor add, shown to free members: icon, colour, title, text */
 const rank=r?'Rank '+r:'your rank',nJobs=SAMPLE.jobs.concat(load('tec-jobs',[])).filter(j=>!r||j.ranks.includes(r)).length;
-const ALL=[['briefcase','#DCE6FF','Jobs',nJobs+' openings for '+rank+', shared by members.','','See jobs','jobs.html'+QS],
- ['mic','#FFE3DB','Seminars',EVENTS.length?'Next: '+EVENTS[0].t+' · '+d(EVENTS[0].d):'Talks and Q&As with senior engineers.','','See seminars','#events'],
- ['chat','#D2F3E5','WhatsApp channel','Jobs, tips and seminar news for every engineer.','','Open channel','wa'],
- ['cap','#EAE4FF','Courses','The 10 most rated Udemy courses for each engineering branch.','','See courses','courses.html'+QS],
- ['users','#FFE9B8','Refer friends','Your friend gets '+rupee(CLUB.REF_DISCOUNT)+' off a paid plan. You get '+rupee(CLUB.REF_REWARD)+' in your wallet.','','Get your code','earn.html'+QS+'#refer'],
- ['bot','#EAE4FF','AI career tools','Resume check, career roadmap and mock interviews.','soon']];
 const MEM=[['handshake','#FFE9B8','1-to-1 meetup','An hour with someone who has done the job you want. '+rupee(CLUB.ONE)+' each, covered by your plan credit.','member','Find a mentor','meetup.html'+QS],
  ['network','#EAE4FF','Grow network','Connect with engineers above, beside and below your rank.','member','Meet members','network.html'+QS],
  ['pin','#FFE3DB','Rank meetups','4 a year with engineers at your rank.'+(next?' Next: '+d(next.d)+' · '+next.place:''),'member','See meetups','#events'],
@@ -36,14 +27,6 @@ const MEM=[['handshake','#FFE9B8','1-to-1 meetup','An hour with someone who has 
 const MEN=[['cap','#FFE9B8','Teach a course','Run paid classes and courses. Earnings go to your wallet.','mentor','Offer a course','earn.html'+QS+'#teach'],
  ['mic','#EAE4FF','Speaker slots','Speak at club seminars and meetups.','mentor','See seminars','#events'],
  ['star','#D2F3E5','Priority introductions','Get introduced first to companies and senior engineers.','mentor','Meet members','network.html'+QS]];
-const card=([icon,bg,t,m,need,go,to])=>{const lock=need==='member'&&FREE||need==='mentor'&&!MENTOR,soon=need==='soon',act=to==='wa'||to==='grp',
-  inner='<span class="oi" style="background:'+bg+'">'+ic(icon)+'</span>'+(soon?'<span class="ot">Soon</span>':lock?'<span class="ot">'+ic('lock')+(need==='mentor'?'Mentor':'Member')+'</span>':'')+'<h3>'+t+'</h3><p>'+esc(m)+'</p>'+(soon?'':'<span class="og">'+(lock?'Unlock':go)+' →</span>');
-  return soon?'<div class="box oc soon">'+inner+'</div>':lock?'<button type="button" class="box oc" data-'+need+'>'+inner+'</button>':act?'<button type="button" class="box oc" data-act="'+to+'">'+inner+'</button>':'<a class="box oc" href="'+to+'">'+inner+'</a>'};
-const group=(t,p,l)=>'<section><div class="sh"><h2>'+t+'</h2></div>'+(p?'<p class="mute">'+p+'</p>':'')+'<div class="hubgrid">'+l.map(card).join('')+'</div></section>';
-/* paying members see what they paid for first */
-const G={all:group(FREE?'Free for you':'Free for everyone','',ALL),mem:group(FREE?'With the Member plan':'Your member benefits',FREE?'A senior to guide you. Unlock all of these with Member.':'',MEM),men:group(MENTOR?'Your mentor benefits':'With the Mentor plan',MENTOR?'':'For Rank 1 to 3 who want to teach and earn.',MEN)};
-if(MENTOR)$('hub').innerHTML=[G.men,G.mem,G.all].join('');
-$('hub').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)b.dataset.act==='wa'?openSoon(SITE.WHATSAPP_CHANNEL,'The WhatsApp channel'):openSoon(SITE.WHATSAPP_GROUP[r],'Your WhatsApp group')});
 
 /* ---------- Seminars ---------- */
 const drawEvents=()=>{

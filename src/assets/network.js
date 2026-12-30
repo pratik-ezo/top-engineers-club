@@ -27,20 +27,21 @@ const BRANCH={'Computer Engineering / CSE':'Computer','AI, Data Science, ML & Al
 const BY={all:'All',name:'Name',id:'Member ID',company:'Company',skill:'Skill'};
 const hay=p=>({name:p.name,id:p.mid,company:p.org+' '+p.ind+' '+p.role,skill:p.skills.join(' ')}[F.by]||[p.name,p.mid,p.role,p.org,p.ind,p.city,p.branch,'rank '+p.rank,p.skills.join(' ')].join(' ')).toLowerCase();
 const match=p=>(!q||hay(p).includes(q))&&(!F.rank.size||F.rank.has(p.rank))&&(!F.ind.size||F.ind.has(p.ind))&&(!F.city.size||F.city.has(p.city))&&(!F.branch.size||F.branch.has(p.branch))&&(!F.open.size||canBook(p));
-const ord=p=>p.rank===r-1?0:p.rank===r?1:p.rank<r?2:3;
-const recs=()=>PEOPLE.filter(match).sort((a,b)=>(!!NET.conn[a.id]-!!NET.conn[b.id])||(ord(a)-ord(b))||(canBook(b)-canBook(a)));
+/* your engineering branch first, then the nearest rank: one above, your own, the ranks above that, then below */
+const ord=p=>p.rank===r-1?0:p.rank===r?1:p.rank<r?r-p.rank:9;
+const recs=()=>PEOPLE.filter(match).sort((a,b)=>(!!NET.conn[a.id]-!!NET.conn[b.id])||(sameBranch(b)-sameBranch(a))||(ord(a)-ord(b))||(canBook(b)-canBook(a)));
 const uniq=k=>[...new Set(PEOPLE.map(p=>p[k]))];
 const nMem=n=>n+(n===1?' member':' members');
 
 /* ---------- home ---------- */
 const ring=(n,c,max)=>'<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="26"/>'+(n?'<circle cx="31" cy="31" r="26" stroke="'+c+'" stroke-linecap="round" stroke-dasharray="'+Math.max(Math.min(1,n/max)*163,10).toFixed(0)+' 163" transform="rotate(-90 31 31)"/>':'')+'<text x="31" y="38" text-anchor="middle">'+n+'</text></svg>';
 const count=()=>({connections:Object.keys(NET.conn).length,requested:Object.keys(NET.sent).length,received:pend().length});
-const drawTiles=()=>{const n=count();$('nwTiles').innerHTML=[['connections','Connections','#6D28D9',20],['requested','Requested','#FFC233',10],['received','Received','#FF6B4A',4]]
+const drawTiles=()=>{const n=count();$('nwTiles').innerHTML=[['connections','Connections','#5A35C8',20],['requested','Requested','#FFC233',10],['received','Received','#FF6B4A',4]]
    .map(([k,t,c,max])=>'<a class="box nw-tile" href="#'+k+'" data-go aria-label="'+t+': '+n[k]+'">'+ring(n[k],c,max)+'<span>'+t+'</span>'+(k==='received'&&n[k]?'<i></i>':'')+'</a>').join('')};
 const state=p=>NET.conn[p.id]?'<em class="state ok">'+ic('checkc')+' Connected</em>':NET.sent[p.id]?'<em class="state">'+ic('clock')+' Request sent</em>':asksMe(p.id)?'<em class="state hot">Wants to connect with you</em>':canBook(p)&&soon(p)?'<em class="state ok">Free for a 1-to-1 this week</em>':'';
-const card=p=>'<button type="button" class="box nw-card" style="--rc:'+RANK_COL[p.rank]+'" data-prof="'+p.id+'">'+photo(p,52)+'<span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span><small>'+esc(p.ind)+' · '+esc(p.city)+'</small>'+state(p)+'</span>'+tile(p.rank)+'</button>';
+const card=p=>'<button type="button" class="box nw-card" style="--rc:'+RANK_COL[p.rank]+'" data-prof="'+p.id+'">'+photo(p,52)+'<span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span><small>'+esc(p.ind)+' · '+esc(p.city)+'</small>'+(sameBranch(p)?'<em class="nw-yb">Your branch</em>':'')+state(p)+'</span>'+tile(p.rank)+'</button>';
 const drawRecs=()=>{const ps=recs(),chips=[...(F.by!=='all'?[['by','',BY[F.by]+' only']]:[]),...[...F.rank].map(k=>['rank',k,'Rank '+k]),...[...F.branch].map(v=>['branch',v,BRANCH[v]]),...[...F.ind].map(v=>['ind',v,v]),...[...F.city].map(v=>['city',v,v]),...(F.open.size?[['open','','Open to 1-to-1s']]:[])],n=chips.length;
-  $('nwRecH').textContent=q||n?'Results':'Recommended for you';$('nwCount').textContent=nMem(ps.length);
+  $('nwRecH').textContent=q||n?'Results':'Recommended for you';$('nwCount').textContent=nMem(ps.length);$('nwBr').hidden=!!(PROFILE.branch||q||n);
   $('nwRecs').innerHTML=ps.map(card).join('')||'<p class="empty">No one matches'+(q?' “'+esc(q)+'”':' these filters')+'. <button type="button" class="lnk" data-clear>Clear search and filters</button></p>';
   $('nwFn').hidden=!n;$('nwFn').textContent=n;$('nwAct').hidden=!n;
   $('nwAct').innerHTML=chips.map(c=>'<button type="button" class="chip on" data-rm="'+c[0]+'|'+esc(c[1])+'" aria-label="Remove filter '+esc(c[2])+'">'+esc(c[2])+' ×</button>').join('')+'<button type="button" class="lnk" data-clear>Clear all</button>'};
@@ -57,7 +58,7 @@ const SUB={
    +strip('Above you',ab,'ab')+strip('Same rank',cs.filter(p=>p.rank===r),'sa')+strip('Below you',cs.filter(p=>p.rank>r),'be')+'<p class="hint">Tap someone to see their profile and LinkedIn.</p>'}],
  requested:['Requested',()=>{const ss=Object.keys(NET.sent).map(id=>[byId(id),NET.sent[id]]).filter(o=>o[0]).sort((a,b)=>b[1].t-a[1].t);
   if(!ss.length)return empty('No requests waiting','Requests you send show here until the other person replies.');
-  return ss.map(([p,x])=>'<article class="box nw-rq" style="--rc:'+RANK_COL[p.rank]+'">'+head(p,46,'<small>Sent '+ago(x.t)+'</small>')+'<p class="note">'+(x.note?'<b>Your note</b> '+esc(x.note):'Sent without a note')+'</p><div class="acts"><button type="button" class="btn" data-unsend="'+p.id+'">Withdraw</button>'+bookBtn(p,'Book a 1-to-1')+'</div></article>').join('')+'<p class="hint">Requests expire after 14 days with no reply.</p>'}],
+  return ss.map(([p,x])=>'<article class="box nw-rq" style="--rc:'+RANK_COL[p.rank]+'">'+head(p,46,'<small>Sent '+ago(x.t)+'</small>')+'<p class="note">'+(x.note?'<b>Your note</b> '+esc(x.note):'Sent without a note')+'</p><div class="acts"><button type="button" class="btn" data-unsend="'+p.id+'">Withdraw</button>'+bookBtn(p,'Book a 1-to-1')+'</div></article>').join('')+'<p class="hint">Requests expire after 14 days with no reply.'+(connFee()?' Sending is free. Each time someone accepts, '+rupee(connFee(r))+' of your credit is used for your own rank, or '+rupee(connFee())+' for other ranks.':'')+' Demo: sample members accept new requests after about 20 seconds.</p>'}],
  received:['Received',()=>{const ps=pend();
   if(!ps.length)return empty('You’re all caught up','When someone asks to connect with you, it shows here and in your notifications.');
   return ps.map(({p,t,msg})=>'<article class="box nw-rq" style="--rc:'+RANK_COL[p.rank]+'">'+head(p,50,'<span>'+esc(p.role)+'</span><small>'+ago(t)+'</small>')+'<p class="note">'+esc(msg)+'</p><p class="hint">'+ic('users')+' '+esc(shared(p))+'</p><div class="acts"><button type="button" class="btn" data-dec="'+p.id+'">Ignore</button>'+btn('b','data-acc="'+p.id+'"','Accept','check')+'</div></article>').join('')+'<p class="hint">If you ignore a request, the sender is not told.</p>'}]};
@@ -67,6 +68,8 @@ const draw=()=>{const v=location.hash.slice(1),s=SUB[v];$('nwHome').hidden=!!s;$
   document.title=(s?s[0]+' · ':'')+'Grow network · Top Engineers Club'};
 const home=()=>{if(fromHome)history.back();else{history.replaceState(null,'',location.pathname+location.search);draw()}};
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});afterBook=draw;
+/* someone accepted while this page is open: refresh the lists, and their profile if it is showing */
+afterConn=()=>{draw();const b=$('npD').open&&$('npB').querySelector('[data-unsend]');if(b)openProf(b.dataset.unsend)};
 
 /* ---------- profile ---------- */
 const openProf=id=>{const p=byId(id),s=slots(p),c=!!NET.conn[p.id],li=t=>LI+'<span><b>LinkedIn profile</b><small>'+t+'</small></span>';
@@ -80,7 +83,7 @@ const openProf=id=>{const p=byId(id),s=slots(p),c=!!NET.conn[p.id],li=t=>LI+'<sp
 
 /* ---------- connect, with an optional note ---------- */
 let connFor=null;
-$('ncF').addEventListener('submit',e=>{e.preventDefault();const p=connFor;NET.sent[p.id]={t:Date.now(),note:$('ncNote').value.trim()};saveNet();$('ncD').close();draw();
+$('ncF').addEventListener('submit',e=>{e.preventDefault();const p=connFor;NET.sent[p.id]={t:Date.now(),note:$('ncNote').value.trim(),ask:true};saveNet();$('ncD').close();draw();
   toast('Request sent to '+p.first+'.',{href:'#requested',label:'See requests'});noteAdd('users','Request sent to '+p.name,'We’ll tell you when they accept.',HERE+'#requested')});
 
 /* ---------- filter sheet ---------- */
@@ -104,7 +107,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-go]')){fromHome
   if(d.all){const on=$('nwRow-'+d.all).classList.toggle('all');b.textContent=on?'Show less':'See all';return b.setAttribute('aria-expanded',on)}
   if('bookany' in d){const p=PEOPLE.filter(x=>NET.conn[x.id]&&x.rank<r&&canBook(x)).sort((a,b)=>slots(a)[0].d-slots(b)[0].d)[0];return p?openBooking(p.id):toast('No one above you has a free hour right now. New ones open every week.')}
   const p=byId(d.conn||d.unsend||d.acc||d.dec);if(!p)return;
-  if(d.conn){connFor=p;$('ncT').textContent='Send a request to '+p.first;$('ncWho').innerHTML=photo(p,52)+'<div><b>'+esc(p.name)+'</b> '+rpill(p.rank)+'<span>'+esc(p.role)+'</span></div>';$('ncNote').value='';$('npD').close();return openD($('ncD'))}
+  if(d.conn){connFor=p;$('ncT').textContent='Send a request to '+p.first;$('ncWho').innerHTML=photo(p,52)+'<div><b>'+esc(p.name)+'</b> '+rpill(p.rank)+'<span>'+esc(p.role)+'</span></div>';$('ncNote').value='';const fee=connFee(p.rank);$('ncFee').hidden=!fee;$('ncFee').textContent='Sending is free. '+rupee(fee)+' of your credit is used only if '+p.first+' accepts.';$('npD').close();return openD($('ncD'))}
   if(d.unsend){delete NET.sent[p.id];toast('Request to '+p.first+' withdrawn.')}
   if(d.acc){NET.inc[p.id]='yes';NET.conn[p.id]=Date.now();toast('You and '+p.first+' are connected.',{href:'#connections',label:'See connections'});noteAdd('checkc','You’re connected with '+p.name,'You can now see each other’s LinkedIn. Say hello!',HERE+'#connections')}
   if(d.dec){NET.inc[p.id]='no';toast('Request ignored. '+p.first+' isn’t told.')}

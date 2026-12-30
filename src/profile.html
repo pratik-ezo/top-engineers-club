@@ -7,16 +7,16 @@
 <meta name="description" content="Your club profile in 4 steps.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icons/favicon.svg">
-<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/member.css">
 <style>
-.prog{padding:20px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}.ring{grid-row:1/span 3;width:92px;height:92px}.ring text{font:700 22px var(--hd)}.unl0,.unl{font-size:14px;color:var(--mute)}.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.segs a{display:grid;gap:6px;align-content:start;min-height:44px;color:var(--ink);text-decoration:none;font-size:13px}.segs i{height:8px;border-radius:999px;background:#EFE7D8}.segs .on i{background:var(--ok)}
-.sec>summary{display:flex;align-items:center;gap:14px;padding:16px 20px;min-height:64px;cursor:pointer;list-style:none}.sec>summary::-webkit-details-marker{display:none}.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 16px var(--hd)}.done .num,.done .st{background:#D2F3E5}.sti{flex:1;display:grid;gap:2px}.sti h2{font-size:19px}.sec .st{display:block;padding:4px 12px;border-radius:999px;background:#FFE9B8;font-size:13px;font-weight:700;white-space:nowrap}.chev{width:22px;height:22px;flex:none;transition:transform .2s}[open]>summary .chev{transform:rotate(180deg)}
+.prog{padding:20px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}.ring{grid-row:1/span 3;width:92px;height:92px}.ring text{font:700 22px var(--hd)}.unl0,.unl{font-size:14px;color:var(--mute)}.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.segs a{display:grid;gap:6px;align-content:start;min-height:44px;color:var(--ink);text-decoration:none;font-size:13px}.segs i{height:8px;border-radius:999px;background:#E6E1F1}.segs .on i{background:var(--ok)}
+.sec>summary{display:flex;align-items:center;gap:14px;padding:16px 20px;min-height:64px;cursor:pointer;list-style:none}.sec>summary::-webkit-details-marker{display:none}.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 16px var(--hd)}.done .num,.sec.done .st{background:#D2F3E5}.sec.done .st{color:var(--ok)}.sti{flex:1;display:grid;gap:2px}.sti h2{font-size:19px}.sec .st{display:block;padding:4px 12px;border-radius:999px;background:#FFE9B8;font-size:13px;font-weight:700;white-space:nowrap}.chev{width:22px;height:22px;flex:none;transition:transform .2s}[open]>summary .chev{transform:rotate(180deg)}
 .sbody{padding:18px 20px 20px;border-top:1px solid var(--edge)}.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.f.w,.add .w{grid-column:1/-1}.opt{font-weight:400;color:var(--mute)}.req{color:var(--bad)}.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--bad)}.sv{margin-top:18px}.subh{margin:20px 0 12px}
 .photo,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.photo .btn,.row .btn{margin:0}.row input{flex:1 1 240px}.pv{width:84px;height:84px;border-radius:50%;background:var(--soft) center/cover;display:grid;place-items:center;font:700 28px var(--hd)}
 .li{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:10px}.lih{display:flex;gap:10px;align-items:center}.inb{width:28px;height:28px;border-radius:6px;background:#0A66C2;color:#fff;display:grid;place-items:center;font:800 15px Arial,sans-serif}
-.its{display:grid;gap:8px;margin-bottom:8px}.it{display:flex;gap:12px;border:1px solid var(--edge);border-radius:14px;padding:10px 10px 10px 14px}.it div{flex:1}.it b{display:block}.it span{font-size:14px;color:var(--mute)}.x{width:40px;height:40px;border:0;border-radius:10px;background:none;font-size:20px}.x:hover{background:var(--soft)}.add{border:1px dashed #B9B2A3;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.f .chips{margin-bottom:8px}.f .chip{display:inline-flex;align-items:center;gap:4px;padding:0 4px 0 14px}.chip button{width:32px;height:32px;border:0;border-radius:50%;background:none}
+.its{display:grid;gap:8px;margin-bottom:8px}.it{display:flex;gap:12px;border:1px solid var(--edge);border-radius:14px;padding:10px 10px 10px 14px}.it div{flex:1}.it b{display:block}.it span{font-size:14px;color:var(--mute)}.x{width:40px;height:40px;border:0;border-radius:10px;background:none;font-size:20px}.x:hover{background:var(--soft)}.add{border:1px dashed #B3ABCB;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.f .chips{margin-bottom:8px}.f .chip{display:inline-flex;align-items:center;gap:4px;padding:0 4px 0 14px}.chip button{width:32px;height:32px;border:0;border-radius:50%;background:none}
 .rkopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.rkopts label{display:flex;gap:10px;margin:0;border:1.5px solid var(--edge);border-radius:14px;padding:12px;font-weight:400;cursor:pointer}.rkopts b{display:block}.rkopts label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 @media(max-width:640px){.prog{grid-template-columns:auto 1fr;padding:16px}.ring{width:70px;height:70px;grid-row:1/span 2}.segs{grid-column:1/-1}.segs a{font-size:12px}.fg,.add,.rkopts{grid-template-columns:1fr}.sec>summary{padding:14px 16px;gap:10px}.sec .st{padding:3px 9px;font-size:12px}.unl{display:none}.sbody{padding:16px}.sv .btn{width:100%}}
 </style>
@@ -26,7 +26,7 @@
 <script src="assets/member.js" defer></script>
 <script src="assets/profile.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FFF8EE">
+<meta name="theme-color" content="#1B1140">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,9 +38,9 @@
 <h1>My profile</h1>
 
 <section class="box prog" aria-labelledby="progH">
-<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#EFE7D8" stroke-width="11"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#0B7A4B" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="ringT" x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#16181F">0%</text></svg>
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#E6E1F1" stroke-width="11"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#0A7B54" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="ringT" x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#1B1140">0%</text></svg>
 <h2 id="progH">Profile 0% complete</h2>
-<p class="unl0">Finish all 4 steps to apply for jobs and ask for referrals.</p>
+<p class="unl0" id="progP">Finish all 4 steps to apply for jobs and ask for referrals.</p>
 <ol class="segs" id="segs"></ol>
 </section>
 
@@ -50,8 +50,9 @@
 <div class="f w"><span class="lb">Photo <span class="opt">(optional)</span></span><div class="photo"><span class="pv" id="pv"></span><label class="btn" for="phFile">Upload a photo</label><input type="file" id="phFile" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="btn" id="phDel" hidden>Remove</button></div><p class="err" id="e-photo"></p></div>
 <div class="f"><label for="fFirst">First name <span class="req" aria-hidden="true">*</span></label><input id="fFirst" autocomplete="given-name"><p class="err"></p></div>
 <div class="f"><label for="fLast">Last name <span class="req" aria-hidden="true">*</span></label><input id="fLast" autocomplete="family-name"><p class="err"></p></div>
+<div class="f"><label for="fDob">Date of birth <span class="opt">(optional)</span></label><input id="fDob" type="date" min="1920-01-01" autocomplete="bday"><p class="err"></p></div>
 <div class="f"><label for="fGen">Gender <span class="req" aria-hidden="true">*</span></label><select id="fGen" autocomplete="sex"><option value="">Choose</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select><p class="err"></p></div>
-<div class="f"><label for="fBranch">Engineering branch <span class="opt">(optional)</span></label><select id="fBranch"><option value="">Choose</option><option>Computer Engineering / CSE</option><option>AI, Data Science, ML &amp; Allied IT</option><option>Information Technology (IT)</option><option>Electronics &amp; Telecom (EXTC) / Electronics</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Electrical / Instrumentation / Chemical</option><option>Others</option></select><p class="err"></p></div>
+<div class="f w"><label for="fBranch">Engineering branch <span class="opt">(optional)</span></label><select id="fBranch"><option value="">Choose</option><option>Computer Engineering / CSE</option><option>AI, Data Science, ML &amp; Allied IT</option><option>Information Technology (IT)</option><option>Electronics &amp; Telecom (EXTC) / Electronics</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Electrical / Instrumentation / Chemical</option><option>Others</option></select><p class="err"></p></div>
 <div class="f w"><label for="fHead">Headline <span class="req" aria-hidden="true">*</span></label><input id="fHead" placeholder="For example: Final-year civil engineering student"><p class="err"></p></div>
 <div class="f"><label for="fCity">Address <span class="opt">(optional)</span></label><input id="fCity" autocomplete="street-address" placeholder="Area, city"><p class="err"></p></div>
 <div class="f"><label for="fPin">Pincode <span class="req" aria-hidden="true">*</span></label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"><p class="err"></p></div>

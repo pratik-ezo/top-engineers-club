@@ -19,7 +19,7 @@ const done=(title,msg,list,next)=>{let d=$('okD');if(!d){document.body.insertAdj
   d.firstChild.innerHTML='<span class="okic">'+ic('check')+'</span><h2 id="okT">'+esc(title)+'</h2><p>'+esc(msg)+'</p>'+(list&&list.length?'<ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')
    +'<div class="acts">'+(next?'<a class="btn b" href="'+esc(next.href)+'">'+esc(next.label)+'</a>':'')+'<button type="button" class="btn'+(next?'':' b')+'" data-close>Done</button></div>';
   openD(d)};
-const RANK_COL={0:'#D9D2C3',1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
+const RANK_COL={0:'#D5CEE8',1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 
 /* ---------- login state (demo: kept in this browser) ----------
    Members stay logged in for 30 days on a device. Real site: a secure, httpOnly session cookie from the server. */

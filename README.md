@@ -32,7 +32,10 @@ Confirm with Nanda's Engineering Classes:
 | Give paid 1-to-1s (Rank 1 to 3) | | yes | yes |
 | Teach courses, speaker slots, priority introductions | | | yes |
 
-- **Wallet:** a paid member's plan price goes in as plan credit. It pays for 1-to-1s but can't be withdrawn.
+- **Age:** members must be 18 or older (`MIN_AGE` in `config.js`; also in `login.html`, `legal.html` and the FAQ).
+- **Wallet:** a paid member's plan price goes in as plan credit. It can't be withdrawn. Member credit pays for
+  1-to-1s, connections, the rank WhatsApp group and the first job referral (prices in `CLUB`, `config.js`). Mentor credit is
+  only for 1-to-1s; the rest uses none. The member who gives a 1-to-1 keeps the full price.
   Money earned (referrals, 1-to-1s, teaching) can be spent or withdrawn. Spending uses credit first, and a cancelled
   booking paid from credit goes back to credit.
 - **Courses:** links to Udemy, top 10 for each branch (`assets/courses-data.js`). Members pay Udemy. To change the list or add affiliate links,
@@ -46,7 +49,7 @@ Confirm with Nanda's Engineering Classes:
 | `index.html` | Home: with and without a network, the ranks with the pain and the help side by side, 5-second quiz, free benefits, moving rows, FAQs |
 | `login.html` | Log in; `?explorer=1` joins free; `?team=1` is the club team's preview (passcode: ask the team) |
 | `plans.html`, `legal.html` | Plans and billing; privacy, terms and conduct (draft) |
-| `onboarding.html` | Dashboard (`#home`) and Seminars (`#events`). Home shows tasks and a bill, then picks once all are done: 8 tasks on the Member plan, 6 free ones on the Free plan with the Member coupon (`COUPON` in `config.js`). See `src/assets/tasks.js`. The Mentor plan keeps the cards |
+| `onboarding.html` | Dashboard (`#home`) and Seminars (`#events`). Home shows tasks and a bill, then picks once all are done: 9 tasks on the Member plan, 9 on the Mentor plan with what they earned and their mentor tools, 7 free ones on the Free plan with the Member coupon (`COUPON` in `config.js`). See `src/assets/tasks.js`; speaker slots and introductions are in `mentor.js` |
 | `network.html` | Grow network: members, connections, requests |
 | `meetup.html` | 1-to-1 meetup: book mentors, guide mentees, finished sessions |
 | `earn.html` | Wallet, referrals, 1-to-1 earnings, teaching |
@@ -54,7 +57,7 @@ Confirm with Nanda's Engineering Classes:
 
 ## Files in `src/assets/`
 
-- `site.css` one look for every page except the home page; `member.css` members' pages; `home.css` home page (deep violet and gold, its own fonts, doesn’t load `site.css`)
+- Deep violet and gold everywhere: `site.css` every page except the home page; `member.css` members' pages; `home.css` home page (doesn’t load `site.css`)
 - `site.js` small script every page loads; `club.js` accounts, wallet, payments, notifications; `member.js` menu and popups
 - `people.js` members and booking, shared by Grow network and 1-to-1 meetup; `faces.js` the illustrated faces; `badges/` the Member medal and Mentor crown (Noto Emoji by Google, Apache License 2.0)
 - one script for each page, named after it

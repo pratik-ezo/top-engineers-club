@@ -34,19 +34,27 @@ events:[
  {id:'e4',d:'2027-02-06',t:'Roundtable: passing on what you know',place:'Online · 6 pm',who:'Rank 1 members',ranks:[1],open:true},
  {id:'e5',d:'2027-02-07',t:'Campus to first job: Q&A',place:'Mulund West · 11 am',who:'Rank 2 and Rank 3 seniors',ranks:[4],open:true}],
 
-/* jobs. link:'sample' is an example with no real page behind it */
+/* speaker slots mentors can ask for (Seminars, Mentor plan). aud: the rank who will listen */
+talks:[
+ {id:'k1',d:'2027-02-13',t:'Online seminar for students',place:'Online · 7 pm',aud:4},
+ {id:'k2',d:'2027-02-20',t:'Evening talk for working engineers',place:'Thane West · 5 pm',aud:3},
+ {id:'k3',d:'2027-03-06',t:'Campus Q&A',place:'Mulund West · 11 am',aud:4},
+ {id:'k4',d:'2027-03-13',t:'Roundtable for team leads',place:'Online · 6 pm',aud:2},
+ {id:'k5',d:'2027-03-20',t:'Expert panel',place:'Online · 7 pm',aud:1}],
+
+/* jobs. link:'sample' is an example with no real page behind it. exp: years asked for [from, to], when they differ from the ranks' own years */
 jobs:[
  {id:'s1',title:'Graduate Engineer Trainee',company:'Auto parts company',loc:'Thane',ranks:[4],type:'Full-time',sal:'3 to 4',ref:true,by:'Mahesh Iyer',byRank:1,at:daysAgo(1),link:'sample',desc:'B.E. Mechanical, 2026 or 2027 pass-outs. Shop-floor rotation for 12 months.'},
  {id:'s2',title:'Data Analyst Intern',company:'IT services company',loc:'Pune',ranks:[4],type:'Internship',sal:'0.3 a month',ref:true,by:'Anita Patil',byRank:2,at:daysAgo(2),link:'sample',desc:'6-month internship. Excel and basic SQL. Can convert to full-time.'},
  {id:'s3',title:'Junior Site Engineer',company:'Construction company',loc:'Mumbai',ranks:[4,3],type:'Full-time',sal:'3.5 to 5',ref:false,by:'Kunal Thakur',byRank:3,at:daysAgo(4),file:{name:'site-engineer-jd.pdf',type:'application/pdf',size:182000},desc:'Civil engineers for a residential project in Mulund. Walk-in on Saturdays.'},
- {id:'s4',title:'Senior Data Analyst',company:'Fintech company',loc:'Mumbai',ranks:[3],type:'Full-time',sal:'9 to 13',ref:true,by:'Nikhil Jain',byRank:2,at:daysAgo(1),link:'sample',desc:'2 to 4 years with SQL and Power BI. Hybrid, 3 days in office.'},
+ {id:'s4',title:'Senior Data Analyst',exp:[2,4],company:'Fintech company',loc:'Mumbai',ranks:[3],type:'Full-time',sal:'9 to 13',ref:true,by:'Nikhil Jain',byRank:2,at:daysAgo(1),link:'sample',desc:'2 to 4 years with SQL and Power BI. Hybrid, 3 days in office.'},
  {id:'s5',title:'SAP MM Associate',company:'Consulting firm',loc:'Navi Mumbai',ranks:[3],type:'Full-time',sal:'7 to 10',ref:true,by:'Sunita Menon',byRank:1,at:daysAgo(6),link:'sample',desc:'Procurement background preferred. SAP certification is a plus.'},
  {id:'s6',title:'QA Automation Engineer',company:'Software company',loc:'Remote',ranks:[3],type:'Contract',sal:'8 to 11',ref:false,by:'Heena Mistry',byRank:3,at:daysAgo(9),link:'sample',desc:'12-month contract. Selenium or Playwright.'},
- {id:'s7',title:'Delivery Manager',company:'IT services company',loc:'Mumbai',ranks:[2],type:'Full-time',sal:'28 to 36',ref:true,by:'Mahesh Iyer',byRank:1,at:daysAgo(3),link:'sample',desc:'8+ years, PMP preferred. Banking clients.'},
- {id:'s8',title:'Plant Production Manager',company:'Chemicals company',loc:'Thane',ranks:[2],type:'Full-time',sal:'22 to 30',ref:true,by:'Mahesh Iyer',byRank:1,at:daysAgo(5),link:'sample',desc:'Chemical engineers with 8 to 12 years in continuous process plants.'},
+ {id:'s7',title:'Delivery Manager',exp:[8],company:'IT services company',loc:'Mumbai',ranks:[2],type:'Full-time',sal:'28 to 36',ref:true,by:'Mahesh Iyer',byRank:1,at:daysAgo(3),link:'sample',desc:'8+ years, PMP preferred. Banking clients.'},
+ {id:'s8',title:'Plant Production Manager',exp:[8,12],company:'Chemicals company',loc:'Thane',ranks:[2],type:'Full-time',sal:'22 to 30',ref:true,by:'Mahesh Iyer',byRank:1,at:daysAgo(5),link:'sample',desc:'Chemical engineers with 8 to 12 years in continuous process plants.'},
  {id:'s9',title:'ERP Programme Lead',company:'Engineering works',loc:'Pune',ranks:[2,1],type:'Full-time',sal:'35 to 45',ref:false,by:'Vikram Desai',byRank:2,at:daysAgo(12),link:'sample',desc:'Lead a 3-plant SAP S/4HANA rollout.'},
  {id:'s10',title:'Independent Lean Consultant',company:'Manufacturing group',loc:'Mumbai',ranks:[1],type:'Contract',sal:'',ref:false,by:'Sunita Menon',byRank:1,at:daysAgo(7),link:'sample',desc:'6-month engagement to set up lean practices in 2 plants.'},
- {id:'s11',title:'Power BI Developer',company:'Retail analytics firm',loc:'Remote',ranks:[3,2],type:'Full-time',sal:'10 to 16',ref:true,by:'Pooja Shetty',byRank:3,at:daysAgo(2),link:'sample',desc:'DAX and data modelling. 3+ years.'},
+ {id:'s11',title:'Power BI Developer',exp:[3],company:'Retail analytics firm',loc:'Remote',ranks:[3,2],type:'Full-time',sal:'10 to 16',ref:true,by:'Pooja Shetty',byRank:3,at:daysAgo(2),link:'sample',desc:'DAX and data modelling. 3+ years.'},
  {id:'s12',title:'Design Engineer (CAD)',company:'Auto parts company',loc:'Thane',ranks:[4,3],type:'Full-time',sal:'4 to 6',ref:true,by:'Yash Pawar',byRank:4,at:daysAgo(3),link:'sample',desc:'AutoCAD and SolidWorks. Freshers with good projects welcome.'}],
 
 /* the longer details of each sample job, by job id: role, department, role category, industry, education, key skills,
@@ -73,7 +81,7 @@ partners:[['BrightPath Recruiters','Recruitment agency','a','#7C3AED'],['SkillNe
  ['HireBridge Staffing','Recruitment agency','a','#EC4899'],['CADPro Training Centre','Training institute','t','#10B981'],['Meridian Infra Projects','Company','c','#3B82F6'],
  ['Northline Talent Partners','Recruitment agency','a','#8B5CF6'],['DataWise Institute','Training institute','t','#14B8A6'],['Orbitron Automation','Company','c','#F97316'],
  ['Sahyog Placements','Recruitment agency','a','#E11D48'],['Udaan Tech Classes','Training institute','t','#0EA5E9'],['Kalpa Software Labs','Company','c','#22C55E']],
-events:[{id:'e1',d:'2027-01-16',t:'Rank meetups',place:'Mulund West · 11 am',who:'Your rank group: stories, questions and introductions',ranks:[1,2,3,4],seats:40,left:12,open:false,txt:'Each rank meets in its own group.'},
+events:[{id:'e1',d:'2027-01-16',t:'Rank meetups',place:'Mulund West · 6 pm',who:'Your rank group: stories, questions and introductions',ranks:[1,2,3,4],seats:40,left:12,open:false,txt:'Each rank meets in its own group.'},
  {id:'e2',d:'2027-01-24',t:'Ask an expert: how to become a manager',place:'Online · 7 pm',who:'A Rank 1 plant operations head',ranks:[2,3],seats:100,left:38,open:true,txt:'Online talk by a Rank 1 expert, for Ranks 2 and 3.'},
  {id:'e3',d:'2027-01-30',t:'Interview practice evening',place:'Thane West · 5 pm',who:'Rank 2 and Rank 3 members',ranks:[2,3,4],seats:30,left:9,open:false,txt:'Rank 2 and 3 members take practice interviews for students and freshers.'},
  {id:'e4',d:'2027-02-06',t:'PMP study group kickoff',place:'Online · 8 pm',who:'A Rank 2 project manager with PMP',ranks:[2,3],seats:60,left:21,open:true,txt:'Online, for Ranks 2 and 3. Seniors share how they cleared it.'},

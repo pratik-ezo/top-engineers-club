@@ -15,7 +15,7 @@ const idSeed=acct=>acct==='me'?seedOf(load('tec-login-id','')):'sample-member-ra
 const memberId=acct=>{const s=idSeed(acct),id=s?shortId(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
 
 /* ---------- accounts: each login keeps its own data; switching login puts the last member's data aside ---------- */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me','tec-tasks-mentor-me','tec-talks-me','tec-intro-me'];
 const putAside=()=>{const a=seedOf(load('tec-login-id',''));if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});save('tec-stash-'+a,keep)}ME_KEYS.forEach(k=>localStorage.removeItem(k))};
 const switchMe=login=>{try{const b=seedOf(login);if(seedOf(load('tec-login-id',''))===b)return;putAside();const back=load('tec-stash-'+b);if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
 const signOut=()=>{try{putAside();['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
@@ -49,7 +49,7 @@ const MY=(()=>{const ex=isMe?exGet()||{}:{},s=TEAM_SAMPLE[SAMPLE_R]||[],exn=Stri
 const PAGE=document.documentElement.dataset.page||'';
 if(PAGE){const go=!isMe?(demoOn()?'':'login.html?team=1'):loginGet()?'':'login.html';if(go)location.replace(go)}
 
-/* ---------- profile: 4 steps, 25% each. Photo and address never block completion ---------- */
+/* ---------- profile: 4 steps, 25% each. Photo, date of birth and address never block completion ---------- */
 const profileSections=()=>{const pf=load('tec-profile-'+ACCT,{}),P=pf.profile||{},pre=pf.prefs||{},y=pf.years;
   return [
    ['basic','Basic details',[['First name',pf.name],['Last name',pf.last],['Gender',pf.gender],['Headline',P.headline],['Pincode',/^\d{6}$/.test(((P.location||{}).parsed||{}).postalCode||'')],['Email',pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
@@ -90,12 +90,14 @@ const notesSeed=()=>[
 const notesSave=n=>save(NOTES,n.slice(0,60));
 const notesGet=()=>{let n=load(NOTES);if(!Array.isArray(n)){n=notesSeed();notesSave(n)}
   /* the welcome note used to open Grow network: it now opens Jobs for you */
+  n.forEach(x=>{if(x.ic==='rupee'&&/Spend it on 1-to-1s with seniors\.$/.test(x.m))x.m=x.m.replace(/Spend it on 1-to-1s with seniors\.$/,creditUse+'.')});
   const w=n.find(x=>x.id==='s0');if(w&&/^network/.test(w.href||'')){Object.assign(w,notesSeed()[0],{at:w.at,read:w.read});notesSave(n)}return n};
 const noteAdd=(icon,t,m,href)=>{const n=notesGet();n.unshift({id:'n'+Date.now().toString(36)+n.length,ic:icon,t,m,href:href||'',at:Date.now(),read:false});notesSave(n);if(window.tecNotesRefresh)window.tecNotesRefresh()};
 const notesUnread=()=>notesGet().filter(x=>!x.read).length;
 
 /* ---------- wallet ----------
-   Plan credit (the price of the plan) can be spent on 1-to-1s but not withdrawn.
+   Plan credit (the price of the plan) can be used inside the club, but not withdrawn. Member plan: 1-to-1s, joining the rank WhatsApp
+   group (tasks.js), the first job referral (jobs.js) and accepted connect requests (people.js). Mentor plan: 1-to-1s only; the rest uses none.
    Money earned (1-to-1s, teaching, referrals) can be spent or withdrawn. Spending uses the credit first. */
 /* made from the first, 9-character ID, so codes members already shared keep working */
 const refCode='TEC'+idFrom('ref:'+(idSeed(ACCT)?idFrom(idSeed(ACCT)):'')).slice(0,6);
@@ -108,10 +110,19 @@ const walletBalance=()=>{const x=wallet().tx;return sum(x,t=>t.dir==='in')-sum(x
 /* a cancelled booking that was paid from the wallet goes back to where it came from, so credit stays credit */
 const isRefund=t=>t.kind==='refund'||(!t.kind&&/^Refund/.test(t.label));
 const walletCredit=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
+/* a member's first referral uses CLUB.REFER of plan credit, once. Like the rank group, it never touches money they earned */
+const referFee=()=>FREE||MENTOR||LEARN.refs>0?0:Math.min(CLUB.REFER,walletCredit());
+/* each connect request someone accepts uses the sender's plan credit: CLUB.CONNECT_SAME for someone at their own rank, CLUB.CONNECT for any other rank (k). Sending, and accepting other people's requests, is free */
+const connFee=k=>FREE||MENTOR?0:Math.min(k===RANK?CLUB.CONNECT_SAME:CLUB.CONNECT,walletCredit());
+/* where each wallet entry came from, and everything earned so far by helping others */
+const kindOf=t=>t.kind==='plan'?'plan':t.kind==='back'||isRefund(t)?'other':/Referral/i.test(t.label)?'ref':/1-to-1/i.test(t.label)?'one':/class|course|talk|teach/i.test(t.label)?'teach':'other';
+const walletMade=()=>sum(wallet().tx,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t)));
 const walletEarned=()=>Math.max(0,walletBalance()-walletCredit());
+/* what plan credit is for, in one line: the same words everywhere */
+const creditUse=MENTOR?'Use it to book 1-to-1s':'Use it for 1-to-1s, connections, your WhatsApp group and your first job referral';
 if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=(isMe&&(load('tec-onboard',{})||{}).paidAmt)||PLANS[plan].base;
-  walletAdd('in',amt,PLANS[plan].name+' plan credit: spend it on 1-to-1s',{kind:'plan'});
-  noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+PLANS[plan].name+' plan price is in your wallet. Spend it on 1-to-1s with seniors.','earn.html'+QS)}}
+  walletAdd('in',amt,PLANS[plan].name+' plan credit',{kind:'plan'});
+  noteAdd('rupee',rupee(amt)+' added to your wallet','Your '+PLANS[plan].name+' plan price is in your wallet. '+creditUse+'.','earn.html'+QS)}}
 
 /* ---------- paying: from the wallet or through the payment gateway ----------
    payOptions(amount) is the choice shown in a popup; takePayment(popup, amount, what) closes it and

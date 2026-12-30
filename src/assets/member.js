@@ -4,7 +4,7 @@
 const D='onboarding.html'+QS;
 const ITEMS=[['home','Home','home',D+'#home'],['alerts','Notifications','bell','notifications.html'+QS],['jobs','Jobs','briefcase','jobs.html'+QS],['courses','Courses','cap','courses.html'+QS],
  ['network','Grow network','network','network.html'+QS],['events','Seminars','calendar',D+'#events'],['meetup','1-to-1 meetup','handshake','meetup.html'+QS],['earn','Earn','rupee','earn.html'+QS],['settings','Settings','gear','settings.html'+QS]]
- .concat([['upgrade','Upgrade','star','plans.html']]);
+ .concat([['upgrade',MENTOR?'My plan':'Upgrade','star','plans.html']]);
 const TABS=['home','earn','network','courses','jobs'].map(k=>ITEMS.find(i=>i[0]===k));
 const LOGO='<i><svg width="22" height="20" viewBox="0 0 32 28" aria-hidden="true"><rect x="11" width="10" height="5" rx="1.5" fill="#FF6B4A"/><rect x="7" y="7.5" width="18" height="5" rx="1.5" fill="#FFC233"/><rect x="3.5" y="15" width="25" height="5" rx="1.5" fill="#B9A8FF"/><rect y="22.5" width="32" height="5" rx="1.5" fill="#35C78E"/></svg></i>';
 const b=document.body,mid=memberId(ACCT),plan=FREE?'Free plan':MENTOR?'Mentor plan':'Member plan';
@@ -13,7 +13,7 @@ b.insertAdjacentHTML('afterbegin','<aside class="msb" id="msb" aria-label="My cl
  +'<button type="button" class="btn sm ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+ic('menu')+'Menu</button></div>'
  +'<div class="ms-in"><div class="ms-id">'+(MY.full?'<b class="ms-nm">'+esc(MY.full)+'</b>':'')+'<span class="ms-pl"><span class="rk" style="--rc:'+RANK_COL[KNOWN_RANK]+'">Rank '+KNOWN_RANK+'</span> '+plan+'</span>'
  +(mid?'<span class="ms-mid">ID <b>'+mid+'</b><button type="button" class="lnk" id="msCp" aria-label="Copy your member ID">Copy</button></span>':'')+'</div>'
- +'<nav id="msNv" aria-label="My club">'+ITEMS.map(i=>'<a href="'+i[3]+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'?' class="up"':'')+' title="'+i[1]+'">'+ic(i[2])+'<span>'+i[1]+'</span>'+(i[0]==='alerts'?'<em id="msNb" hidden></em>':'')+'</a>').join('')
+ +'<nav id="msNv" aria-label="My club">'+ITEMS.map(i=>'<a href="'+i[3]+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'&&!MENTOR?' class="up"':'')+' title="'+i[1]+'">'+ic(i[2])+'<span>'+i[1]+'</span>'+(i[0]==='alerts'?'<em id="msNb" hidden></em>':'')+'</a>').join('')
  +'<a data-help href="#" title="Help on WhatsApp">'+ic('chat')+'<span>Help</span></a></nav></div></aside>');
 b.insertAdjacentHTML('beforeend','<nav class="mtab" id="mTab" aria-label="Quick menu">'+TABS.map(i=>'<a href="'+i[3]+'" data-v="'+i[0]+'">'+ic(i[2])+'<span>'+i[1]+'</span></a>').join('')+'</nav>');
 
@@ -42,9 +42,9 @@ b.insertAdjacentHTML('beforeend','<dialog id="msUp" aria-labelledby="msUpT"><div
 const ask=(icon,title,text,list,label,href)=>{$('msUp').firstChild.innerHTML='<span class="okic">'+ic(icon)+'</span><h2 id="msUpT">'+title+'</h2><p>'+text+'</p>'+(list?'<ul class="ticks">'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')
   +'<a class="btn b" href="'+href+'">'+label+'</a><button type="button" class="btn" data-close>Not now</button>';openD($('msUp'))};
 const UP={
- member:['Member feature','Upgrade to <b>Member</b> to unlock this and every member feature:',['Connect with engineers and see their LinkedIn','Book 1-to-1s with mentors','Job referrals from members','Your rank’s WhatsApp group and 4 meetups a year','Your plan price back as credit for 1-to-1s'],'See the Member plan'],
+ member:['Member feature','Upgrade to <b>Member</b> to unlock this and every member feature:',['Connect with engineers and see their LinkedIn','Book 1-to-1s with mentors','Job referrals from members','Your rank’s WhatsApp group and 4 meetups a year','Your plan price back as credit to use inside the club'],'See the Member plan'],
  network:['Grow faster with Member','You’re on the Free plan. Upgrade to <b>Member</b> to:',['Send connect requests and see LinkedIn profiles','Book 1-to-1s with mentors','Join your rank’s WhatsApp group and 4 meetups a year'],'See the Member plan'],
- mentor:['Mentor feature','Upgrade to <b>Mentor</b> to unlock this and every mentor feature:',['Teach paid classes and courses','Speaker slots at seminars','Priority introductions'],'See the Mentor plan']};
+ mentor:['Mentor feature','Upgrade to <b>Mentor</b> to unlock this and every mentor feature:',['Teach paid classes and courses','Speaker slots at seminars','Priority introductions','Connections and job referrals that use no credit'],'See the Mentor plan']};
 window.tecAskUpgrade=k=>{const u=UP[k]||UP.member;ask('lock',u[0],u[1],u[2],u[3],'plans.html')};
 window.tecAskProfile=why=>ask('user','Complete your profile','Your profile is <b>'+profilePct()+'%</b> complete. '+why,null,'Complete profile','profile.html'+QS);
 /* any button marked data-member (or data-mentor) opens the upgrade popup */

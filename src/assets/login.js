@@ -7,7 +7,7 @@ window.addEventListener('load',()=>{const T=window.TECF,el=document.getElementBy
  const you=pt(3,2),hl=[pt(2,1),pt(2,2),pt(1,1),pt(4,1),pt(4,2),pt(4,3)];let H2='';
  hl.forEach((q,i)=>{const col=q[1]>you[1]?'#35C78E':'#FFC233';H2+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+you[0]+'" y2="'+you[1]+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/><line class="lfl" x1="'+q[0]+'" y1="'+q[1]+'" x2="'+you[0]+'" y2="'+you[1]+'" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'});
  [1,2,3,4].forEach(k=>rows[k].forEach((x,i)=>{if(k===3&&i===2)return;N+='<g class="lb" style="animation-delay:'+(-(c%7)*.5)+'s">'+T.face(x,ys[k],R,k,c++)+'</g>'}));
- N+='<circle class="lrg" cx="'+you[0]+'" cy="'+you[1]+'" r="36" fill="#fff" opacity=".5"/><circle cx="'+you[0]+'" cy="'+you[1]+'" r="38" fill="#fff" opacity=".25"/><g class="lb">'+T.face(you[0],you[1],33,3,0)+'</g><rect x="'+(you[0]-24)+'" y="'+(you[1]+26)+'" width="48" height="20" rx="10" fill="#FFC233" stroke="#16181F" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+41)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="12" fill="#16181F">You</text>';
+ N+='<circle class="lrg" cx="'+you[0]+'" cy="'+you[1]+'" r="36" fill="#fff" opacity=".5"/><circle cx="'+you[0]+'" cy="'+you[1]+'" r="38" fill="#fff" opacity=".25"/><g class="lb">'+T.face(you[0],you[1],33,3,0)+'</g><rect x="'+(you[0]-24)+'" y="'+(you[1]+26)+'" width="48" height="20" rx="10" fill="#FFC233" stroke="#1B1140" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+41)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="12" fill="#1B1140">You</text>';
  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Engineers helping each other">'+L+H2+N+'</svg>'});
 {
 const f=$('lf'),m=$('msg');
@@ -23,7 +23,7 @@ const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setIt
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
   $('ls').textContent='Free for every engineer. No card needed.';
-  f.hidden=false;$('pf').hidden=true;$('xNew').hidden=true;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
+  f.hidden=false;$('pf').hidden=true;$('xNew').hidden=true;$('xAge').hidden=false;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
 /* already logged in on this device (within 30 days): no need to log in again */
 {const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;$('xNew').hidden=true;
   $('stWho').textContent=phonePretty(who);const d=sessionLeft();$('stLeft').textContent='You stay logged in on this device for '+d+' more day'+(d===1?'':'s')+'.';

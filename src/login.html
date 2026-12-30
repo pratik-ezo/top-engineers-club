@@ -7,10 +7,10 @@
 <meta name="description" content="Log in or join Top Engineers Club free, with your phone number or Google.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icons/favicon.svg">
-<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.lg{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100dvh - 67px)}.side{background:var(--soft);padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:24px}.sh{font-size:clamp(26px,3vw,38px);max-width:14ch}.sh em{font-style:normal;color:var(--vt)}.art svg{width:100%;max-height:44vh}.side line{stroke:var(--ink);stroke-opacity:.14}.side line[stroke-width="4"]{stroke:var(--ink);stroke-opacity:1;stroke-width:3}.sp{display:flex;flex-wrap:wrap;gap:8px}.sp li{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.lg{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100dvh - 67px)}.side{background:var(--ink);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:24px}.sh{font-size:clamp(26px,3vw,38px);max-width:14ch}.sh em{font-style:normal;color:var(--yl)}.art svg{width:100%;max-height:44vh}.sp{display:flex;flex-wrap:wrap;gap:8px}.sp li{background:var(--deep);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .pane{display:grid;align-content:center;justify-items:center;padding:32px 20px 56px}.card{width:min(400px,100%);display:grid;gap:8px}.tag{justify-self:start;background:var(--soft);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}.card form,#gBox{display:grid;gap:8px}.card form{margin-top:4px}.card form label{margin:8px 0 0}.card form .btn{margin-top:14px;min-height:50px}#gBox{margin-top:12px}.gbtn{min-height:50px}.gmark{font:800 18px Arial,sans-serif;color:#1A73E8}.or2{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}.or2::before,.or2::after{content:"";flex:1;height:1px;background:var(--edge)}
 .pwrap{position:relative}.pwrap input{padding-right:76px}.eye{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;background:none;color:var(--vt);font-weight:700}.msg{display:none}.still{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:16px;margin-top:8px;display:grid;gap:8px}.row{display:flex;flex-wrap:wrap;gap:10px}.team{margin-top:20px}#pforgot{display:inline-block;font-weight:600;font-size:14px}
 #teamIn,#teamOk{display:grid;gap:12px}.or{font-size:12px;font-weight:700;color:var(--mute)}.demo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.demo a{border-radius:14px;padding:12px;color:var(--ink);text-decoration:none;display:grid;font-weight:400;font-size:14px}
@@ -23,7 +23,7 @@
 <script src="assets/club.js" defer></script>
 <script src="assets/login.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FFF8EE">
+<meta name="theme-color" content="#1B1140">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,6 +51,7 @@
 <div class="row"><a class="btn b" id="stGo" href="onboarding.html">Continue →</a><button type="button" class="lnk" id="stOut">Log in as someone else</button></div>
 </div>
 <div id="forms">
+<p class="hint" id="xAge" hidden>By joining, you confirm that you are 18 or older and agree to our <a href="legal.html#terms">Terms</a> and <a href="legal.html#privacy">Privacy policy</a>.</p>
 <div id="gBox"><button type="button" class="btn gbtn" id="gBtn"><span class="gmark" aria-hidden="true">G</span>Continue with Google</button><p class="or2"><span>or</span></p></div>
 <!-- join free: phone number and a password -->
 <form id="lf" novalidate hidden>

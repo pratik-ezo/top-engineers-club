@@ -8,6 +8,8 @@ const PEOPLE=SAMPLE.people.map(p=>{const h=[...p[0]+p[1]].reduce((a,c)=>(a*31+c.
    conns:{1:140,2:60,3:24,4:8}[rank]+h%40,given:open?{1:30,2:12,3:4}[rank]+h%9:0,common:h%5}})
  /* the sample member you are viewing as is not shown to themselves */
  .filter(p=>isMe||p.name!==MY.full);
+/* from the member's own engineering branch (My profile). People from it come first in every list */
+const MYBRANCH=PROFILE.branch&&PROFILE.branch!=='Others'?PROFILE.branch:'',sameBranch=p=>!!MYBRANCH&&p.branch===MYBRANCH;
 const byId=id=>PEOPLE.find(p=>p.id===id);
 const photo=(p,size,dot)=>'<span class="ph" style="--rc:'+RANK_COL[p.rank]+';--s:'+size+'px"><svg viewBox="0 0 100 100" aria-hidden="true">'+TECF.face(50,50,50,p.rank,p.fi)+'</svg>'+(dot?'<i title="Free this week"></i>':'')+'</span>';
 /* “Fintech” inside a sentence is “fintech”, but “IT services” stays */
@@ -29,6 +31,18 @@ const slots=p=>p.open?allSlots(p).filter(s=>!(NET.taken[p.id]||[]).includes(s.is
 const soon=p=>{const s=slots(p)[0];return !!s&&s.d-Date.now()<7*DAY};
 const MEET_LINK={href:'meetup.html'+QS+'#mentors',label:'See it on 1-to-1 meetup'};
 
+/* ---------- requests that get accepted ----------
+   The credit is used here, when the other person says yes. Demo: sample members accept a new request (ask:true)
+   after ACCEPT_MS. Real site: the server does this when the member taps Accept. */
+const ACCEPT_MS=2e4;let afterConn=()=>{};
+const settleSent=()=>{const ids=Object.keys(NET.sent).filter(id=>NET.sent[id].ask&&Date.now()-NET.sent[id].t>=ACCEPT_MS&&byId(id));if(!ids.length)return;let used=0;
+  ids.forEach(id=>{const p=byId(id),label='Connected with '+p.name,fee=wallet().tx.some(t=>t.label===label)?0:connFee(p.rank);delete NET.sent[id];NET.conn[id]=Date.now();
+    if(fee){walletAdd('out',fee,label);used+=fee}
+    noteAdd('checkc',p.name+' accepted your request','You can now see each other’s LinkedIn.'+(fee?' '+rupee(fee)+' credit used.':''),'network.html'+QS+'#connections')});
+  saveNet();afterConn();
+  toast((ids.length>1?ids.length+' people':byId(ids[0]).first)+' accepted your request.'+(used?' '+rupee(used)+' credit used.':''),used?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:{href:'network.html'+QS+'#connections',label:'See connections'})};
+settleSent();setInterval(settleSent,3000);
+
 /* ---------- book a 1-to-1 ---------- */
 document.body.insertAdjacentHTML('beforeend','<dialog id="nbD" aria-labelledby="nbT"><form class="dlg" id="nbF" novalidate></form></dialog>');
 let bookFor=null,afterBook=()=>{};
@@ -43,10 +57,10 @@ $('nbF').addEventListener('submit',async e=>{e.preventDefault();const p=bookFor,
   if(topic.length<3){$('nbE').textContent='Add a short topic, so '+p.first+' can prepare';$('nbTopic').focus();return}
   const s=slots(p)[+f.elements.slot.value],mode=f.elements.mode.value,by=await takePayment($('nbD'),FEE,'1-to-1 with '+p.name);
   if(!by)return toast('Payment not completed. Your 1-to-1 was not booked.');
-  LEARN.sessions.push({who:p.name,pid:p.id,date:s.iso,time:s.time,mode,topic,done:false,paid:true,by});saveLearn();
+  LEARN.sessions.push({who:p.name,pid:p.id,date:s.iso,time:s.time,mode,topic,done:false,paid:true,by,fee:FEE});saveLearn();
   (NET.taken[p.id]=NET.taken[p.id]||[]).push(s.iso);saveNet();afterBook();
   noteAdd('calendar','1-to-1 requested with '+p.name,dayF(s.d)+', '+s.time+' · '+mode+' · '+rupee(FEE)+' paid','meetup.html'+QS+'#mentors');
   done('1-to-1 requested',p.name+', '+dayF(s.d)+' at '+s.time+'.',[p.first+' confirms the time with you on WhatsApp','We remind you one day before',by==='wallet'?rupee(FEE)+' was paid from your wallet. Balance now '+rupee(walletBalance()):rupee(FEE)+' was paid. If '+p.first+' can’t make it, it goes to your wallet'],PAGE==='meetup'?null:MEET_LINK)});
-const cancelBooking=i=>{const x=LEARN.sessions.splice(i,1)[0];if(!x)return;saveLearn();if(NET.taken[x.pid]){NET.taken[x.pid]=NET.taken[x.pid].filter(v=>v!==x.date);saveNet()}
-  if(x.paid)walletAdd('in',FEE,'Refund: 1-to-1 with '+x.who,{kind:x.by==='gateway'?'back':'refund'});
-  toast('1-to-1 with '+x.who.split(' ')[0]+' cancelled.'+(x.paid?' '+rupee(FEE)+' is back in your wallet.':''),x.paid?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null)};
+const cancelBooking=i=>{const x=LEARN.sessions.splice(i,1)[0];if(!x)return;const fee=x.fee||500;/* booked before the price was saved with it: ₹500 then */saveLearn();if(NET.taken[x.pid]){NET.taken[x.pid]=NET.taken[x.pid].filter(v=>v!==x.date);saveNet()}
+  if(x.paid)walletAdd('in',fee,'Refund: 1-to-1 with '+x.who,{kind:x.by==='gateway'?'back':'refund'});
+  toast('1-to-1 with '+x.who.split(' ')[0]+' cancelled.'+(x.paid?' '+rupee(fee)+' is back in your wallet.':''),x.paid?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null)};

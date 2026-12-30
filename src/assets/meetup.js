@@ -13,10 +13,10 @@ const MT=Object.assign({offers:{},rate:{},/* sample previews start with some his
 const av=(pid,s)=>byId(pid)?photo(byId(pid),s):'<span class="ic">'+ic('users')+'</span>';
 const row=(pid,b,small,acts,extra)=>'<li>'+av(pid,44)+'<div class="tx"><b>'+b+'</b><small>'+small+'</small>'+(extra||'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</li>';
 const sect=(t,n,items)=>'<section class="box mu-s"><div class="sh"><h2>'+t+'</h2><span>'+n+'</span></div><ul class="list">'+items+'</ul></section>';
-const card=(p,mid,foot,rec)=>'<article class="box mu-card" style="--rc:'+RANK_COL[p.rank]+'"><div class="who">'+photo(p,56,rec!==undefined&&soon(p))+'<div><b>'+esc(p.name)+'</b>'+(rec?' <span class="rec">Recommended</span>':'')+'<span>'+esc(p.role)+' · '+esc(p.org)+'</span><small>'+(p.rank===r-1?'One rank above you · ':'')+esc(p.city)+'</small></div>'+tile(p.rank)+'</div>'+mid+'<div class="foot">'+foot+'</div></article>';
+const card=(p,mid,foot,rec)=>'<article class="box mu-card" style="--rc:'+RANK_COL[p.rank]+'"><div class="who">'+photo(p,56,rec!==undefined&&soon(p))+'<div><b>'+esc(p.name)+'</b>'+(rec?' <span class="rec">Recommended</span>':'')+'<span>'+esc(p.role)+' · '+esc(p.org)+'</span><small>'+(sameBranch(p)?'Your branch · ':'')+(p.rank===r-1?'One rank above you · ':'')+esc(p.city)+'</small></div>'+tile(p.rank)+'</div>'+mid+'<div class="foot">'+foot+'</div></article>';
 
 /* ---------- mentors ---------- */
-const mentors=()=>{const o=p=>p.rank===r-1?0:p.rank<r?1:p.rank===r?2:3;return PEOPLE.filter(p=>slots(p).length).sort((a,b)=>o(a)-o(b)||slots(a)[0].d-slots(b)[0].d)};
+const mentors=()=>{const o=p=>p.rank<r?r-1-p.rank:p.rank===r?4:5;return PEOPLE.filter(p=>slots(p).length).sort((a,b)=>(a.rank>r)-(b.rank>r)||sameBranch(b)-sameBranch(a)||o(a)-o(b)||slots(a)[0].d-slots(b)[0].d)};
 const drawMentors=()=>{const up=LEARN.sessions.map((x,i)=>[x,i]).filter(o=>!o[0].done),ms=mentors();
   return (up.length?sect('Your upcoming 1-to-1s',up.length,up.map(([x,i])=>row(x.pid,esc(x.who),dayF(x.date)+', '+esc(x.time)+(x.mode?' · '+esc(x.mode):''),'<button type="button" class="btn sm" data-cancel="'+i+'">Cancel</button><button type="button" class="btn b sm" data-fin="'+i+'">'+ic('check')+' Mark as done</button>','<small>'+esc(x.topic)+'</small>')).join('')):'')
    +'<p class="hint">'+(FREE?ic('lock')+' Booking comes with the Member plan. Each 1-to-1 is '+rupee(FEE)+', and your plan credit covers it.':rupee(FEE)+' for one hour. Pay from your wallet (balance '+rupee(walletBalance())+') or by UPI, card or net banking.')+'</p>'
@@ -24,11 +24,11 @@ const drawMentors=()=>{const up=LEARN.sessions.map((x,i)=>[x,i]).filter(o=>!o[0]
 
 /* ---------- mentees ---------- */
 const TIMES=['Weekday evenings','Saturday morning','Saturday evening','Sunday morning','Sunday evening'];
-const mentees=()=>PEOPLE.filter(p=>p.rank>r&&p.ask).sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name));
+const mentees=()=>PEOPLE.filter(p=>p.rank>r&&p.ask).sort((a,b)=>sameBranch(b)-sameBranch(a)||a.rank-b.rank||a.name.localeCompare(b.name));
 const asks=()=>(SAMPLE.asks[r]||[]).filter(id=>!G.req[id]&&byId(id)).map(byId);
 const drawMentees=()=>{if(!GIVE)return '<div class="box empty">'+ic('lock')+'<b>Mentoring unlocks at Rank 3</b><p>After 1 year of full-time work you move to Rank 3 and can guide students 1-to-1, and earn '+rupee(FEE)+' each time. For now, book a mentor.</p><a class="btn b" href="#mentors">Find a mentor</a></div>';
   const rq=asks();
-  return '<section class="box mu-s"><label class="sw-row"><span><b>Open to 1-to-1s</b><small>'+(G.open&&!FREE?'Any member can book you. You earn '+rupee(FEE)+' each time.':'Turn on, and any member can book you for '+rupee(FEE)+'.')+'</small></span>'+(FREE?'<button type="button" class="btn sm" data-member>'+ic('lock')+' Unlock</button>':'<input type="checkbox" role="switch" class="sw" id="gOpen"'+(G.open?' checked':'')+'>')+'</label>'
+  return '<section class="box mu-s"><label class="sw-row"><span><b>Open to 1-to-1s</b><small>'+(G.open&&!FREE?'Any member can book you. You keep the full '+rupee(FEE)+' each time.':'Turn on, and any member can book you for '+rupee(FEE)+'. You keep all of it.')+'</small></span>'+(FREE?'<button type="button" class="btn sm" data-member>'+ic('lock')+' Unlock</button>':'<input type="checkbox" role="switch" class="sw" id="gOpen"'+(G.open?' checked':'')+'>')+'</label>'
    +(G.open&&!FREE?'<fieldset><legend>When are you usually free?</legend><div class="chips">'+TIMES.map(s=>{const on=G.slots.includes(s);return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-slot="'+s+'">'+s+'</button>'}).join('')+'</div></fieldset>':'')+'</section>'
    +(rq.length?sect('Requests for you',rq.length+' new',rq.map(p=>row(p.id,esc(p.name)+' '+rpill(p.rank),esc(p.ask),'<button type="button" class="btn sm" data-dec="'+p.id+'">Not now</button>'+btn('b sm','data-acc="'+p.id+'"','Accept','check'))).join('')):'')
    +(G.up.length?sect('1-to-1s you’re giving',G.up.length,G.up.map((u,i)=>row(u.pid,esc(u.who),esc(u.topic)+' · you earn '+rupee(FEE),'<button type="button" class="btn b sm" data-given="'+i+'">'+ic('check')+' Mark as done</button>')).join('')):'')

@@ -6,8 +6,8 @@ const VERSION = 'dev';
 const CORE = [
   './', 'index.html', 'login.html', 'plans.html', 'legal.html', 'onboarding.html', 'network.html', 'meetup.html', 'earn.html',
   'jobs.html', 'courses.html', 'profile.html', 'notifications.html', 'settings.html', 'offline.html',
-  'assets/site.css', 'assets/home.css', 'assets/home.js', 'assets/member.css', 'assets/site.js', 'assets/club.js', 'assets/member.js', 'assets/tasks.js', 'assets/people.js', 'assets/faces.js', 'assets/onboarding.js', 'assets/icons.svg',
-  'assets/icons/icon-192.png', 'assets/fonts/space-grotesk-latin-700-normal.woff2', 'assets/fonts/bricolage-grotesque-latin-700-normal.woff2'
+  'assets/site.css', 'assets/home.css', 'assets/home.js', 'assets/member.css', 'assets/site.js', 'assets/club.js', 'assets/member.js', 'assets/tasks.js', 'assets/mentor.js', 'assets/people.js', 'assets/faces.js', 'assets/onboarding.js', 'assets/icons.svg',
+  'assets/icons/icon-192.png', 'assets/fonts/instrument-sans-latin-400-normal.woff2', 'assets/fonts/instrument-sans-latin-600-normal.woff2', 'assets/fonts/bricolage-grotesque-latin-700-normal.woff2'
 ];
 
 self.addEventListener('install', e => {
