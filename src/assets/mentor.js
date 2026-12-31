@@ -1,5 +1,5 @@
-/* Mentor plan, on the dashboard (onboarding.html): what a mentor does for the club, speaker slots and introductions.
-   Home for mentors (tasks.js) reads DESK. Speaker slots show on Seminars (#events).
+/* Mentor plan, on Home (onboarding.html) and Seminars: what a mentor does for the club, speaker slots and introductions.
+   Home for mentors (tasks.js) reads DESK. Speaker slots show on Seminars (seminars.html).
    Saved per account: talks tec-talks-<acct>, introductions tec-intro-<acct>.
    1-to-1s given come from meetup.js (tec-give, tec-meet) and courses from earn.js (tec-teach). */
 const DESK=MENTOR?{}:null;
@@ -12,7 +12,7 @@ const give=()=>Object.assign({open:false,slots:[],req:{},up:[]},load('tec-give-'
 Object.assign(DESK,{give,given:()=>meet().mentored.length,offers:()=>Object.keys(meet().offers).length,
   waiting:()=>{const q=give().req;return (SAMPLE.asks[r]||[]).filter(id=>!q[id]&&byId(id)).map(byId)},
   /* members to guide: your branch first, then the nearest rank */
-  mentees:()=>PEOPLE.filter(p=>p.rank>r&&p.ask).sort((a,b)=>sameBranch(b)-sameBranch(a)||a.rank-b.rank),
+  mentees:()=>PEOPLE.filter(p=>canGuide(p)&&p.ask).sort((a,b)=>sameBranch(b)-sameBranch(a)||a.rank-b.rank),
   courses:()=>load('tec-teach-'+ACCT,[]),talks:()=>talks,intros:()=>intros,openSlots:()=>SLOTS.filter(s=>!talks.some(t=>t.id===s.id)).length});
 
 /* ---------- speaker slots, on Seminars ---------- */
@@ -27,16 +27,16 @@ document.body.insertAdjacentHTML('beforeend','<dialog id="spD" aria-labelledby="
  +'<button class="btn b" type="submit">Ask for an introduction</button><p class="hint">'+REPLY+'. We can’t promise that every person will agree to meet.</p>'
  +'<div id="inL"></div></form></dialog>');
 let slot=null;
-const drawTalks=()=>{const el=$('speak');el.hidden=false;
+const drawTalks=()=>{const el=$('speak');if(!el)return;el.hidden=false;
   el.innerHTML='<div class="sh"><h2>Speaker slots</h2></div><p class="mute">Comes with your Mentor plan. Pick a date, tell us your topic, and members learn from you.</p><ul class="list">'
    +(SLOTS.map(s=>{const t=talks.find(x=>x.id===s.id);return '<li><span class="dt"><b>'+asDate(s.d).getDate()+'</b>'+asDate(s.d).toLocaleDateString('en-IN',{month:'short'})+'</span><div class="tx"><b>'+esc(t?t.topic:s.t)+'</b><small>'+esc(s.place)+' · for '+levels(s.aud)+'</small>'+(t?'<em class="state">'+ic('clock')+' Asked. We reply within 2 working days</em>':'')+'</div>'
      +(t?'<button type="button" class="btn sm" data-untalk="'+s.id+'" aria-label="Cancel your talk: '+esc(t.topic)+'">Cancel</button>':'<button type="button" class="btn sm b" data-talk="'+s.id+'" aria-label="Take this slot: '+esc(s.t)+', '+dayF(s.d)+'">Take this slot</button>')+'</li>'}).join('')||'<li class="empty">No open slots right now. New dates come every month.</li>')+'</ul>'};
-$('speak').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if($('speak'))$('speak').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.untalk){talks=talks.filter(t=>t.id!==b.dataset.untalk);save(TKEY,talks);drawTalks();HUB.refresh();return toast('Talk cancelled.')}
   slot=SLOTS.find(s=>s.id===b.dataset.talk);if(!slot)return;$('spF').reset();$('e-spTopic').textContent='';$('spW').textContent=slot.t+' · '+dayF(slot.d)+' · '+slot.place;openD($('spD'))});
 $('spF').addEventListener('submit',e=>{e.preventDefault();const topic=$('spTopic').value.trim();if(topic.length<4){$('e-spTopic').textContent='Add a short topic, like “My first year on a site”';return $('spTopic').focus()}
   talks=talks.concat([{id:slot.id,topic,take:$('spTake').value.trim(),at:Date.now()}]);save(TKEY,talks);$('spD').close();drawTalks();HUB.refresh();
-  noteAdd('mic','Speaker slot asked: '+topic,dayF(slot.d)+' · '+slot.place,'onboarding.html'+QS+'#events');
+  noteAdd('mic','Speaker slot asked: '+topic,dayF(slot.d)+' · '+slot.place,'seminars.html'+QS+'#speak');
   done('Sent to the club team','“'+topic+'”, '+dayF(slot.d)+'.',[REPLY,'Once we agree, your talk shows under Upcoming seminars','You can cancel it here any time before that'])});
 drawTalks();
 

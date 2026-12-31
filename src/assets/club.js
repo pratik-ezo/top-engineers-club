@@ -15,7 +15,7 @@ const idSeed=acct=>acct==='me'?seedOf(load('tec-login-id','')):'sample-member-ra
 const memberId=acct=>{const s=idSeed(acct),id=s?shortId(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
 
 /* ---------- accounts: each login keeps its own data; switching login puts the last member's data aside ---------- */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me','tec-tasks-mentor-me','tec-talks-me','tec-intro-me','tec-jobfind-me','tec-need-me'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me','tec-tasks-mentor-me','tec-talks-me','tec-intro-me','tec-jobfind-me','tec-need-me','tec-refby-me','tec-ended-me'];
 const putAside=()=>{const a=seedOf(load('tec-login-id',''));if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});save('tec-stash-'+a,keep)}ME_KEYS.forEach(k=>localStorage.removeItem(k))};
 const switchMe=login=>{try{const b=seedOf(login);if(seedOf(load('tec-login-id',''))===b)return;putAside();const back=load('tec-stash-'+b);if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
 const signOut=()=>{try{putAside();['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
@@ -28,10 +28,16 @@ const phone10=v=>String(v||'').replace(/[\s()+-]/g,'').replace(/^(91|0)(?=\d{10}
 const phoneOk=v=>/^[6-9]\d{9}$/.test(v),mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const phonePretty=v=>{const d=phone10(v);return phoneOk(d)?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v||'')};
 const planOf=acct=>load(acct==='me'?'tec-onboard':'tec-onboard-'+acct,{});
-const hasPaid=acct=>{const s=planOf(acct);return !!(s.paid||s.rankDone)};
+/* a paid plan lasts one year from the day it was paid. After its last day the account is on the Free plan again: nothing is
+   deleted (profile, connections, coins, bookings), and it all opens again when they renew. ENDED is the plan that ended, or '' */
+const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=isoOf(new Date());
+const planEnds=acct=>{const on=String(planOf(acct).paidOn||'').slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(on)?(+on.slice(0,4)+1)+on.slice(4).replace('-02-29','-02-28'):''};
+const everPaid=acct=>{const s=planOf(acct);return !!(s.paid||s.rankDone)};
+const planOver=acct=>everPaid(acct)&&!!planEnds(acct)&&TODAY>planEnds(acct);
+const hasPaid=acct=>everPaid(acct)&&!planOver(acct);
 /* the member's own rank, or 0 while it isn't known: profile, then plan, then the home page quiz */
 const myRank=()=>{const ok=k=>k>=1&&k<=4,p=+load('tec-profile-me',{}).rank,s=planOf('me');return ok(p)?p:s.rankDone&&ok(+s.rank)?+s.rank:quizRankGet()};
-const mentorOk=r=>r>=1&&r<=3;
 
 /* ---------- which account this page is about ----------
    The logged-in member ("me"), or one of the team's sample members (?rank=1 to 4, after the team passcode). */
@@ -39,6 +45,7 @@ const TEAM_SAMPLE={1:['Rajesh','Kulkarni','Mulund'],2:['Anita','Patil','Thane'],
 const PQ=new URLSearchParams(location.search),SAMPLE_R=!PQ.get('me')&&+PQ.get('rank')>=1&&+PQ.get('rank')<=4?+PQ.get('rank'):0;
 const isMe=!SAMPLE_R,ACCT=isMe?'me':String(SAMPLE_R),QS=isMe?'?me=1':'?rank='+SAMPLE_R;
 const FREE=isMe&&!hasPaid('me'),MENTOR=!FREE&&planOf(ACCT).plan==='mentor';
+const ENDED=isMe&&planOver('me')?planOf('me').plan||'member':'';
 const KNOWN_RANK=SAMPLE_R||myRank();/* 0 = not known yet */
 const RANK=KNOWN_RANK||(FREE?4:3);/* the rank whose content we show meanwhile */
 const PROFILE=load('tec-profile-'+ACCT,{});
@@ -66,25 +73,26 @@ const LEARN=Object.assign({opened:isMe?[]:['generative-ai-for-beginners-b'],comp
 const saveLearn=()=>save(LKEY,LEARN);
 
 /* ---------- dates ---------- */
-const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TODAY=isoOf(new Date());
 const asDate=x=>typeof x==='string'?new Date(x.length===10?x+'T12:00':x):x;
 const dayF=x=>asDate(x).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 const dateF=x=>asDate(x).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<60)return m<=1?'just now':m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const d=Math.round(h/24);return d===1?'yesterday':d<7?d+' days ago':d<14?'1 week ago':Math.round(d/7)+' weeks ago'};
 
 /* ---------- coupon for free members (COUPON in config.js). Home saves the time they first saw it (tasks.js) ---------- */
-const couponEnds=()=>{const o=load('tec-tasks-free-me',{}).offer;return o?o+COUPON.DAYS*864e5:0};
+const couponEnds=()=>{if(everPaid('me'))return 0;/* only for the first year */const o=load('tec-tasks-free-me',{}).offer;return o?o+COUPON.DAYS*864e5:0};
 const couponOn=()=>couponEnds()>Date.now();
 /* TEC coins that come with the Member plan: 1 for every ₹1 paid, so fewer when the coupon is used */
 const memberCoins=()=>CLUB.FEE-(!hasPaid('me')&&couponOn()?COUPON.OFF:0);
-const couponLink=()=>waLink('Hi, I would like the Member plan with coupon code '+COUPON.CODE+' (₹'+COUPON.OFF+' off, valid until '+dateF(new Date(couponEnds()))+').');
+/* who they are, at the end of a WhatsApp message about a plan, so the team can find the account and reward the friend */
+const whoAmI=()=>{const f=load('tec-refby-me','');return ' My member ID: '+memberId('me')+'.'+(f?' My friend’s code: '+f+'.':'')};
+const renewLink=()=>waLink('Hi, my '+PLANS[ENDED].name+' plan ended on '+dateF(planEnds('me'))+'. I would like to renew it.'+whoAmI());
+const couponLink=()=>waLink('Hi, I would like the Member plan with coupon code '+COUPON.CODE+' (₹'+COUPON.OFF+' off, valid until '+dateF(new Date(couponEnds()))+').'+whoAmI());
 
 /* ---------- notifications: kept per account, the menu shows how many are unread ---------- */
 const NOTES='tec-notes-'+ACCT;
 const notesSeed=()=>[
    ['briefcase','Welcome! Your jobs are ready','See the openings members shared for your level this week.','jobs.html'+QS,2],
-   ['calendar','Free online seminars','See what is coming up and save your seat.','onboarding.html'+QS+'#events',20],
+   ['calendar','Free online seminars','See what is coming up and save your seat.','seminars.html'+QS,20],
    FREE?['star','Get more from the club','Member adds introductions, job referrals and 1-to-1s with mentors.','plans.html',30]
        :['star','Your membership is active','Your level’s WhatsApp group, 1-to-1s and job referrals are open.','onboarding.html'+QS+'#home',30],
    ['user','Finish your profile','Employers and referrers see it when you apply or ask for a referral.','profile.html'+QS,50]
@@ -127,7 +135,11 @@ const newJobNo=()=>{const n=Math.max(+load('tec-job-no',0),...SAMPLE.jobs.map(jo
 const sharedJobs=()=>{const l=load('tec-jobs',[]);if(l.some(j=>!j.no)){l.slice().reverse().forEach(j=>{if(!j.no)j.no=newJobNo()});save('tec-jobs',l)}return l};
 
 /* made from the first, 9-character ID, so codes members already shared keep working */
-const refCode='TEC'+idFrom('ref:'+(idSeed(ACCT)?idFrom(idSeed(ACCT)):'')).slice(0,6);
+const codeFor=seed=>'TEC'+idFrom('ref:'+(seed?idFrom(seed):'')).slice(0,6),refCode=codeFor(idSeed(ACCT));
+/* someone new who joins with a friend's code gets CLUB.REF_FRIEND coins at once, on the Free plan (login.js calls this for a new
+   account only). kind 'gift': for use inside the club, never withdrawn. Real site: the server checks the code and gives them once */
+const friendCoins=()=>{const f=incomingRef();try{localStorage.removeItem('tec-ref-in')}catch(e){}if(!f||f===codeFor(idSeed('me')))return;
+  save('tec-refby-me',f);save('tec-wallet-me',{tx:[{id:'g1',date:TODAY,dir:'in',amt:CLUB.REF_FRIEND,label:'Welcome coins, with friend’s code '+f,status:'done',kind:'gift'}],friends:[]})};
 const HAS_SAMPLE=typeof SAMPLE!=='undefined';
 const WKEY='tec-wallet-'+ACCT;
 const wallet=()=>{let w=load(WKEY);if(!w){const s=!isMe&&HAS_SAMPLE&&SAMPLE.wallets[ACCT];w={tx:(s?s.tx:[]).map((t,i)=>({id:'s'+i,date:t[0],dir:t[1],amt:t[2],label:t[3],status:'done'})),friends:(s?s.friends:[]).map(f=>({name:f[0],date:f[1],status:f[2]}))};if(isMe||s)save(WKEY,w)}return w};
@@ -136,11 +148,13 @@ const sum=(l,f)=>l.reduce((a,t)=>a+(f(t)?t.amt:0),0);
 const walletBalance=()=>{const x=wallet().tx;return sum(x,t=>t.dir==='in')-sum(x,t=>t.dir==='out'&&t.status!=='failed')};
 /* a cancelled booking that was paid from the wallet goes back to where it came from, so coins stay coins */
 const isRefund=t=>t.kind==='refund'||(!t.kind&&/^Refund/.test(t.label));
-const walletCoins=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
+/* coins for use inside the club only: from the plan, or a welcome gift */
+const isClubCoin=t=>t.kind==='plan'||t.kind==='gift';
+const walletCoins=()=>{const x=wallet().tx,c=sum(x,isClubCoin),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
 /* asking the club team to find more jobs (jobs.js) uses CLUB.FIND TEC coins each time, plan coins first, then earned ones. Mentors: none */
 const findFee=()=>MENTOR?0:CLUB.FIND;
 /* where each wallet entry came from, and everything earned so far by helping others */
-const kindOf=t=>t.kind==='plan'?'plan':t.kind==='back'||isRefund(t)?'other':/Referral/i.test(t.label)?'ref':/1-to-1/i.test(t.label)?'one':/class|course|talk|teach/i.test(t.label)?'teach':'other';
+const kindOf=t=>isClubCoin(t)?'plan':t.kind==='back'||isRefund(t)?'other':/Referral/i.test(t.label)?'ref':/1-to-1/i.test(t.label)?'one':/class|course|talk|teach/i.test(t.label)?'teach':'other';
 const walletMade=()=>sum(wallet().tx,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t)));
 const walletEarned=()=>Math.max(0,walletBalance()-walletCoins());
 /* what a payment from the wallet takes: plan coins first, then earned ones. partT says the total in words: "499 TEC coins" */
@@ -148,9 +162,19 @@ const payParts=amt=>{const c=Math.min(walletCoins(),amt);return{c,r:amt-c}};
 const partT=p=>coins(p.c+p.r);
 /* what TEC coins are for, in one line: the same words everywhere */
 const coinUse='Use coins inside the club';
-if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=(isMe&&(load('tec-onboard',{})||{}).paidAmt)||PLANS[plan].base;
-  walletAdd('in',amt,'TEC coins with your '+PLANS[plan].name+' plan',{kind:'plan'});
-  noteAdd('coin',coins(amt)+' added to your wallet','They come with your '+PLANS[plan].name+' plan. '+coinUse+'.','earn.html'+QS)}}
+/* coins that came with the plan year they are in now. A renewed plan brings new coins (t.on is the day that year was paid) */
+const planTx=()=>{const on=String(planOf(ACCT).paidOn||'').slice(0,10);return wallet().tx.filter(t=>t.kind==='plan'&&(!on||t.on===on||!t.on&&(asDate(on)-asDate(t.date))/864e5<300))};
+if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const had=planTx(),plan=MENTOR?'mentor':'member',ob=(isMe&&load('tec-onboard',{}))||{},x={kind:'plan',pl:plan,on:String(ob.paidOn||'').slice(0,10)};
+  if(!had.length){const amt=ob.paidAmt||PLANS[plan].base;walletAdd('in',amt,'TEC coins with your '+PLANS[plan].name+' plan',x);
+    noteAdd('coin',coins(amt)+' added to your wallet','They come with your '+PLANS[plan].name+' plan. '+coinUse+'.','earn.html'+QS)}
+  /* a Member who moved to Mentor: the extra they paid comes as coins too */
+  else if(MENTOR&&!had.some(t=>t.pl==='mentor'||/Mentor/.test(t.label))){const amt=CLUB.MENTOR-CLUB.FEE;walletAdd('in',amt,'TEC coins for moving to the Mentor plan',x);
+    noteAdd('coin',coins(amt)+' added to your wallet','For the '+rupee(amt)+' you paid to move to the Mentor plan. '+coinUse+'.','earn.html'+QS)}}
+if(PAGE&&isMe){const w=wallet(),g=w.tx.find(t=>t.kind==='gift'&&!t.told);
+  if(g){g.told=true;save(WKEY,w);noteAdd('coin',coins(g.amt)+' added to your wallet','For joining with your friend’s code. Use them when you’re a Member.','earn.html'+QS)}
+  /* once, on the first visit after the plan ended */
+  if(ENDED&&load('tec-ended-me','')!==planEnds('me')){save('tec-ended-me',planEnds('me'));
+    noteAdd('star','Your '+PLANS[ENDED].name+' plan has ended','You’re on the Free plan now. Your profile, connections and coins are saved.','plans.html')}}
 
 /* ---------- paying: from the wallet or through the payment gateway ----------
    payOptions(amount) is the choice shown in a popup; takePayment(popup, amount, what) closes it and

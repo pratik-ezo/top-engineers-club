@@ -4,7 +4,7 @@
    #done     finished 1-to-1s, as a mentee and as a mentor
    Saved per account: booked 1-to-1s with people.js; giving tec-give-<acct>; offers, ratings and history tec-meet-<acct>. */
 {
-const GIVE=r<=3,EARN={href:'earn.html'+QS+'#wallet',label:'See wallet'};
+const GIVE=r<=3||MENTOR,EARN={href:'earn.html'+QS+'#wallet',label:'See wallet'};
 const G=Object.assign({open:!isMe,slots:isMe?[]:['Weekday evenings','Saturday morning'],req:{},up:[]},load('tec-give-'+ACCT,{})),saveG=()=>save('tec-give-'+ACCT,G);
 const above=PEOPLE.find(p=>p.rank<r||(r===1&&p.rank===1)),below=PEOPLE.find(p=>p.rank===r+1);
 const MT=Object.assign({offers:{},rate:{},/* sample previews start with some history */
@@ -18,15 +18,15 @@ const card=(p,mid,foot,rec)=>'<article class="box mu-card" style="--rc:'+RANK_CO
 /* ---------- mentors ---------- */
 const mentors=()=>{const o=p=>p.rank<r?r-1-p.rank:p.rank===r?4:5;return PEOPLE.filter(p=>slots(p).length).sort((a,b)=>(a.rank>r)-(b.rank>r)||sameBranch(b)-sameBranch(a)||o(a)-o(b)||slots(a)[0].d-slots(b)[0].d)};
 const drawMentors=()=>{const up=LEARN.sessions.map((x,i)=>[x,i]).filter(o=>!o[0].done),ms=mentors();
-  return (up.length?sect('Your upcoming 1-to-1s',up.length,up.map(([x,i])=>row(x.pid,esc(x.who),dayF(x.date)+', '+esc(x.time)+(x.mode?' · '+esc(x.mode):''),'<button type="button" class="btn sm" data-cancel="'+i+'">Cancel</button><button type="button" class="btn b sm" data-fin="'+i+'">'+ic('check')+' Mark as done</button>','<small>'+esc(x.topic)+'</small>')).join('')):'')
+  return (up.length?sect('Your upcoming 1-to-1s',up.length,up.map(([x,i])=>row(x.pid,esc(x.who),dayF(x.date)+', '+esc(x.time)+(x.mode?' · '+esc(x.mode):''),(passed(x)?'':'<button type="button" class="btn sm" data-cancel="'+i+'">Cancel</button>')+'<button type="button" class="btn b sm" data-fin="'+i+'">'+ic('check')+' Mark as done</button>','<small>'+esc(x.topic)+'</small>'+(passed(x)?'<small>The time has passed. If it didn’t happen, <a href="'+waLink('Hi, my 1-to-1 with '+x.who+' on '+dayF(x.date)+' did not happen. My member ID: '+memberId(ACCT)+'.')+'" target="_blank" rel="noopener">tell us on WhatsApp</a>.</small>':''))).join('')):'')
    +'<p class="hint">'+(FREE?ic('lock')+' Booking comes with the Member plan. Each 1-to-1 is '+coinT(coins(FEE))+' or '+rupee(FEE)+'.':'One hour costs '+coinT(coins(FEE))+' or '+rupee(FEE)+'.')+'</p>'
    +('<div class="mu-g">'+ms.map((p,k)=>{const s=slots(p);return card(p,'<p class="why">'+ic('sparkle')+' '+esc(p.why)+'</p><ul class="tags">'+p.skills.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>','<span>'+ic('clock')+' Next free: <b>'+dayF(s[0].d)+', '+s[0].time+'</b></span>'+btn('b','data-book="'+p.id+'"','Book a 1-to-1','calendar'),k<3)}).join('')+'</div>'+(ms.length?'':'<div class="box empty"><b>No mentors free right now</b><p>New free hours open every week. Check back soon.</p></div>'))};
 
 /* ---------- mentees ---------- */
 const TIMES=['Weekday evenings','Saturday morning','Saturday evening','Sunday morning','Sunday evening'];
-const mentees=()=>PEOPLE.filter(p=>p.rank>r&&p.ask).sort((a,b)=>sameBranch(b)-sameBranch(a)||a.rank-b.rank||a.name.localeCompare(b.name));
+const mentees=()=>PEOPLE.filter(p=>canGuide(p)&&p.ask).sort((a,b)=>sameBranch(b)-sameBranch(a)||a.rank-b.rank||a.name.localeCompare(b.name));
 const asks=()=>(SAMPLE.asks[r]||[]).filter(id=>!G.req[id]&&byId(id)).map(byId);
-const drawMentees=()=>{if(!GIVE)return '<div class="box empty">'+ic('lock')+'<b>Mentoring unlocks when you’re a Professional</b><p>After 1 year of full-time work you become a Professional and can guide students 1-to-1, and earn '+coinT(coins(FEE))+' each time. For now, book a mentor.</p><a class="btn b" href="#mentors">Find a mentor</a></div>';
+const drawMentees=()=>{if(!GIVE)return '<div class="box empty">'+ic('lock')+'<b>Mentoring unlocks when you’re a Professional</b><p>After 1 year of full-time work you become a Professional and can guide students 1-to-1, and earn '+coinT(coins(FEE))+' each time. With the Mentor plan you can start now.</p><a class="btn b" href="#mentors">Find a mentor</a></div>';
   const rq=asks();
   return '<section class="box mu-s"><label class="sw-row"><span><b>Open to 1-to-1s</b><small>'+(G.open&&!FREE?'Any':'Turn on, and any')+' member can book you. You get '+coinT(coins(FEE))+' each time.'+'</small></span>'+(FREE?'<button type="button" class="btn sm" data-member>'+ic('lock')+' Unlock</button>':'<input type="checkbox" role="switch" class="sw" id="gOpen"'+(G.open?' checked':'')+'>')+'</label>'
    +(G.open&&!FREE?'<fieldset><legend>When are you usually free?</legend><div class="chips">'+TIMES.map(s=>{const on=G.slots.includes(s);return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-slot="'+s+'">'+s+'</button>'}).join('')+'</div></fieldset>':'')+'</section>'

@@ -34,7 +34,7 @@ document.querySelectorAll('.tbar').forEach(el=>{
 const LV={1:{n:LEVEL[1],d:'Industry experts, consultants',c:'#FF6B4A',st:'exp',lh:'What you get',learn:['Engineers at every level you can hire','Get known among senior engineers','Meet other industry experts'],earn:['Paid talks for members','Consulting work through the club','Hire good people at lower cost']},
 2:{n:LEVEL[2],d:'5+ years of experience',c:'#FFC233',st:'work',lh:'What you’ll learn',learn:['Guidance and contacts from Experts','How to lead and manage teams','Help with certifications, chances to speak at events'],earn:['Teach PMP, SAP or ERP to Professionals','Paid workshops and guidance sessions','Your company’s referral bonus when someone you refer gets hired']},
 3:{n:LEVEL[3],d:'1 to 4 years of experience',c:'#B9A8FF',st:'work',lh:'What you’ll learn',learn:['Career advice and job referrals from Seniors','Help with PMP, SAP and ERP certifications','Courses that help you become a Senior'],earn:['Teach weekend classes in Excel, SQL, Power BI and AI','Paid 1-to-1 guidance for students','Paid interview practice and CV checks']},
-4:{n:LEVEL[4],d:'Students, freshers, interns',c:'#35C78E',st:'study',lh:'What you’ll learn',learn:['1-to-1 career guidance from Professionals','Interview practice and CV checks','Job and internship openings from members','Popular Udemy courses for your branch'],earn:['You can start earning after 1 year of full-time work, when you become a Professional.']}};
+4:{n:LEVEL[4],d:'Students, freshers, interns',c:'#35C78E',st:'study',lh:'What you’ll learn',learn:['1-to-1 career guidance from Professionals','Interview practice and CV checks','Job and internship openings from members','Popular Udemy courses for your branch'],earn:['You can start earning when you become a Professional, or sooner with the Mentor plan.']}};
 const Q={who:{q:'Where are you in your career?',o:[['study','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#cap\"/></svg> I’m studying engineering'],['fresh','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#rocket\"/></svg> I just finished college, or I’m an intern'],['work','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#briefcase\"/></svg> I have a full-time engineering job'],['exp','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#trophy\"/></svg> I run a business or I’m a consultant']]},
 yrs:{q:'How many years have you worked?',o:[['0','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#seed\"/></svg> Less than 1 year'],['1','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#trend\"/></svg> 1 to 2 years'],['3','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#zap\"/></svg> 3 to 4 years'],['5','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#compass\"/></svg> 5 to 9 years'],['10','<svg class=\"i\" aria-hidden=\"true\"><use href=\"assets/icons.svg#mountain\"/></svg> 10 years or more']]},
 hire:{q:'Do you make hiring decisions?',o:[['yes','Yes, I hire or lead a team that hires'],['no','Not yet']]},
@@ -44,7 +44,7 @@ const steps=()=>{const s=['who'];if(A.who==='work')s.push('yrs');s.push('goal');
 const levelOf=()=>A.who==='exp'?1:A.who!=='work'?4:A.yrs==='0'?4:(A.yrs==='1'||A.yrs==='3')?3:2;
 const whyOf=k=>A.who==='study'?'You’re still studying, so seniors a few years ahead of you will guide you.':A.who==='fresh'?'You’re just starting out, so seniors who were in your place a few years ago will guide you.':A.who==='exp'?'You run a business or you’re a consultant, so you fit with our industry experts.':A.yrs==='0'?'You have worked less than a year. You start as a Fresher and move up after your first full year.':(A.yrs==='1'||A.yrs==='3')?'You have worked 1 to 4 years.':A.yrs==='5'?'You have worked 5 or more years.':'You have worked 10 or more years.';
 const above={1:'other Experts',2:'an Expert',3:'a Senior',4:'a Professional'};
-const firstOf=(g,k)=>({mentor:k===1?'Join a meeting with other Experts.':'Ask to connect with '+above[k]+' who guides juniors.',ref:k===1?'Share job openings from your company with members.':'Look at the job openings and ask '+above[k]+' to refer you.',cert:k<=2?'Start or join a PMP, SAP or ERP study group.':'Join a PMP, SAP or ERP study group.',earn:k===4?'You can start earning when you become a Professional. For now, get guidance so you’re ready.':k===1?'Give a paid talk to members.':'Teach a weekend class or give paid 1-to-1 guidance to '+levels(k+1)+'.',hire:'Share your job openings and meet checked Seniors and Professionals.'})[g];
+const firstOf=(g,k)=>({mentor:k===1?'Join a meeting with other Experts.':'Ask to connect with '+above[k]+' who guides juniors.',ref:k===1?'Share job openings from your company with members.':'Look at the job openings and ask '+above[k]+' to refer you.',cert:k<=2?'Start or join a PMP, SAP or ERP study group.':'Join a PMP, SAP or ERP study group.',earn:k===4?'You can start earning when you become a Professional, or sooner with the Mentor plan. For now, get guidance so you’re ready.':k===1?'Give a paid talk to members.':'Teach a weekend class or give paid 1-to-1 guidance to '+levels(k+1)+'.',hire:'Share your job openings and meet checked Seniors and Professionals.'})[g];
 /* first question: a "Click here" hand glides from answer to answer and taps each one. It goes to the answer under the mouse or keyboard, and rests while off screen */
 const HAND='<span class="cue" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="4" r="5" fill="none" stroke="#5A35C8" stroke-width="1.8"/><g fill="#FFC94D" stroke="#1B1140" stroke-width="1.6"><path d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"/><path d="M10 9v3M14 10v2M18 11v1.5"/></g></svg><b>Click here</b></span>';
 let cueT,cueFit=()=>{};
@@ -80,7 +80,7 @@ let quizRank=0;
 const pickWho=()=>{};
 
 /* a friend's referral link (?ref=CODE) is kept and used at billing */
-{const r=incomingRef();if(r){const e=$('refOn');e.hidden=false;e.textContent='Friend’s code '+r+' saved. You get '+rupee(CLUB.REF_DISCOUNT)+' off when you pick a paid plan.'}}
+{const r=incomingRef();if(r&&!loginGet()){const e=$('refOn');e.hidden=false;e.textContent='Friend’s code '+r+' saved. You get '+coins(CLUB.REF_FRIEND)+' when you join free.'}}
 }
 /* on phones, keep the WhatsApp button off the hero picture until the visitor scrolls past it */
 {const wa=document.getElementById('wa'),hero=document.querySelector('.hero');const away=()=>wa.classList.toggle('away',hero.getBoundingClientRect().bottom>innerHeight*0.35);away();addEventListener('scroll',away,{passive:true})}
@@ -135,6 +135,7 @@ function init(){
  /* the network picture plays only while it is on screen, so phones see it build up when they scroll to it */
  {const n=$('heroNet').firstChild;if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>n.classList.toggle('on',e.isIntersecting)),{threshold:.25}).observe($('heroNet'));else n.classList.add('on')}
  $('semFaces').innerHTML=[[4,2],[3,1],[2,0],[1,3]].map(f=>pic(f[0],f[1],34)).join('');
+ document.querySelectorAll('[data-face]').forEach(e=>{e.innerHTML=e.dataset.face.split(' ').map(f=>{const [r,i]=f.split(',');return pic(+r,+i,34)}).join('')});
  $('wtabs').innerHTML=TABS.map(k=>'<button type="button" role="tab" data-k="'+k+'" aria-controls="ranks"><b>'+LEVEL[k]+'</b><span>'+NAME[k]+'</span></button>').join('');
  $('wgrid').innerHTML=TABS.map(whyCard).join('');
  document.querySelectorAll('#stairs .step').forEach(c=>{const k=+c.className.match(/\bs([1-4])\b/)[1];c.dataset.k=k;c.querySelector('.top').insertAdjacentHTML('afterbegin',pic(k,{4:2,3:1,2:0,1:3}[k],68))});
@@ -165,7 +166,7 @@ const stories=SAMPLE.home.stories;
 const day=s=>{const d=new Date(s+'T00:00:00');return{n:d.getDate(),m:d.toLocaleString('en-US',{month:'short'})}};
 const events=SAMPLE.home.events;
 const jobs=SAMPLE.jobs.slice(0,8);
-const earn=[['Teach a paid class','Professional and above · Mentor plan','A weekend SQL or Excel class for juniors. The money goes to your club wallet.','rupee'],['Give paid 1-to-1 sessions','Professional and above · Member plan','Guide one junior at a time, at a time that suits you.','handshake'],['Speak at a seminar','Professional and above · Mentor plan','Mentors get speaker slots at club seminars.','mic'],['Refer a friend','Free for everyone','Your friend gets ₹100 off. You get 200 TEC coins.','users'],['Share a job opening','Every member','Post a vacancy from your company and refer the people you trust.','briefcase']];
+const earn=[['Teach a paid class','Every level · Mentor plan','A weekend SQL or Excel class for juniors. The money goes to your club wallet.','rupee'],['Give paid 1-to-1 sessions','Professional and above · Member plan','Guide one junior at a time, at a time that suits you.','handshake'],['Speak at a seminar','Every level · Mentor plan','Mentors get speaker slots at club seminars.','mic'],['Refer a friend','Free for everyone','Your friend gets 100 TEC coins for joining. You get 200 when they pick a paid plan.','users'],['Share a job opening','Every member','Post a vacancy from your company and refer the people you trust.','briefcase']];
 
 /* Our partners (sample names; the logos are drawn here, not taken from any company):
    recruitment agencies (rounded square), training institutes (circle), companies (hexagon) */
@@ -178,9 +179,9 @@ const pcard=p=>'<div class="mc pcd">'+plogo(p[0],p[2],p[3])+'<b class="nm">'+esc
 const rows=[
  ['rMem','users','Club members','Engineers one level above you',members.map(m=>card(av(m[0],m[4])+'<b class="nm">'+esc(m[1])+'</b><span class="sb">'+esc(m[2])+'</span><span class="sb rs2">'+esc(m[3])+'</span>'+rk(m[0])+act('Join free to connect','Ask to connect'),'Join free to see who is in the club and send connection requests.','network.html')),'t-mem'],
  ['rSto','chat','Member stories','What members say',stories.map((s,i)=>card('<span class="qt">“'+esc(s[0])+'”</span><span class="by">'+av(s[1],i+3)+'<span><b>'+LEVEL[s[1]]+' member</b><span class="sb">'+esc(s[2])+'</span></span></span>','Join free to read more member stories.','onboarding.html#home')),'t-sto'],
- ['rSem','calendar','Upcoming seminars','Talks and meetups coming up',events.map(e=>{const d=day(e.d);return card('<span class="rdt"><b>'+d.n+'</b><span>'+d.m+'</span></span><b class="nm">'+esc(e.t)+'</b><span class="sb">'+esc(e.place)+'</span><span class="sb rs2">'+esc(e.who)+'</span>'+act('Join free to save a seat','Save my seat'),'Join free to save your seat. Online seminars are free; level meetups are for members.','onboarding.html#events')}),'t-sem'],
+ ['rSem','calendar','Upcoming seminars','Talks and meetups coming up',events.map(e=>{const d=day(e.d);return card('<span class="rdt"><b>'+d.n+'</b><span>'+d.m+'</span></span><b class="nm">'+esc(e.t)+'</b><span class="sb">'+esc(e.place)+'</span><span class="sb rs2">'+esc(e.who)+'</span>'+act('Join free to save a seat','Save my seat'),'Join free to save your seat. Online seminars are free; level meetups are for members.','seminars.html')}),'t-sem'],
  ['rJob','briefcase','Latest jobs','Fresh openings from members',jobs.map(j=>card('<b class="nm">'+esc(j.title)+'</b><span class="sb">'+j.no+' · '+esc(j.company)+' · '+esc(j.loc)+'</span><span class="cl">'+j.ranks.map(rk).join('')+(j.ref?'<span class="rkp ref">Referral</span>':'')+'</span><span class="sb rs2">'+(!j.sal?esc(j.type):/month/.test(j.sal)?rupee(parseFloat(j.sal)*1e5)+' a month':'₹'+esc(j.sal)+' LPA')+' · '+esc(j.type)+'</span>'+act('Join free to see the job','See the job'),'Join free to see the full job and apply. The job portal is free.','jobs.html')),'t-job'],
- ['rEar','rupee','Earning opportunities','Ways members earn in the club',earn.map(x=>card('<span class="eic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[3]+'"/></svg></span><b class="nm">'+esc(x[0])+'</b><span class="sb">'+esc(x[1])+'</span><span class="sb rs2">'+esc(x[2])+'</span>'+act('Join free to start','How it works'),'Join free to start. Teaching, 1-to-1s and speaker slots come with the Mentor plan, for Professionals, Seniors and Experts.','onboarding.html#earn')),'t-ear'],
+ ['rEar','rupee','Earning opportunities','Ways members earn in the club',earn.map(x=>card('<span class="eic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[3]+'"/></svg></span><b class="nm">'+esc(x[0])+'</b><span class="sb">'+esc(x[1])+'</span><span class="sb rs2">'+esc(x[2])+'</span>'+act('Join free to start','How it works'),'Join free to start. Teaching, 1-to-1s and speaker slots come with the Mentor plan.','onboarding.html#earn')),'t-ear'],
  ['rPar','handshake','Our partners','Recruitment agencies, training institutes and companies',partners.map(pcard),'t-par']
 ];
 
@@ -194,13 +195,16 @@ document.querySelectorAll('.t-mem .mr-tr,.t-par .mr-tr').forEach(t=>{const c=t.c
  t.parentNode.style.setProperty('--n',t.children.length)});
 
 /* rows that stand still: line them up with the page margin, and give mouse users ‹ › buttons to move through them */
-document.querySelectorAll('.t-sto,.t-sem,.t-job,.t-ear').forEach(row=>{const v=row.querySelector('.mr-v'),h=row.querySelector('.mr-h');if(!v||!h)return;
+const arrows=(h,v)=>{if(!v||!h)return;
  const ic='<svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>';
  h.insertAdjacentHTML('beforeend','<span class="mr-arw"><button type="button" class="prev" aria-label="Scroll back">'+ic+'</button><button type="button" class="next" aria-label="Scroll forward">'+ic+'</button></span>');
  const [pb,nb]=h.querySelectorAll('.mr-arw button');
  const upd=()=>{pb.disabled=v.scrollLeft<4;nb.disabled=v.scrollLeft+v.clientWidth>=v.scrollWidth-4};
  const go=d=>v.scrollBy({left:d*Math.max(260,v.clientWidth*.8),behavior:'smooth'});
- pb.addEventListener('click',()=>go(-1));nb.addEventListener('click',()=>go(1));v.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+ pb.addEventListener('click',()=>go(-1));nb.addEventListener('click',()=>go(1));v.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()};
+document.querySelectorAll('.t-sto,.t-sem,.t-job,.t-ear').forEach(row=>arrows(row.querySelector('.mr-h'),row.querySelector('.mr-v')));
+/* the plan cards ("Start free, unlock more") */
+arrows($('frNav'),$('frV'));
 
 /* members-only popup */
 const dlg=$('lockDlg');

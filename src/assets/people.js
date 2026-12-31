@@ -10,6 +10,8 @@ const PEOPLE=SAMPLE.people.map(p=>{const h=[...p[0]+p[1]].reduce((a,c)=>(a*31+c.
  .filter(p=>isMe||p.name!==MY.full);
 /* from the member's own engineering branch (My profile). People from it come first in every list */
 const MYBRANCH=PROFILE.branch&&PROFILE.branch!=='Others'?PROFILE.branch:'',sameBranch=p=>!!MYBRANCH&&p.branch===MYBRANCH;
+/* who this member can guide: the levels below. Freshers on the Mentor plan guide other Freshers */
+const canGuide=p=>p.rank>r||r===4&&MENTOR&&p.rank===4;
 const byId=id=>PEOPLE.find(p=>p.id===id);
 const photo=(p,size,dot)=>'<span class="ph" style="--rc:'+RANK_COL[p.rank]+';--s:'+size+'px"><svg viewBox="0 0 100 100" aria-hidden="true">'+TECF.face(50,50,50,p.rank,p.fi)+'</svg>'+(dot?'<i title="Free this week"></i>':'')+'</span>';
 /* “Fintech” inside a sentence is “fintech”, but “IT services” stays */
@@ -61,6 +63,8 @@ $('nbF').addEventListener('submit',async e=>{e.preventDefault();const p=bookFor,
   (NET.taken[p.id]=NET.taken[p.id]||[]).push(s.iso);saveNet();afterBook();
   noteAdd('calendar','1-to-1 requested with '+p.name,dayF(s.d)+', '+s.time+' · '+mode+' · '+(by==='wallet'?cost:rupee(FEE))+' paid','meetup.html'+QS+'#mentors');
   done('1-to-1 requested',p.name+', '+dayF(s.d)+' at '+s.time+'.',[p.first+' confirms the time with you on WhatsApp','We remind you one day before',by==='wallet'?'You paid '+cost+'. You have '+coins(walletBalance())+' left':rupee(FEE)+' was paid. If '+p.first+' can’t make it, it goes to your wallet'],PAGE==='meetup'?null:MEET_LINK)});
-const cancelBooking=i=>{const x=LEARN.sessions.splice(i,1)[0];if(!x)return;const fee=x.fee||500;/* booked before the price was saved with it: ₹500 then */saveLearn();if(NET.taken[x.pid]){NET.taken[x.pid]=NET.taken[x.pid].filter(v=>v!==x.date);saveNet()}
+/* a 1-to-1 can be cancelled, with the coins back, until it starts */
+const passed=x=>{const m=/(\d+):(\d+)\s*(am|pm)/i.exec(x.time||''),d=new Date(asDate(x.date));d.setHours(m?+m[1]%12+(/pm/i.test(m[3])?12:0):23,m?+m[2]:59,0,0);return Date.now()>=d.getTime()};
+const cancelBooking=i=>{if(!LEARN.sessions[i])return;if(passed(LEARN.sessions[i]))return toast('This 1-to-1 has already started, so it can’t be cancelled.');const x=LEARN.sessions.splice(i,1)[0];const fee=x.fee||500;/* booked before the price was saved with it: ₹500 then */saveLearn();if(NET.taken[x.pid]){NET.taken[x.pid]=NET.taken[x.pid].filter(v=>v!==x.date);saveNet()}
   if(x.paid)walletAdd('in',fee,'Refund: 1-to-1 with '+x.who,{kind:x.by==='gateway'?'back':'refund'});
   toast('1-to-1 with '+x.who.split(' ')[0]+' cancelled.'+(x.paid?' '+coins(fee)+' are back in your wallet.':''),x.paid?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:null)};

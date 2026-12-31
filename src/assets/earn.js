@@ -36,7 +36,7 @@ const drawSummary=()=>{const ks=['ref','one','teach'],v=ks.map(earnedBy),tot=v.r
 /* refer friends (everyone) */
 const link=new URL('index.html?ref='+refCode,location.href).href;
 $('rCode').textContent=refCode;$('rLink').textContent=link;
-$('rWa').href='https://wa.me/?text='+encodeURIComponent('Join me in Top Engineers Club: engineers helping each other grow. Joining is free. Use my code '+refCode+' to get '+rupee(CLUB.REF_DISCOUNT)+' off a paid plan: '+link);
+$('rWa').href='https://wa.me/?text='+encodeURIComponent('Join me in Top Engineers Club: engineers helping each other grow. Joining is free. Use my code '+refCode+' to get '+coins(CLUB.REF_FRIEND)+' when you join: '+link);
 /* sharing from here also ticks "Invite a friend" on a free member's Home */
 if(FREE)$('rWa').addEventListener('click',()=>{const k='tec-tasks-free-'+ACCT;save(k,Object.assign(load(k,{}),{invite:true}))});
 document.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',async()=>{const o=b.textContent;try{await navigator.clipboard.writeText($(b.dataset.cp).textContent);b.textContent='Copied ✓'}catch(e){b.textContent='Select it'}setTimeout(()=>b.textContent=o,1500)}));
@@ -45,13 +45,13 @@ const drawRef=()=>{const fr=wallet().friends.slice().sort((a,b)=>b.date.localeCo
 
 /* give 1-to-1s: the switch, requests and sessions are on 1-to-1 meetup */
 const G=load('tec-give-'+ACCT,{open:!isMe,up:[]}),lockBox=(t,m,b)=>'<div class="eo-lock">'+ic('lock')+'<div><b>'+t+'</b><p>'+m+'</p>'+b+'</div></div>';
-const drawGive=()=>{$('oneB').innerHTML=r>3?lockBox('Unlocks when you’re a Professional','After 1 year of full-time work you become a Professional and can give paid 1-to-1s. For now, learn from someone above you.','<a class="btn" href="meetup.html'+QS+'#mentors">Find a mentor</a>')
+const drawGive=()=>{$('oneB').innerHTML=r>3&&!MENTOR?lockBox('Unlocks when you’re a Professional','After 1 year of full-time work you become a Professional and can give paid 1-to-1s. With the Mentor plan you can start now.','<a class="btn" href="meetup.html'+QS+'#mentors">Find a mentor</a>')
   :'<div class="nums"><div><b>'+(G.open&&!FREE?'On':'Off')+'</b><span>open to 1-to-1s</span></div><div><b>'+(G.up||[]).length+'</b><span>coming up</span></div><div><b>'+coinH(earnedBy('one'))+'</b><span>earned</span></div></div>'
    +(FREE?btn('','','Unlock with Member','lock'):'<a class="btn b" href="meetup.html'+QS+'#mentees">Manage on 1-to-1 meetup '+ic('arrow')+'</a>')};
 
 /* teach a course (Mentor plan) */
 const T=load('tec-teach-'+ACCT)||(isMe?[]:SAMPLE.teach[r]);
-const drawTeach=()=>{$('teachB').innerHTML=!MENTOR?lockBox('Teaching comes with the Mentor plan',r<=3?'Our team approves Mentors first, then you can offer courses to members.':'The Mentor plan is for Professionals, Seniors and Experts. After 1 year of full-time work you become a Professional and can apply.',r<=3?'<button type="button" class="btn" data-mentor>See the Mentor plan</button>':'')
+const drawTeach=()=>{$('teachB').innerHTML=!MENTOR?lockBox('Teaching comes with the Mentor plan','Our team approves Mentors first, then you can offer courses to members.','<button type="button" class="btn" data-mentor>See the Mentor plan</button>')
   :'<ol class="steps"><li>Offer a course: title, format and fee</li><li>The club team checks it within 2 working days</li><li>Members join, and you get paid</li></ol><button type="button" class="btn b" id="cNew">'+ic('plus')+' Offer a course</button>'
    +(T.length?'<h4>Your courses</h4><ul class="list">'+T.map(c=>'<li><span class="ic" style="--c:#B9A8FF">'+ic(c.fmt==='Live class'?'cap':'play')+'</span><div class="tx"><b>'+esc(c.t)+'</b><small>'+esc(c.fmt)+(c.date?' · '+dateF(c.date):'')+' · '+rupee(c.fee)+' a student · for '+levels(+c.for||down)+'</small><small>'+(c.status==='review'?'In review: we reply within 2 working days':c.seats+(c.cap?' of '+c.cap:'')+' students joined · you’ve earned '+coinT(coins(c.seats*c.fee)))+'</small></div></li>').join('')+'</ul>':'')};
 $('teachB').addEventListener('click',e=>{if(!e.target.closest('#cNew'))return;$('cF').reset();$('cDtW').hidden=false;['cT','cDt','cFee'].forEach(i=>$('e-'+i).textContent='');$('cFor').value=down;$('cDt').min=TODAY;openD($('cD'))});

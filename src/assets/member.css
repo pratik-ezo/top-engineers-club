@@ -39,7 +39,7 @@
 .sw-row{display:flex;align-items:center;gap:14px;margin:0;min-height:52px;font-weight:400;font-size:16px;cursor:pointer}.sw-row>span:not(.ic){flex:1;display:flex;flex-direction:column}.sw-row small{color:var(--mute);font-size:14px}
 /* dashboard */
 .hubtop{display:flex;align-items:center;justify-content:space-between;gap:20px}.hubtop p{margin-top:8px}.hubbd{flex:none;order:1;display:grid;justify-items:center;position:relative}.hubbd img{display:block;filter:drop-shadow(0 4px 5px rgba(122,79,0,.28));animation:bdin .7s cubic-bezier(.3,1.5,.5,1) both,bdbr 4s .7s ease-in-out infinite}@keyframes bdbr{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}@keyframes bdin{from{transform:scale(.4) rotate(-14deg);opacity:0}}@media(prefers-reduced-motion:reduce){.hubbd img{animation:none}}.hubtop:has(.hubbd)>div{flex:1}
-#v-home,#v-events,#hub{display:grid;gap:28px}
+#v-home,#v-events,#hub{display:grid;gap:28px}#v-events .evb{scroll-margin-top:88px}
 .evb{padding:22px;display:grid;gap:12px}.evb h3{margin-top:8px}.nx{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.nx .tx{min-width:140px}
 /* Home: completion dashboard, the bill, mentor tools, and page 2 when all is done (tasks.js, mentor.js) */
 #hub.tk-pg{gap:20px}

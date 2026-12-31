@@ -49,7 +49,8 @@ Confirm with Nanda's Engineering Classes:
 | `index.html` | Home: with and without a network, the ranks with the pain and the help side by side, 5-second quiz, free benefits, moving rows, FAQs |
 | `login.html` | Log in; `?explorer=1` joins free; `?team=1` is the club team's preview (passcode: ask the team) |
 | `plans.html`, `legal.html` | Plans and billing; privacy, terms and conduct (draft) |
-| `onboarding.html` | Dashboard (`#home`) and Seminars (`#events`). Home shows tasks and a bill, then picks once all are done: 9 tasks on the Member plan, 9 on the Mentor plan with what they earned and their mentor tools, 7 free ones on the Free plan with the Member coupon (`COUPON` in `config.js`). See `src/assets/tasks.js`; speaker slots and introductions are in `mentor.js` |
+| `onboarding.html` | Dashboard. Home shows tasks and a bill, then picks once all are done: 9 tasks on the Member plan, 9 on the Mentor plan with what they earned and their mentor tools, 7 free ones on the Free plan with the Member coupon (`COUPON` in `config.js`). See `src/assets/tasks.js`; introductions are in `mentor.js` |
+| `seminars.html` | Seminars: 4 level meetups a year, upcoming seminars, saved seats (`seminars.js`), and speaker slots for mentors (`mentor.js`) |
 | `network.html` | Grow network: members, connections, requests |
 | `meetup.html` | 1-to-1 meetup: book mentors, guide mentees, finished sessions |
 | `earn.html` | Wallet, referrals, 1-to-1 earnings, teaching |

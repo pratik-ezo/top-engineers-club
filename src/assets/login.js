@@ -14,8 +14,8 @@ const f=$('lf'),m=$('msg');
 const say=(el,t)=>{el.style.display=t?'block':'none';el.textContent=t||''};
 const HOME='onboarding.html?me=1#home';
 /* after any way of logging in: remember who, start the 30-day session, then open their page */
-const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
-  loginStamp();memberId('me');
+const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);const fresh=!exGet()&&!load('tec-onboard');try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
+  loginStamp();memberId('me');if(fresh)friendCoins();
   /* not paid yet: a free member (the dashboard asks for a WhatsApp number if there isn't one) */
   if(!hasPaid('me')){const ex=exGet()||{name:'',phone:'',since:TODAY};if(!ex.email&&/@/.test(loginId))ex.email=String(loginId);if(phoneOk(phone10(loginId)))ex.phone=phone10(loginId);exSave(ex)}
   say(el,newAcct||XMODE?'You’re in. Opening your club page…':'Welcome back! Opening your dashboard…');setTimeout(()=>{location.href=HOME},800)};
