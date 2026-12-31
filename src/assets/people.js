@@ -34,10 +34,11 @@ const MEET_LINK={href:'meetup.html'+QS+'#mentors',label:'See it on 1-to-1 meetup
 /* ---------- requests that get accepted ----------
    Demo: sample members accept a new request (ask:true)
    after ACCEPT_MS. Real site: the server does this when the member taps Accept. */
+const connNote=FREE?'See who you’re connected with on the Member plan.':'You can now see each other’s LinkedIn.';
 const ACCEPT_MS=2e4;let afterConn=()=>{};
 const settleSent=()=>{const ids=Object.keys(NET.sent).filter(id=>NET.sent[id].ask&&Date.now()-NET.sent[id].t>=ACCEPT_MS&&byId(id));if(!ids.length)return;
   ids.forEach(id=>{const p=byId(id);delete NET.sent[id];NET.conn[id]=Date.now();
-    noteAdd('checkc',p.name+' accepted your request','You can now see each other’s LinkedIn.','network.html'+QS+'#connections')});
+    noteAdd('checkc',p.name+' accepted your request',connNote,'network.html'+QS+'#connections')});
   saveNet();afterConn();
   toast((ids.length>1?ids.length+' people':byId(ids[0]).first)+' accepted your request.',{href:'network.html'+QS+'#connections',label:'See connections'})};
 settleSent();setInterval(settleSent,3000);

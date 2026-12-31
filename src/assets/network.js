@@ -1,6 +1,8 @@
 /* Grow network (network.html): your numbers, search with filters and recommended members.
    Tapping a number opens that list (#connections, #requested, #received). Tapping a member opens their profile;
-   their LinkedIn shows only once you are connected both ways. People and booking come from people.js. */
+   their LinkedIn shows only once you are connected both ways. People and booking come from people.js.
+   Free members send as many requests as they like, and see Requested and Received. The Connections list and LinkedIn
+   come with the Member plan: #connections shows a locked card and the upgrade popup. Real site: the server must not send the list to free members */
 {
 const LI='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2" stroke="none"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2"/></svg>';
 const HERE='network.html'+QS;
@@ -13,8 +15,10 @@ const INC=(()=>{const below=PEOPLE.filter(p=>p.rank===r+1).slice(0,1),same=PEOPL
 const pend=()=>INC.filter(o=>!NET.inc[o.p.id]&&!NET.conn[o.p.id]);
 const asksMe=id=>pend().some(o=>o.p.id===id);
 
+/* a button that is never locked, on any plan */
+const openBtn=(c,d,t,icon)=>'<button type="button" class="btn '+c+'" '+d+'>'+ic(icon)+' '+t+'</button>';
 const connBtn=p=>NET.conn[p.id]?'<span class="state ok">'+ic('checkc')+' Connected</span>':NET.sent[p.id]?'<button type="button" class="btn" data-unsend="'+p.id+'">'+ic('clock')+' Withdraw request</button>'
-  :asksMe(p.id)?btn('b','data-acc="'+p.id+'"','Accept','check'):btn('','data-conn="'+p.id+'"','Connect','plus');
+  :asksMe(p.id)?openBtn('b','data-acc="'+p.id+'"','Accept','check'):openBtn('','data-conn="'+p.id+'"','Connect','plus');
 const canBook=p=>slots(p).length>0;
 const bookBtn=(p,label)=>canBook(p)?btn('b','data-book="'+p.id+'"',label,'calendar'):'';
 
@@ -54,7 +58,8 @@ const drawRecs=()=>{const ps=recs(),chips=[...(F.by!=='all'?[['by','',BY[F.by]+'
 const empty=(t,m)=>'<div class="box empty"><b>'+t+'</b><p>'+m+'</p><button type="button" class="btn b" data-home>Find people to connect with</button></div>';
 const head=(p,size,line)=>'<div class="who"><button type="button" class="phb" data-prof="'+p.id+'" aria-label="See '+esc(p.name)+'’s profile">'+photo(p,size)+'</button><div><button type="button" class="nm" data-prof="'+p.id+'">'+esc(p.name)+'</button>'+line+'</div>'+tile(p.rank)+'</div>';
 const SUB={
- connections:['Connections',()=>{const cs=PEOPLE.filter(p=>NET.conn[p.id]).sort((a,b)=>NET.conn[b.id]-NET.conn[a.id]);
+ connections:['Connections',()=>{if(FREE){const n=count().connections;return '<div class="box empty nw-lock">'+ic('lock')+'<b>'+(n?n+(n>1?' people are':' person is')+' connected with you':'No connections yet')+'</b><p>'+(n?'See who they are and open their LinkedIn with the Member plan.':'Keep sending requests, it’s free. The Member plan shows you who you’re connected with.')+'</p><a class="btn b" href="plans.html">See the Member plan</a><button type="button" class="btn" data-home>Send more requests</button></div>'}
+  const cs=PEOPLE.filter(p=>NET.conn[p.id]).sort((a,b)=>NET.conn[b.id]-NET.conn[a.id]);
   if(!cs.length)return empty('No connections yet','Start with people one rank above you. They have been where you want to go.');
   const ab=cs.filter(p=>p.rank<r),strip=(t,ps,k)=>!ps.length?'':'<section class="nw-strip"><div class="sh"><h2>'+t+' · '+ps.length+'</h2>'+(ps.length>4?'<button type="button" class="lnk" data-all="'+k+'" aria-expanded="false">See all</button>':'')+'</div><div class="nw-row" id="nwRow-'+k+'">'
     +ps.map(p=>'<button type="button" data-prof="'+p.id+'">'+photo(p,58,soon(p))+'<b>'+esc(p.first)+'</b><small>Rank '+p.rank+'</small></button>').join('')+'</div></section>';
@@ -65,11 +70,13 @@ const SUB={
   return ss.map(([p,x])=>'<article class="box nw-rq" style="--rc:'+RANK_COL[p.rank]+'">'+head(p,46,'<small>Sent '+ago(x.t)+'</small>')+'<p class="note">'+(x.note?'<b>Your note</b> '+esc(x.note):'Sent without a note')+'</p><div class="acts"><button type="button" class="btn" data-unsend="'+p.id+'">Withdraw</button>'+bookBtn(p,'Book a 1-to-1')+'</div></article>').join('')+'<p class="hint">Requests expire after 14 days with no reply.'+' Demo: sample members accept new requests after about 20 seconds.</p>'}],
  received:['Received',()=>{const ps=pend();
   if(!ps.length)return empty('You’re all caught up','When someone asks to connect with you, it shows here and in your notifications.');
-  return ps.map(({p,t,msg})=>'<article class="box nw-rq" style="--rc:'+RANK_COL[p.rank]+'">'+head(p,50,'<span>'+esc(p.role)+'</span><small>'+ago(t)+'</small>')+'<p class="note">'+esc(msg)+'</p><p class="hint">'+ic('users')+' '+esc(shared(p))+'</p><div class="acts"><button type="button" class="btn" data-dec="'+p.id+'">Ignore</button>'+btn('b','data-acc="'+p.id+'"','Accept','check')+'</div></article>').join('')+'<p class="hint">If you ignore a request, the sender is not told.</p>'}]};
-let fromHome=false;
+  return ps.map(({p,t,msg})=>'<article class="box nw-rq" style="--rc:'+RANK_COL[p.rank]+'">'+head(p,50,'<span>'+esc(p.role)+'</span><small>'+ago(t)+'</small>')+'<p class="note">'+esc(msg)+'</p><p class="hint">'+ic('users')+' '+esc(shared(p))+'</p><div class="acts"><button type="button" class="btn" data-dec="'+p.id+'">Ignore</button>'+openBtn('b','data-acc="'+p.id+'"','Accept','check')+'</div></article>').join('')+'<p class="hint">If you ignore a request, the sender is not told.</p>'}]};
+let fromHome=false,lastV='';
 const draw=()=>{const v=location.hash.slice(1),s=SUB[v];$('nwHome').hidden=!!s;$('nwSub').hidden=!s;
   if(s){$('nwSubT').innerHTML=s[0]+' <span>'+count()[v]+'</span>';$('nwSubB').innerHTML=s[1]()}else{drawTiles();drawRecs()}
-  document.title=(s?s[0]+' · ':'')+'Grow network · Top Engineers Club'};
+  document.title=(s?s[0]+' · ':'')+'Grow network · Top Engineers Club';
+  /* free plan: the upgrade popup comes each time they open Connections */
+  if(FREE&&v==='connections'&&lastV!==v)setTimeout(()=>tecAskUpgrade('network'),250);lastV=v};
 const home=()=>{if(fromHome)history.back();else{history.replaceState(null,'',location.pathname+location.search);draw()}};
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});afterBook=draw;
 /* someone accepted while this page is open: refresh the lists, and their profile if it is showing */
@@ -82,7 +89,7 @@ const openProf=id=>{const p=byId(id),s=slots(p),c=!!NET.conn[p.id],li=t=>LI+'<sp
    +'<div class="nums"><div><b>'+p.conns+'</b><span>connections</span></div><div><b>'+p.given+'</b><span>1-to-1s given</span></div><div><b>'+p.common+'</b><span>in common</span></div></div>'
    +'<div><h3>About</h3><p>'+(p.yrs?p.yrs+(p.yrs>1?' years':' year')+' in '+esc(lowF(p.org))+'. ':'Studying at an engineering college. ')+esc(p.why)+'.</p><ul class="tags">'+p.skills.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
    +(s.length?'<p class="nw-in">'+ic('clock')+'<span><b>Open to 1-to-1s</b><small>Next free: '+s.map(x=>dayF(x.d)+', '+x.time).join(' · ')+'</small></span></p>':'')
-   +(!c?'<p class="nw-in off">'+ic('lock')+'<span><b>LinkedIn profile</b><small>Shows once '+(NET.sent[p.id]?p.first+' accepts your request':'you’re both connected')+'</small></span></p>':p.li?'<a class="nw-in" href="'+esc(p.li)+'" target="_blank" rel="noopener">'+li('Opens in a new tab')+ic('ext')+'</a>':'<button type="button" class="nw-in" data-soon="'+esc(p.first)+'’s LinkedIn">'+li('You’re connected, so you can see it')+ic('ext')+'</button>')
+   +(FREE&&c?'<button type="button" class="nw-in" data-member>'+ic('lock')+'<span><b>LinkedIn profile</b><small>You’re connected. See it with the Member plan</small></span></button>':!c?'<p class="nw-in off">'+ic('lock')+'<span><b>LinkedIn profile</b><small>'+(FREE?'Comes with the Member plan, once you’re connected':'Shows once '+(NET.sent[p.id]?p.first+' accepts your request':'you’re both connected'))+'</small></span></p>':p.li?'<a class="nw-in" href="'+esc(p.li)+'" target="_blank" rel="noopener">'+li('Opens in a new tab')+ic('ext')+'</a>':'<button type="button" class="nw-in" data-soon="'+esc(p.first)+'’s LinkedIn">'+li('You’re connected, so you can see it')+ic('ext')+'</button>')
    +'<div class="acts">'+connBtn(p)+bookBtn(p,'Book a 1-to-1')+'</div>';if(!$('npD').open)openD($('npD'))};
 
 /* ---------- connect, with an optional note ---------- */
@@ -113,10 +120,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-go]')){fromHome
   const p=byId(d.conn||d.unsend||d.acc||d.dec);if(!p)return;
   if(d.conn){connFor=p;$('ncT').textContent='Send a request to '+p.first;$('ncWho').innerHTML=photo(p,52)+'<div><b>'+esc(p.name)+'</b> '+rpill(p.rank)+'<span>'+esc(p.role)+'</span></div>';$('ncNote').value='';$('npD').close();return openD($('ncD'))}
   if(d.unsend){delete NET.sent[p.id];toast('Request to '+p.first+' withdrawn.')}
-  if(d.acc){NET.inc[p.id]='yes';NET.conn[p.id]=Date.now();toast('You and '+p.first+' are connected.',{href:'#connections',label:'See connections'});noteAdd('checkc','You’re connected with '+p.name,'You can now see each other’s LinkedIn. Say hello!',HERE+'#connections')}
+  if(d.acc){NET.inc[p.id]='yes';NET.conn[p.id]=Date.now();toast('You and '+p.first+' are connected.',{href:'#connections',label:'See connections'});noteAdd('checkc','You’re connected with '+p.name,connNote+(FREE?'':' Say hello!'),HERE+'#connections')}
   if(d.dec){NET.inc[p.id]='no';toast('Request ignored. '+p.first+' isn’t told.')}
   saveNet();draw();if($('npD').open)openProf(p.id)});
 draw();
-/* free plan: one invite to upgrade when they open Grow network (once a visit) */
-if(FREE)try{if(!sessionStorage.getItem('tec-nw-up')){sessionStorage.setItem('tec-nw-up','1');setTimeout(()=>tecAskUpgrade('network'),1900)}}catch(e){}
 }

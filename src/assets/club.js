@@ -110,7 +110,7 @@ const notesUnread=()=>notesGet().filter(x=>!x.read).length;
    Home opens with a card for what they ticked (tasks.js), where it can be changed.
    Each: icon, name, then what Home says on a free and on a paid plan, the button and its page. Saved in tec-need-<acct>, a list */
 const NEEDS={
- network:['network','Grow my network','See who is in the club. Connecting comes with the Member plan.','See who is in the club and send a request.','See engineers','network.html',''],
+ network:['network','Grow my network','See who is in the club and send connection requests. It’s free.','See who is in the club and send a request.','See engineers','network.html',''],
  job:['briefcase','A job','See openings shared by members. Applying is free.','See openings shared by members, and ask for a referral.','See jobs for me','jobs.html',''],
  senior:['handshake','A senior’s advice','See the seniors in the club. Booking comes with the Member plan.','Pick a senior and a time. One hour, just the two of you.','See seniors','meetup.html','#mentors'],
  course:['cap','A course','See the top courses for your branch.','See the top courses for your branch.','See courses','courses.html','']};
