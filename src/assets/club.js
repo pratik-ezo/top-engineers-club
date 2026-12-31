@@ -105,6 +105,14 @@ const notesUnread=()=>notesGet().filter(x=>!x.read).length;
                Mentor plan: 1-to-1s only; the rest uses none.
    Earned      from 1-to-1s, teaching and referrals. They can be spent on 1-to-1s and job searches, or withdrawn at ₹1 each on the Mentor plan only (earn.js).
    Spending uses the plan coins first. walletCoins() is the plan part, walletEarned() the earned part. */
+/* ---------- job IDs ----------
+   Every job has an ID: JB0001, JB0002 and so on, in the order they are shared. A removed job's number is not used again.
+   newJobNo() gives the next one; sharedJobs() are the jobs members shared, and gives an ID to any saved before IDs existed.
+   Demo: numbers are counted in this browser. Real site: the server must give the number, so two members never get the same one. */
+const jobNum=j=>+String(j.no||'').slice(2)||0;
+const newJobNo=()=>{const n=Math.max(+load('tec-job-no',0),...SAMPLE.jobs.map(jobNum),...load('tec-jobs',[]).map(jobNum))+1;save('tec-job-no',n);return 'JB'+String(n).padStart(4,'0')};
+const sharedJobs=()=>{const l=load('tec-jobs',[]);if(l.some(j=>!j.no)){l.slice().reverse().forEach(j=>{if(!j.no)j.no=newJobNo()});save('tec-jobs',l)}return l};
+
 /* made from the first, 9-character ID, so codes members already shared keep working */
 const refCode='TEC'+idFrom('ref:'+(idSeed(ACCT)?idFrom(idSeed(ACCT)):'')).slice(0,6);
 const HAS_SAMPLE=typeof SAMPLE!=='undefined';

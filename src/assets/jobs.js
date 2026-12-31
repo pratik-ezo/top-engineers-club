@@ -5,7 +5,7 @@ const get=k=>load(k),put=save,COL=RANK_COL;
 const pf=PROFILE,r=RANK,noRank=!KNOWN_RANK,ME=MY.full||'A member',qs=PQ;
 /* the sample jobs with their longer details (SAMPLE.jobInfo). Jobs shared by members carry the same fields, all optional */
 const SJ=SAMPLE.jobs.map(j=>{const [role,dept,cat,ind,edu,sk,hl,resp,know]=SAMPLE.jobInfo[j.id];return Object.assign({role,dept,cat,ind,edu,skills:sk.split(','),hl,resp,know},j)});
-const shared=()=>get('tec-jobs')||[],all=()=>shared().concat(SJ);
+const shared=sharedJobs,all=()=>shared().concat(SJ);
 /* jobs whose "More details" are open, so they stay open when the list is drawn again */
 const openJ=new Set();
 const AKEY='tec-applied-'+ACCT;let applied=get(AKEY)||[];
@@ -30,7 +30,7 @@ const flat=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
 const inTitle=(j,t)=>{const s=j.title.toLowerCase().replace(/\bqa\b/g,'qa quality assurance');return t.split(/\s+/).every(w=>s.includes(w))||String(j.desc||'').toLowerCase().includes(t)};
 /* “Mumbai” is not “Navi Mumbai”: a place matches from its first letter */
 const inPlace=(j,t)=>j.loc.toLowerCase().split(/\s*[,\/]\s*/).some(p=>p.startsWith(t)||t.startsWith(p+' '));
-const textOf=j=>[j.title,j.company,j.desc,j.loc,j.role,j.dept,j.cat,j.ind,j.edu,j.skills,j.hl,j.resp,j.know].join(' ').toLowerCase();
+const textOf=j=>[j.no,j.title,j.company,j.desc,j.loc,j.role,j.dept,j.cat,j.ind,j.edu,j.skills,j.hl,j.resp,j.know].join(' ').toLowerCase();
 /* every typed word must start a word of the field, so “BE” finds “B.E.” */
 const plain=s=>String(s).toLowerCase().replace(/\./g,'').replace(/[^a-z0-9+#]+/g,' ').trim();
 const hasWords=(v,t)=>{const s=' '+plain([].concat(v||[]).join(' '));return plain(t).split(' ').every(w=>s.includes(' '+w))};
@@ -91,7 +91,7 @@ const draw=()=>{const q=low('q'),ds=low('fDes'),ex=low('fExp').map(years).filter
     /* referrals (Ask for referral, Apply via a member) are for Member and Mentor plans; free members get the upgrade popup */
     const act=mine?'':(ap?'<span class="state ok">'+ic('checkc')+' Applied</span>':j.link?'<button type="button" class="btn b jbtn" data-apply="'+j.id+'">Apply ↗</button>':(FREE?'<button type="button" class="btn b jbtn" data-member>'+ic('lock')+' Apply via '+esc(j.by.split(' ')[0])+'</button>':'<button type="button" class="btn b jbtn" data-refer="'+j.id+'">Apply via '+esc(j.by.split(' ')[0])+'</button>'))+(rq?'<span class="state ok">'+ic('checkc')+' Referral asked</span>':j.ref&&j.link?(FREE?'<button type="button" class="btn jbtn" data-member>'+ic('lock')+' Ask for referral</button>':'<button type="button" class="btn jbtn" data-refer="'+j.id+'">Ask for referral'+'</button>'):'');
     return '<article class="box jc'+(mine?' mine':'')+'">'+(tab!=='match'&&matches(j)?'<span class="match">Matches your preferences</span>':'')
-     +'<div class="jh"><div><h3>'+esc(j.title)+'</h3><p class="jco">'+esc(j.company)+' · shared by <b>'+esc(j.by)+'</b><span class="rd" style="background:'+COL[j.byRank]+'"></span>Rank '+j.byRank+(mine?' · <b>you</b>':'')+'</p></div><span class="lg" style="background:'+bg+'" aria-hidden="true">'+esc(ini)+'</span></div>'
+     +'<div class="jh"><div><p class="jid"><span class="sr">Job ID </span>'+esc(j.no)+'</p><h3>'+esc(j.title)+'</h3><p class="jco">'+esc(j.company)+' · shared by <b>'+esc(j.by)+'</b><span class="rd" style="background:'+COL[j.byRank]+'"></span>Rank '+j.byRank+(mine?' · <b>you</b>':'')+'</p></div><span class="lg" style="background:'+bg+'" aria-hidden="true">'+esc(ini)+'</span></div>'
      +'<ul class="jm"><li>'+ic('briefcase')+expOf(j)+'</li><li>'+ic('rupee')+esc(salOf(j.sal))+'</li><li>'+ic('pin')+esc(j.loc)+'</li></ul>'
      +(j.desc?'<p class="jd">'+ic('file')+'<span><b>Job description:</b> '+esc(j.desc)+'</span></p>':'')
      +(j.skills&&j.skills.length?'<ul class="tags" aria-label="Key skills">'+j.skills.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')
@@ -151,7 +151,7 @@ $('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),
   
   if((a||rf)&&profilePct()<100)return tecAskProfile('Employers and referrers see it, so finish it before you apply or ask for a referral.');
   if(a){const j=job(a.dataset.apply);if(j.link!=='sample')window.open(j.link,'_blank','noopener');mark(j.id);draw();toast(j.link==='sample'?'This is an example job, so no company page opens. Find it under Applied.':'Opened the job page. Find it under Applied.')}
-  if(rf){const j=job(rf.dataset.refer);if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title,'Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
+  if(rf){const j=job(rf.dataset.refer);if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title+' ('+j.no+')','Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;openD($('imgD'))}
   if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));draw();toast('Job removed.')}});
 
@@ -182,12 +182,12 @@ $('sf').addEventListener('submit',e=>{e.preventDefault();
   const sal=$('jSal').value.trim();if(sal&&!/^[\d.\s]+(to|-|–)?[\d.\s]*$/i.test(sal))B.push(bad($('jSal'),'Use numbers, like 6 to 9'));
   if(B.length){const f=B[0];(f.focus?f:f.querySelector('input')).focus();return}
   const val=id=>$(id).value.trim(),lines=id=>val(id).split('\n').map(x=>x.replace(/^[\s•*-]+/,'').trim()).filter(Boolean);
-  const job={id:'u'+Date.now().toString(36),title:$('jT').value.trim(),company:$('jC').value.trim(),loc:$('jL').value.trim(),ranks:ranks.sort(),type:$('jType').value,sal:sal.replace(/-|–/,' to '),ref:$('jRef').checked,
+  const job={id:'u'+Date.now().toString(36),no:newJobNo(),title:$('jT').value.trim(),company:$('jC').value.trim(),loc:$('jL').value.trim(),ranks:ranks.sort(),type:$('jType').value,sal:sal.replace(/-|–/,' to '),ref:$('jRef').checked,
     by:ME,byRank:r,acct:ACCT,at:new Date().toISOString(),link,file,desc:val('jD'),
     skills:val('jSkill').split(',').map(x=>x.trim()).filter(Boolean),ind:val('jInd'),dept:val('jDept'),role:val('jRole'),cat:val('jCat'),edu:val('jEdu'),hl:lines('jHl'),resp:lines('jResp'),know:lines('jKnow')};
   if(!put('tec-jobs',[job].concat(shared()))){if(job.file&&job.file.thumb){delete job.file.thumb;put('tec-jobs',[job].concat(shared()))}}
   S.close();setTab('all');
-  draw();window.scrollTo({top:$('count').offsetTop-90,behavior:'smooth'});done('Job shared','“'+job.title+'” is now on the board for '+job.ranks.map(k=>'Rank '+k).join(', ')+'.',['Members see it in Jobs for you'].concat(job.ref?['They can ask you for a referral']:[]).concat(['You can remove it any time']))});
+  draw();window.scrollTo({top:$('count').offsetTop-90,behavior:'smooth'});done('Job shared','“'+job.title+'” is now on the board for '+job.ranks.map(k=>'Rank '+k).join(', ')+'.',['Job ID: '+job.no,'Members see it in Jobs for you'].concat(job.ref?['They can ask you for a referral']:[]).concat(['You can remove it any time']))});
 /* "Use 249 coins to find more jobs for you": asks first, uses the coins, then rests for 7 days while the team searches.
    Free members get the upgrade popup (data-member). Saved in tec-jobfind-<acct>: the time they asked.
    Real site: the server must tell the club team about each request. */
