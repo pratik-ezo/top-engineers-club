@@ -15,10 +15,18 @@ const idSeed=acct=>acct==='me'?seedOf(load('tec-login-id','')):'sample-member-ra
 const memberId=acct=>{const s=idSeed(acct),id=s?shortId(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
 
 /* ---------- accounts: each login keeps its own data; switching login puts the last member's data aside ---------- */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me','tec-tasks-mentor-me','tec-talks-me','tec-intro-me','tec-jobfind-me','tec-need-me','tec-refby-me','tec-ended-me'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me','tec-tasks-mentor-me','tec-talks-me','tec-intro-me','tec-jobfind-me','tec-need-me','tec-refby-me','tec-ended-me','tec-quiz-rank'];
 const putAside=()=>{const a=seedOf(load('tec-login-id',''));if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});save('tec-stash-'+a,keep)}ME_KEYS.forEach(k=>localStorage.removeItem(k))};
 const switchMe=login=>{try{const b=seedOf(login);if(seedOf(load('tec-login-id',''))===b)return;putAside();const back=load('tec-stash-'+b);if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
 const signOut=()=>{try{putAside();['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
+/* one person, one account: the accounts kept on this device whose own login, or saved email or phone, is this one.
+   A paid account comes first, then the one whose login it is. Real site: the server does this, and only after the email or
+   phone was checked with a code (Google has already checked the email) */
+const findAcct=(key,val)=>{const l=[],me=seedOf(load('tec-login-id',''));/* not the one logged in now */try{Object.keys(localStorage).filter(k=>k.startsWith('tec-stash-')).forEach(k=>{const v=load(k)||{},j=x=>{try{return JSON.parse(v[x])||{}}catch(e){return {}}},
+    ex=j('tec-explorer'),pre=j('tec-profile-me').prefs||{},seed=k.slice(10),own=seed===seedOf(val),
+    has=key==='email'?[ex.email,pre.email].some(m=>String(m||'').trim().toLowerCase()===val):[ex.phone,pre.whatsapp].some(n=>phone10(n)===val);
+    if(seed!==me&&(own||has))l.push({login:seed.replace(/^(wa|mail):/,''),google:seed.startsWith('mail:'),own,paid:!!j('tec-onboard').paid})})}catch(e){}
+  return l.sort((a,b)=>b.paid-a.paid||b.own-a.own)[0]};
 const loginStamp=()=>{try{localStorage.setItem('tec-login-at',String(Date.now()))}catch(e){}};
 try{if(load('tec-login-id','')){if(!localStorage.getItem('tec-login-at'))loginStamp();else if(sessionLeft()<=0)signOut()}}catch(e){}
 

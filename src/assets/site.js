@@ -38,6 +38,8 @@ const demoOn=()=>{try{return localStorage.getItem('tec-demo')==='1'}catch(e){ret
 /* the rank from the 5-second quiz on the home page; 0 = not taken */
 const quizRankGet=()=>{const r=+load('tec-quiz-rank',0);return r>=1&&r<=4?r:0};
 const quizRankSet=r=>save('tec-quiz-rank',r);
+/* the plan a visitor tapped "Buy now" on before joining: kept for this visit only, so they come back to it after joining */
+const wantPlan={get(){try{const p=sessionStorage.getItem('tec-want-plan');return PLANS[p]?p:''}catch(e){return ''}},set(p){try{p?sessionStorage.setItem('tec-want-plan',p):sessionStorage.removeItem('tec-want-plan')}catch(e){}}};
 /* the friend's code a visitor arrived with (…?ref=CODE), used when they pick a paid plan */
 const incomingRef=()=>{try{return localStorage.getItem('tec-ref-in')||''}catch(e){return ''}};
 try{const c=String(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase();if(/^TEC[A-Z0-9]{6}$/.test(c))localStorage.setItem('tec-ref-in',c)}catch(e){}

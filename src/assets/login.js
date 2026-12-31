@@ -13,21 +13,27 @@ window.addEventListener('load',()=>{const T=window.TECF,el=document.getElementBy
 const f=$('lf'),m=$('msg');
 const say=(el,t)=>{el.style.display=t?'block':'none';el.textContent=t||''};
 const HOME='onboarding.html?me=1#home';
+/* came from Buy now on the Plans page (?plan=…): say so, and go back to that plan once they are in */
+{const p=new URLSearchParams(location.search).get('plan');if(PLANS[p])wantPlan.set(p)}
+const WANT=wantPlan.get();
+/* people who still have to give their name, email and phone do that first, on Home; it then opens the plan (member.js) */
+const nextPage=()=>{const x=exGet()||{};return wantPlan.get()&&x.first&&x.last&&x.email&&x.phone?'plans.html':HOME};
 /* after any way of logging in: remember who, start the 30-day session, then open their page */
-const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);const fresh=!exGet()&&!load('tec-onboard');try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
+const finish=(loginId,via,el,newAcct)=>{/* a level from the quiz they took just now, before logging in. An account that already has its own level keeps it */const q=quizRankGet();switchMe(loginId);if(q&&!quizRankGet())quizRankSet(q);const fresh=!exGet()&&!load('tec-onboard');try{localStorage.setItem('tec-login-id',JSON.stringify(loginId));localStorage.setItem('tec-login-via',via)}catch(e){}
   loginStamp();memberId('me');if(fresh)friendCoins();
   /* not paid yet: a free member (the dashboard asks for a WhatsApp number if there isn't one) */
   if(!hasPaid('me')){const ex=exGet()||{name:'',phone:'',since:TODAY};if(!ex.email&&/@/.test(loginId))ex.email=String(loginId);if(phoneOk(phone10(loginId)))ex.phone=phone10(loginId);exSave(ex)}
-  say(el,newAcct||XMODE?'You’re in. Opening your club page…':'Welcome back! Opening your dashboard…');setTimeout(()=>{location.href=HOME},800)};
+  say(el,newAcct||XMODE?'You’re in. Opening your club page…':'Welcome back! Opening your dashboard…');setTimeout(()=>{location.href=nextPage()},800)};
 /* Free sign-up (?explorer=1): first name, last name, email and WhatsApp number, no payment */
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';
   $('ls').textContent='Free for every engineer. No card needed.';
   f.hidden=false;$('pf').hidden=true;$('xNew').hidden=true;$('xAge').hidden=false;$('sampleBox').hidden=true;$('xAlready').hidden=false;document.title='Join free · Top Engineers Club'}
+if(WANT)$('ls').textContent=(XMODE?'Join free first. Then you can finish buying the ':'Log in to finish buying the ')+PLANS[WANT].name+' plan.';
 /* already logged in on this device (within 30 days): no need to log in again */
 {const who=loginGet();if(who&&sessionLeft()>0){$('forms').hidden=true;$('stillIn').hidden=false;$('xAlready').hidden=true;$('xNew').hidden=true;
   $('stWho').textContent=phonePretty(who);const d=sessionLeft();$('stLeft').textContent='You stay logged in on this device for '+d+' more day'+(d===1?'':'s')+'.';
-  $('stGo').href=HOME;
+  $('stGo').href=nextPage();
   $('stOut').addEventListener('click',()=>{signOut();$('stillIn').hidden=true;$('forms').hidden=false;(XMODE?$('id'):$('pu')).focus()})}}
 /* joining free: the rank comes only from the quiz they just took (?rank=N); a direct join starts at Rank 0 */
 const joinRank=()=>{const r=+new URLSearchParams(location.search).get('rank');try{r>=1&&r<=4?localStorage.setItem('tec-quiz-rank',String(r)):localStorage.removeItem('tec-quiz-rank')}catch(e){}};
@@ -36,13 +42,14 @@ const gD=$('gD');
 $('gBtn').addEventListener('click',()=>{$('gEm').value='';say($('gmsg'),'');openD(gD);$('gEm').focus()});
 $('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('gEm').value.trim().toLowerCase();
   if(!mailOk(v)){say($('gmsg'),'Enter your full Gmail address.');return}
-  gD.close();if(XMODE)joinRank();finish(v,'google',$('msg'),false)});
+  gD.close();const a=findAcct('email',v);/* they may have joined by phone and given this email */if(XMODE&&!a)joinRank();finish(a?a.login:v,'google',XMODE?$('msg'):$('pmsg'),false)});
 /* ---------- join free: phone number and password ---------- */
 f.addEventListener('submit',async e=>{e.preventDefault();
   const dg=phone10($('id').value),pw=$('xp').value;
   if(!phoneOk(dg)){say(m,'Enter a 10-digit Indian mobile number.');$('id').focus();return}
   if(pw.length<8){say(m,'Use 8 or more characters for the password.');$('xp').focus();return}
   if(credGet()[dg]){say(m,'This number already has an account. Log in instead.');return}
+  if(findAcct('phone',dg)){say(m,'This number already has an account. Use Continue with Google.');return}
   await saveCred(dg,pw);joinRank();finish(dg,'password',m,true)});
 ['id','xp'].forEach(k=>$(k).addEventListener('input',()=>say(m,'')));
 
@@ -59,6 +66,7 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const id=phone10(
   if(!phoneOk(id)){say(pm,'Enter a 10-digit mobile number.');$('pu').focus();return}
   if(!pw){say(pm,'Enter your password.');$('pp').focus();return}
   const c=credGet()[id];
+  if(!c&&findAcct('phone',id)){say(pm,'You joined with Google. Use Continue with Google.');return}
   if(!c){say(pm,'No account with this number. Check it, or join free.');return}
   if(await sha(c.s+':'+pw)!==c.h){say(pm,'Wrong password. Try again.');$('pp').select();return}
   finish(id,'password',pm,false)});

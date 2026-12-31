@@ -62,8 +62,11 @@ if(isMe&&PAGE==='onboarding'&&loginGet()&&!(ex.first&&ex.last&&ex.email&&ex.phon
  d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),em=v('dEm').toLowerCase(),ph=phone10(v('dPh'));
   if(v('dFn').length<2)return bad('dFn','Type your first name.');if(!v('dLn'))return bad('dLn','Type your last name.');
   if(!mailOk(em))return bad('dEm','Enter your email, like name@gmail.com');if(!phoneOk(ph))return bad('dPh','Enter a 10-digit Indian mobile number.');
+  const other=findAcct('email',em)||findAcct('phone',ph);
+  if(other){$('dMsg').innerHTML='You already have an account with this '+(findAcct('email',em)?'email':'phone number')+'. <button type="button" class="lnk" id="dOther">Log in to it</button>';
+   $('dOther').onclick=()=>{signOut();location.href='login.html'};return $('dOther').focus()}
   const nd=needRead(d);if(!nd.length){$('dMsg').textContent='Tick what you need, at least one.';d.querySelector('[name=need]').focus();return}save('tec-need-me',nd);
-  exSave(Object.assign(ex,{first:v('dFn'),last:v('dLn'),name:v('dFn')+' '+v('dLn'),email:em,phone:ph}));d.close();location.reload()});
+  exSave(Object.assign(ex,{first:v('dFn'),last:v('dLn'),name:v('dFn')+' '+v('dLn'),email:em,phone:ph}));d.close();wantPlan.get()?location.href='plans.html':location.reload()});
  openD(d);const first=[...d.querySelectorAll('input')].find(i=>!i.value);if(first)first.focus()}
 document.documentElement.classList.add('ready');
 })();

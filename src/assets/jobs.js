@@ -1,6 +1,8 @@
 /* Jobs (jobs.html): search, filters, saved, applied, asked-for-referral and hidden jobs, preferences for matching, and Share a job.
    Below a 100% profile the page opens with a popup to complete it, and applying or asking for a referral is blocked; referrals are for Member and Mentor plans. */
 {
+/* a job belongs to the member who shared it, not to the phone: owner is their member ID. Jobs from before that go by name */
+const OWNER=memberId(ACCT),isMine=j=>j.owner?j.owner===OWNER:j.acct===ACCT&&j.by===(MY.full||'A member');
 const get=k=>load(k),put=save,COL=RANK_COL;
 const pf=PROFILE,r=RANK,noRank=!KNOWN_RANK,ME=MY.full||'A member',qs=PQ;
 /* the sample jobs with their longer details (SAMPLE.jobInfo). Jobs shared by members carry the same fields, all optional */
@@ -85,7 +87,7 @@ const draw=()=>{const q=low('q'),ds=low('fDes'),ex=low('fExp').map(years).filter
   /* on these two tabs: were there jobs that the filters are hiding? */
   const mineL=tab==='applied'?applied:tab==='asked'?asked:[],away=!L.length&&all().some(j=>mineL.includes(j.id));
   $('count').textContent=L.length+' '+what+(L.length===1?'':'s')+(tab==='match'&&ownRank()?' for '+levels(r):'')+(L.length||tab==='applied'||tab==='asked'?'':tab==='match'&&!(prefs.roles.length||prefs.locs.length||prefs.sal)?'. Add job preferences in My profile to see matching jobs.':'. Try another filter.');
-  $('list').innerHTML=L.map((j,ix)=>{const mine=j.acct===ACCT&&!j.id.startsWith('s'),ap=applied.includes(j.id),rq=asked.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5,hd=hidden.includes(j.id);
+  $('list').innerHTML=L.map((j,ix)=>{const mine=isMine(j)&&!j.id.startsWith('s'),ap=applied.includes(j.id),rq=asked.includes(j.id),fresh=(Date.now()-new Date(j.at))<2*864e5,hd=hidden.includes(j.id);
     const ini=j.company.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),bg=LGC[(j.company.length+ix)%LGC.length];
     const att=j.file?'<p class="att2">'+ic('file')+' '+esc(j.file.name)+(j.file.thumb?' · <button type="button" data-img="'+j.id+'">View image</button>':'')+'</p>':'';
     /* referrals (Ask for referral, Apply via a member) are for Member and Mentor plans; free members get the upgrade popup */
@@ -153,7 +155,7 @@ $('list').addEventListener('click',e=>{const hb=e.target.closest('[data-hide]'),
   if(a){const j=job(a.dataset.apply);if(j.link!=='sample')window.open(j.link,'_blank','noopener');mark(j.id);draw();toast(j.link==='sample'?'This is an example job, so no company page opens. Find it under Applied.':'Opened the job page. Find it under Applied.')}
   if(rf){const j=job(rf.dataset.refer);if(!j.link)mark(j.id);else if(!asked.includes(j.id)){asked.push(j.id);put(RKEY,asked)}LEARN.refs=(LEARN.refs||0)+1;saveLearn();draw();toast((j.link?'Referral request':'Your application')+' sent to '+j.by+'. They reply on WhatsApp.');noteAdd('handshake',(j.link?'Referral asked: ':'Applied: ')+j.title+' ('+j.no+')','Sent to '+j.by+'. They reply on WhatsApp.','jobs.html'+QS)}
   if(im){const j=job(im.dataset.img);$('iImg').src=j.file.thumb;openD($('imgD'))}
-  if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del));draw();toast('Job removed.')}});
+  if(dl){put('tec-jobs',shared().filter(j=>j.id!==dl.dataset.del||!isMine(j)));draw();toast('Job removed.')}});
 
 /* share a job */
 const S=$('share');let file=null;
@@ -183,7 +185,7 @@ $('sf').addEventListener('submit',e=>{e.preventDefault();
   if(B.length){const f=B[0];(f.focus?f:f.querySelector('input')).focus();return}
   const val=id=>$(id).value.trim(),lines=id=>val(id).split('\n').map(x=>x.replace(/^[\s•*-]+/,'').trim()).filter(Boolean);
   const job={id:'u'+Date.now().toString(36),no:newJobNo(),title:$('jT').value.trim(),company:$('jC').value.trim(),loc:$('jL').value.trim(),ranks:ranks.sort(),type:$('jType').value,sal:sal.replace(/-|–/,' to '),ref:$('jRef').checked,
-    by:ME,byRank:r,acct:ACCT,at:new Date().toISOString(),link,file,desc:val('jD'),
+    by:ME,byRank:r,acct:ACCT,owner:OWNER,at:new Date().toISOString(),link,file,desc:val('jD'),
     skills:val('jSkill').split(',').map(x=>x.trim()).filter(Boolean),ind:val('jInd'),dept:val('jDept'),role:val('jRole'),cat:val('jCat'),edu:val('jEdu'),hl:lines('jHl'),resp:lines('jResp'),know:lines('jKnow')};
   if(!put('tec-jobs',[job].concat(shared()))){if(job.file&&job.file.thumb){delete job.file.thumb;put('tec-jobs',[job].concat(shared()))}}
   S.close();setTab('all');
