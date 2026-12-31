@@ -15,7 +15,7 @@ const idSeed=acct=>acct==='me'?seedOf(load('tec-login-id','')):'sample-member-ra
 const memberId=acct=>{const s=idSeed(acct),id=s?shortId(s):'';if(id)try{localStorage.setItem('tec-id-'+acct,id)}catch(e){}return id};
 
 /* ---------- accounts: each login keeps its own data; switching login puts the last member's data aside ---------- */
-const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me','tec-tasks-mentor-me','tec-talks-me','tec-intro-me','tec-jobfind-me'];
+const ME_KEYS=['tec-onboard','tec-profile-me','tec-id-me','tec-learn-me','tec-applied-me','tec-refasked-me','tec-events-me','tec-wallet-me','tec-rank','tec-explorer','tec-plan-req','tec-li','tec-net-me','tec-meet-me','tec-give-me','tec-teach-me','tec-notes-me','tec-settings-me','tec-jobs-saved-me','tec-jobs-hidden-me','tec-tasks-me','tec-tasks-free-me','tec-tasks-mentor-me','tec-talks-me','tec-intro-me','tec-jobfind-me','tec-need-me'];
 const putAside=()=>{const a=seedOf(load('tec-login-id',''));if(a){const keep={};ME_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keep[k]=v});save('tec-stash-'+a,keep)}ME_KEYS.forEach(k=>localStorage.removeItem(k))};
 const switchMe=login=>{try{const b=seedOf(login);if(seedOf(load('tec-login-id',''))===b)return;putAside();const back=load('tec-stash-'+b);if(back)Object.keys(back).forEach(k=>localStorage.setItem(k,back[k]))}catch(e){}};
 const signOut=()=>{try{putAside();['tec-login-id','tec-login-via','tec-login-at'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
@@ -105,6 +105,16 @@ const notesUnread=()=>notesGet().filter(x=>!x.read).length;
                Mentor plan: 1-to-1s only; the rest uses none.
    Earned      from 1-to-1s, teaching and referrals. They can be spent on 1-to-1s and job searches, or withdrawn at ₹1 each on the Mentor plan only (earn.js).
    Spending uses the plan coins first. walletCoins() is the plan part, walletEarned() the earned part. */
+/* ---------- "What do you need?" ----------
+   Asked once, right after joining (login.js). Home opens with a card for the answer (tasks.js), where it can be changed.
+   Each: icon, name, one line under it, then for Home: what to say on a free and on a paid plan, the button and its page. Saved in tec-need-<acct> */
+const NEEDS={
+ network:['network','Grow my network','Meet engineers from your branch','See who is in the club. Connecting comes with the Member plan.','See who is in the club and send a request.','See engineers','network.html',''],
+ job:['briefcase','A job','See openings shared by members','See openings shared by members. Applying is free.','See openings shared by members, and ask for a referral.','See jobs for me','jobs.html',''],
+ senior:['handshake','A senior’s advice','One hour with someone who has done it','See the seniors in the club. Booking comes with the Member plan.','Pick a senior and a time. One hour, just the two of you.','See seniors','meetup.html','#mentors'],
+ course:['cap','A course','Learn a skill for your branch','See the top courses for your branch.','See the top courses for your branch.','See courses','courses.html','']};
+const needBtns=()=>Object.entries(NEEDS).map(([k,n])=>'<button type="button" class="nd" data-need="'+k+'"><span>'+ic(n[0])+'</span><b>'+n[1]+'<small>'+n[2]+'</small></b></button>').join('');
+
 /* ---------- job IDs ----------
    Every job has an ID: JB0001, JB0002 and so on, in the order they are shared. A removed job's number is not used again.
    newJobNo() gives the next one; sharedJobs() are the jobs members shared, and gives an ID to any saved before IDs existed.
@@ -134,7 +144,7 @@ const walletEarned=()=>Math.max(0,walletBalance()-walletCoins());
 const payParts=amt=>{const c=Math.min(walletCoins(),amt);return{c,r:amt-c}};
 const partT=p=>coins(p.c+p.r);
 /* what TEC coins are for, in one line: the same words everywhere */
-const coinUse=MENTOR?'Use them to book 1-to-1s':'Use them for 1-to-1s, job searches and your WhatsApp group';
+const coinUse='Use coins inside the club';
 if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=(isMe&&(load('tec-onboard',{})||{}).paidAmt)||PLANS[plan].base;
   walletAdd('in',amt,'TEC coins with your '+PLANS[plan].name+' plan',{kind:'plan'});
   noteAdd('coin',coins(amt)+' added to your wallet','They come with your '+PLANS[plan].name+' plan. '+coinUse+'.','earn.html'+QS)}}
@@ -143,7 +153,7 @@ if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='
    payOptions(amount) is the choice shown in a popup; takePayment(popup, amount, what) closes it and
    returns 'wallet', 'gateway', or '' when the member did not pay. Demo: no money moves. */
 const payOptions=amt=>{const p=payParts(amt),b=walletBalance(),ok=b>=amt;
-  return '<fieldset class="pick"><legend>How do you want to pay?</legend><label><input type="radio" name="pm" value="wallet"'+(ok?' checked':' disabled')+'><span><b>'+(ok?coinT(partT(p)):'My wallet')+'</b><small>You have '+(ok?coinN(b)+(p.c&&p.r?'. Coins from your plan are used first':''):coins(b)+'. Not enough for this')+'</small></span></label>'
+  return '<fieldset class="pick"><legend>How do you want to pay?</legend><label><input type="radio" name="pm" value="wallet"'+(ok?' checked':' disabled')+'><span><b>'+(ok?coinT(partT(p)):'My wallet')+'</b><small>You have '+(ok?coinN(b)+(MENTOR&&p.c&&p.r?'. Coins from your plan are used first':''):coins(b)+'. Not enough for this')+'</small></span></label>'
    +'<label><input type="radio" name="pm" value="gateway"'+(ok?'':' checked')+'><span><b>'+rupee(amt)+' by UPI, card or net banking</b><small>Opens the payment page</small></span></label></fieldset>'};
 const takePayment=async(d,amt,what)=>{const viaW=(d.querySelector('[name=pm]:checked')||{}).value==='wallet'&&walletBalance()>=amt;d.close();
   if(viaW){walletAdd('out',amt,what);return 'wallet'}return await payGateway(amt,what)?'gateway':''};

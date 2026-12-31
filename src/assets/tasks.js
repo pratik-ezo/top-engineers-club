@@ -31,7 +31,7 @@ const freeTasks=()=>{const pct=profilePct(),a=applied(),g=HUB.going().length;ret
   {t:'Join the WhatsApp channel',why:'New jobs, tips and seminar news reach you first.',cost:'Free',icon:'chat',short:'Channel',go:'Open the channel',act:'channel',ok:!!S.channel,how:'Joined'},
   {t:'Save a seat at a free seminar',why:'Ask senior engineers your questions live.',cost:'Free',icon:'mic',short:'Seminar',go:'See seminars',href:'#events',ok:g>0,how:g>1?g+' seats saved':'Seat saved'},
   {t:'Apply for your first job',why:'Members share openings for your rank every week.',cost:'Free',icon:'briefcase',short:'Job',go:'See jobs for me',href:'jobs.html'+QS,ok:a>0,how:a>1?a+' jobs':'1 job'},
-  {t:'Invite a friend',why:'You get '+rupee(CLUB.REF_REWARD)+' when they join a paid plan, and they get '+rupee(CLUB.REF_DISCOUNT)+' off.',cost:'Earn '+rupee(CLUB.REF_REWARD),icon:'users',short:'Friend',go:'Share on WhatsApp',act:'invite',ok:!!S.invite,how:'Invite shared'},
+  {t:'Invite a friend',why:'You get '+coinT(coins(CLUB.REF_REWARD))+' when they join a paid plan, and they get '+rupee(CLUB.REF_DISCOUNT)+' off.',cost:'Earn '+coinH(CLUB.REF_REWARD),icon:'users',short:'Friend',go:'Share on WhatsApp',act:'invite',ok:!!S.invite,how:'Invite shared'},
   rateTask()]};
 /* mentors: 9 tasks that open their mentor plan and help them earn */
 const mentorTasks=()=>{const pct=profilePct(),G=DESK.give(),w=DESK.waiting().length,up=(G.up||[]).length+DESK.given(),off=DESK.offers(),c=DESK.courses(),k=DESK.talks(),n=DESK.intros(),set=G.open&&G.slots.length>0,one=rupee(CLUB.ONE);return [
@@ -61,6 +61,11 @@ const TAP='<span class="tk-tap" aria-hidden="true"><svg width="36" height="36" v
 const goBtn=(t,cls)=>t.act?'<button type="button" class="btn '+cls+'" data-task="'+t.act+'">'+t.go+TAP+'</button>':'<a class="btn '+cls+'" href="'+t.href+'">'+t.go+TAP+'</a>';
 const monthOver=()=>(asDate(TODAY)-asDate(S.start))/864e5>=30;
 
+/* what they said they need when they joined: the first card on Home. Change opens the same four choices */
+const NKEY='tec-need-'+ACCT,needCard=()=>{const n=NEEDS[load(NKEY,'')];return !n?'':'<section class="box tk-need" aria-labelledby="ndT"><span class="ndi">'+ic(n[0])+'</span><div><small>You need</small><h2 id="ndT">'+n[1]+'</h2><p>'+n[FREE?3:4]+'</p></div><div class="acts"><a class="btn b" href="'+n[6]+QS+n[7]+'">'+n[5]+'</a><button type="button" class="lnk" data-task="need">Change</button></div></section>'};
+document.body.insertAdjacentHTML('beforeend','<dialog id="ndD" aria-labelledby="ndH"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button><h2 id="ndH">What do you need?</h2><div class="nds" id="ndB">'+needBtns()+'</div></div></dialog>');
+$('ndB').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(!b)return;save(NKEY,b.dataset.need);$('ndD').close();draw();toast('Changed. Home now starts with this.')});
+
 /* ---------- page 1: dashboard and bill ---------- */
 const board=(T,n)=>{const all=T.length,next=T.findIndex(t=>!t.ok),C=2*Math.PI*38;
   return '<section class="tk-db" aria-label="Your tasks: '+n+' of '+all+' done"><div class="tk-top"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="38"/>'+(n?'<circle class="on" cx="46" cy="46" r="38" stroke-dasharray="'+(C*n/all).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 46 46)"/>':'')+'<text x="46" y="55" text-anchor="middle">'+n+'/'+all+'</text></svg>'
@@ -72,10 +77,10 @@ const usedFor=used=>{const g=Math.min(used,S.groupFee||0),a=Math.min(used-g,LEAR
   return rows.length?'<ul class="tk-use">'+rows.map(x=>'<li><span>'+x[0]+'</span><span>'+coinH(x[1])+'</span></li>').join('')+'</ul>':''};
 const bill=T=>{const todo=T.filter(t=>!t.ok),ok=T.filter(t=>t.ok),left=walletCoins();
   const made=MENTOR?walletMade():0,more=Math.ceil((PAID-made)/CLUB.ONE);
-  return '<section class="tk-bill" aria-label="'+(MENTOR?'What you earned':'Your bill')+'"><div class="tk-in"><div class="tk-hd">'+(MENTOR?'<span>You’ve earned</span><b>'+rupee(made)+'</b><span>'+(made>=PAID?'more than the '+rupee(PAID)+' you paid':'of the '+rupee(PAID)+' you paid')+'</span><i class="tk-pb" aria-hidden="true"><i style="width:'+Math.min(100,made/PAID*100).toFixed(1)+'%"></i></i><span class="tk-nx">'+(made>=PAID?'You have covered your plan price. Well done!':more+' more 1-to-1'+(more>1?'s':'')+' would cover your plan price.')+'</span>':'<span>'+(FREE?'Free plan, you pay':'Your TEC coins')+'</span><b>'+(FREE?rupee(0):coinH(walletBalance()))+'</b><span>'+(FREE?'for everything on this list':walletEarned()?coinN(left)+' from your plan, '+coinN(walletEarned())+' earned':left<PAID?'left of '+coinN(PAID):'to use inside the club')+'</span>')+'<em class="tk-st">'+todo.length+(todo.length>1?' tasks':' task')+'<br>pending</em></div>'
+  return '<section class="tk-bill" aria-label="'+(MENTOR?'What you earned':'Your bill')+'"><div class="tk-in"><div class="tk-hd">'+(MENTOR?'<span>You’ve earned</span><b>'+rupee(made)+'</b><span>'+(made>=PAID?'more than the '+rupee(PAID)+' you paid':'of the '+rupee(PAID)+' you paid')+'</span><i class="tk-pb" aria-hidden="true"><i style="width:'+Math.min(100,made/PAID*100).toFixed(1)+'%"></i></i><span class="tk-nx">'+(made>=PAID?'You have covered your plan price. Well done!':more+' more 1-to-1'+(more>1?'s':'')+' would cover your plan price.')+'</span>':'<span>'+(FREE?'Free plan, you pay':'Your TEC coins')+'</span><b>'+(FREE?rupee(0):coinH(walletBalance()))+'</b><span>'+(FREE?'for everything on this list':coinUse)+'</span>')+'<em class="tk-st">'+todo.length+(todo.length>1?' tasks':' task')+'<br>pending</em></div>'
    +'<ul>'+todo.map((t,i)=>'<li class="tk'+(i?'':' first')+'"><i aria-hidden="true"></i><h3>'+(!i?t.t:t.act?'<button type="button" data-task="'+t.act+'">'+t.t+'</button>':'<a href="'+t.href+'">'+t.t+'</a>')+'</h3><em>'+(t.part||t.cost)+(i?ic('arrow'):'')+'</em><p><strong>Why?</strong> '+t.why+'</p>'+(i?'':goBtn(t,'b'))+'</li>').join('')+'</ul>'
    +(ok.length?'<div class="tk-ok"><h3>Done</h3><ul>'+ok.map(t=>'<li>'+ic('check')+'<b>'+t.t+'</b><span>'+t.how+'</span></li>').join('')+'</ul></div>':'')
-   +'<p class="tk-ft">'+(FREE?'<span>Total to pay</span><span>'+rupee(0)+'</span>':MENTOR?'<span>TEC coins left</span><span>'+coinH(walletBalance())+'</span>':'<span>TEC coins used</span><span>'+coinH(PAID-left)+' of '+coinN(PAID)+'</span>')+'</p>'+(FREE?'':MENTOR?'<p class="tk-use">'+coinUse+' with seniors. Job searches and your group use none.</p>':usedFor(PAID-left))+'</div></section>'};
+   +'<p class="tk-ft">'+(FREE?'<span>Total to pay</span><span>'+rupee(0)+'</span>':MENTOR?'<span>TEC coins left</span><span>'+coinH(walletBalance())+'</span>':'<span>TEC coins used</span><span>'+coinH(PAID-left)+' of '+coinN(PAID)+'</span>')+'</p>'+(FREE?'':MENTOR?'<p class="tk-use">'+coinUse+', to book 1-to-1s with seniors. Job searches and your group use none.</p>':usedFor(PAID-left))+'</div></section>'};
 
 /* ---------- page 2: all done, and picks ---------- */
 const words=[...((PROFILE.profile||{}).skills||[]),(PROFILE.prefs||{}).role].filter(Boolean).map(x=>String(x.name||x).trim()).filter(x=>x.length>1);
@@ -101,7 +106,7 @@ const picks=()=>{const jobs=jobPicks(),booked=LEARN.sessions.filter(x=>!x.done).
    +(jobs.length?'<section class="box tk-c"><div class="sh"><h3>Jobs that match you</h3><a href="jobs.html'+QS+'">See all '+jobs.length+'</a></div><ul class="list">'+jobs.slice(0,2).map(({j,why},i)=>'<li><span class="ic" style="--c:'+TINT[i]+'">'+esc(j.title.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</span><div class="tx"><b>'+esc(j.title)+'</b><small>'+esc([j.no,j.loc,pay(j.sal)].filter(Boolean).join(' · '))+'</small><small>Match: '+esc(why.join(', ')||'Rank '+RANK)+'</small></div>'+(j.ref?'<span class="tk-rf">Referral</span>':'')+'</li>').join('')+'</ul><a class="btn b" href="jobs.html'+QS+'">See my matches</a></section>':'')
    +(sen?'<section class="box tk-c"><h3>Book your next 1-to-1</h3><div class="who">'+photo(sen.p,62)+'<div><b>'+esc(sen.p.name)+'</b> '+rpill(sen.p.rank)+'<span>'+esc(sen.p.role)+', '+sen.p.yrs+' years</span><small>'+esc(sen.p.why)+'</small></div></div>'+(FREE?btn('','','Unlock with Member','lock'):'<button type="button" class="btn" data-book="'+sen.p.id+'">Book '+esc(sen.p.first)+' · '+onePrice()+'</button>')+'</section>':'')
    +(ev.length?'<section class="box tk-c"><div class="sh"><h3>Upcoming seminars</h3><a href="#events">See all</a></div><ul class="list">'+ev.map(e=>{const on=HUB.going().includes(e.id);return '<li>'+dt(e)+'<div class="tx"><b>'+esc(e.t)+'</b><small>'+esc(e.place)+'</small></div><button type="button" class="btn sm" data-seat="'+e.id+'" aria-pressed="'+on+'" aria-label="'+(on?'Going to ':'Save a seat at ')+esc(e.t)+'">'+(on?'Going ✓':'Save seat')+'</button></li>'}).join('')+'</ul></section>':'')
-   +'<section class="tk-ref"><div><h3>Bring a friend, get '+rupee(CLUB.REF_REWARD)+'</h3><p>It goes to your wallet when they join a paid plan. They get '+rupee(CLUB.REF_DISCOUNT)+' off.</p></div><div class="tk-code"><b>'+refCode+'</b><button type="button" class="lnk" data-task="copy">Copy</button></div>'
+   +'<section class="tk-ref"><div><h3>Bring a friend, get '+coinT(coins(CLUB.REF_REWARD))+'</h3><p>They go to your wallet when they join a paid plan. They get '+rupee(CLUB.REF_DISCOUNT)+' off.</p></div><div class="tk-code"><b>'+refCode+'</b><button type="button" class="lnk" data-task="copy">Copy</button></div>'
    +'<a class="btn y" target="_blank" rel="noopener" href="'+INVITE+'">Share on WhatsApp</a></section></div>'};
 
 /* mentors: members who want help, then the tools of the Mentor plan and what comes along from Member */
@@ -151,7 +156,7 @@ const draw=()=>{const T=tasks(),n=T.filter(t=>t.ok).length;
   if(n===T.length&&!S.allOn&&!PEEK){S.allOn=TODAY;keep();noteAdd('checkc','All '+T.length+' tasks done!','See the jobs, seminars and seniors picked for you.','onboarding.html'+QS+'#home')}
   /* members who finished before the rating task was added see it once, then page 2 again */
   const fin=PEEK||!!(S.allOn&&S.review);
-  $('hub').className='tk-pg'+(fin?' fin':'');$('hub').innerHTML=(fin?doneBill()+picks():board(T,n)+bill(T))+(FREE?coupon()+unlock():'')+(MENTOR?desk():quick());
+  $('hub').className='tk-pg'+(fin?' fin':'');$('hub').innerHTML=needCard()+(fin?doneBill()+picks():board(T,n)+bill(T))+(FREE?coupon()+unlock():'')+(MENTOR?desk():quick());
   ringIn(shown,n,T.length);shown=n;
   /* say well done when a task was finished since the last visit */
   const ids=T.map((t,i)=>t.ok?i:-1).filter(i=>i>=0),fresh=S.seen?ids.filter(i=>!S.seen.includes(i)):[];
@@ -160,6 +165,7 @@ const draw=()=>{const T=tasks(),n=T.filter(t=>t.ok).length;
 HUB.refresh=draw;afterBook=draw;afterConn=draw;
 $('hub').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.book)return openBooking(d.book);
+  if(d.task==='need'){const k=load(NKEY,'');$('ndB').querySelectorAll('.nd').forEach(x=>x.setAttribute('aria-pressed',x.dataset.need===k));return openD($('ndD'))}
   if(d.seat)return HUB.seat(d.seat);
   if(d.task==='intro')return DESK.askIntro();
   if(d.task==='invite'){window.open(INVITE,'_blank','noopener');S.invite=true;S.seen=null;keep();draw();return toast('Task done: Invite a friend.')}

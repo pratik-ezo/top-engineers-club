@@ -21,6 +21,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
 :focus-visible{outline:3px solid var(--vt);outline-offset:2px}
 .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.nds{display:grid;gap:10px}.nd{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 14px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--edge);border-radius:16px;cursor:pointer}.nd:hover,.nd:focus-visible,.nd[aria-pressed=true]{border-color:var(--vt);background:var(--soft)}.nd>span{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--yl)}.nd b{font-size:17px;line-height:1.3}.nd small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
 .tc{white-space:nowrap}.tc .i.i{width:1.1em;height:1.1em;margin:0 .24em 0 0;padding:0;background:none;border-radius:0;vertical-align:-.19em;display:inline-block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mute,.hint{color:var(--mute)}.hint{font-size:14px}.hint .i{width:17px;height:17px}
