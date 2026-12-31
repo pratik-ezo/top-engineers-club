@@ -101,9 +101,9 @@ const notesUnread=()=>notesGet().filter(x=>!x.read).length;
 /* ---------- wallet ----------
    The screen shows one number, TEC coins (walletBalance). Behind it are two kinds, 1 coin = ₹1:
    Plan coins  come with a paid plan, 1 coin for every ₹1 paid. For use inside the club, they can't be withdrawn. Member plan: 1-to-1s,
-               joining the rank WhatsApp group (tasks.js), the first job referral (jobs.js) and accepted connect requests (people.js).
+               joining the rank WhatsApp group (tasks.js), and job searches (jobs.js). Connecting and job referrals use none.
                Mentor plan: 1-to-1s only; the rest uses none.
-   Earned      from 1-to-1s, teaching and referrals. They can be spent on 1-to-1s and job searches, or withdrawn at ₹1 each.
+   Earned      from 1-to-1s, teaching and referrals. They can be spent on 1-to-1s and job searches, or withdrawn at ₹1 each on the Mentor plan only (earn.js).
    Spending uses the plan coins first. walletCoins() is the plan part, walletEarned() the earned part. */
 /* made from the first, 9-character ID, so codes members already shared keep working */
 const refCode='TEC'+idFrom('ref:'+(idSeed(ACCT)?idFrom(idSeed(ACCT)):'')).slice(0,6);
@@ -116,12 +116,8 @@ const walletBalance=()=>{const x=wallet().tx;return sum(x,t=>t.dir==='in')-sum(x
 /* a cancelled booking that was paid from the wallet goes back to where it came from, so coins stay coins */
 const isRefund=t=>t.kind==='refund'||(!t.kind&&/^Refund/.test(t.label));
 const walletCoins=()=>{const x=wallet().tx,c=sum(x,t=>t.kind==='plan'),spent=sum(x,t=>t.dir==='out'&&t.status!=='failed'&&!/UPI/.test(t.label))-sum(x,isRefund);return Math.min(walletBalance(),Math.max(0,c-Math.max(0,spent)))};
-/* a member's first referral uses CLUB.REFER TEC coins, once. Like the rank group, it never touches money they earned */
-const referFee=()=>FREE||MENTOR||LEARN.refs>0?0:Math.min(CLUB.REFER,walletCoins());
-/* each connect request someone accepts uses the sender's TEC coins: CLUB.CONNECT_SAME for someone at their own rank, CLUB.CONNECT for any other rank (k). Sending, and accepting other people's requests, is free */
 /* asking the club team to find more jobs (jobs.js) uses CLUB.FIND TEC coins each time, plan coins first, then earned ones. Mentors: none */
 const findFee=()=>MENTOR?0:CLUB.FIND;
-const connFee=k=>FREE||MENTOR?0:Math.min(k===RANK?CLUB.CONNECT_SAME:CLUB.CONNECT,walletCoins());
 /* where each wallet entry came from, and everything earned so far by helping others */
 const kindOf=t=>t.kind==='plan'?'plan':t.kind==='back'||isRefund(t)?'other':/Referral/i.test(t.label)?'ref':/1-to-1/i.test(t.label)?'one':/class|course|talk|teach/i.test(t.label)?'teach':'other';
 const walletMade=()=>sum(wallet().tx,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t)));
@@ -130,7 +126,7 @@ const walletEarned=()=>Math.max(0,walletBalance()-walletCoins());
 const payParts=amt=>{const c=Math.min(walletCoins(),amt);return{c,r:amt-c}};
 const partT=p=>coins(p.c+p.r);
 /* what TEC coins are for, in one line: the same words everywhere */
-const coinUse=MENTOR?'Use them to book 1-to-1s':'Use them for 1-to-1s, connections, job searches, your WhatsApp group and your first job referral';
+const coinUse=MENTOR?'Use them to book 1-to-1s':'Use them for 1-to-1s, job searches and your WhatsApp group';
 if(PAGE&&!FREE&&(isMe||HAS_SAMPLE)){const w=wallet();if(!w.tx.some(t=>t.kind==='plan')){const plan=MENTOR?'mentor':'member',amt=(isMe&&(load('tec-onboard',{})||{}).paidAmt)||PLANS[plan].base;
   walletAdd('in',amt,'TEC coins with your '+PLANS[plan].name+' plan',{kind:'plan'});
   noteAdd('coin',coins(amt)+' added to your wallet','They come with your '+PLANS[plan].name+' plan. '+coinUse+'.','earn.html'+QS)}}

@@ -26,7 +26,8 @@ const MEM=[['handshake','#FFE9B8','1-to-1 meetup','An hour with someone who has 
  ['chat','#D2F3E5','Rank WhatsApp group','The private group of '+rank+' for jobs, referrals and help.','member','Open group','grp']];
 const MEN=[['cap','#FFE9B8','Teach a course','Run paid classes and courses. Earnings go to your wallet.','mentor','Offer a course','earn.html'+QS+'#teach'],
  ['mic','#EAE4FF','Speaker slots','Speak at club seminars and meetups.','mentor','See seminars','#events'],
- ['star','#D2F3E5','Priority introductions','Get introduced first to companies and senior engineers.','mentor','Meet members','network.html'+QS]];
+ ['star','#D2F3E5','Priority introductions','Get introduced first to companies and senior engineers.','mentor','Meet members','network.html'+QS],
+ ['rupee','#FFE3DB','Withdraw to UPI','Take out the TEC coins you earn, at ₹1 each.','mentor','Open my wallet','earn.html'+QS+'#wallet']];
 
 /* ---------- Seminars ---------- */
 const drawEvents=()=>{

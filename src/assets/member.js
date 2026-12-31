@@ -44,7 +44,7 @@ const ask=(icon,title,text,list,label,href)=>{$('msUp').firstChild.innerHTML='<s
 const UP={
  member:['Member feature','Upgrade to <b>Member</b> to unlock this and every member feature:',['Connect with engineers and see their LinkedIn','Book 1-to-1s with mentors','Job referrals from members','Your rank’s WhatsApp group and 4 meetups a year',coinT(coins(memberCoins()))+' to use inside the club'],'See the Member plan'],
  network:['Grow faster with Member','You’re on the Free plan. Upgrade to <b>Member</b> to:',['Send connect requests and see LinkedIn profiles','Book 1-to-1s with mentors','Join your rank’s WhatsApp group and 4 meetups a year'],'See the Member plan'],
- mentor:['Mentor feature','Upgrade to <b>Mentor</b> to unlock this and every mentor feature:',['Teach paid classes and courses','Speaker slots at seminars','Priority introductions','Connections and job referrals that use no TEC coins'],'See the Mentor plan']};
+ mentor:['Mentor feature','Upgrade to <b>Mentor</b> to unlock this and every mentor feature:',['Withdraw the TEC coins you earn to UPI','Teach paid classes and courses','Speaker slots at seminars','Priority introductions','Job searches and a WhatsApp group that use no TEC coins'],'See the Mentor plan']};
 window.tecAskUpgrade=k=>{const u=UP[k]||UP.member;ask('lock',u[0],u[1],u[2],u[3],'plans.html')};
 window.tecAskProfile=why=>ask('user','Complete your profile','Your profile is <b>'+profilePct()+'%</b> complete. '+why,null,'Complete profile','profile.html'+QS);
 /* any button marked data-member (or data-mentor) opens the upgrade popup */

@@ -10,18 +10,20 @@ const earnedBy=k=>sum(wallet().tx,t=>t.dir==='in'&&kindOf(t)===k);
 let wf='',wAll=false;
 const drawWallet=()=>{const x=wallet().tx;
   const c=walletCoins(),e=walletEarned(),made=sum(x,t=>t.dir==='in'&&/ref|one|teach/.test(kindOf(t))&&t.date.startsWith(yr));
-  $('wBal').innerHTML='<div class="wal-c"><img src="assets/badges/coin.svg" alt="" width="64" height="67"><div><span>TEC coins</span><b>'+coinN(c+e)+'</b><small>'+(c?coinN(c)+' from your plan, '+coinN(e)+' earned. ':'')+'You can withdraw the coins you earn: 1 coin = ₹1.</small></div></div>';
+  $('wBal').innerHTML='<div class="wal-c"><img src="assets/badges/coin.svg" alt="" width="64" height="67"><div><span>TEC coins</span><b>'+coinN(c+e)+'</b><small>'+(c?coinN(c)+' from your plan, '+coinN(e)+' earned. ':'')+(MENTOR?'You can withdraw the coins you earn: 1 coin = ₹1.':'Withdrawing the coins you earn to UPI comes with the Mentor plan'+(r>3?', which opens at Rank 3.':'.'))+'</small></div></div>';
   $('wSplit').textContent=made?'You earned '+coins(made)+' in '+yr+' by helping others.':'';$('wSplit').hidden=!made;
   const tx=x.map((t,i)=>[t,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(o=>o[0]).filter(t=>!wf||t.dir===wf);
   $('wTx').innerHTML=(wAll?tx:tx.slice(0,4)).map(t=>{const k=KIND[kindOf(t)],o=t.dir==='out';return '<li><span class="ic" style="--c:'+(o?'#E6E1F1':k[2])+'">'+ic(o?(/UPI/.test(t.label)?'arrow':/1-to-1/.test(t.label)?'handshake':/^Connected with /.test(t.label)?'network':/WhatsApp/.test(t.label)?'chat':/referral|job search/i.test(t.label)?'briefcase':'cap'):k[0])+'</span><div class="tx"><b>'+esc(t.kind==='plan'?t.label.replace(/^(\w+) plan credit.*/,'TEC coins with your $1 plan'):t.label)+'</b><small>'+(t.kind==='plan'?coinUse+' · ':'')+dateF(t.date)+(t.status==='pending'?' · on its way':'')+'</small></div><b class="'+(o?'out':'in')+'">'+(o?'−':'+')+coinH(t.amt)+'</b></li>'}).join('')||'<li class="empty">Nothing here yet.</li>';
   $('wMore').hidden=tx.length<=4;$('wMore').textContent=wAll?'Show less':'See all '+tx.length};
 document.querySelectorAll('[data-wf]').forEach(b=>b.addEventListener('click',()=>{wf=b.dataset.wf;document.querySelectorAll('[data-wf]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});drawWallet()}));
 $('wMore').addEventListener('click',()=>{wAll=!wAll;drawWallet()});
-/* withdraw to UPI: only the coins they earned, at ₹1 each. Coins from the plan stay */
+/* withdraw to UPI: Mentor plan only, and only the coins they earned, at ₹1 each. Coins from the plan stay.
+   On other plans the button shows a lock and opens the upgrade popup (member.js). Real site: the server must check the plan too */
+if(!MENTOR){$('wOut').setAttribute('data-mentor','');$('wOut').innerHTML=ic('lock')+' Withdraw to UPI'}
 $('wOut').addEventListener('click',()=>{const can=walletEarned(),ok=can>=CLUB.WITHDRAW_MIN;
   $('wAvail').textContent=ok?'You can withdraw up to '+rupee(can)+', for the coins you earned (1 coin = ₹1). Coins from your plan stay in your wallet.':'You have '+coins(can)+' that you earned. You can withdraw once you have '+coinN(CLUB.WITHDRAW_MIN)+', at ₹1 each. Coins from your plan can’t be withdrawn.';
   $('wF').reset();$('wAmt').value=ok?can:'';['e-wUpi','e-wAmt'].forEach(i=>$(i).textContent='');openD($('wD'))});
-$('wF').addEventListener('submit',e=>{e.preventDefault();const upi=$('wUpi').value.trim(),amt=+$('wAmt').value.replace(/\D/g,''),can=walletEarned();
+$('wF').addEventListener('submit',e=>{e.preventDefault();if(!MENTOR)return;const upi=$('wUpi').value.trim(),amt=+$('wAmt').value.replace(/\D/g,''),can=walletEarned();
   const e1=/^[\w.-]{2,}@[a-zA-Z]{2,}$/.test(upi)?'':'Enter a UPI ID like yourname@okbank',e2=amt<CLUB.WITHDRAW_MIN?'The smallest withdrawal is '+rupee(CLUB.WITHDRAW_MIN):amt>can?'You can withdraw up to '+rupee(can):'';
   $('e-wUpi').textContent=e1;$('e-wAmt').textContent=e2;if(e1||e2)return;
   walletAdd('out',amt,'Withdrawn to UPI '+upi,{status:'pending'});$('wD').close();drawAll();noteAdd('arrow',rupee(amt)+' on its way to your UPI','It reaches '+upi+' within 2 working days.','earn.html'+QS+'#wallet');

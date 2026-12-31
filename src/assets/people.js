@@ -32,15 +32,14 @@ const soon=p=>{const s=slots(p)[0];return !!s&&s.d-Date.now()<7*DAY};
 const MEET_LINK={href:'meetup.html'+QS+'#mentors',label:'See it on 1-to-1 meetup'};
 
 /* ---------- requests that get accepted ----------
-   The coins are used here, when the other person says yes. Demo: sample members accept a new request (ask:true)
+   Demo: sample members accept a new request (ask:true)
    after ACCEPT_MS. Real site: the server does this when the member taps Accept. */
 const ACCEPT_MS=2e4;let afterConn=()=>{};
-const settleSent=()=>{const ids=Object.keys(NET.sent).filter(id=>NET.sent[id].ask&&Date.now()-NET.sent[id].t>=ACCEPT_MS&&byId(id));if(!ids.length)return;let used=0;
-  ids.forEach(id=>{const p=byId(id),label='Connected with '+p.name,fee=wallet().tx.some(t=>t.label===label)?0:connFee(p.rank);delete NET.sent[id];NET.conn[id]=Date.now();
-    if(fee){walletAdd('out',fee,label);used+=fee}
-    noteAdd('checkc',p.name+' accepted your request','You can now see each other’s LinkedIn.'+(fee?' '+coins(fee)+' used.':''),'network.html'+QS+'#connections')});
+const settleSent=()=>{const ids=Object.keys(NET.sent).filter(id=>NET.sent[id].ask&&Date.now()-NET.sent[id].t>=ACCEPT_MS&&byId(id));if(!ids.length)return;
+  ids.forEach(id=>{const p=byId(id);delete NET.sent[id];NET.conn[id]=Date.now();
+    noteAdd('checkc',p.name+' accepted your request','You can now see each other’s LinkedIn.','network.html'+QS+'#connections')});
   saveNet();afterConn();
-  toast((ids.length>1?ids.length+' people':byId(ids[0]).first)+' accepted your request.'+(used?' '+coins(used)+' used.':''),used?{href:'earn.html'+QS+'#wallet',label:'See wallet'}:{href:'network.html'+QS+'#connections',label:'See connections'})};
+  toast((ids.length>1?ids.length+' people':byId(ids[0]).first)+' accepted your request.',{href:'network.html'+QS+'#connections',label:'See connections'})};
 settleSent();setInterval(settleSent,3000);
 
 /* ---------- book a 1-to-1 ---------- */
