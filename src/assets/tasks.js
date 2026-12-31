@@ -12,7 +12,7 @@ const KEY=(FREE?'tec-tasks-free-':MENTOR?'tec-tasks-mentor-':'tec-tasks-')+ACCT,
 const PEEK=!isMe&&PQ.get('tasks')==='done';
 /* joining the rank group uses CLUB.GROUP TEC coins, once. It never touches money the member earned */
 const groupFee=()=>S.group||PEEK||MENTOR?0:Math.min(CLUB.GROUP,walletCoins());
-const rk=KNOWN_RANK,mine=rk?'Rank '+rk:'rank',PAID=sum(wallet().tx,t=>t.kind==='plan'),own=()=>[...new Set([...LEARN.opened,...LEARN.bought,...LEARN.unlocked,...LEARN.completed])];
+const rk=KNOWN_RANK,mine=rk?LEVEL[rk]:'level',PAID=sum(wallet().tx,t=>t.kind==='plan'),own=()=>[...new Set([...LEARN.opened,...LEARN.bought,...LEARN.unlocked,...LEARN.completed])];
 /* a 1-to-1 for this member: in coins while they have enough, then in rupees */
 const onePrice=()=>walletBalance()>=CLUB.ONE?coinH(CLUB.ONE):rupee(CLUB.ONE);
 /* people you connected with, or asked to connect: the asking is the member's part */
@@ -26,31 +26,31 @@ const rateTask=()=>({t:'Rate us on Google Maps',why:'Your honest review helps ot
 /* free members: 7 tasks that cost nothing */
 const applied=()=>load('tec-applied-'+ACCT,[]).length;
 const freeTasks=()=>{const pct=profilePct(),a=applied(),g=HUB.going().length;return [
-  {t:'Find your rank',why:'You see the jobs and seminars meant for your level.',cost:'5 sec',icon:'target',short:'Rank',go:'Take the quiz',href:'index.html#find',ok:rk>0,how:mine},
+  {t:'Find your level',why:'You see the jobs and seminars meant for you.',cost:'5 sec',icon:'target',short:'Level',go:'Take the quiz',href:'index.html#find',ok:rk>0,how:mine},
   {t:'Complete your profile',why:'You can’t apply for a job until it is 100%.',cost:'3 min',icon:'user',short:'Profile',go:'Finish my profile',href:'profile.html'+QS,ok:pct>=100,part:pct&&pct<100?pct+'% done':'',how:'100% complete'},
   {t:'Join the WhatsApp channel',why:'New jobs, tips and seminar news reach you first.',cost:'Free',icon:'chat',short:'Channel',go:'Open the channel',act:'channel',ok:!!S.channel,how:'Joined'},
   {t:'Save a seat at a free seminar',why:'Ask senior engineers your questions live.',cost:'Free',icon:'mic',short:'Seminar',go:'See seminars',href:'#events',ok:g>0,how:g>1?g+' seats saved':'Seat saved'},
-  {t:'Apply for your first job',why:'Members share openings for your rank every week.',cost:'Free',icon:'briefcase',short:'Job',go:'See jobs for me',href:'jobs.html'+QS,ok:a>0,how:a>1?a+' jobs':'1 job'},
+  {t:'Apply for your first job',why:'Members share openings for your level every week.',cost:'Free',icon:'briefcase',short:'Job',go:'See jobs for me',href:'jobs.html'+QS,ok:a>0,how:a>1?a+' jobs':'1 job'},
   {t:'Invite a friend',why:'You get '+coinT(coins(CLUB.REF_REWARD))+' when they join a paid plan, and they get '+rupee(CLUB.REF_DISCOUNT)+' off.',cost:'Earn '+coinH(CLUB.REF_REWARD),icon:'users',short:'Friend',go:'Share on WhatsApp',act:'invite',ok:!!S.invite,how:'Invite shared'},
   rateTask()]};
 /* mentors: 9 tasks that open their mentor plan and help them earn */
 const mentorTasks=()=>{const pct=profilePct(),G=DESK.give(),w=DESK.waiting().length,up=(G.up||[]).length+DESK.given(),off=DESK.offers(),c=DESK.courses(),k=DESK.talks(),n=DESK.intros(),set=G.open&&G.slots.length>0,one=rupee(CLUB.ONE);return [
   {t:'Complete your profile',why:'Members read it before they book you.',cost:'3 min',icon:'user',short:'Profile',go:'Finish my profile',href:'profile.html'+QS,ok:pct>=100,part:pct&&pct<100?pct+'% done':'',how:'100% complete'},
   {t:'Open your 1-to-1 hours',why:'Turn it on and pick when you are free. You keep the full '+one+' each time.',cost:'Earn '+one+' each',icon:'clock',short:'Hours',go:'Set my hours',href:'meetup.html'+QS+'#mentees',ok:set,part:G.open&&!set?'Pick your hours':'',how:'Open'},
-  {t:'Guide your first member',why:w?w+(w>1?' members are':' member is')+' waiting for your reply.':'Offer to help someone below your rank.',cost:'Earn '+one,icon:'handshake',short:'Guide',go:w?'See who is waiting':'See members',href:'meetup.html'+QS+'#mentees',ok:up+off>0,how:up?up+(up>1?' members':' member'):'Offer sent'},
+  {t:'Guide your first member',why:w?w+(w>1?' members are':' member is')+' waiting for your reply.':'Offer to help someone below your level.',cost:'Earn '+one,icon:'handshake',short:'Guide',go:w?'See who is waiting':'See members',href:'meetup.html'+QS+'#mentees',ok:up+off>0,how:up?up+(up>1?' members':' member'):'Offer sent'},
   {t:'Offer a course',why:'Run a live class or share a recorded one. Every student’s fee goes to your wallet.',cost:'You set the fee',icon:'cap',short:'Course',go:'Offer a course',href:'earn.html'+QS+'#teach',ok:c.length>0,how:c.length>1?c.length+' courses':'1 course'},
   {t:'Take a speaker slot',why:'Speak once, and many members get to know you.',cost:'Included',icon:'mic',short:'Speak',go:'See open slots',href:'#events',ok:k.length>0,how:k.length>1?k.length+' slots asked':'Slot asked'},
   {t:'Ask for an introduction',why:'Mentors go first when we introduce people to companies and senior engineers.',cost:'Included',icon:'star',short:'Intro',go:'Tell us who to meet',act:'intro',ok:n.length>0,how:'Asked'},
   RANK>1?people(p=>p.rank<RANK,'seniors','They can send bigger work your way. Let them know you first.','network','Seniors','Find seniors','up')
-        :people(p=>p.rank===2,'Rank 2 members','They are the ones you will guide and work with next.','network','Rank 2','Find members','down'),
+        :people(p=>p.rank===2,'Seniors','They are the ones you will guide and work with next.','network','Seniors','Find members','down'),
   {t:'Join your '+mine+' group',why:'Hear what engineers at your level are working on.',cost:'Included',icon:'chat',short:'Group',go:'Open the group',act:'group',ok:!!S.group,how:'Joined'},
   rateTask()]};
 const tasks=()=>{if(FREE)return freeTasks();if(MENTOR)return mentorTasks();const pct=profilePct(),s=LEARN.sessions[0],c=own().length;return [
   {t:'Complete your profile',why:'You can’t apply for a job or ask for a referral until it is 100%.',cost:'3 min',icon:'user',short:'Profile',go:'Finish my profile',href:'profile.html'+QS,ok:pct>=100,part:pct&&pct<100?pct+'% done':'',how:'100% complete'},
   {t:'Join your '+mine+' group',why:'Hear about jobs and get answers from engineers at your level.',cost:groupFee()?coinH(groupFee()):'Included',icon:'chat',short:'Group',go:'Open the group',act:'group',ok:!!S.group,how:S.groupFee?coinH(S.groupFee)+' used':'Joined'},
   RANK>1?people(p=>p.rank<RANK,'seniors','People refer people they know. Let them know you first.','network','Seniors','Find seniors','up')
-        :people(p=>p.rank===2,'Rank 2 members','They are the ones you will hire, guide and work with next.','network','Rank 2','Find members','down'),
-  people(p=>p.rank===RANK,'co-rank members','They face the same problems as you, and hear about the same jobs.','users','Co-rank','Find members','same'),
+        :people(p=>p.rank===2,'Seniors','They are the ones you will hire, guide and work with next.','network','Seniors','Find members','down'),
+  people(p=>p.rank===RANK,'members at your level','They face the same problems as you, and hear about the same jobs.','users','Same level','Find members','same'),
   {t:'Book a 1-to-1',why:RANK>1?'One hour with someone already doing the job you want.':'One hour with another expert who has solved what you are facing.',cost:onePrice()+' each',icon:'handshake',short:'1-to-1',go:RANK>1?'Pick a senior':'Pick an expert',href:'meetup.html'+QS+'#mentors',ok:!!s,how:s?'With '+s.who.split(' ')[0]:''},
   {t:'Pick a course to upskill',why:'Learn a skill for your branch from the basics, at your own speed.',cost:'Upskill now',icon:'cap',short:'Course',go:'See courses for me',href:'courses.html'+QS,ok:c>0,how:c>1?c+' courses':'1 course'},
   {t:'Attend upcoming seminar',why:'Ask experts your questions live, and meet other engineers.',cost:'Included',icon:'mic',short:'Seminar',go:'See seminars',href:'#events',ok:HUB.going().length>0||LEARN.rsvp,how:'Seat saved'},
@@ -76,7 +76,7 @@ const board=(T,n)=>{const all=T.length,next=T.findIndex(t=>!t.ok),C=2*Math.PI*38
    +'<ul class="tk-gr'+(FREE?' free':'')+'">'+T.map((t,i)=>'<li class="'+(t.ok?'ok':i===next?'nx':'')+'"><span>'+ic(t.icon)+'</span>'+t.short+(t.ok?'<em class="sr">, done</em>':i===next?'<em class="sr">, next</em>':'')+'</li>').join('')+'</ul></section>'};
 /* under TEC coins used: what it was spent on, the rank group first */
 const usedFor=used=>{const g=Math.min(used,S.groupFee||0),a=Math.min(used-g,LEARN.refFee||0),c=Math.min(used-g-a,sum(wallet().tx,t=>/^Connected with /.test(t.label))),f=Math.min(used-g-a-c,sum(wallet().tx,t=>/^Job search/.test(t.label))),rest=used-g-a-c-f,other=wallet().tx.some(t=>t.dir==='out'&&!/UPI|1-to-1|WhatsApp group|Asked for a referral|^Job search|^Connected with /.test(t.label));
-  const rows=[[(rk?mine:'Your rank')+' WhatsApp group',g],['Job referral',a],['Connections',c],['Job searches',f],[other?'1-to-1s and other':'1-to-1s',rest]].filter(x=>x[1]>0);
+  const rows=[[(rk?mine:'Your level')+' WhatsApp group',g],['Job referral',a],['Connections',c],['Job searches',f],[other?'1-to-1s and other':'1-to-1s',rest]].filter(x=>x[1]>0);
   return rows.length?'<ul class="tk-use">'+rows.map(x=>'<li><span>'+x[0]+'</span><span>'+coinH(x[1])+'</span></li>').join('')+'</ul>':''};
 const bill=T=>{const todo=T.filter(t=>!t.ok),ok=T.filter(t=>t.ok),left=walletCoins();
   const made=MENTOR?walletMade():0,more=Math.ceil((PAID-made)/CLUB.ONE);
@@ -106,14 +106,14 @@ const picks=()=>{const jobs=jobPicks(),booked=LEARN.sessions.filter(x=>!x.done).
   const help=MENTOR?DESK.mentees().slice(0,2):[];
   return '<h2 class="tk-pk">Picked for you</h2><div class="tk-cards">'
    +(help.length?'<section class="box tk-c"><div class="sh"><h3>Members you can guide</h3><a href="meetup.html'+QS+'#mentees">See all '+DESK.mentees().length+'</a></div>'+waitRows(help,'Help')+'</section>':'')
-   +(jobs.length?'<section class="box tk-c"><div class="sh"><h3>Jobs that match you</h3><a href="jobs.html'+QS+'">See all '+jobs.length+'</a></div><ul class="list">'+jobs.slice(0,2).map(({j,why},i)=>'<li><span class="ic" style="--c:'+TINT[i]+'">'+esc(j.title.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</span><div class="tx"><b>'+esc(j.title)+'</b><small>'+esc([j.no,j.loc,pay(j.sal)].filter(Boolean).join(' · '))+'</small><small>Match: '+esc(why.join(', ')||'Rank '+RANK)+'</small></div>'+(j.ref?'<span class="tk-rf">Referral</span>':'')+'</li>').join('')+'</ul><a class="btn b" href="jobs.html'+QS+'">See my matches</a></section>':'')
+   +(jobs.length?'<section class="box tk-c"><div class="sh"><h3>Jobs that match you</h3><a href="jobs.html'+QS+'">See all '+jobs.length+'</a></div><ul class="list">'+jobs.slice(0,2).map(({j,why},i)=>'<li><span class="ic" style="--c:'+TINT[i]+'">'+esc(j.title.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</span><div class="tx"><b>'+esc(j.title)+'</b><small>'+esc([j.no,j.loc,pay(j.sal)].filter(Boolean).join(' · '))+'</small><small>Match: '+esc(why.join(', ')||LEVEL[RANK])+'</small></div>'+(j.ref?'<span class="tk-rf">Referral</span>':'')+'</li>').join('')+'</ul><a class="btn b" href="jobs.html'+QS+'">See my matches</a></section>':'')
    +(sen?'<section class="box tk-c"><h3>Book your next 1-to-1</h3><div class="who">'+photo(sen.p,62)+'<div><b>'+esc(sen.p.name)+'</b> '+rpill(sen.p.rank)+'<span>'+esc(sen.p.role)+', '+sen.p.yrs+' years</span><small>'+esc(sen.p.why)+'</small></div></div>'+(FREE?btn('','','Unlock with Member','lock'):'<button type="button" class="btn" data-book="'+sen.p.id+'">Book '+esc(sen.p.first)+' · '+onePrice()+'</button>')+'</section>':'')
    +(ev.length?'<section class="box tk-c"><div class="sh"><h3>Upcoming seminars</h3><a href="#events">See all</a></div><ul class="list">'+ev.map(e=>{const on=HUB.going().includes(e.id);return '<li>'+dt(e)+'<div class="tx"><b>'+esc(e.t)+'</b><small>'+esc(e.place)+'</small></div><button type="button" class="btn sm" data-seat="'+e.id+'" aria-pressed="'+on+'" aria-label="'+(on?'Going to ':'Save a seat at ')+esc(e.t)+'">'+(on?'Going ✓':'Save seat')+'</button></li>'}).join('')+'</ul></section>':'')
    +'<section class="tk-ref"><div><h3>Bring a friend, get '+coinT(coins(CLUB.REF_REWARD))+'</h3><p>They go to your wallet when they join a paid plan. They get '+rupee(CLUB.REF_DISCOUNT)+' off.</p></div><div class="tk-code"><b>'+refCode+'</b><button type="button" class="lnk" data-task="copy">Copy</button></div>'
    +'<a class="btn y" target="_blank" rel="noopener" href="'+INVITE+'">Share on WhatsApp</a></section></div>'};
 
 /* mentors: members who want help, then the tools of the Mentor plan and what comes along from Member */
-const waitRows=(l,go)=>'<ul class="list">'+l.map(p=>'<li>'+photo(p,44)+'<div class="tx"><b>'+esc(p.name)+'</b><small>Rank '+p.rank+(sameBranch(p)?' · your branch':'')+'</small><small>'+esc(p.ask)+'</small></div><a class="btn sm" href="meetup.html'+QS+'#mentees" aria-label="'+go+' '+esc(p.name)+'">'+go+'</a></li>').join('')+'</ul>';
+const waitRows=(l,go)=>'<ul class="list">'+l.map(p=>'<li>'+photo(p,44)+'<div class="tx"><b>'+esc(p.name)+'</b><small>'+LEVEL[p.rank]+(sameBranch(p)?' · your branch':'')+'</small><small>'+esc(p.ask)+'</small></div><a class="btn sm" href="meetup.html'+QS+'#mentees" aria-label="'+go+' '+esc(p.name)+'">'+go+'</a></li>').join('')+'</ul>';
 const desk=()=>{const G=DESK.give(),w=DESK.waiting(),c=DESK.courses(),k=DESK.talks().length,i=DESK.intros().length,up=(G.up||[]).length,rev=c.filter(x=>x.status==='review').length;
   const q=(icon,t,m,href,act)=>'<li>'+(act?'<button type="button" data-task="'+act+'"':'<a href="'+href+'"')+' class="tk-q">'+ic(icon)+'<span>'+t+'</span><small>'+m+'</small>'+ic('arrow')+(act?'</button>':'</a>')+'</li>';
   return (w.length&&!(S.allOn&&S.review)?'<section class="box tk-c"><div class="sh"><h2>Waiting for your reply</h2><span>'+w.length+' new</span></div>'+waitRows(w,'Reply to').replace(/>Reply to</g,'>Reply<')+'</section>':'')
@@ -129,12 +129,12 @@ const desk=()=>{const G=DESK.give(),w=DESK.waiting(),c=DESK.courses(),k=DESK.tal
    +q('network','Grow network','No coins used','network.html'+QS)
    +q('briefcase','Jobs and referrals','No coins used','jobs.html'+QS)
    +q('chat',mine[0].toUpperCase()+mine.slice(1)+' WhatsApp group',S.group?'Joined':'','','group')
-   +q('pin','Rank meetups','4 a year','#events')
+   +q('pin','Level meetups','4 a year','#events')
    +q('user','My profile',profilePct()+'%','profile.html'+QS)+'</ul></section>'};
 /* links that are not in the menu */
 const quick=()=>{const p=profilePct(),q=(i,t,m,tag)=>'<li>'+tag[0]+' class="tk-q">'+ic(i)+'<span>'+t+'</span><small>'+m+'</small>'+ic('arrow')+tag[1]+'</li>',a=h=>['<a href="'+h+'"','</a>'],b=k=>['<button type="button" data-task="'+k+'"','</button>'];
   return '<section class="box tk-ql" aria-label="Quick links"><ul>'+q('user','My profile',p+'%',a('profile.html'+QS))+(FREE?q('briefcase','Jobs for '+(rk?mine:'you'),HUB.jobs+' openings',a('jobs.html'+QS))+q('chat','Club WhatsApp channel','',b('channel'))+q('users','My referral code',refCode,a('earn.html'+QS+'#refer'))+'<li><div class="tk-q">'+ic('bot')+'<span>AI career tools</span><small>Soon</small></div></li>'
-    :q('chat','My '+mine+' WhatsApp group',groupFee()?coinH(groupFee()):'',b('group'))+q('mic','Club WhatsApp channel','',b('channel'))+q('pin','Rank meetups','4 a year',a('#events')))+'</ul></section>'};
+    :q('chat','My '+mine+' WhatsApp group',groupFee()?coinH(groupFee()):'',b('group'))+q('mic','Club WhatsApp channel','',b('channel'))+q('pin','Level meetups','4 a year',a('#events')))+'</ul></section>'};
 /* free members: the Member plan coupon, with the time left. It goes away when the time is up */
 if(FREE&&!S.offer){S.offer=Date.now();keep()}
 const timeLeft=()=>{const s=Math.max(0,Math.floor((couponEnds()-Date.now())/1000)),p=n=>String(n).padStart(2,'0');return [[p(Math.floor(s/86400)),'days'],[p(Math.floor(s/3600)%24),'hours'],[p(Math.floor(s/60)%60),'min'],[p(s%60),'sec']]};
@@ -146,7 +146,7 @@ if(FREE)setInterval(()=>{const el=$('cpCd');if(!el)return;if(!couponOn())return 
 /* free members: what the paid plans add. Each row opens the upgrade popup (member.js) */
 const unlock=()=>{const rows=(l,need)=>'<ul>'+l.map(([icon,bg,t,m])=>'<li><button type="button" class="tk-q" data-'+need+'><i class="ic" style="--c:'+bg+'">'+ic(icon)+'</i><span>'+t+'<small>'+coinT(esc(m))+'</small></span>'+ic('lock')+'</button></li>').join('')+'</ul>';
   return '<section class="box tk-up"><div><h2>Waiting for you in Member</h2><p class="mute">A senior to guide you. You also get '+coinT(coins(memberCoins()))+' to use inside the club.</p></div>'+rows(HUB.mem,'member')+'<a class="btn y" href="plans.html">See the Member plan</a></section>'
-   +'<section class="box tk-up"><div><h2>Teach and earn with Mentor</h2><p class="mute">For Rank 1 to 3 who want to teach and earn.</p></div>'+rows(HUB.men,'mentor')+'</section>'};
+   +'<section class="box tk-up"><div><h2>Teach and earn with Mentor</h2><p class="mute">For Professionals, Seniors and Experts who want to teach.</p></div>'+rows(HUB.men,'mentor')+'</section>'};
 
 /* the progress ring fills and its number counts up: from 0 when the page opens, from the last count when a task is done */
 let shown=0,ringId=0;

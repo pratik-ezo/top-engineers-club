@@ -27,12 +27,12 @@ asks:{1:['ap','nj'],2:['ps','kt'],3:['rm','sn']},
 
 /* seminars. open: free for everyone; the rest are for members */
 events:[
- {id:'e0',d:'2027-01-23',t:'Expert panel: hiring engineers in 2027',place:'Online · 7 pm',who:'Rank 1 members who hire',ranks:[1]},
- {id:'e1',d:'2027-01-24',t:'Ask an expert: becoming a manager',place:'Online · 7 pm',who:'A Rank 1 plant operations head',ranks:[2,3],open:true},
- {id:'e2',d:'2027-01-30',t:'Interview practice evening',place:'Thane West · 5 pm',who:'Rank 2 and Rank 3 members',ranks:[2,3,4]},
- {id:'e3',d:'2027-02-06',t:'PMP study group kickoff',place:'Online · 8 pm',who:'A Rank 2 project manager with PMP',ranks:[2,3],open:true},
- {id:'e4',d:'2027-02-06',t:'Roundtable: passing on what you know',place:'Online · 6 pm',who:'Rank 1 members',ranks:[1],open:true},
- {id:'e5',d:'2027-02-07',t:'Campus to first job: Q&A',place:'Mulund West · 11 am',who:'Rank 2 and Rank 3 seniors',ranks:[4],open:true}],
+ {id:'e0',d:'2027-01-23',t:'Expert panel: hiring engineers in 2027',place:'Online · 7 pm',who:'Experts who hire',ranks:[1]},
+ {id:'e1',d:'2027-01-24',t:'Ask an expert: becoming a manager',place:'Online · 7 pm',who:'A plant operations head (Expert)',ranks:[2,3],open:true},
+ {id:'e2',d:'2027-01-30',t:'Interview practice evening',place:'Thane West · 5 pm',who:'Seniors and Professionals',ranks:[2,3,4]},
+ {id:'e3',d:'2027-02-06',t:'PMP study group kickoff',place:'Online · 8 pm',who:'A project manager with PMP (Senior)',ranks:[2,3],open:true},
+ {id:'e4',d:'2027-02-06',t:'Roundtable: passing on what you know',place:'Online · 6 pm',who:'Experts',ranks:[1],open:true},
+ {id:'e5',d:'2027-02-07',t:'Campus to first job: Q&A',place:'Mulund West · 11 am',who:'Seniors and Professionals',ranks:[4],open:true}],
 
 /* speaker slots mentors can ask for (Seminars, Mentor plan). aud: the rank who will listen */
 talks:[
@@ -71,22 +71,22 @@ jobInfo:{
  s8:['Production Manager','Production','Plant operations','Chemicals','B.E. or B.Tech in Chemical','Process safety,Production planning,Team lead,Lean',['8 to 12 years in continuous process plants','Leads the full shift team'],['Meet daily production and quality targets','Lead shift engineers and operators','Run safety reviews and root cause checks'],['Continuous process operations','Process safety and HAZOP','Production planning and costing']],
  s9:['Programme Lead','ERP and IT','Project and programme management','Engineering works','B.E., B.Tech or MBA','SAP S/4HANA,Programme management,Change management',['3-plant SAP S/4HANA rollout','Works with the plant heads'],['Plan and lead the rollout across 3 plants','Manage vendors and internal teams','Report progress and risks to leadership'],['SAP S/4HANA projects from start to finish','Manufacturing and finance processes','Training and change management']],
  s10:['Lean Consultant','Operations','Business consulting','Manufacturing','B.E. or B.Tech','Lean,Kaizen,Six Sigma,Training',['6-month engagement','2 plants'],['Study current processes in both plants','Set up lean practices with the plant teams','Train supervisors to carry it on'],['Value stream mapping','Six Sigma tools','Coaching shop-floor teams']],
- s11:['BI Developer','Data and analytics','Business intelligence','Retail analytics','B.E., B.Tech or MCA','Power BI,DAX,Data modelling,SQL',['Fully remote','Open to Rank 3 and Rank 2'],['Build Power BI reports for retail clients','Design data models and DAX measures','Make slow reports faster'],['DAX and Power Query','Star schema data models','SQL for data preparation']],
+ s11:['BI Developer','Data and analytics','Business intelligence','Retail analytics','B.E., B.Tech or MCA','Power BI,DAX,Data modelling,SQL',['Fully remote','Open to Professionals and Seniors'],['Build Power BI reports for retail clients','Design data models and DAX measures','Make slow reports faster'],['DAX and Power Query','Star schema data models','SQL for data preparation']],
  s12:['Design Engineer','Product design','Engineering design','Auto components','B.E. or Diploma in Mechanical','AutoCAD,SolidWorks,GD&T,Product design',['Freshers with good projects welcome','Works on real vehicle parts'],['Make 3D models and 2D drawings','Update designs after review','Support the shop floor with drawings'],['AutoCAD and SolidWorks','GD&T basics','Sheet metal or casting design is a plus']]},
 
 /* home page rows. members: the same people as in the list above; the last number is their face */
 home:{
 members:[[1,'Rajesh','Plant operations head','Manufacturing · 22 yrs',0],[2,'Anita','Project manager, PMP','IT services · 9 yrs',1],[3,'Priya','Data analyst','E-commerce · 3 yrs',1],[1,'Sunil','SAP consultant','Independent · 18 yrs',2],[2,'Neha','Senior data engineer','Fintech · 7 yrs',5],[3,'Kunal','Site engineer','Construction · 2 yrs',2],[2,'Vinod','ERP lead','Manufacturing · 11 yrs',4],[3,'Harsh','QA engineer','Software · 4 yrs',4]],
-stories:[['I asked a senior one rank above me three questions about my first job. He answered all of them and then referred me.',4,'Thane'],['Teaching a weekend SQL class paid for my club fee for the next three years.',3,'Mulund'],['I knew every person in the room was real. That changed the kind of help I got.',2,'Navi Mumbai'],['My first interview went better because a Rank 2 member had already practised it with me.',4,'Dombivli'],['I now speak at the club seminar. Students ask me the same questions I once asked.',1,'Kalyan']],
+stories:[['I asked a senior one level above me three questions about my first job. He answered all of them and then referred me.',4,'Thane'],['Teaching a weekend SQL class paid for my club fee for the next three years.',3,'Mulund'],['I knew every person in the room was real. That changed the kind of help I got.',2,'Navi Mumbai'],['My first interview went better because a Senior had already practised it with me.',4,'Dombivli'],['I now speak at the club seminar. Students ask me the same questions I once asked.',1,'Kalyan']],
 partners:[['BrightPath Recruiters','Recruitment agency','a','#7C3AED'],['SkillNest Academy','Training institute','t','#06B6D4'],['Vertex Plant Systems','Company','c','#F59E0B'],
  ['HireBridge Staffing','Recruitment agency','a','#EC4899'],['CADPro Training Centre','Training institute','t','#10B981'],['Meridian Infra Projects','Company','c','#3B82F6'],
  ['Northline Talent Partners','Recruitment agency','a','#8B5CF6'],['DataWise Institute','Training institute','t','#14B8A6'],['Orbitron Automation','Company','c','#F97316'],
  ['Sahyog Placements','Recruitment agency','a','#E11D48'],['Udaan Tech Classes','Training institute','t','#0EA5E9'],['Kalpa Software Labs','Company','c','#22C55E']],
-events:[{id:'e1',d:'2027-01-16',t:'Rank meetups',place:'Mulund West · 6 pm',who:'Your rank group: stories, questions and introductions',ranks:[1,2,3,4],seats:40,left:12,open:false,txt:'Each rank meets in its own group.'},
- {id:'e2',d:'2027-01-24',t:'Ask an expert: how to become a manager',place:'Online · 7 pm',who:'A Rank 1 plant operations head',ranks:[2,3],seats:100,left:38,open:true,txt:'Online talk by a Rank 1 expert, for Ranks 2 and 3.'},
- {id:'e3',d:'2027-01-30',t:'Interview practice evening',place:'Thane West · 5 pm',who:'Rank 2 and Rank 3 members',ranks:[2,3,4],seats:30,left:9,open:false,txt:'Rank 2 and 3 members take practice interviews for students and freshers.'},
- {id:'e4',d:'2027-02-06',t:'PMP study group kickoff',place:'Online · 8 pm',who:'A Rank 2 project manager with PMP',ranks:[2,3],seats:60,left:21,open:true,txt:'Online, for Ranks 2 and 3. Seniors share how they cleared it.'},
- {id:'e5',d:'2027-02-07',t:'Campus to first job: Q&A',place:'Mulund West · 11 am',who:'Rank 2 and Rank 3 seniors',ranks:[4],seats:50,left:27,open:true,txt:'Open Q&A for students and freshers on landing a first job.'}]},
+events:[{id:'e1',d:'2027-01-16',t:'Level meetups',place:'Mulund West · 6 pm',who:'Your level group: stories, questions and introductions',ranks:[1,2,3,4],seats:40,left:12,open:false,txt:'Each level meets in its own group.'},
+ {id:'e2',d:'2027-01-24',t:'Ask an expert: how to become a manager',place:'Online · 7 pm',who:'A plant operations head (Expert)',ranks:[2,3],seats:100,left:38,open:true,txt:'Online talk by an Expert, for Seniors and Professionals.'},
+ {id:'e3',d:'2027-01-30',t:'Interview practice evening',place:'Thane West · 5 pm',who:'Seniors and Professionals',ranks:[2,3,4],seats:30,left:9,open:false,txt:'Seniors and Professionals take practice interviews for students and freshers.'},
+ {id:'e4',d:'2027-02-06',t:'PMP study group kickoff',place:'Online · 8 pm',who:'A project manager with PMP (Senior)',ranks:[2,3],seats:60,left:21,open:true,txt:'Online, for Seniors and Professionals. Learn how they cleared it.'},
+ {id:'e5',d:'2027-02-07',t:'Campus to first job: Q&A',place:'Mulund West · 11 am',who:'Seniors and Professionals',ranks:[4],seats:50,left:27,open:true,txt:'Open Q&A for students and freshers on landing a first job.'}]},
 
 /* more sample members for the team login (login.html), besides the four in club.js (TEAM_SAMPLE).
    Every full name on the site belongs to one person only, so check this file before adding one.

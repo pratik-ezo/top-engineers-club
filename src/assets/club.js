@@ -55,7 +55,7 @@ const profileSections=()=>{const pf=load('tec-profile-'+ACCT,{}),P=pf.profile||{
    ['basic','Basic details',[['First name',pf.name],['Last name',pf.last],['Gender',pf.gender],['Headline',P.headline],['Pincode',/^\d{6}$/.test(((P.location||{}).parsed||{}).postalCode||'')],['Email',pre.email],['Phone',/^\d{10}$/.test(pre.whatsapp||'')]]],
    ['work','Fill from LinkedIn',[['Years of work',y!=null&&y!==''],['Work experience',+y===0||(P.experience||[]).length],['Education',(P.education||[]).length],['About you',P.about],['3+ skills',(P.skills||[]).length>=3],['Resume',pre.resume]]],
    ['prefs','Job preferences',[['Preferred role',pre.role],['Preferred location',pre.locations],['Preferred salary',pre.expected]]],
-   ['rank','Your rank',[['Rank',+pf.rank>=1&&+pf.rank<=4]]]
+   ['rank','Your level',[['Level',+pf.rank>=1&&+pf.rank<=4]]]
   ].map(([key,title,c])=>({key,title,done:c.every(x=>x[1]),missing:c.filter(x=>!x[1]).map(x=>x[0])}))};
 const profilePct=()=>profileSections().filter(s=>s.done).length*25;
 const prefsGet=()=>Object.assign({notify:true,wa:true},load('tec-settings-me',{})),prefsSet=p=>save('tec-settings-me',p);
@@ -83,10 +83,10 @@ const couponLink=()=>waLink('Hi, I would like the Member plan with coupon code '
 /* ---------- notifications: kept per account, the menu shows how many are unread ---------- */
 const NOTES='tec-notes-'+ACCT;
 const notesSeed=()=>[
-   ['briefcase','Welcome! Your jobs are ready','See the openings members shared for your rank this week.','jobs.html'+QS,2],
+   ['briefcase','Welcome! Your jobs are ready','See the openings members shared for your level this week.','jobs.html'+QS,2],
    ['calendar','Free online seminars','See what is coming up and save your seat.','onboarding.html'+QS+'#events',20],
    FREE?['star','Get more from the club','Member adds introductions, job referrals and 1-to-1s with mentors.','plans.html',30]
-       :['star','Your membership is active','Your rank’s WhatsApp group, 1-to-1s and job referrals are open.','onboarding.html'+QS+'#home',30],
+       :['star','Your membership is active','Your level’s WhatsApp group, 1-to-1s and job referrals are open.','onboarding.html'+QS+'#home',30],
    ['user','Finish your profile','Employers and referrers see it when you apply or ask for a referral.','profile.html'+QS,50]
   ].map((x,i)=>({id:'s'+i,ic:x[0],t:x[1],m:x[2],href:x[3],at:Date.now()-x[4]*36e5,read:i>1}));
 const notesSave=n=>save(NOTES,n.slice(0,60));
@@ -170,6 +170,6 @@ const payGateway=(amt,what)=>new Promise(res=>{let d=$('payGw'),paid=false;
   openD(d)});
 
 /* ---------- small pieces of page ---------- */
-const rpill=k=>'<span class="rk" style="--rc:'+RANK_COL[k]+'">Rank '+k+'</span>';
+const rpill=k=>'<span class="rk" style="--rc:'+RANK_COL[k]+'">'+LEVEL[k]+'</span>';
 /* a member-only button: free members see a lock and get the upgrade popup */
 const btn=(cls,attrs,label,icon)=>'<button type="button" class="btn '+cls+'" '+(FREE?'data-member':attrs)+'>'+ic(FREE?'lock':icon)+' '+label+'</button>';

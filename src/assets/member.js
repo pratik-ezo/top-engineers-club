@@ -11,7 +11,7 @@ const b=document.body,mid=memberId(ACCT),plan=FREE?'Free plan':MENTOR?'Mentor pl
 b.classList.add('mshell');
 b.insertAdjacentHTML('afterbegin','<aside class="msb" id="msb" aria-label="My club menu"><div class="ms-bar"><button type="button" class="ms-logo" id="msLogo">'+LOGO+'<span>Top Engineers Club</span></button>'
  +'<button type="button" class="btn sm ms-btn" id="msMenu" aria-expanded="false" aria-controls="msNv">'+ic('menu')+'Menu</button></div>'
- +'<div class="ms-in"><div class="ms-id">'+(MY.full?'<b class="ms-nm">'+esc(MY.full)+'</b>':'')+'<span class="ms-pl"><span class="rk" style="--rc:'+RANK_COL[KNOWN_RANK]+'">Rank '+KNOWN_RANK+'</span> '+plan+'</span>'
+ +'<div class="ms-in"><div class="ms-id">'+(MY.full?'<b class="ms-nm">'+esc(MY.full)+'</b>':'')+'<span class="ms-pl"><span class="rk" style="--rc:'+RANK_COL[KNOWN_RANK]+'">'+LEVEL[KNOWN_RANK]+'</span> '+plan+'</span>'
  +(mid?'<span class="ms-mid">ID <b>'+mid+'</b><button type="button" class="lnk" id="msCp" aria-label="Copy your member ID">Copy</button></span>':'')+'</div>'
  +'<nav id="msNv" aria-label="My club">'+ITEMS.map(i=>'<a href="'+i[3]+'" data-v="'+i[0]+'"'+(i[0]==='upgrade'&&!MENTOR?' class="up"':'')+' title="'+i[1]+'">'+ic(i[2])+'<span>'+i[1]+'</span>'+(i[0]==='alerts'?'<em id="msNb" hidden></em>':'')+'</a>').join('')
  +'<a data-help href="#" title="Help on WhatsApp">'+ic('chat')+'<span>Help</span></a></nav></div></aside>');
@@ -42,8 +42,8 @@ b.insertAdjacentHTML('beforeend','<dialog id="msUp" aria-labelledby="msUpT"><div
 const ask=(icon,title,text,list,label,href)=>{$('msUp').firstChild.innerHTML='<span class="okic">'+ic(icon)+'</span><h2 id="msUpT">'+title+'</h2><p>'+text+'</p>'+(list?'<ul class="ticks">'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')
   +'<a class="btn b" href="'+href+'">'+label+'</a><button type="button" class="btn" data-close>Not now</button>';openD($('msUp'))};
 const UP={
- member:['Member feature','Upgrade to <b>Member</b> to unlock this and every member feature:',['See your connections and their LinkedIn','Book 1-to-1s with mentors','Job referrals from members','Your rank’s WhatsApp group and 4 meetups a year',coinT(coins(memberCoins()))+' to use inside the club'],'See the Member plan'],
- network:['See your connections','Sending requests is free. Upgrade to <b>Member</b> to:',['See everyone you’re connected with','Open their LinkedIn profiles','Book 1-to-1s with mentors','Join your rank’s WhatsApp group and 4 meetups a year'],'See the Member plan'],
+ member:['Member feature','Upgrade to <b>Member</b> to unlock this and every member feature:',['See your connections and their LinkedIn','Book 1-to-1s with mentors','Job referrals from members','Your level’s WhatsApp group and 4 meetups a year',coinT(coins(memberCoins()))+' to use inside the club'],'See the Member plan'],
+ network:['See your connections','Sending requests is free. Upgrade to <b>Member</b> to:',['See everyone you’re connected with','Open their LinkedIn profiles','Book 1-to-1s with mentors','Join your level’s WhatsApp group and 4 meetups a year'],'See the Member plan'],
  mentor:['Mentor feature','Upgrade to <b>Mentor</b> to unlock this and every mentor feature:',['Withdraw the TEC coins you earn to UPI','Teach paid classes and courses','Speaker slots at seminars','Priority introductions','Job searches and a WhatsApp group that use no TEC coins'],'See the Mentor plan']};
 window.tecAskUpgrade=k=>{const u=UP[k]||UP.member;ask('lock',u[0],u[1],u[2],u[3],'plans.html')};
 window.tecAskProfile=why=>ask('user','Complete your profile','Your profile is <b>'+profilePct()+'%</b> complete. '+why,null,'Complete profile','profile.html'+QS);

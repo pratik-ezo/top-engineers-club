@@ -15,15 +15,15 @@ const EKEY='tec-events-'+ACCT;let going=load(EKEY,[]);
 /* ---------- Home ---------- */
 const hr=new Date().getHours();
 $('hubH').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(MY.first?', '+MY.first:'');
-$('hubSub').innerHTML=rpill(r)+' '+(FREE?'Free plan':MENTOR?'Mentor plan':'Member plan')+(r?'':' · <a href="index.html#find">Find your rank</a>');
+$('hubSub').innerHTML=rpill(r)+' '+(FREE?'Free plan':MENTOR?'Mentor plan':'Member plan')+(r?'':' · <a href="index.html#find">Find your level</a>');
 /* paid plans: a gold badge in the right corner, a star medal for Member and a crown for Mentor */
 if(!FREE){const nm=MENTOR?'Mentor':'Member';document.querySelector('.hubtop').insertAdjacentHTML('beforeend','<span class="hubbd" role="img" aria-label="'+nm+' badge"><img src="assets/badges/'+nm.toLowerCase()+'.svg" alt="" width="84" height="84"></span>')}
 /* what Member and Mentor add, shown to free members: icon, colour, title, text */
-const rank=r?'Rank '+r:'your rank',nJobs=SAMPLE.jobs.concat(load('tec-jobs',[])).filter(j=>!r||j.ranks.includes(r)).length;
+const rank=r?levels(r):'your level',nJobs=SAMPLE.jobs.concat(load('tec-jobs',[])).filter(j=>!r||j.ranks.includes(r)).length;
 const MEM=[['handshake','#FFE9B8','1-to-1 meetup','An hour with someone who has done the job you want. '+coins(CLUB.ONE)+' each.','member','Find a mentor','meetup.html'+QS],
  ['network','#EAE4FF','See your connections','Sending requests is free. See who you’re connected with, and their LinkedIn.','member','Meet members','network.html'+QS],
- ['pin','#FFE3DB','Rank meetups','4 a year with engineers at your rank.'+(next?' Next: '+d(next.d)+' · '+next.place:''),'member','See meetups','#events'],
- ['chat','#D2F3E5','Rank WhatsApp group','The private group of '+rank+' for jobs, referrals and help.','member','Open group','grp']];
+ ['pin','#FFE3DB','Level meetups','4 a year with engineers at your level.'+(next?' Next: '+d(next.d)+' · '+next.place:''),'member','See meetups','#events'],
+ ['chat','#D2F3E5','Level WhatsApp group','The private group of '+rank+' for jobs, referrals and help.','member','Open group','grp']];
 const MEN=[['cap','#FFE9B8','Teach a course','Run paid classes and courses. Earnings go to your wallet.','mentor','Offer a course','earn.html'+QS+'#teach'],
  ['mic','#EAE4FF','Speaker slots','Speak at club seminars and meetups.','mentor','See seminars','#events'],
  ['star','#D2F3E5','Priority introductions','Get introduced first to companies and senior engineers.','mentor','Meet members','network.html'+QS],
@@ -31,11 +31,11 @@ const MEN=[['cap','#FFE9B8','Teach a course','Run paid classes and courses. Earn
 
 /* ---------- Seminars ---------- */
 const drawEvents=()=>{
-  $('meet').innerHTML='<div class="sh"><h2>4 '+(r?'Rank '+r:'rank')+' meetups a year</h2></div><p class="mute">Meet engineers at your rank every three months, in person or online.'+(FREE?' Included with Member.':'')+'</p>'
+  $('meet').innerHTML='<div class="sh"><h2>4 '+(r?LEVEL[r]:'level')+' meetups a year</h2></div><p class="mute">Meet engineers at your level every three months, in person or online.'+(FREE?' Included with Member.':'')+'</p>'
    +(next?'<div class="nx"><span class="dt"><b>'+asDate(next.d).getDate()+'</b>'+asDate(next.d).toLocaleDateString('en-IN',{month:'short'})+'</span><div class="tx"><b>Meetup '+next.n+' of 4</b><small>'+next.place+' · 6 pm</small></div><button type="button" class="btn '+(LEARN.rsvp?'':'b')+'" '+(FREE?'data-member':'data-ev="meet" aria-pressed="'+LEARN.rsvp+'"')+'>'+(FREE?ic('lock')+' Unlock with Member':LEARN.rsvp?'Going ✓':'Save my seat')+'</button></div>':'<p>All 4 meetups for this year are done. New dates come with your renewal.</p>')
    +MEET.filter(m=>m.d<TODAY).map(m=>'<p class="hint">'+ic(m.went?'checkc':'minus')+' Meetup '+m.n+' · '+dateF(m.d)+' · '+m.place+(m.went?' · attended':' · missed')+'</p>').join('');
   const row=e=>{const on=going.includes(e.id),lock=FREE&&!e.open;return '<li><span class="dt"><b>'+asDate(e.d).getDate()+'</b>'+asDate(e.d).toLocaleDateString('en-IN',{month:'short'})+'</span><div class="tx"><b>'+esc(e.t)+'</b><small>'+esc(e.place)+' · '+esc(e.who)+'</small></div><button type="button" class="btn sm'+(on||lock?'':' b')+'" '+(lock?'data-member':'data-ev="'+e.id+'" aria-pressed="'+on+'"')+'>'+(lock?ic('lock')+' Unlock':on?'Going ✓':'Save my seat')+'</button></li>'},
-   list=(t,p,l)=>'<h3>'+t+'</h3>'+(p?'<p class="mute">'+p+'</p>':'')+'<ul class="list">'+(l.map(row).join('')||'<li class="empty">Nothing for your rank right now. New dates come every month.</li>')+'</ul>';
+   list=(t,p,l)=>'<h3>'+t+'</h3>'+(p?'<p class="mute">'+p+'</p>':'')+'<ul class="list">'+(l.map(row).join('')||'<li class="empty">Nothing for your level right now. New dates come every month.</li>')+'</ul>';
   $('evs').innerHTML='<div class="sh"><h2>Upcoming seminars</h2></div>'+list('Free for everyone','',EVENTS.filter(e=>e.open))+list('For members',FREE?'Unlock these with Member.':'',EVENTS.filter(e=>!e.open))};
 const seat=id=>{const ev=id==='meet'?{t:'Meetup '+next.n,d:next.d,place:next.place+' · 6 pm'}:EVENTS.find(x=>x.id===id);let on;
   if(id==='meet'){on=LEARN.rsvp=!LEARN.rsvp;saveLearn()}else{on=!going.includes(id);going=on?going.concat(id):going.filter(x=>x!==id);save(EKEY,going)}

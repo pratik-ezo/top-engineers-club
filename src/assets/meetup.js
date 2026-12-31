@@ -13,7 +13,7 @@ const MT=Object.assign({offers:{},rate:{},/* sample previews start with some his
 const av=(pid,s)=>byId(pid)?photo(byId(pid),s):'<span class="ic">'+ic('users')+'</span>';
 const row=(pid,b,small,acts,extra)=>'<li>'+av(pid,44)+'<div class="tx"><b>'+b+'</b><small>'+small+'</small>'+(extra||'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</li>';
 const sect=(t,n,items)=>'<section class="box mu-s"><div class="sh"><h2>'+t+'</h2><span>'+n+'</span></div><ul class="list">'+items+'</ul></section>';
-const card=(p,mid,foot,rec)=>'<article class="box mu-card" style="--rc:'+RANK_COL[p.rank]+'"><div class="who">'+photo(p,56,rec!==undefined&&soon(p))+'<div><b>'+esc(p.name)+'</b>'+(rec?' <span class="rec">Recommended</span>':'')+'<span>'+esc(p.role)+' · '+esc(p.org)+'</span><small>'+(sameBranch(p)?'Your branch · ':'')+(p.rank===r-1?'One rank above you · ':'')+esc(p.city)+'</small></div>'+tile(p.rank)+'</div>'+mid+'<div class="foot">'+foot+'</div></article>';
+const card=(p,mid,foot,rec)=>'<article class="box mu-card" style="--rc:'+RANK_COL[p.rank]+'"><div class="who">'+photo(p,56,rec!==undefined&&soon(p))+'<div><b>'+esc(p.name)+'</b>'+(rec?' <span class="rec">Recommended</span>':'')+'<span>'+esc(p.role)+' · '+esc(p.org)+'</span><small>'+(sameBranch(p)?'Your branch · ':'')+(p.rank===r-1?'One level above you · ':'')+esc(p.city)+'</small>'+rpill(p.rank)+'</div></div>'+mid+'<div class="foot">'+foot+'</div></article>';
 
 /* ---------- mentors ---------- */
 const mentors=()=>{const o=p=>p.rank<r?r-1-p.rank:p.rank===r?4:5;return PEOPLE.filter(p=>slots(p).length).sort((a,b)=>(a.rank>r)-(b.rank>r)||sameBranch(b)-sameBranch(a)||o(a)-o(b)||slots(a)[0].d-slots(b)[0].d)};
@@ -26,7 +26,7 @@ const drawMentors=()=>{const up=LEARN.sessions.map((x,i)=>[x,i]).filter(o=>!o[0]
 const TIMES=['Weekday evenings','Saturday morning','Saturday evening','Sunday morning','Sunday evening'];
 const mentees=()=>PEOPLE.filter(p=>p.rank>r&&p.ask).sort((a,b)=>sameBranch(b)-sameBranch(a)||a.rank-b.rank||a.name.localeCompare(b.name));
 const asks=()=>(SAMPLE.asks[r]||[]).filter(id=>!G.req[id]&&byId(id)).map(byId);
-const drawMentees=()=>{if(!GIVE)return '<div class="box empty">'+ic('lock')+'<b>Mentoring unlocks at Rank 3</b><p>After 1 year of full-time work you move to Rank 3 and can guide students 1-to-1, and earn '+coinT(coins(FEE))+' each time. For now, book a mentor.</p><a class="btn b" href="#mentors">Find a mentor</a></div>';
+const drawMentees=()=>{if(!GIVE)return '<div class="box empty">'+ic('lock')+'<b>Mentoring unlocks when you’re a Professional</b><p>After 1 year of full-time work you become a Professional and can guide students 1-to-1, and earn '+coinT(coins(FEE))+' each time. For now, book a mentor.</p><a class="btn b" href="#mentors">Find a mentor</a></div>';
   const rq=asks();
   return '<section class="box mu-s"><label class="sw-row"><span><b>Open to 1-to-1s</b><small>'+(G.open&&!FREE?'Any':'Turn on, and any')+' member can book you. You get '+coinT(coins(FEE))+' each time.'+'</small></span>'+(FREE?'<button type="button" class="btn sm" data-member>'+ic('lock')+' Unlock</button>':'<input type="checkbox" role="switch" class="sw" id="gOpen"'+(G.open?' checked':'')+'>')+'</label>'
    +(G.open&&!FREE?'<fieldset><legend>When are you usually free?</legend><div class="chips">'+TIMES.map(s=>{const on=G.slots.includes(s);return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-slot="'+s+'">'+s+'</button>'}).join('')+'</div></fieldset>':'')+'</section>'
@@ -65,7 +65,7 @@ $('muBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else if(d.slot){const i=G.slots.indexOf(d.slot);i<0?G.slots.push(d.slot):G.slots.splice(i,1);saveG()}
   else if(d.acc){const p=byId(d.acc);G.req[p.id]='yes';G.up.push({who:p.name,pid:p.id,topic:p.ask});saveG();noteAdd('calendar','1-to-1 with '+p.name,'We’ve shared your WhatsApp number so you can fix a time.','meetup.html'+QS+'#mentees');toast('Accepted. '+p.first+' will message you on WhatsApp to fix a time.')}
   else if(d.dec){G.req[d.dec]='no';saveG();toast('Okay. '+byId(d.dec).first+' isn’t told you said no.')}
-  else if(d.given){const u=G.up.splice(+d.given,1)[0],who=u.who.replace(/ \(Rank \d\)/,'');saveG();MT.mentored.unshift({who,pid:u.pid||(PEOPLE.find(p=>p.name===who)||{}).id,date:TODAY,topic:u.topic,paid:true});saveMT();walletAdd('in',FEE,'Paid 1-to-1: '+who);
+  else if(d.given){const u=G.up.splice(+d.given,1)[0],who=u.who.replace(/ \((Rank \d|Expert|Senior|Professional|Fresher)\)/,'');saveG();MT.mentored.unshift({who,pid:u.pid||(PEOPLE.find(p=>p.name===who)||{}).id,date:TODAY,topic:u.topic,paid:true});saveMT();walletAdd('in',FEE,'Paid 1-to-1: '+who);
     noteAdd('coin',coins(FEE)+' added to your wallet','For your 1-to-1 with '+who+'.','earn.html'+QS+'#wallet');toast(coins(FEE)+' added to your wallet.',EARN)}
   else if(d.offer){const p=byId(d.offer);MT.offers[p.id]={t:Date.now()};saveMT();noteAdd('handshake','You offered to help '+p.name,'We’ll tell you when '+p.first+' accepts.','meetup.html'+QS+'#mentees');toast('Offer sent to '+p.first+'. We’ll tell you when they accept.')}
   else if(d.unoffer){delete MT.offers[d.unoffer];saveMT();toast('Offer withdrawn.')}

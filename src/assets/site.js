@@ -25,6 +25,8 @@ const done=(title,msg,list,next)=>{let d=$('okD');if(!d){document.body.insertAdj
   d.firstChild.innerHTML='<span class="okic">'+ic('check')+'</span><h2 id="okT">'+esc(title)+'</h2><p>'+esc(msg)+'</p>'+(list&&list.length?'<ul>'+list.map(x=>'<li>'+coinT(esc(x))+'</li>').join('')+'</ul>':'')
    +'<div class="acts">'+(next?'<a class="btn b" href="'+esc(next.href)+'">'+esc(next.label)+'</a>':'')+'<button type="button" class="btn'+(next?'':' b')+'" data-close>Done</button></div>';
   openD(d)};
+/* the four levels, by the number we store (rank in the code): 1 is the highest. People only ever see the names; levels(k) is for groups */
+const LEVEL={0:'Level not set',1:'Expert',2:'Senior',3:'Professional',4:'Fresher'},levels=k=>LEVEL[k]+'s',anLevel=k=>(k===1?'an ':'a ')+LEVEL[k];
 const RANK_COL={0:'#D5CEE8',1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 
 /* ---------- login state (demo: kept in this browser) ----------

@@ -14,7 +14,7 @@ const byId=id=>PEOPLE.find(p=>p.id===id);
 const photo=(p,size,dot)=>'<span class="ph" style="--rc:'+RANK_COL[p.rank]+';--s:'+size+'px"><svg viewBox="0 0 100 100" aria-hidden="true">'+TECF.face(50,50,50,p.rank,p.fi)+'</svg>'+(dot?'<i title="Free this week"></i>':'')+'</span>';
 /* “Fintech” inside a sentence is “fintech”, but “IT services” stays */
 const lowF=s=>s.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
-const tile=k=>'<span class="rt" style="--rc:'+RANK_COL[k]+'">Rank<b>'+k+'</b></span>';
+
 /* ---------- saved connections ----------
    sent: {id:{t,note}} · conn: {id:time} · inc: {id:'yes'|'no'} your answers · taken: {id:[hours booked]} */
 const DAY=864e5,NET=(()=>{let n=load('tec-net-'+ACCT);if(!n){n={};

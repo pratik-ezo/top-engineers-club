@@ -29,7 +29,7 @@ document.body.insertAdjacentHTML('beforeend','<dialog id="spD" aria-labelledby="
 let slot=null;
 const drawTalks=()=>{const el=$('speak');el.hidden=false;
   el.innerHTML='<div class="sh"><h2>Speaker slots</h2></div><p class="mute">Comes with your Mentor plan. Pick a date, tell us your topic, and members learn from you.</p><ul class="list">'
-   +(SLOTS.map(s=>{const t=talks.find(x=>x.id===s.id);return '<li><span class="dt"><b>'+asDate(s.d).getDate()+'</b>'+asDate(s.d).toLocaleDateString('en-IN',{month:'short'})+'</span><div class="tx"><b>'+esc(t?t.topic:s.t)+'</b><small>'+esc(s.place)+' · for Rank '+s.aud+'</small>'+(t?'<em class="state">'+ic('clock')+' Asked. We reply within 2 working days</em>':'')+'</div>'
+   +(SLOTS.map(s=>{const t=talks.find(x=>x.id===s.id);return '<li><span class="dt"><b>'+asDate(s.d).getDate()+'</b>'+asDate(s.d).toLocaleDateString('en-IN',{month:'short'})+'</span><div class="tx"><b>'+esc(t?t.topic:s.t)+'</b><small>'+esc(s.place)+' · for '+levels(s.aud)+'</small>'+(t?'<em class="state">'+ic('clock')+' Asked. We reply within 2 working days</em>':'')+'</div>'
      +(t?'<button type="button" class="btn sm" data-untalk="'+s.id+'" aria-label="Cancel your talk: '+esc(t.topic)+'">Cancel</button>':'<button type="button" class="btn sm b" data-talk="'+s.id+'" aria-label="Take this slot: '+esc(s.t)+', '+dayF(s.d)+'">Take this slot</button>')+'</li>'}).join('')||'<li class="empty">No open slots right now. New dates come every month.</li>')+'</ul>'};
 $('speak').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.untalk){talks=talks.filter(t=>t.id!==b.dataset.untalk);save(TKEY,talks);drawTalks();HUB.refresh();return toast('Talk cancelled.')}

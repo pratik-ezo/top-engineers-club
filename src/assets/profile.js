@@ -11,7 +11,7 @@ const store=()=>save(PKEY,pf)||(toast('Could not save: this browser’s storage 
 const P=()=>pf.profile,PR=()=>pf.prefs;
 const loc=()=>{P().location=P().location||{};P().location.parsed=P().location.parsed||{};return P().location.parsed};
 const yr=new Date().getFullYear(),ADULT=(yr-CLUB.MIN_AGE)+TODAY.slice(4);/* the latest date of birth we accept */
-const RANKS={1:['Rank 1','Industry experts, 10+ years'],2:['Rank 2','Seniors, 5 to 9 years'],3:['Rank 3','Working engineers, 1 to 4 years'],4:['Rank 4','Students, freshers, interns']};
+const RANKS={1:[LEVEL[1],'Industry experts and consultants, 10+ years'],2:[LEVEL[2],'5 to 9 years of work'],3:[LEVEL[3],'1 to 4 years of work'],4:[LEVEL[4],'Students, freshers and interns']};
 const suggest=y=>y===''||y==null||isNaN(+y)?0:+y>=10?1:+y>=5?2:+y>=1?3:4;
 
 /* ---------- fill the forms from what we have ---------- */
@@ -85,7 +85,7 @@ $('cvDel').addEventListener('click',()=>{delete PR().resume;store();drawCv();dra
 
 /* ---------- 4. preferences & rank ---------- */
 const drawRanks=()=>{const y=$('fYrs').value,sg=suggest(y),cur=+pf.rank||0;
-  $('rkHint').textContent=sg?'Based on '+(+y)+' year'+(+y===1?'':'s')+' of full-time work, we suggest Rank '+sg+'. We check it on LinkedIn.':'Pick the rank that fits you. Add your years of work in section 2 to get a suggestion.';
+  $('rkHint').textContent=sg?'Based on '+(+y)+' year'+(+y===1?'':'s')+' of full-time work, we suggest '+LEVEL[sg]+'. We check it on LinkedIn.':'Pick the level that fits you. Add your years of work in section 2 to get a suggestion.';
   $('rkOpts').innerHTML=[4,3,2,1].map(k=>'<label><input type="radio" name="rk" value="'+k+'"'+((cur||sg)===k?' checked':'')+'><span><b>'+RANKS[k][0]+(k===sg?' · suggested':'')+'</b><span>'+RANKS[k][1]+'</span></span></label>').join('')};
 
 /* ---------- saving a section ---------- */
@@ -116,7 +116,7 @@ document.querySelectorAll('[data-form]').forEach(form=>form.addEventListener('su
     if($('fLocs').value.trim().length<2)B.push(bad('fLocs','Add where you want to work, like Thane'));
     if(!ctc)B.push(bad('fCtc','Add your current salary, like 4.5 (0 if you are a student)'));else if(!n(ctc))B.push(bad('fCtc','Use a number, like 4.5'));if(!xp)B.push(bad('fExp','Add the salary you want, like 6'));else if(!n(xp))B.push(bad('fExp','Use a number, like 6'));if(B.length){B[0].focus();return}
     PR().role=$('fRole').value.trim();PR().locations=$('fLocs').value.trim();PR().ctc=ctc;PR().expected=xp}
-  if(k==='rank'){const ch=document.querySelector('[name=rk]:checked');if(!ch){$('e-rk').textContent='Pick the rank that fits you.';return}$('e-rk').textContent='';
+  if(k==='rank'){const ch=document.querySelector('[name=rk]:checked');if(!ch){$('e-rk').textContent='Pick the level that fits you.';return}$('e-rk').textContent='';
     pf.rank=+ch.value;if(ACCT==='me')try{localStorage.setItem('tec-rank',ch.value)}catch(x){}}
   if(!store())return;
   const S=drawProg(),me=S.find(s=>s.key===k);drawPhoto();
