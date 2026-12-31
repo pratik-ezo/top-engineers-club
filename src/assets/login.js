@@ -18,12 +18,7 @@ const finish=(loginId,via,el,newAcct)=>{switchMe(loginId);try{localStorage.setIt
   loginStamp();memberId('me');
   /* not paid yet: a free member (the dashboard asks for a WhatsApp number if there isn't one) */
   if(!hasPaid('me')){const ex=exGet()||{name:'',phone:'',since:TODAY};if(!ex.email&&/@/.test(loginId))ex.email=String(loginId);if(phoneOk(phone10(loginId)))ex.phone=phone10(loginId);exSave(ex)}
-  if((newAcct||XMODE)&&!load('tec-need-me',''))return askNeed();
-  say(el,'Welcome back! Opening your dashboard…');setTimeout(()=>{location.href=HOME},800)};
-/* just joined: one question, then Home, which opens with their answer (NEEDS in club.js) */
-const askNeed=()=>{['tg','xNew','xAlready','stillIn','forms','teamP'].forEach(i=>$(i).hidden=true);$('lh').textContent='What do you need?';$('ls').textContent='Pick one and we’ll start there. You can change it any time.';
-  $('needB').innerHTML=needBtns();$('need').hidden=false;$('lh').tabIndex=-1;$('lh').focus();scrollTo(0,0)};
-$('need').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(b)save('tec-need-me',b.dataset.need);if(b||e.target.id==='needSkip')location.href=HOME});
+  say(el,newAcct||XMODE?'You’re in. Opening your club page…':'Welcome back! Opening your dashboard…');setTimeout(()=>{location.href=HOME},800)};
 /* Free sign-up (?explorer=1): first name, last name, email and WhatsApp number, no payment */
 const XMODE=new URLSearchParams(location.search).has('explorer');
 if(XMODE){$('tg').textContent='Free';$('lh').textContent='Join free';

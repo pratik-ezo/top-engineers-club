@@ -106,14 +106,17 @@ const notesUnread=()=>notesGet().filter(x=>!x.read).length;
    Earned      from 1-to-1s, teaching and referrals. They can be spent on 1-to-1s and job searches, or withdrawn at ₹1 each on the Mentor plan only (earn.js).
    Spending uses the plan coins first. walletCoins() is the plan part, walletEarned() the earned part. */
 /* ---------- "What do you need?" ----------
-   Asked once, right after joining (login.js). Home opens with a card for the answer (tasks.js), where it can be changed.
-   Each: icon, name, one line under it, then for Home: what to say on a free and on a paid plan, the button and its page. Saved in tec-need-<acct> */
+   Asked once, in the "Welcome to the club" popup (member.js), as checkbox buttons: a member can tick more than one.
+   Home opens with a card for what they ticked (tasks.js), where it can be changed.
+   Each: icon, name, then what Home says on a free and on a paid plan, the button and its page. Saved in tec-need-<acct>, a list */
 const NEEDS={
- network:['network','Grow my network','Meet engineers from your branch','See who is in the club. Connecting comes with the Member plan.','See who is in the club and send a request.','See engineers','network.html',''],
- job:['briefcase','A job','See openings shared by members','See openings shared by members. Applying is free.','See openings shared by members, and ask for a referral.','See jobs for me','jobs.html',''],
- senior:['handshake','A senior’s advice','One hour with someone who has done it','See the seniors in the club. Booking comes with the Member plan.','Pick a senior and a time. One hour, just the two of you.','See seniors','meetup.html','#mentors'],
- course:['cap','A course','Learn a skill for your branch','See the top courses for your branch.','See the top courses for your branch.','See courses','courses.html','']};
-const needBtns=()=>Object.entries(NEEDS).map(([k,n])=>'<button type="button" class="nd" data-need="'+k+'"><span>'+ic(n[0])+'</span><b>'+n[1]+'<small>'+n[2]+'</small></b></button>').join('');
+ network:['network','Grow my network','See who is in the club. Connecting comes with the Member plan.','See who is in the club and send a request.','See engineers','network.html',''],
+ job:['briefcase','A job','See openings shared by members. Applying is free.','See openings shared by members, and ask for a referral.','See jobs for me','jobs.html',''],
+ senior:['handshake','A senior’s advice','See the seniors in the club. Booking comes with the Member plan.','Pick a senior and a time. One hour, just the two of you.','See seniors','meetup.html','#mentors'],
+ course:['cap','A course','See the top courses for your branch.','See the top courses for your branch.','See courses','courses.html','']};
+const needGet=a=>[].concat(load('tec-need-'+a,[])).filter(k=>NEEDS[k]);
+const needBoxes=on=>'<fieldset class="nds"><legend>What do you need?</legend>'+Object.entries(NEEDS).map(([k,n])=>'<label class="nd"><input type="checkbox" name="need" value="'+k+'"'+(on.includes(k)?' checked':'')+'>'+ic(n[0])+'<span>'+n[1]+'</span></label>').join('')+'</fieldset>';
+const needRead=box=>[...box.querySelectorAll('[name=need]:checked')].map(i=>i.value);
 
 /* ---------- job IDs ----------
    Every job has an ID: JB0001, JB0002 and so on, in the order they are shared. A removed job's number is not used again.

@@ -61,10 +61,13 @@ const TAP='<span class="tk-tap" aria-hidden="true"><svg width="36" height="36" v
 const goBtn=(t,cls)=>t.act?'<button type="button" class="btn '+cls+'" data-task="'+t.act+'">'+t.go+TAP+'</button>':'<a class="btn '+cls+'" href="'+t.href+'">'+t.go+TAP+'</a>';
 const monthOver=()=>(asDate(TODAY)-asDate(S.start))/864e5>=30;
 
-/* what they said they need when they joined: the first card on Home. Change opens the same four choices */
-const NKEY='tec-need-'+ACCT,needCard=()=>{const n=NEEDS[load(NKEY,'')];return !n?'':'<section class="box tk-need" aria-labelledby="ndT"><span class="ndi">'+ic(n[0])+'</span><div><small>You need</small><h2 id="ndT">'+n[1]+'</h2><p>'+n[FREE?3:4]+'</p></div><div class="acts"><a class="btn b" href="'+n[6]+QS+n[7]+'">'+n[5]+'</a><button type="button" class="lnk" data-task="need">Change</button></div></section>'};
-document.body.insertAdjacentHTML('beforeend','<dialog id="ndD" aria-labelledby="ndH"><div class="dlg"><button type="button" class="x" data-close aria-label="Close">×</button><h2 id="ndH">What do you need?</h2><div class="nds" id="ndB">'+needBtns()+'</div></div></dialog>');
-$('ndB').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(!b)return;save(NKEY,b.dataset.need);$('ndD').close();draw();toast('Changed. Home now starts with this.')});
+/* what they ticked when they joined: the first card on Home, one row each. Change opens the same checkboxes.
+   People who joined before the question existed get a link to tick theirs */
+const NKEY='tec-need-'+ACCT,needCard=()=>{const l=needGet(ACCT).map(k=>NEEDS[k]);if(PEEK)return '';
+  if(!l.length)return '<button type="button" class="lnk tk-nl" data-task="need">Tell us what you need</button>';
+  return '<section class="box tk-need" aria-labelledby="ndT"><div class="sh"><h2 id="ndT">What you need</h2><button type="button" class="lnk" data-task="need">Change</button></div><ul>'+l.map(n=>'<li><span class="ndi">'+ic(n[0])+'</span><div><h3>'+n[1]+'</h3><p>'+n[FREE?2:3]+'</p></div><a class="btn b" href="'+n[5]+QS+n[6]+'">'+n[4]+'</a></li>').join('')+'</ul></section>'};
+document.body.insertAdjacentHTML('beforeend','<dialog id="ndD" aria-labelledby="ndH"><form class="dlg" id="ndF" novalidate><button type="button" class="x" data-close aria-label="Close">×</button><h2 id="ndH">Home starts with this</h2><div id="ndB"></div><p class="err" id="ndE" role="status"></p><button class="btn b" type="submit">Save</button></form></dialog>');
+$('ndF').addEventListener('submit',e=>{e.preventDefault();const l=needRead($('ndB'));if(!l.length){$('ndE').textContent='Tick at least one.';return}save(NKEY,l);$('ndD').close();draw();toast('Saved. Home now starts with this.')});
 
 /* ---------- page 1: dashboard and bill ---------- */
 const board=(T,n)=>{const all=T.length,next=T.findIndex(t=>!t.ok),C=2*Math.PI*38;
@@ -165,7 +168,7 @@ const draw=()=>{const T=tasks(),n=T.filter(t=>t.ok).length;
 HUB.refresh=draw;afterBook=draw;afterConn=draw;
 $('hub').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.book)return openBooking(d.book);
-  if(d.task==='need'){const k=load(NKEY,'');$('ndB').querySelectorAll('.nd').forEach(x=>x.setAttribute('aria-pressed',x.dataset.need===k));return openD($('ndD'))}
+  if(d.task==='need'){$('ndB').innerHTML=needBoxes(needGet(ACCT));$('ndE').textContent='';return openD($('ndD'))}
   if(d.seat)return HUB.seat(d.seat);
   if(d.task==='intro')return DESK.askIntro();
   if(d.task==='invite'){window.open(INVITE,'_blank','noopener');S.invite=true;S.seen=null;keep();draw();return toast('Task done: Invite a friend.')}

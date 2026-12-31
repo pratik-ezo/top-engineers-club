@@ -50,18 +50,19 @@ window.tecAskProfile=why=>ask('user','Complete your profile','Your profile is <b
 /* any button marked data-member (or data-mentor) opens the upgrade popup */
 document.addEventListener('click',e=>{const m=e.target.closest('[data-member],[data-mentor]');if(m){e.preventDefault();e.stopImmediatePropagation();tecAskUpgrade(m.hasAttribute('data-mentor')?'mentor':'member')}},true);
 
-/* ---------- first visit after joining: name, email and phone ---------- */
+/* ---------- first visit after joining: name, email, phone and what they need ---------- */
 const ex=exGet()||{since:TODAY};
 if(isMe&&PAGE==='onboarding'&&loginGet()&&!(ex.first&&ex.last&&ex.email&&ex.phone)){
  const f=(id,l,type,ac,ph,v)=>'<div><label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+type+'" autocomplete="'+ac+'" placeholder="'+ph+'" value="'+esc(v||'')+'"></div>';
  b.insertAdjacentHTML('beforeend','<dialog id="msDet" data-stay="1" aria-labelledby="msDetT"><form class="dlg" novalidate><h2 id="msDetT">Welcome to the club!</h2><p class="mute">Tell us a little about you. We’ll send a welcome email.</p><div class="two">'
   +f('dFn','First name','text','given-name','First name',ex.first)+f('dLn','Last name','text','family-name','Last name',ex.last)+'</div>'+f('dEm','Email','email','email','name@gmail.com',ex.email)
-  +'<div><label for="dPh">Phone number</label><div class="cc"><span aria-hidden="true">+91</span><input id="dPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number" value="'+esc(ex.phone||'')+'"></div></div><p class="err" id="dMsg" role="status"></p><button class="btn b" type="submit">Submit</button></form></dialog>');
+  +'<div><label for="dPh">Phone number</label><div class="cc"><span aria-hidden="true">+91</span><input id="dPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number" value="'+esc(ex.phone||'')+'"></div></div>'+needBoxes(needGet('me'))+'<p class="err" id="dMsg" role="status"></p><button class="btn b" type="submit">Submit</button></form></dialog>');
  const d=$('msDet'),bad=(id,t)=>{$('dMsg').textContent=t;$(id).focus()};
- d.addEventListener('cancel',e=>e.preventDefault());
+ d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('input',()=>{$('dMsg').textContent=''});
  d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),em=v('dEm').toLowerCase(),ph=phone10(v('dPh'));
   if(v('dFn').length<2)return bad('dFn','Type your first name.');if(!v('dLn'))return bad('dLn','Type your last name.');
   if(!mailOk(em))return bad('dEm','Enter your email, like name@gmail.com');if(!phoneOk(ph))return bad('dPh','Enter a 10-digit Indian mobile number.');
+  const nd=needRead(d);if(!nd.length){$('dMsg').textContent='Tick what you need, at least one.';d.querySelector('[name=need]').focus();return}save('tec-need-me',nd);
   exSave(Object.assign(ex,{first:v('dFn'),last:v('dLn'),name:v('dFn')+' '+v('dLn'),email:em,phone:ph}));d.close();location.reload()});
  openD(d);const first=[...d.querySelectorAll('input')].find(i=>!i.value);if(first)first.focus()}
 document.documentElement.classList.add('ready');
