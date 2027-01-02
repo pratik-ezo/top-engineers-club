@@ -105,13 +105,13 @@ function network(){const Y=[34,102,178,256],N=[2,3,4,5],X=(r,i)=>204+(i-(N[r]-1)
   B+='<circle class="bead" cx="'+s[0]+'" cy="'+s[1]+'" r="6.5" fill="#fff" stroke="'+c+'" stroke-width="3" style="--x:'+(e[0]-s[0])+'px;--y:'+(e[1]-s[1])+'px;--t:'+t+'s"/>'};
  to(1,1,'#FFC94D',1,0);to(1,2,'#FFC94D',1,.3);to(0,1,'#FFC94D',1,.6);to(3,2,'#35C78E',0,2.2);to(3,3,'#35C78E',0,2.5);
  N.forEach((n,r)=>{for(let i=0;i<n;i++)if(!(r===2&&i===2))F+=man(X(r,i),Y[r],.25+Math.hypot(X(r,i)-you[0],Y[r]-you[1])*.003,NOD[r+','+i],face(X(r,i),Y[r],24,r+1,i+(r===3?0:r)))});
- return '<svg class="hn" viewBox="0 0 350 292" role="img" aria-label="A network of four levels of engineers. Seniors above help you, and you help juniors below."><g class="fade">'+L+'</g>'+H+B+'<circle class="ring" cx="'+you[0]+'" cy="'+you[1]+'" r="36" fill="none" stroke="#FFC94D" stroke-width="4" style="transform-origin:'+you[0]+'px '+you[1]+'px"/>'+F+man(you[0],you[1],0,1.4,face(you[0],you[1],35,3,0)
+ return '<svg class="hn" viewBox="0 0 350 292" role="img" aria-label="A network of four levels of engineers. Seniors above help you, and you help juniors below."><g class="fade">'+L+'</g>'+H+B+'<circle class="ring" cx="'+you[0]+'" cy="'+you[1]+'" r="36" fill="none" stroke="#FFC94D" stroke-width="4" style="transform-origin:'+you[0]+'px '+you[1]+'px"/>'+F+man(you[0],you[1],0,1.4,face(you[0],you[1],35,3,'you')
   +'<rect x="'+(you[0]-24)+'" y="'+(you[1]+22)+'" width="48" height="24" rx="12" fill="#FFC94D" stroke="#17181F" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+39)+'" text-anchor="middle" font-size="15" '+HD+' fill="#17181F">You</text>')
   +[1,2,3,4].map(k=>'<text x="0" y="'+(Y[k-1]+5)+'" font-size="12" '+HD+' fill="#fff">'+LEVEL[k]+'</text>').join('')+'</svg>'}
 
 /* ---------- why join: for each rank, the pain on the left and who in the network helps on the right ---------- */
 const WHY={
- 4:{who:'Students and new graduates',fi:2,help:[2,3,2,3],
+ 4:{who:'Students and new graduates',fi:0,help:[2,3,2,3],
   pains:["Don't know which path to take","Never seen real work life","CV lost in a big pile","Need pocket money, no skill to sell"],
   sols:["Seniors guide you","Learn from people already working","Get a job referral","Earn while you learn"]},
  3:{who:'Working engineers, early in their career',fi:1,help:[2,2,1,4],
@@ -138,7 +138,7 @@ function init(){
  document.querySelectorAll('[data-face]').forEach(e=>{e.innerHTML=e.dataset.face.split(' ').map(f=>{const [r,i]=f.split(',');return pic(+r,+i,34)}).join('')});
  $('wtabs').innerHTML=TABS.map(k=>'<button type="button" role="tab" data-k="'+k+'" aria-controls="ranks"><b>'+LEVEL[k]+'</b><span>'+NAME[k]+'</span></button>').join('');
  $('wgrid').innerHTML=TABS.map(whyCard).join('');
- document.querySelectorAll('#stairs .step').forEach(c=>{const k=+c.className.match(/\bs([1-4])\b/)[1];c.dataset.k=k;c.querySelector('.top').insertAdjacentHTML('afterbegin',pic(k,{4:2,3:1,2:0,1:3}[k],68))});
+ document.querySelectorAll('#stairs .step').forEach(c=>{const k=+c.className.match(/\bs([1-4])\b/)[1];c.dataset.k=k;c.querySelector('.top').insertAdjacentHTML('afterbegin',pic(k,{4:0,3:1,2:0,1:1}[k],68))});
  showRank();
  /* the ranks change by themselves every 4 seconds while this part is on screen, until someone touches it */
  let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false;const sec=$('why'),pick=k=>{auto=false;wk=k;showRank()};
@@ -154,7 +154,8 @@ init();
 /* ---------- 4. moving rows (examples) ---------- */
 (function(){
 const RC=RANK_COL;
-const av=(rank,i)=>{const T=window.TECF;return T?'<svg class="av2" viewBox="0 0 72 72" aria-hidden="true">'+T.face(36,36,34,rank,i)+'</svg>':''};
+/* named people and quotes: initials, never a stock photo (see faces.js) */
+const av=(rank,name)=>{const T=window.TECF;return T?'<svg class="av2" viewBox="0 0 72 72" aria-hidden="true">'+T.init(36,36,34,rank,name)+'</svg>':''};
 const rk=k=>'<span class="rkp" style="background:'+RC[k]+'">'+LEVEL[k]+'</span>';
 /* D26: visitors see what a card leads to ("Join free to …"); logged-in members go straight to the matching dashboard page */
 const LI=!!loginGet();
@@ -177,8 +178,8 @@ const plogo=(name,kind,col)=>{const ini=name.split(' ').slice(0,2).map(w=>w[0]).
 const pcard=p=>'<div class="mc pcd">'+plogo(p[0],p[2],p[3])+'<b class="nm">'+esc(p[0])+'</b><span class="ptag t-'+p[2]+'">'+esc(p[1])+'</span></div>';
 
 const rows=[
- ['rMem','users','Club members','Engineers one level above you',members.map(m=>card(av(m[0],m[4])+'<b class="nm">'+esc(m[1])+'</b><span class="sb">'+esc(m[2])+'</span><span class="sb rs2">'+esc(m[3])+'</span>'+rk(m[0])+act('Join free to connect','Ask to connect'),'Join free to see who is in the club and send connection requests.','network.html')),'t-mem'],
- ['rSto','chat','Member stories','What members say',stories.map((s,i)=>card('<span class="qt">“'+esc(s[0])+'”</span><span class="by">'+av(s[1],i+3)+'<span><b>'+LEVEL[s[1]]+' member</b><span class="sb">'+esc(s[2])+'</span></span></span>','Join free to read more member stories.','onboarding.html#home')),'t-sto'],
+ ['rMem','users','Club members','Engineers one level above you',members.map(m=>card(av(m[0],m[1])+'<b class="nm">'+esc(m[1])+'</b><span class="sb">'+esc(m[2])+'</span><span class="sb rs2">'+esc(m[3])+'</span>'+rk(m[0])+act('Join free to connect','Ask to connect'),'Join free to see who is in the club and send connection requests.','network.html')),'t-mem'],
+ ['rSto','chat','Member stories','What members say',stories.map((s,i)=>card('<span class="qt">“'+esc(s[0])+'”</span><span class="by">'+av(s[1],'')+'<span><b>'+LEVEL[s[1]]+' member</b><span class="sb">'+esc(s[2])+'</span></span></span>','Join free to read more member stories.','onboarding.html#home')),'t-sto'],
  ['rSem','calendar','Upcoming seminars','Talks and meetups coming up',events.map(e=>{const d=day(e.d);return card('<span class="rdt"><b>'+d.n+'</b><span>'+d.m+'</span></span><b class="nm">'+esc(e.t)+'</b><span class="sb">'+esc(e.place)+'</span><span class="sb rs2">'+esc(e.who)+'</span>'+act('Join free to save a seat','Save my seat'),'Join free to save your seat. Online seminars are free; level meetups are for members.','seminars.html')}),'t-sem'],
  ['rJob','briefcase','Latest jobs','Fresh openings from members',jobs.map(j=>card('<b class="nm">'+esc(j.title)+'</b><span class="sb">'+j.no+' · '+esc(j.company)+' · '+esc(j.loc)+'</span><span class="cl">'+j.ranks.map(rk).join('')+(j.ref?'<span class="rkp ref">Referral</span>':'')+'</span><span class="sb rs2">'+(!j.sal?esc(j.type):/month/.test(j.sal)?rupee(parseFloat(j.sal)*1e5)+' a month':'₹'+esc(j.sal)+' LPA')+' · '+esc(j.type)+'</span>'+act('Join free to see the job','See the job'),'Join free to see the full job and apply. The job portal is free.','jobs.html')),'t-job'],
  ['rEar','rupee','Earning opportunities','Ways members earn in the club',earn.map(x=>card('<span class="eic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[3]+'"/></svg></span><b class="nm">'+esc(x[0])+'</b><span class="sb">'+esc(x[1])+'</span><span class="sb rs2">'+esc(x[2])+'</span>'+act('Join free to start','How it works'),'Join free to start. Teaching, 1-to-1s and speaker slots come with the Mentor plan.','onboarding.html#earn')),'t-ear'],

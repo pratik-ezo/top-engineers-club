@@ -13,7 +13,7 @@ const MYBRANCH=PROFILE.branch&&PROFILE.branch!=='Others'?PROFILE.branch:'',sameB
 /* who this member can guide: the levels below. Freshers on the Mentor plan guide other Freshers */
 const canGuide=p=>p.rank>r||r===4&&MENTOR&&p.rank===4;
 const byId=id=>PEOPLE.find(p=>p.id===id);
-const photo=(p,size,dot)=>'<span class="ph" style="--rc:'+RANK_COL[p.rank]+';--s:'+size+'px"><svg viewBox="0 0 100 100" aria-hidden="true">'+TECF.face(50,50,50,p.rank,p.fi)+'</svg>'+(dot?'<i title="Free this week"></i>':'')+'</span>';
+const photo=(p,size,dot)=>'<span class="ph" style="--rc:'+RANK_COL[p.rank]+';--s:'+size+'px"><svg viewBox="0 0 100 100" aria-hidden="true">'+TECF.init(50,50,50,p.rank,p.name)+'</svg>'+(dot?'<i title="Free this week"></i>':'')+'</span>';
 /* “Fintech” inside a sentence is “fintech”, but “IT services” stays */
 const lowF=s=>s.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 
