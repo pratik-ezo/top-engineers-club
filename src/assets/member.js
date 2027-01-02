@@ -53,10 +53,12 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-member],[d
 /* ---------- first visit after joining: name, email, phone and what they need ---------- */
 const ex=exGet()||{since:TODAY};
 if(isMe&&PAGE==='onboarding'&&loginGet()&&!(ex.first&&ex.last&&ex.email&&ex.phone)){
+ /* a friend's code: shown as used when they came by an invite link (login.js already gave the coins), else typed here, free accounts only */
+ const usedRef=load('tec-refby-me',''),refBox=!FREE?'':'<div><label for="dRef">Referral code <span class="mute">(optional)</span></label><input id="dRef" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="dRefH" placeholder="For example: TEC7K2M4P" value="'+esc(usedRef)+'"'+(usedRef?' readonly':'')+'><p class="hint" id="dRefH">'+(usedRef?'Your friend’s code is added. You got ':'Have a friend’s code? You get ')+coinT(coins(CLUB.REF_FRIEND))+'.</p></div>';
  const f=(id,l,type,ac,ph,v)=>'<div><label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+type+'" autocomplete="'+ac+'" placeholder="'+ph+'" value="'+esc(v||'')+'"></div>';
  b.insertAdjacentHTML('beforeend','<dialog id="msDet" data-stay="1" aria-labelledby="msDetT"><form class="dlg" novalidate><h2 id="msDetT">Welcome to the club!</h2><p class="mute">Tell us a little about you. We’ll send a welcome email.</p><div class="two">'
   +f('dFn','First name','text','given-name','First name',ex.first)+f('dLn','Last name','text','family-name','Last name',ex.last)+'</div>'+f('dEm','Email','email','email','name@gmail.com',ex.email)
-  +'<div><label for="dPh">Phone number</label><div class="cc"><span aria-hidden="true">+91</span><input id="dPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number" value="'+esc(ex.phone||'')+'"></div></div>'+needBoxes(needGet('me'))+'<p class="err" id="dMsg" role="status"></p><button class="btn b" type="submit">Submit</button></form></dialog>');
+  +'<div><label for="dPh">Phone number</label><div class="cc"><span aria-hidden="true">+91</span><input id="dPh" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit mobile number" value="'+esc(ex.phone||'')+'"></div></div>'+refBox+needBoxes(needGet('me'))+'<p class="err" id="dMsg" role="status"></p><button class="btn b" type="submit">Submit</button></form></dialog>');
  const d=$('msDet'),bad=(id,t)=>{$('dMsg').textContent=t;$(id).focus()};
  d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('input',()=>{$('dMsg').textContent=''});
  d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),em=v('dEm').toLowerCase(),ph=phone10(v('dPh'));
@@ -65,7 +67,11 @@ if(isMe&&PAGE==='onboarding'&&loginGet()&&!(ex.first&&ex.last&&ex.email&&ex.phon
   const other=findAcct('email',em)||findAcct('phone',ph);
   if(other){$('dMsg').innerHTML='You already have an account with this '+(findAcct('email',em)?'email':'phone number')+'. <button type="button" class="lnk" id="dOther">Log in to it</button>';
    $('dOther').onclick=()=>{signOut();location.href='login.html'};return $('dOther').focus()}
+  const ref=$('dRef')&&!usedRef?v('dRef').toUpperCase().replace(/\s+/g,''):'';
+  if(ref&&!/^TEC[A-Z0-9]{6}$/.test(ref))return bad('dRef','Check the referral code. It starts with TEC and has 9 characters.');
+  if(ref&&ref===refCode)return bad('dRef','This is your own code. Use a friend’s code, or leave it empty.');
   const nd=needRead(d);if(!nd.length){$('dMsg').textContent='Tick what you need, at least one.';d.querySelector('[name=need]').focus();return}save('tec-need-me',nd);
+  if(ref){save('tec-refby-me',ref);walletAdd('in',CLUB.REF_FRIEND,'Welcome coins, with friend’s code '+ref,{kind:'gift'})}
   exSave(Object.assign(ex,{first:v('dFn'),last:v('dLn'),name:v('dFn')+' '+v('dLn'),email:em,phone:ph}));d.close();wantPlan.get()?location.href='plans.html':location.reload()});
  openD(d);const first=[...d.querySelectorAll('input')].find(i=>!i.value);if(first)first.focus()}
 document.documentElement.classList.add('ready');

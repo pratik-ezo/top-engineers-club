@@ -1,8 +1,8 @@
 /* People in the pictures. Two kinds, and they are never mixed:
    TECF.face: a real photo, only where nobody is named ("the community"). Free photos from Pexels, see PHOTO-CREDITS.md.
-   TECF.init: a circle with initials, wherever there is a name, a quote or a profile. A stock photo must never stand in for a named
+   TECF.init: a circle with initials, wherever there is a name or a profile. (Member stories on the home page use photos, each card marked Example.) A stock photo must never stand in for a named
    member: Pexels doesn't allow it to look like these people support the club. Members' own photos go here later.
-   TECF.draw: the drawn faces, only in "Why join" on the home page (below).
+   TECF.draw: the old drawn faces (below). No page uses them now.
    All draw inside an svg: x,y centre, r radius, rank 1 to 4 (the level). */
 (function(){const RC={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 const PH={1:['e1','e2'],2:['s1','s2','s3'],3:['p1','p2','p3','p4'],4:['f1','f2','f3','f4','f5']},INK='#16181F';
@@ -16,7 +16,7 @@ const initials=name=>String(name||'').trim().split(/\s+/).map(s=>s[0]||'').join(
 const init=(x,y,r,rank,name)=>{const t=initials(name);if(!t)return blank(x,y,r);
   return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#DCD6F3"/><text x="'+x+'" y="'+(y+r*.27)+'" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-weight="600" font-size="'+r*.76+'" fill="'+INK+'">'+t+'</text>'};
 window.TECF={face,init,RC}})();
-/* ---------- TECF.draw: the drawn faces, used only in "Why join" on the home page ----------
+/* ---------- TECF.draw: the old drawn faces. "Why join" used them before its flat graphics (home.js) ----------
    Member faces by rank (illustrated). Rank 4 student, Rank 3 working engineer, Rank 2 experienced professional, Rank 1 retired expert. */
 (function(){const RC={1:'#FF6B4A',2:'#FFC233',3:'#B9A8FF',4:'#35C78E'};
 /* Illustrated member faces, drawn in a 100x100 box (circle radius 50) and scaled.

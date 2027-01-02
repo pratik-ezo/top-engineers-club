@@ -88,8 +88,34 @@ const pickWho=()=>{};
 (function(){
 const T=window.TECF;if(!T)return;
 const face=T.face,RC=T.RC,HD='font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="700"';
-/* "Why join" keeps the drawn faces */
-const drw=(r,i,s,o)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true">'+T.draw(50,50,47,r,i,o||{})+'</svg>';
+/* "Why join": flat two-tone graphics, no faces. INK, VIO and GLD are the page's own colours */
+const INK='fill="#1B1140"',VIO='fill="#5A35C8"',GLD='fill="#FFC94D"',GLN='fill="none" stroke="#FFC94D" stroke-linecap="round" stroke-linejoin="round" stroke-width=';
+/* one picture for each level: graduation cap, laptop, briefcase, certificate */
+const LVART={
+ 4:['#D2F3E5','<path '+VIO+' d="M29 49v13.5c0 4.7 8.5 8.5 19 8.5s19-3.8 19-8.5V49L48 57.6z"/><path '+INK+' d="M48 25 80 39.5 48 54 16 39.5z"/><path '+INK+' d="M73.5 42h3v18h-3z"/><rect '+GLD+' x="72" y="59" width="6" height="9" rx="1.5"/>'],
+ 3:['#E8E1FF','<rect '+INK+' x="23" y="27" width="50" height="36" rx="4"/><rect fill="#fff" x="27" y="31" width="42" height="27" rx="1.5"/><path '+VIO+' d="M35 46h6v8h-6zM45 41h6v13h-6z"/><path '+GLD+' d="M55 35h6v19h-6z"/><path '+VIO+' d="M16 63h64l-3.5 7h-57z"/>'],
+ 2:['#FFE9B8','<path '+INK+' d="M38 34v-5a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v5h-5v-5H43v5z"/><rect '+VIO+' x="18" y="34" width="60" height="38" rx="5"/><path '+INK+' d="M18 39a5 5 0 0 1 5-5h50a5 5 0 0 1 5 5v13H18z"/><rect '+GLD+' x="43" y="47" width="10" height="10" rx="2"/>'],
+ 1:['#FFD9CF','<rect '+INK+' x="18" y="24" width="60" height="41" rx="4"/><rect fill="#fff" x="22" y="28" width="52" height="33" rx="1.5"/><path '+INK+' d="M28 35h28v4H28z"/><path fill="#CFC6EE" d="M28 44h19v3H28zM28 51h15v3H28z"/><path '+VIO+' d="M57 56h12v20l-6-4-6 4z"/><circle '+GLD+' cx="63" cy="52" r="10"/><path '+INK+' d="M63 46.5l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z"/>']};
+const lvArt=k=>'<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="'+LVART[k][0]+'"/>'+LVART[k][1]+'</svg>';
+/* table heads: one engineer with broken links, then the same engineer (in the level's colour) linked to others */
+const linkArt=(k,on)=>{const P=[[7,9],[47,9],[7,45],[47,45]];return '<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">'
+ +P.map(([x,y])=>'<path d="M27 27 '+x+' '+y+'" stroke="'+(on?'#1B1140':'#A59FBA')+'" stroke-width="2"'+(on?'':' stroke-dasharray="2 4"')+'/><circle cx="'+x+'" cy="'+y+'" r="5" '+(on?VIO:'fill="#EFEDF4" stroke="#A59FBA" stroke-width="2"')+'/>').join('')
+ +'<circle cx="27" cy="27" r="14.5" fill="'+(on?RC[k]:'#CBC6DA')+'"/><g fill="'+(on?'#1B1140':'#55516A')+'"><circle cx="27" cy="22.5" r="4.6"/><path d="M18.5 35.5c.6-5 4-7 8.5-7s7.9 2 8.5 7z"/></g></svg>'};
+/* the small graphic beside each point */
+const DUO={
+ compass:'<circle '+INK+' cx="12" cy="12" r="10"/><path '+GLD+' d="M17.2 6.8 13.8 13.8 10.2 10.2z"/><path fill="#fff" d="M6.8 17.2 10.2 10.2 13.8 13.8z"/>',
+ cap:'<path '+VIO+' d="M5.5 12v4.8c0 1.7 2.9 3.2 6.5 3.2s6.5-1.5 6.5-3.2V12L12 15.2z"/><path '+INK+' d="M12 4 23 9.3 12 14.6 1 9.3zM20.4 10.5H22V17h-1.6z"/>',
+ briefcase:'<path '+INK+' d="M8.5 7V5.2A2.2 2.2 0 0 1 10.7 3h2.6a2.2 2.2 0 0 1 2.2 2.2V7h-2V5h-3v2z"/><rect '+VIO+' x="2" y="7" width="20" height="13.5" rx="2"/><path '+INK+' d="M2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4H2z"/><rect '+GLD+' x="10.2" y="11.2" width="3.6" height="3.6" rx=".7"/>',
+ rupee:'<circle '+INK+' cx="12" cy="12" r="10"/><path '+GLN+'"1.7" d="M8.3 7h7.4M8.3 10.2h7.4M8.3 7h2.2a3.2 3.2 0 0 1 0 6.4H8.3l5 4.4"/>',
+ bell:'<path '+INK+' d="M12 2.5A6.5 6.5 0 0 0 5.5 9v5l-2 3.5h17l-2-3.5V9A6.5 6.5 0 0 0 12 2.5z"/><path '+VIO+' d="M9 19h6a3 3 0 0 1-6 0z"/><circle '+GLD+' stroke="#FFF3D3" stroke-width="1.4" cx="18" cy="5.5" r="3.8"/>',
+ trend:'<path '+VIO+' d="M3 14h4.5v7H3zM9.8 9h4.5v12H9.8z"/><path '+INK+' d="M16.5 3.5H21V21h-4.5z"/>',
+ chat:'<path '+INK+' d="M4 3h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3.2V13a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path '+VIO+' d="M19 9h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2v3l-3.8-3H11a2 2 0 0 1-2-2v-2h6.5a3.5 3.5 0 0 0 3.5-3.5z"/>',
+ shield:'<path '+INK+' d="M12 2l8.5 3v6.5c0 5-3.6 8.7-8.5 10.5-4.9-1.8-8.5-5.5-8.5-10.5V5z"/><path '+GLN+'"2.2" d="M8 12l3 3 5.2-6"/>',
+ clock:'<circle '+INK+' cx="12" cy="12" r="10"/><path '+GLN+'"2" d="M12 6.5V12l3.6 2.2"/>',
+ network:'<path d="M4.5 5l15 14M19.5 5l-15 14" stroke="#1B1140" stroke-width="1.8"/><circle '+INK+' cx="12" cy="12" r="4"/><g '+VIO+'><circle cx="4.5" cy="5" r="2.9"/><circle cx="19.5" cy="5" r="2.9"/><circle cx="4.5" cy="19" r="2.9"/><circle cx="19.5" cy="19" r="2.9"/></g>',
+ users:'<g '+VIO+'><circle cx="16.3" cy="8" r="3.3"/><path d="M10 20.5c.2-4.6 2.8-7 6.3-7s6 2.4 6.2 7z"/></g><g '+INK+' stroke="#FFF3D3" stroke-width="1.2"><circle cx="8.5" cy="7.5" r="4.3"/><path d="M1 21c0-5 3.2-8 7.5-8s7.5 3 7.5 8z"/></g>',
+ medal:'<path '+VIO+' d="M6.5 2h11l-3 8.5h-5z"/><circle '+INK+' cx="12" cy="15.2" r="6.8"/><path '+GLD+' d="M12 11.2l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z"/>'};
+const duo=n=>'<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">'+DUO[n]+'</svg>';
 const pic=(r,i,s,o)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true">'+face(50,50,47,r,i,o||{})+'</svg>';
 
 /* hero, first picture: one engineer alone. A question goes out to one person at a time, lights up, then fades with no answer (.ask, .noa and .sigh in home.css) */
@@ -111,23 +137,23 @@ function network(){const Y=[34,102,178,256],N=[2,3,4,5],X=(r,i)=>204+(i-(N[r]-1)
   +'<rect x="'+(you[0]-24)+'" y="'+(you[1]+22)+'" width="48" height="24" rx="12" fill="#FFC94D" stroke="#17181F" stroke-width="2"/><text x="'+you[0]+'" y="'+(you[1]+39)+'" text-anchor="middle" font-size="15" '+HD+' fill="#17181F">You</text>')
   +[1,2,3,4].map(k=>'<text x="0" y="'+(Y[k-1]+5)+'" font-size="12" '+HD+' fill="#fff">'+LEVEL[k]+'</text>').join('')+'</svg>'}
 
-/* ---------- why join: for each rank, the pain on the left and who in the network helps on the right ---------- */
+/* ---------- why join: for each rank, the pain on the left and what the network gives on the right, each with its own graphic (DUO, above) ---------- */
 const WHY={
- 4:{who:'Students and new graduates',fi:2,help:[2,3,2,3],
+ 4:{who:'Students and new graduates',icons:['compass','cap','briefcase','rupee'],
   pains:["Don't know which path to take","Never seen real work life","CV lost in a big pile","Need pocket money, no skill to sell"],
   sols:["Seniors guide you","Learn from people already working","Get a job referral","Earn while you learn"]},
- 3:{who:'Working engineers, early in their career',fi:1,help:[2,2,1,4],
+ 3:{who:'Working engineers, early in their career',icons:['bell','trend','chat','rupee'],
   pains:["Stuck in one job","Skills getting old","No senior to ask","Want extra income, no idea how"],
   sols:["Get job alerts","Upskill with seminars and seniors","Ask Seniors and Experts","Teach juniors and earn"]},
- 2:{who:'Experienced engineers',fi:0,help:[1,3,4,2],
+ 2:{who:'Experienced engineers',icons:['chat','shield','clock','network'],
   pains:["Career plateau","Hard to find honest engineers","No time or place to mentor","Network stays inside one company"],
   sols:["Talk to Experts","Meet engineers we know","Mentor in your own time","Meet people across companies"]},
- 1:{who:'Retired or very senior engineers',fi:3,help:[4,2,3,4],
+ 1:{who:'Retired or very senior engineers',icons:['compass','users','medal','rupee'],
   pains:["Knowledge, but no one to pass it to","Feel cut off after work life","Experience not seen outside office","Want to stay useful and earn"],
   sols:["Guide the next generation","Stay connected with engineers","Be known as an expert","Teach and earn"]}
 };
-const whyCard=k=>{const w=WHY[k];return '<article class="wc" data-k="'+k+'" aria-label="'+LEVEL[k]+': '+w.who+'"><p class="wh">'+w.who+'</p><div class="wt" role="table"><div role="row"><div class="wp" role="columnheader">'+drw(k,w.fi,54,{grey:true,sad:true})+'<b>The pain</b></div><div class="wn" role="columnheader">'+drw(k,w.fi,54)+'<b>In the network</b></div></div>'
- +w.pains.map((p,j)=>'<div role="row"><div class="wp" role="cell">'+p+'</div><div class="wn" role="cell">'+drw(w.help[j],(k+j*2)%6,34)+'<span>'+w.sols[j]+'</span></div></div>').join('')+'</div></article>'};
+const whyCard=k=>{const w=WHY[k];return '<article class="wc" data-k="'+k+'" aria-label="'+LEVEL[k]+': '+w.who+'"><p class="wh">'+w.who+'</p><div class="wt" role="table"><div role="row"><div class="wp" role="columnheader">'+linkArt(k,false)+'<b>The pain</b></div><div class="wn" role="columnheader">'+linkArt(k,true)+'<b>In the network</b></div></div>'
+ +w.pains.map((p,j)=>'<div role="row"><div class="wp" role="cell">'+p+'</div><div class="wn" role="cell"><span class="wi" aria-hidden="true">'+duo(w.icons[j])+'</span><span>'+w.sols[j]+'</span></div></div>').join('')+'</div></article>'};
 let wk=4;const TABS=[4,3,2,1],NAME={4:'Student, intern',3:'1 to 4 years',2:'5+ years',1:'Consultant'};
 /* all four ranks sit in the same place and only one shows, so the page below never moves when the rank changes */
 const showRank=()=>{document.querySelectorAll('#wtabs button').forEach(b=>{const on=+b.dataset.k===wk;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
@@ -140,7 +166,7 @@ function init(){
  document.querySelectorAll('[data-face]').forEach(e=>{e.innerHTML=e.dataset.face.split(' ').map(f=>{const [r,i]=f.split(',');return pic(+r,+i,34)}).join('')});
  $('wtabs').innerHTML=TABS.map(k=>'<button type="button" role="tab" data-k="'+k+'" aria-controls="ranks"><b>'+LEVEL[k]+'</b><span>'+NAME[k]+'</span></button>').join('');
  $('wgrid').innerHTML=TABS.map(whyCard).join('');
- document.querySelectorAll('#stairs .step').forEach(c=>{const k=+c.className.match(/\bs([1-4])\b/)[1];c.dataset.k=k;c.querySelector('.top').insertAdjacentHTML('afterbegin',drw(k,{4:2,3:1,2:0,1:3}[k],68))});
+ document.querySelectorAll('#stairs .step').forEach(c=>{const k=+c.className.match(/\bs([1-4])\b/)[1];c.dataset.k=k;c.querySelector('.top').insertAdjacentHTML('afterbegin',lvArt(k))});
  showRank();
  /* the ranks change by themselves every 4 seconds while this part is on screen, until someone touches it */
  let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false;const sec=$('why'),pick=k=>{auto=false;wk=k;showRank()};
@@ -156,10 +182,9 @@ init();
 /* ---------- 4. moving rows (examples) ---------- */
 (function(){
 const RC=RANK_COL;
-/* Club members: a stock photo with a job and a level, marked Example, and never with a name */
+/* Club members and Member stories: a stock photo with a level, marked Example on every card, and never with a name.
+   Replace the story photos and quotes with real members' own before launch: Pexels doesn't allow its people to look like supporters */
 const ph=(rank,i)=>window.TECF?'<svg class="av2" viewBox="0 0 72 72" aria-hidden="true">'+TECF.face(36,36,34,rank,i)+'</svg>':'';
-/* named people and quotes: initials, never a stock photo (see faces.js) */
-const av=(rank,name)=>{const T=window.TECF;return T?'<svg class="av2" viewBox="0 0 72 72" aria-hidden="true">'+T.init(36,36,34,rank,name)+'</svg>':''};
 const rk=k=>'<span class="rkp" style="background:'+RC[k]+'">'+LEVEL[k]+'</span>';
 /* D26: visitors see what a card leads to ("Join free to …"); logged-in members go straight to the matching dashboard page */
 const LI=!!loginGet();
@@ -173,17 +198,32 @@ const events=SAMPLE.home.events;
 const jobs=SAMPLE.jobs.slice(0,8);
 const earn=[['Teach a paid class','Every level · Mentor plan','A weekend SQL or Excel class for juniors. The money goes to your club wallet.','rupee'],['Give paid 1-to-1 sessions','Professional and above · Member plan','Guide one junior at a time, at a time that suits you.','handshake'],['Speak at a seminar','Every level · Mentor plan','Mentors get speaker slots at club seminars.','mic'],['Refer a friend','Free for everyone','Your friend gets 100 TEC coins for joining. You get 200 when they pick a paid plan.','users'],['Share a job opening','Every member','Post a vacancy from your company and refer the people you trust.','briefcase']];
 
-/* Our partners (sample names; the logos are drawn here, not taken from any company):
+/* Our partners (sample names; the logos are drawn here, not taken from any company). PMARK: one flat mark for each, by name,
+   in the partner's colour (lt is the lighter tone). A partner without a mark gets initials:
    recruitment agencies (rounded square), training institutes (circle), companies (hexagon) */
+const lt='<g opacity=".45">',PMARK={
+ 'BrightPath Recruiters':'<path d="M14 30a14 14 0 0 1 28 0z"/>'+lt+'<path d="M24 34h8l6 10H18z"/></g>',
+ 'SkillNest Academy':'<path d="M12 26a16 16 0 0 0 32 0h-6a10 10 0 0 1-20 0z"/>'+lt+'<circle cx="28" cy="21" r="6.5"/></g>',
+ 'Vertex Plant Systems':'<path d="M12 14h9l7 15v15z"/>'+lt+'<path d="M44 14h-9l-7 15v15z"/></g>',
+ 'HireBridge Staffing':'<path d="M12 14h7v28h-7zM37 14h7v28h-7z"/>'+lt+'<path d="M19 23h18v15a9 9 0 0 0-18 0z"/></g>',
+ 'CADPro Training Centre':'<path d="M13 23l13.5 7.7V45L13 37z"/><path opacity=".75" d="M43 23l-13.5 7.7V45L43 37z"/>'+lt+'<path d="M28 12l14 8-14 8-14-8z"/></g>',
+ 'Meridian Infra Projects':'<path d="M12 44V14l10 8v22zM44 44V14l-10 8v22z"/>'+lt+'<path d="M24 24l4 3 4-3v20h-8z"/></g>',
+ 'Northline Talent Partners':'<path d="M28 11l15 33-15-8z"/>'+lt+'<path d="M28 11L13 44l15-8z"/></g>',
+ 'DataWise Institute':'<path d="M14 13h13a15 15 0 0 1 0 30H14z"/><path fill="#fff" d="M18.5 29h4v8h-4zM24.5 24h4v13h-4zM30.5 19h4v18h-4z"/>',
+ 'Orbitron Automation':'<circle cx="27" cy="29" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="27" cy="29" r="4.5"/><circle cx="38" cy="18" r="8" fill="#fff"/>'+lt+'<circle cx="38" cy="18" r="5"/></g>',
+ 'Sahyog Placements':'<circle cx="21.5" cy="28" r="9.5" fill="none" stroke="currentColor" stroke-width="5"/>'+lt+'<circle cx="34.5" cy="28" r="9.5" fill="none" stroke="currentColor" stroke-width="5"/></g>',
+ 'Udaan Tech Classes':'<path d="M45 12L11 27l12 5z"/><path d="M23 34.5l5 4-5 5.5z"/>'+lt+'<path d="M45 12L26 33l12 9z"/></g>',
+ 'Kalpa Software Labs':'<path d="M14 13h7v30h-7z"/>'+lt+'<path d="M42 13h-9L23 28l10 15h9L32 28z"/></g>'};
 const partners=SAMPLE.home.partners;
-const plogo=(name,kind,col)=>{const ini=name.split(' ').slice(0,2).map(w=>w[0]).join('');
+const plogo=(name,kind,col)=>{if(PMARK[name])return '<svg class="plg" viewBox="0 0 56 56" aria-hidden="true"><rect x="1" y="1" width="54" height="54" rx="12" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><g fill="currentColor" style="color:'+col+'">'+PMARK[name]+'</g></svg>';
+ const ini=name.split(' ').slice(0,2).map(w=>w[0]).join('');
  const shape=kind==='a'?'<rect x="2" y="2" width="52" height="52" rx="14"/>':kind==='t'?'<circle cx="28" cy="28" r="26"/>':'<path d="M28 2l22.5 13v26L28 54 5.5 41V15z"/>';
  return '<svg class="plg" viewBox="0 0 56 56" aria-hidden="true"><g fill="'+col+'">'+shape+'</g><g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5">'+shape.replace('/>',' transform="translate(28 28) scale(.78) translate(-28 -28)"/>')+'</g><text x="28" y="34" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="700" font-size="18" fill="#fff">'+ini+'</text></svg>'};
 const pcard=p=>'<div class="mc pcd">'+plogo(p[0],p[2],p[3])+'<b class="nm">'+esc(p[0])+'</b><span class="ptag t-'+p[2]+'">'+esc(p[1])+'</span></div>';
 
 const rows=[
  ['rMem','users','Club members','Engineers one level above you',members.map(m=>card('<span class="exm">Example</span>'+ph(m[0],m[3])+'<b class="nm">'+esc(m[1])+'</b><span class="sb rs2">'+esc(m[2])+'</span>'+rk(m[0])+act('Join free to connect','Ask to connect'),'Join free to see who is in the club and send connection requests.','network.html')),'t-mem'],
- ['rSto','chat','Member stories','What members say',stories.map((s,i)=>card('<span class="qt">“'+esc(s[0])+'”</span><span class="by">'+av(s[1],'')+'<span><b>'+LEVEL[s[1]]+' member</b><span class="sb">'+esc(s[2])+'</span></span></span>','Join free to read more member stories.','onboarding.html#home')),'t-sto'],
+ ['rSto','chat','Member stories','What members say',stories.map(s=>card('<span class="exm">Example</span><span class="qt">“'+esc(s[0])+'”</span><span class="by">'+ph(s[1],s[3])+'<span><b>'+LEVEL[s[1]]+' member</b><span class="sb">'+esc(s[2])+'</span></span></span>','Join free to read more member stories.','onboarding.html#home')),'t-sto'],
  ['rSem','calendar','Upcoming seminars','Talks and meetups coming up',events.map(e=>{const d=day(e.d);return card('<span class="rdt"><b>'+d.n+'</b><span>'+d.m+'</span></span><b class="nm">'+esc(e.t)+'</b><span class="sb">'+esc(e.place)+'</span><span class="sb rs2">'+esc(e.who)+'</span>'+act('Join free to save a seat','Save my seat'),'Join free to save your seat. Online seminars are free; level meetups are for members.','seminars.html')}),'t-sem'],
  ['rJob','briefcase','Latest jobs','Fresh openings from members',jobs.map(j=>card('<b class="nm">'+esc(j.title)+'</b><span class="sb">'+j.no+' · '+esc(j.company)+' · '+esc(j.loc)+'</span><span class="cl">'+j.ranks.map(rk).join('')+(j.ref?'<span class="rkp ref">Referral</span>':'')+'</span><span class="sb rs2">'+(!j.sal?esc(j.type):/month/.test(j.sal)?rupee(parseFloat(j.sal)*1e5)+' a month':'₹'+esc(j.sal)+' LPA')+' · '+esc(j.type)+'</span>'+act('Join free to see the job','See the job'),'Join free to see the full job and apply. The job portal is free.','jobs.html')),'t-job'],
  ['rEar','rupee','Earning opportunities','Ways members earn in the club',earn.map(x=>card('<span class="eic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#'+x[3]+'"/></svg></span><b class="nm">'+esc(x[0])+'</b><span class="sb">'+esc(x[1])+'</span><span class="sb rs2">'+esc(x[2])+'</span>'+act('Join free to start','How it works'),'Join free to start. Teaching, 1-to-1s and speaker slots come with the Mentor plan.','onboarding.html#earn')),'t-ear'],
