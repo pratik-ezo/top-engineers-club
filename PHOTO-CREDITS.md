@@ -21,3 +21,4 @@ it to look like the people in the photos support the club. Replace them with pho
 | `assets/people/f3.jpg` | https://www.pexels.com/photo/16562720/ |
 | `assets/people/f4.jpg` | https://www.pexels.com/photo/11297336/ |
 | `assets/people/f5.jpg` | https://www.pexels.com/photo/15602469/ |
+| `assets/people/alone.jpg` (colour faded) | https://www.pexels.com/photo/7129022/ |
